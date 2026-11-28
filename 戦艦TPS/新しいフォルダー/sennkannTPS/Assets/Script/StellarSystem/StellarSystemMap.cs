@@ -1,4 +1,5 @@
 using System;
+using Script;
 using UnityEngine;
 
 namespace StellarSystem
@@ -527,7 +528,7 @@ namespace StellarSystem
             float x = Mathf.Max(Side, Screen.width - DetailSide);
             float panelWidth = Screen.width - x;
             float contentWidth = Mathf.Max(1, panelWidth - 28);
-            float footerHeight = 100f;
+            float footerHeight = 145f;
             float footerY = Screen.height - footerHeight - 14f;
 
             Fill(new Rect(x, 0, panelWidth, Screen.height), new Color(.045f, .07f, .11f));
@@ -583,7 +584,21 @@ namespace StellarSystem
                 else RequestSortie();
             }
             GUI.enabled = previousEnabled;
+            GUI.enabled = previousEnabled && (currentFleet == null || !currentFleet.IsTraveling);
+            if (GUILayout.Button("独立戦闘試験（工程09）", GUILayout.Height(36))) StartIndependentBattleTest();
+            GUI.enabled = previousEnabled;
             GUILayout.EndArea();
+        }
+
+        public void StartIndependentBattleTest()
+        {
+            if (!ShipBuildStore.TryLoad(out ShipBuildData design, out string error))
+            { sortieMessage = error ?? "先に建造画面で自艦を保存してください。"; return; }
+            var data = new BattleStartData { encounterId = Guid.NewGuid().ToString("N"),
+                player = design, enemy = DuelSandbox.TestDesign(), automaticPlacement = true };
+            if (!BattleTransition.TryStart(data, result =>
+                sortieMessage = $"試験結果: {result.outcome} / 自艦HP {result.player.coreHP:F0}（戦役への影響なし）", out error))
+                sortieMessage = error;
         }
 
         // シーン遷移用。表示と選択の状態だけを保存する（航行中は建造に遷移できない）。

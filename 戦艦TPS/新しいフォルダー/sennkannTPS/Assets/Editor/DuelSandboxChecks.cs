@@ -62,8 +62,10 @@ public static class DuelSandboxChecks
                 Check(duel != null && !duel.AutomaticPlayer, "manual entry");
                 Check(duel.PlayerShip.GetComponent<ShipMovement>().playerControlled &&
                     !duel.PlayerShip.GetComponent<ShipFiringAI>().enabled, "manual control, no duplicate auto fire");
+                InitialSpacing();
                 ManualFire();
                 Configuration();
+                Neutralization();
                 Sink(duel.EnemyShip); duel.EvaluateResult(); duel.EvaluateResult();
                 Check(duel.Result == DuelResult.Victory && duel.CompletionCount == 1, "victory latches once");
                 duel.Restart(false); Sink(duel.PlayerShip); duel.EvaluateResult();
@@ -75,7 +77,8 @@ public static class DuelSandboxChecks
                     duel.PlayerShip.CoreHealth == 500 && duel.EnemyShip.CoreHealth == 500, "restart resets both ships and result");
                 playerStart = duel.PlayerShip.CorePosition; enemyStart = duel.EnemyShip.CorePosition;
                 initialSections = duel.PlayerShip.LivingSectionCount + duel.EnemyShip.LivingSectionCount;
-                startTime = Time.realtimeSinceStartup; Time.timeScale = 20; started = true;
+                // Stable simulation steps avoid frame-rate-dependent trajectories in batch mode.
+                startTime = Time.realtimeSinceStartup; Time.timeScale = 1; Time.captureDeltaTime = 1f / 30; started = true;
                 return;
             }
             if (duel.PlayerShip != null) playerMoved |= Vector2.Distance(playerStart, duel.PlayerShip.CorePosition) > 50;
@@ -85,6 +88,7 @@ public static class DuelSandboxChecks
                 (duel.EnemyShip != null && duel.EnemyShip.CoreHealth < 500);
             if (duel.PlayerShip != null && duel.EnemyShip != null)
                 broken |= duel.PlayerShip.LivingSectionCount + duel.EnemyShip.LivingSectionCount < initialSections;
+            damage |= broken; // Turret loss can end combat before either core takes damage.
             if (duel.Result == DuelResult.Running)
             {
                 Check(Time.realtimeSinceStartup - startTime < 120 && duel.Elapsed < 1200, "live duel timed out");
@@ -92,6 +96,7 @@ public static class DuelSandboxChecks
             }
             Check(playerMoved && enemyMoved && shots && damage && broken, $"live integration: move {playerMoved}/{enemyMoved}, fire {shots}, damage {damage}, broken {broken}");
             Check(duel.CompletionCount == 1, "natural combat result once");
+            Debug.Log($"DUEL_NATURAL_END_STATE: player HP={duel.PlayerShip?.CoreHealth}, turrets={duel.PlayerShip?.LivingTurretCount}; enemy HP={duel.EnemyShip?.CoreHealth}, turrets={duel.EnemyShip?.LivingTurretCount}");
             Check(UnityEngine.Object.FindObjectsByType<BattleshipProjectile>(FindObjectsSortMode.None).Length == 0, "no active shots after result");
             Debug.Log($"DUEL_SANDBOX_PLAYMODE_PASS: movement, fire, damage, section loss, natural {duel.Result} at {duel.Elapsed:F1}s; forced victory/defeat and restart.");
             duel.OpenSettings();
@@ -101,6 +106,37 @@ public static class DuelSandboxChecks
         catch (Exception ex) { Debug.LogException(ex); Finish(1); }
     }
     private static int settingsCaptureFrame;
+    private static void Disarm(BattleshipInstance ship)
+    {
+        foreach (var turret in ship.GetComponentsInChildren<BattleshipSection>()
+            .Where(s => s.Role == BattleshipSectionRole.Turret && s.IsAttached).ToArray())
+            typeof(BattleshipInstance).GetMethod("ReceiveSingleSectionHit", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(ship, new object[] { turret, 100000d });
+        Check(ship.CoreHealth > 0 && ship.IsAlive && ship.IsNeutralized, "disarmed ship remains afloat");
+    }
+    private static void Neutralization()
+    {
+        duel.Restart(false);
+        Check(duel.EnemyShip.ConstructionTurretCount == 4 && duel.EnemyShip.TurretCountText == "04/04", "turret UI initial count");
+        var turrets = duel.EnemyShip.GetComponentsInChildren<BattleshipSection>()
+            .Where(s => s.Role == BattleshipSectionRole.Turret).ToArray();
+        // Destroy an outer turret first; attached survivors must keep the battle running.
+        var outer = turrets.OrderByDescending(s => s.SectionId).First();
+        typeof(BattleshipInstance).GetMethod("ReceiveSingleSectionHit", BindingFlags.Instance | BindingFlags.NonPublic)
+            .Invoke(duel.EnemyShip, new object[] { outer, 100000d });
+        Check(duel.EnemyShip.LivingTurretCount > 0, "partial destruction leaves turrets");
+        Check(duel.EnemyShip.TurretCountText == duel.EnemyShip.LivingTurretCount.ToString("D2") + "/04", "turret UI keeps construction denominator");
+        duel.EvaluateResult(); Check(duel.Result == DuelResult.Running, "partial loss is not defeat");
+        Disarm(duel.EnemyShip); duel.EvaluateResult(); duel.EvaluateResult();
+        Check(duel.EnemyShip.TurretCountText == "00/04", "turret UI zero padding after neutralization");
+        Check(duel.Result == DuelResult.Victory && duel.CompletionCount == 1, "enemy neutralization victory once");
+        duel.Restart(false); Disarm(duel.PlayerShip); duel.EvaluateResult();
+        Check(duel.Result == DuelResult.Defeat, "player neutralization defeat");
+        duel.Restart(false); Disarm(duel.PlayerShip); Disarm(duel.EnemyShip); duel.EvaluateResult();
+        Check(duel.Result == DuelResult.Defeat, "simultaneous neutralization prioritizes defeat");
+        duel.Restart(false);
+        Debug.Log("DUEL_NEUTRALIZATION_PASS: partial loss, enemy, player, simultaneous, afloat HP, once-only result");
+    }
     private static void ManualFire()
     {
         var oldBehavior = InputSystem.settings.editorInputBehaviorInPlayMode;
@@ -133,6 +169,33 @@ public static class DuelSandboxChecks
             InputSystem.settings.editorInputBehaviorInPlayMode = oldBehavior;
             InputSystem.settings.backgroundBehavior = oldBackground;
         }
+    }
+    private static void InitialSpacing()
+    {
+        var small = DuelSandbox.TestDesign();
+        Check(duel.Configure(small, small, AIType.BS, AIType.BS, out var error), error);
+        duel.Restart(false);
+        float smallDistance = duel.InitialDistance;
+        var large = small.Snapshot();
+        large.weaponCounts = new[] { 0, 24, 0, 0, 0, 0, 0 };
+        large.armor[0].count = 16; large.referenceSections = 40;
+        Check(duel.Configure(large, small, AIType.BS, AIType.BS, out error), error);
+        duel.Restart(false);
+        Check(duel.InitialDistance > smallDistance, "more actual sections increase initial distance");
+        float expected = 2400 + large.sectionSize * Mathf.Sqrt(duel.PlayerShip.LivingSectionCount) +
+            small.sectionSize * Mathf.Sqrt(duel.EnemyShip.LivingSectionCount);
+        Check(duel.InitialDistance + .01f >= expected, "actual generated section count used");
+        Check(Mathf.Abs(Vector2.Distance(duel.PlayerShip.transform.position, duel.EnemyShip.transform.position) -
+            duel.InitialDistance) < .01f, "spawn positions use computed distance");
+        float playerRight = duel.PlayerShip.GetComponentsInChildren<MeshRenderer>().Max(r => r.bounds.max.x);
+        float enemyLeft = duel.EnemyShip.GetComponentsInChildren<MeshRenderer>().Min(r => r.bounds.min.x);
+        Check(enemyLeft - playerRight >= 499.99f, "actual hulls retain minimum gap");
+        float distance = duel.InitialDistance;
+        duel.Restart(false);
+        Check(Mathf.Abs(duel.InitialDistance - distance) < .01f, "restart preserves initial spacing");
+        Debug.Log($"DUEL_INITIAL_SPACING_PASS: small={smallDistance:F2}, mixed={distance:F2}, generated counts, hull gap and restart");
+        Check(duel.Configure(small, small, AIType.BS, AIType.BS, out error), error);
+        duel.Restart(false);
     }
     private static void Configuration()
     {
@@ -218,7 +281,7 @@ public static class DuelSandboxChecks
     }
     private static void Finish(int code)
     {
-        Time.timeScale = 1; SessionState.SetBool("DuelChecks.Pending", false);
+        Time.captureDeltaTime = 0; Time.timeScale = 1; SessionState.SetBool("DuelChecks.Pending", false);
         EditorApplication.update -= Tick; EditorApplication.Exit(code);
     }
 }

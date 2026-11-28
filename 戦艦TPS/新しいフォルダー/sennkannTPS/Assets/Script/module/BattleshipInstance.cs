@@ -83,6 +83,15 @@ namespace Script
         public int ActualSections => actualSections;
         public int GenerationSeed => generationSeed;
         public int LivingSectionCount => sections.Count(x => x != null && x.IsAttached);
+        public int LivingTurretCount => sections.Count(x => x != null && x.IsAttached &&
+            x.CurrentHealth > 0 && x.Role == BattleshipSectionRole.Turret);
+        /// <summary>建造データの砲塔区画数。建造データがない艦は0。</summary>
+        public int ConstructionTurretCount => constructionData?.weaponCounts?.Sum() ?? 0;
+        /// <summary>UI用の残存数/建造数（例: 03/12）。各数値は最低2桁、100以上は省略しない。</summary>
+        public string TurretCountText => string.Format(System.Globalization.CultureInfo.InvariantCulture,
+            "{0:D2}/{1:D2}", LivingTurretCount, ConstructionTurretCount);
+        // Disarmed ships remain afloat; do not conflate defeat with physical destruction.
+        public bool IsNeutralized => LivingTurretCount == 0;
         public double CoreHealth => coreHealth;
         public double CoreHealthLimit => coreHealthLimit;
         public bool IsAlive => isActiveAndEnabled && !dying && coreHealth > 0 && LivingSectionCount > 0;

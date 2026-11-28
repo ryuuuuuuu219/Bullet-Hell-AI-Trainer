@@ -15,6 +15,14 @@ namespace Script
         public float Elapsed { get; private set; }
         public int CompletionCount { get; private set; }
         public bool AutomaticPlayer { get; private set; }
+        public bool SessionControlled { get; set; }
+        [SerializeField, Min(0), InspectorName("初期距離の基準値 U")]
+        private float baseStartDistance = 2400;
+        [SerializeField, Min(0), InspectorName("区画数による距離補正倍率")]
+        private float sectionDistanceScale = 1;
+        [SerializeField, Min(1), InspectorName("開始時の船体間隔の下限 U")]
+        private float minimumHullGap = 500;
+        public float InitialDistance { get; private set; }
         private GameObject round, bullets;
         private Material material;
         private BattleshipSection[] mounts;
@@ -31,15 +39,25 @@ namespace Script
             view = Camera.main;
             round = new GameObject("Duel round"); round.transform.SetParent(transform, false);
             bullets = new GameObject("Duel projectiles"); bullets.transform.SetParent(round.transform, false);
-            PlayerShip = ShipBuilder.Build(PlayerDesign, material, new Vector2(-1200, 0), 0, true, !automaticPlayer);
-            EnemyShip = ShipBuilder.BuildWithAI(EnemyDesign, material, new Vector2(1200, 0), 180, false,
-                Steering(EnemyAI, PlayerShip.transform));
+            PlayerShip = ShipBuilder.Build(PlayerDesign, material, Vector2.zero, 0, true, !automaticPlayer);
+            EnemyShip = ShipBuilder.Build(EnemyDesign, material, Vector2.zero, 180, false, false);
+            Bounds playerBounds = HullBounds(PlayerShip), enemyBounds = HullBounds(EnemyShip);
+            float countDistance = Mathf.Max(0, baseStartDistance) + Mathf.Max(0, sectionDistanceScale) *
+                (PlayerDesign.sectionSize * Mathf.Sqrt(PlayerShip.LivingSectionCount) +
+                 EnemyDesign.sectionSize * Mathf.Sqrt(EnemyShip.LivingSectionCount));
+            InitialDistance = Mathf.Max(countDistance, playerBounds.max.x - enemyBounds.min.x + Mathf.Max(1, minimumHullGap));
+            PlayerShip.transform.position = Vector2.left * (InitialDistance * .5f);
+            EnemyShip.transform.position = Vector2.right * (InitialDistance * .5f);
+            // Configure orbit centers only after both final spawn positions are known.
+            EnemyShip.gameObject.AddComponent<ShipSteeringAI>().Configure(Steering(EnemyAI, PlayerShip.transform));
+            float worldExtent = Mathf.Max(5000, InitialDistance * .5f +
+                Mathf.Max(playerBounds.size.magnitude, enemyBounds.size.magnitude) + 1000);
             PlayerShip.name = "Player test ship"; EnemyShip.name = "Enemy test ship";
             PlayerShip.transform.SetParent(round.transform, true); EnemyShip.transform.SetParent(round.transform, true);
             foreach (var ship in new[] { PlayerShip, EnemyShip })
             {
                 ship.GetComponent<ShipFiringAI>().ProjectileRoot = bullets.transform;
-                ship.GetComponent<ShipMovement>().halfExtent = 5000;
+                ship.GetComponent<ShipMovement>().halfExtent = worldExtent;
             }
             if (automaticPlayer) PlayerShip.gameObject.AddComponent<ShipSteeringAI>().Configure(
                 Steering(PlayerAI, EnemyShip.transform));
@@ -50,6 +68,30 @@ namespace Script
             playerHP = PlayerShip.CoreHealth; enemyHP = EnemyShip.CoreHealth;
             playerLimit = PlayerShip.CoreHealthLimit; enemyLimit = EnemyShip.CoreHealthLimit;
             editing = false; ApplyAmmo();
+        }
+
+        public void ApplyInitialPlacement(Vector2 playerPosition, float playerHeading, Vector2 enemyPosition, float enemyHeading)
+        {
+            PlayerShip.transform.SetPositionAndRotation(playerPosition, Quaternion.Euler(0, 0, playerHeading - 90));
+            EnemyShip.transform.SetPositionAndRotation(enemyPosition, Quaternion.Euler(0, 0, enemyHeading - 90));
+            InitialDistance = Vector2.Distance(playerPosition, enemyPosition);
+            float extent = Mathf.Max(5000, Mathf.Max(playerPosition.magnitude, enemyPosition.magnitude) +
+                Mathf.Max(HullBounds(PlayerShip).size.magnitude, HullBounds(EnemyShip).size.magnitude) + 1000);
+            PlayerShip.GetComponent<ShipMovement>().halfExtent = extent;
+            EnemyShip.GetComponent<ShipMovement>().halfExtent = extent;
+            EnemyShip.GetComponent<ShipSteeringAI>().Configure(Steering(EnemyAI, PlayerShip.transform));
+            if (AutomaticPlayer) PlayerShip.GetComponent<ShipSteeringAI>().Configure(Steering(PlayerAI, EnemyShip.transform));
+        }
+
+        private static Bounds HullBounds(BattleshipInstance ship)
+        {
+            Bounds result = new Bounds(ship.transform.position, Vector3.zero);
+            foreach (var section in ship.GetComponentsInChildren<BattleshipSection>())
+            {
+                var renderer = section.GetComponent<Renderer>();
+                if (renderer != null) result.Encapsulate(renderer.bounds);
+            }
+            return result;
         }
 
         public static ShipBuildData TestDesign()
@@ -74,7 +116,8 @@ namespace Script
                 {
                     Vector2 screen = mouse.position.ReadValue();
                     if (!HudRect.Contains(new Vector2(screen.x, Screen.height - screen.y)) &&
-                        !AmmoRect.Contains(new Vector2(screen.x, Screen.height - screen.y)))
+                        !AmmoRect.Contains(new Vector2(screen.x, Screen.height - screen.y)) &&
+                        !(SessionControlled && new Rect(10,275,420,100).Contains(new Vector2(screen.x, Screen.height - screen.y))))
                         aim = (Vector2)view.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -view.transform.position.z));
                 }
                 foreach (var mount in mounts) if (mount != null) mount.TickManualWeapon(Time.deltaTime, aim, bullets.transform);
@@ -86,9 +129,9 @@ namespace Script
             if (editing || round == null || Result != DuelResult.Running) return;
             playerHP = PlayerShip != null ? System.Math.Max(0, PlayerShip.CoreHealth) : 0;
             enemyHP = EnemyShip != null ? System.Math.Max(0, EnemyShip.CoreHealth) : 0;
-            // Confirmed outcome priority: player sinking precedes target elimination.
-            if (PlayerShip == null || !PlayerShip.IsAlive) Result = DuelResult.Defeat;
-            else if (EnemyShip == null || !EnemyShip.IsAlive) Result = DuelResult.Victory;
+            // Player sinking or neutralization precedes enemy elimination (including simultaneous loss).
+            if (PlayerShip == null || !PlayerShip.IsAlive || PlayerShip.IsNeutralized) Result = DuelResult.Defeat;
+            else if (EnemyShip == null || !EnemyShip.IsAlive || EnemyShip.IsNeutralized) Result = DuelResult.Victory;
             if (Result == DuelResult.Running) return;
             CompletionCount++;
             round.SetActive(false); // Stops movement, status damage and every in-flight shot together.
@@ -112,8 +155,14 @@ namespace Script
             GUILayout.Label("1対1戦闘試験 / 工程08");
             GUILayout.Label($"自艦コアHP {playerHP:F0} / {playerLimit:F0}　敵艦 {enemyHP:F0} / {enemyLimit:F0}");
             GUILayout.Label($"{Elapsed:F1} 秒　" + (Result == DuelResult.Running ? "戦闘中" : Result == DuelResult.Victory ? "勝利" : "敗北"));
+            if (Result != DuelResult.Running)
+            {
+                var loser = Result == DuelResult.Defeat ? PlayerShip : EnemyShip;
+                if (loser != null && loser.CoreHealth > 0 && loser.IsNeutralized)
+                    GUILayout.Label("終了理由：砲塔区画全滅（無力化）");
+            }
             GUILayout.Label(AutomaticPlayer ? $"観戦中：自艦{PlayerAI} / 敵艦{EnemyAI}" : "W/S：速度段階　A/D：旋回　Space：停止\n左クリック長押し：マウス位置へ射撃");
-            GUI.enabled = !editing;
+            GUI.enabled = !editing && !SessionControlled;
             if (GUILayout.Button("手動操艦で再試行")) Restart(false);
             if (GUILayout.Button("双方AIで観戦・再試行")) Restart(true);
             if (GUILayout.Button("建造・AI設定")) OpenSettings();
