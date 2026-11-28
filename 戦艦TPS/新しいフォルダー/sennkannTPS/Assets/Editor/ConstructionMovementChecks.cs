@@ -146,7 +146,8 @@ public static class ConstructionMovementChecks
             equipment.EquipmentID[0] = equipment.EquipmentID[1];
             Check(!equipment.TryApply(precise, out _), "reject duplicate equipment ID");
             precise.heatCapOffset = -.12349f;
-            Check(!precise.TryCreateConstructionSnapshot(out _, out _), "negative ambiguous rounding rejected");
+            Check(precise.TryCreateConstructionSnapshot(out var negativeRounded, out _), "negative rounding accepted");
+            Near(negativeRounded.heatCapOffset, -.1234, "negative truncation toward zero", .00001);
             var culture = CultureInfo.CurrentCulture;
             try {
                 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("fr-FR");
@@ -235,7 +236,7 @@ public static class ConstructionMovementChecks
             motor.halfExtent = 10; motor.Tick(1); Near(a.transform.position.x, 10, "boundary clamp");
             Near(motor.Performance.MaximumSpeed, speed, "clamp preserves performance");
             typeof(BattleshipInstance).GetField("emAccumulation", Hidden).SetValue(a, 0d);
-            Call(a, "Update");
+            Call(a, "TickStatus", .01d); // Explicit time also advances status in Edit Mode.
             Check(!a.EmpActive, "EMP recovers at zero");
 
             motor.halfExtent = 30000;

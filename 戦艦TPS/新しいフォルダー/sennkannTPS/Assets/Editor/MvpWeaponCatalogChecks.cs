@@ -35,6 +35,10 @@ public static class MvpWeaponCatalogChecks
     [MenuItem("戦艦TPS/検証/MVP兵装データ（工程05）")]
     public static void Run()
     {
+        Check(MvpWeaponCatalog.Entries.Select(d => (d.Family, d.CatalogId)).Distinct().Count() == 6, "family and catalogue ID uniquely identify MVP weapons");
+        Check(MvpWeaponCatalog.Get(0).Family == MvpWeaponCatalog.Get(1).Family &&
+            MvpWeaponCatalog.Get(1).CatalogId == 8 && MvpWeaponCatalog.Entries.Where(d=>d.LocalId!=1).All(d=>d.CatalogId==0),
+            "initial catalogue IDs and unified cannon family");
         double[,] expected = { {20,2,300,5000,2,5,0,1.1}, {50,5,450,8000,3.5,12,0,1.2},
             {200,3,300,10000,5,10,1,1.2}, {5,.1,500,2000,.4,.2,0,1} };
         for (int id = 0; id < 4; id++)

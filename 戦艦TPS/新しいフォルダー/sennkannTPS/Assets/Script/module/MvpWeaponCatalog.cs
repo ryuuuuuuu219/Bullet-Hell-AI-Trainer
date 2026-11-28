@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace Script
 {
+    public enum WeaponCatalogFamily { ProjectileCannon, Autocannon, AntiShipMissile, Beam, PulseBeam }
     [Flags]
     public enum WeaponTargetCategory { None = 0, Ship = 1, Aircraft = 2, Missile = 4 }
 
@@ -11,6 +12,9 @@ namespace Script
     public sealed class MvpWeaponDefinition
     {
         public int LocalId { get; }
+        // Catalogue IDs are unique within a family; LocalId remains the legacy build-slot key.
+        public WeaponCatalogFamily Family { get; }
+        public int CatalogId { get; }
         public string Name { get; }
         public float Power { get; }
         public double Penetration { get; }
@@ -21,6 +25,8 @@ namespace Script
         public float Heat { get; }
         public float Em { get; }
         public float CoreMultiplier { get; }
+        /// <summary>Ship speed correction in percent; 100 means no correction. Not projectile speed.</summary>
+        public float ShipSpeedCorrectionPercent { get; }
         public float BaseHitCoefficient => 1;
         public float? BaseSpreadDegrees => null; // Unspecified by the current catalogue.
         public WeaponTargetCategory? TargetCategories => null;
@@ -37,23 +43,26 @@ namespace Script
         public double ExplosionRadius => Power * 1.5d;
 
         internal MvpWeaponDefinition(int id, string name, float power, double penetration,
-            float speed, float range, float reload, float heat, float em, float coreMultiplier)
+            float speed, float range, float reload, float heat, float em, float coreMultiplier, float shipSpeedCorrectionPercent,
+            WeaponCatalogFamily family, int catalogId)
         {
             LocalId = id; Name = name; Power = power; Penetration = penetration;
             Speed = speed; Range = range; ReloadSeconds = reload;
             Heat = heat; Em = em; CoreMultiplier = coreMultiplier;
+            ShipSpeedCorrectionPercent = shipSpeedCorrectionPercent;
+            Family = family; CatalogId = catalogId;
         }
     }
 
     public static class MvpWeaponCatalog
     {
         private static readonly IReadOnlyList<MvpWeaponDefinition> entries = Array.AsReadOnly(new[] {
-            new MvpWeaponDefinition(0, "小口径砲", 20, 2, 300, 5000, 2, 5, 0, 1.1f),
-            new MvpWeaponDefinition(1, "大口径砲", 50, 5, 450, 8000, 3.5f, 12, 0, 1.2f),
-            new MvpWeaponDefinition(2, "対艦ミサイル", 200, 3, 300, 10000, 5, 10, 1, 1.2f),
-            new MvpWeaponDefinition(3, "機関砲", 5, .1, 500, 2000, .4f, .2f, 0, 1),
-            new MvpWeaponDefinition(4, "1.5GWビーム砲", 200, 3, 500, 10000, 3, 5, 20, 1.8f),
-            new MvpWeaponDefinition(5, "1.5GWビーム砲(パルス)", 40, .5, 400, 4000, .5f, 1, 1, 1.2f)
+            new MvpWeaponDefinition(0, "10.3cm実体弾砲", 20, 2, 300, 5000, 2, 5, 0, 1.1f, 100, WeaponCatalogFamily.ProjectileCannon, 0),
+            new MvpWeaponDefinition(1, "57cm実体弾砲", 50, 5, 450, 8000, 3.5f, 12, 0, 1.2f, 100, WeaponCatalogFamily.ProjectileCannon, 8),
+            new MvpWeaponDefinition(2, "ASM-Block1", 200, 3, 300, 10000, 5, 10, 1, 1.2f, 100, WeaponCatalogFamily.AntiShipMissile, 0),
+            new MvpWeaponDefinition(3, "7.7mm機関砲", 5, .1, 500, 2000, .4f, .2f, 0, 1, 100, WeaponCatalogFamily.Autocannon, 0),
+            new MvpWeaponDefinition(4, "1.5GWビーム砲", 200, 3, 500, 10000, 3, 5, 20, 1.8f, 100, WeaponCatalogFamily.Beam, 0),
+            new MvpWeaponDefinition(5, "1.5GWビーム砲(パルス)", 40, .5, 400, 4000, .5f, 1, 1, 1.2f, 100, WeaponCatalogFamily.PulseBeam, 0)
         });
         public static IReadOnlyList<MvpWeaponDefinition> Entries => entries;
         public static bool Contains(int localId) => localId >= 0 && localId < entries.Count;

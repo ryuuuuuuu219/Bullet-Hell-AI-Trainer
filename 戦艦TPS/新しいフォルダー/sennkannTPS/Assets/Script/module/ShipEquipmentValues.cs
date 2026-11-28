@@ -42,7 +42,7 @@ namespace Script
                 for (int field = 0; field < Fields[id].Length; field++)
                 {
                     if (!TryFormat(values[id][field], out string value)) {
-                        error = "設備性能を保存できません。負の上限補正は小数4桁以内で入力してください。";
+                        error = "設備性能を保存できません。有効な数値を入力してください。";
                         return false;
                     }
                     parts.Add(Fields[id][field] + "=" + value);
@@ -58,9 +58,7 @@ namespace Script
             text = null;
             if (!decimal.TryParse(input.ToString("R", CultureInfo.InvariantCulture), NumberStyles.Float,
                 CultureInfo.InvariantCulture, out decimal value)) return false;
-            // The negative rounding direction is not specified. Accept exact precision
-            // only, rather than choosing floor/toward-zero silently.
-            if (value < 0 && decimal.Round(value, 4) != value) return false;
+            // Both signs truncate toward zero to four fractional digits.
             try { value = decimal.Truncate(value * 10000m) / 10000m; }
             catch (OverflowException) { return false; }
             text = value.ToString("0.0000", CultureInfo.InvariantCulture);
