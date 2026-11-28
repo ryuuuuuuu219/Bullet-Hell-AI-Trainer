@@ -97,6 +97,7 @@ namespace Script
                 {
                     int weaponId = weapons[weaponIndex++];
                     weapon = MvpWeaponCatalog.CreateRuntime(weaponId, data.seed + i, mountedCounts[weaponId]);
+                    weapon.CannonMode = data.GetCannonMode(weaponId);
                 }
                 section.Initialize(ship, i, role, weapon);
                 if (role == BattleshipSectionRole.Armor)

@@ -80,6 +80,8 @@ namespace Script
                 ? lineOfSight.normalized : projectile.direction;
             projectile.CreateDisplay(sourceMaterial, ColorFor(weapon.Kind), weapon.Kind != BattleshipWeaponKind.MachineGun);
             projectile.EnsureFlight();
+            if (weapon.Definition != null && weapon.Definition.IsBeam)
+                projectile.flight.FuseDistance = weapon.Definition.Range;
             if (projectile.ProjectileAffect == Affect.HE)
                 projectile.flight.FuseDistance = Vector2.Distance(source.FiringPosition,
                     aimPoint ?? source.Owner.CurrentTargetPosition);
@@ -232,7 +234,11 @@ namespace Script
                     else
                         section.HitEffect(localPower, ref localPenetration, polygon.ClosestPoint(position),
                             Vector2.zero, Vector2.zero, out _, affect, false, null);
-                    if (settings != null) section.Owner.AccumulateImpact(settings.heat, settings.em);
+                    if (settings != null)
+                    {
+                        float multiplier = section.Role == BattleshipSectionRole.Core ? settings.coreAttributeMultiplier : 1;
+                        section.Owner.AccumulateImpact(settings.heat * multiplier, settings.em * multiplier);
+                    }
                     continue;
                 }
                 var player = collider.GetComponentInParent<Player>();
@@ -299,6 +305,7 @@ namespace Script
         [Min(1), InspectorName("ビーム射程")] public float beamRange = 2000f;
         [Min(0), InspectorName("熱量（区画ごと）")] public float heat;
         [Min(0), InspectorName("EM付与量（区画ごと）")] public float em;
+        [Min(0), InspectorName("対コア属性付与倍率")] public float coreAttributeMultiplier = 1;
         [Min(0), InspectorName("電子ビームEM付与量（試験値）")] public float electronEm = 25f;
         [Min(0), InspectorName("バリア軽減倍率・光子（仮設定）")] public float photonBarrierMultiplier = 1f;
         [Min(0), InspectorName("バリア軽減倍率・中性子（仮設定）")] public float neutronBarrierMultiplier = 1f;

@@ -12,6 +12,7 @@ namespace Script
         public AIType EnemyAI { get; private set; } = AIType.BS;
         public BattleshipProjectile.Affect ShellAmmo { get; private set; } = BattleshipProjectile.Affect.AP;
         public BattleshipProjectile.Affect MissileAmmo { get; private set; } = BattleshipProjectile.Affect.HE;
+        public BattleshipProjectile.Affect BeamAmmo => (BattleshipProjectile.Affect)((int)BattleshipProjectile.Affect.Photon + beamIndex);
         private double playerLimit, enemyLimit;
         private bool editing;
         private ShipBuildData[] drafts;
@@ -82,11 +83,17 @@ namespace Script
                 armor.hpSettingID = IntSlider("区画HP", armor.hpSettingID, 4, ShipBuildData.ArmorHP[armor.hpSettingID].ToString("F0"));
                 armor.defenseThicknessSettingID = IntSlider("装甲厚", armor.defenseThicknessSettingID, 4, ShipBuildData.Thickness[armor.defenseThicknessSettingID].ToString("F0"));
             }
-            GUILayout.Label("兵装マウント数（試験用MVP4種）");
-            for (int i = 0; i < 4; i++) data.weaponCounts[i] = IntSlider(MvpWeaponCatalog.Get(i).Name, data.weaponCounts[i], 128);
+            GUILayout.Label("兵装マウント数（MVP4種＋ビーム砲2種）");
+            if (data.cannonModes == null) data.cannonModes = new CannonMode[4];
+            for (int i = 0; i < MvpWeaponCatalog.Entries.Count; i++)
+            {
+                data.weaponCounts[i] = IntSlider(MvpWeaponCatalog.Get(i).Name, data.weaponCounts[i], 128);
+                if (i >= 4) data.weaponIDs[i] = i;
+                if (i != 2 && i < 4) data.cannonModes[i] = (CannonMode)GUILayout.Toolbar((int)data.cannonModes[i], new[] { "装薬砲", "レールガン" });
+            }
             data.referenceSections = data.weaponCounts.Sum() + data.armor.Sum(a => a.count);
             GUILayout.Label($"目安区画数：{data.referenceSections} / 128　総装甲：{data.armor.Sum(a => a.count)} / 60　砲塔HP：{data.TurretHP:F0}");
-            GUILayout.Label("シード0。砲方式は既存の装薬砲。レールガンの性能・発射条件は未接続。");
+            GUILayout.Label("砲方式の基本性能は共通。レールガンは電磁障害中に装填速度が低下します。");
             GUILayout.EndScrollView();
             if (!string.IsNullOrEmpty(settingError)) GUILayout.Label(settingError);
             GUILayout.BeginHorizontal();
@@ -103,7 +110,7 @@ namespace Script
 
         private static int IntSlider(string label, int value, int max, string display = null)
         {
-            GUILayout.BeginHorizontal(); GUILayout.Label(label, GUILayout.Width(100));
+            GUILayout.BeginHorizontal(); GUILayout.Label(label, GUILayout.Width(label.StartsWith("1.5GW") ? 220 : 100));
             if (GUILayout.Button("−", GUILayout.Width(28))) value--;
             value = Mathf.RoundToInt(GUILayout.HorizontalSlider(Mathf.Clamp(value, 0, max), 0, max));
             if (GUILayout.Button("＋", GUILayout.Width(28))) value++;
@@ -126,6 +133,8 @@ namespace Script
             {
                 var weapon = section.ConstructionWeapon;
                 if (weapon == null) continue;
+                if (weapon.Definition != null && weapon.Definition.IsBeam)
+                { MvpWeaponCatalog.ApplyBeamAmmo(weapon, BeamAmmo); continue; }
                 bool missile = weapon.Kind == BattleshipWeaponKind.AntiShipMissile;
                 weapon.Affect = missile ? MissileAmmo : ShellAmmo;
                 weapon.ExplosionRadius = ProjectileEffects.ExplosionRadius(weapon.Power, weapon.Affect);
@@ -139,10 +148,18 @@ namespace Script
             GUILayout.Label("自艦 弾種設定（試験用）");
             AmmoDropdown(0, "実弾砲弾種：" + ShellAmmo, AmmoNames, false);
             AmmoDropdown(1, "ビーム兵器弾種：" + BeamNames[beamIndex], BeamNames, true);
-            GUILayout.Label("ビーム：対応マウント未実装");
+            GUILayout.Label("ビーム砲2種へ共通適用");
             AmmoDropdown(2, "ミサイル弾種：" + MissileAmmo, AmmoNames, false);
             GUILayout.Label("選択は次の発射から即時反映。\n飛翔中の弾は変更しません。\n追加選択肢・実弾の一括適用は試験用。保存なし。");
             GUILayout.EndScrollView(); GUILayout.EndArea();
+        }
+
+        public void SelectBeamAmmo(BattleshipProjectile.Affect value)
+        {
+            if (!Enum.IsDefined(typeof(BattleshipProjectile.Affect), value) || !ProjectileEffects.IsEnergy(value))
+                throw new ArgumentOutOfRangeException(nameof(value));
+            beamIndex = (int)value - (int)BattleshipProjectile.Affect.Photon;
+            ApplyAmmo();
         }
 
         private void AmmoDropdown(int id, string label, string[] options, bool previewOnly)
@@ -152,7 +169,7 @@ namespace Script
             for (int i = 0; i < options.Length; i++)
                 if (GUILayout.Button(options[i]))
                 {
-                    if (previewOnly) beamIndex = i;
+                    if (previewOnly) SelectBeamAmmo((BattleshipProjectile.Affect)((int)BattleshipProjectile.Affect.Photon + i));
                     else SelectAmmo(id == 2, (BattleshipProjectile.Affect)i);
                     ammoMenu = -1;
                 }

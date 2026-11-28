@@ -25,6 +25,11 @@ namespace Script
         public float? BaseSpreadDegrees => null; // Unspecified by the current catalogue.
         public WeaponTargetCategory? TargetCategories => null;
         public bool IsMissile => LocalId == 2;
+        public bool IsBeam => LocalId == 4 || LocalId == 5;
+        public float SpeedFor(BattleshipProjectile.Affect affect) => IsBeam &&
+            (affect == BattleshipProjectile.Affect.Photon || affect == BattleshipProjectile.Affect.Neutron)
+                ? float.PositiveInfinity : Speed;
+        public float EmFor(BattleshipProjectile.Affect affect) => IsBeam && affect != BattleshipProjectile.Affect.Electron ? 0 : Em;
         public float MissileTurnSpeed => IsMissile ? 35 : 0;
         public float NavigationConstant => IsMissile ? 2.8f : 0;
         public float? DistanceLifetime => IsMissile ? 10000f : (float?)null;
@@ -46,7 +51,9 @@ namespace Script
             new MvpWeaponDefinition(0, "小口径砲", 20, 2, 300, 5000, 2, 5, 0, 1.1f),
             new MvpWeaponDefinition(1, "大口径砲", 50, 5, 450, 8000, 3.5f, 12, 0, 1.2f),
             new MvpWeaponDefinition(2, "対艦ミサイル", 200, 3, 300, 10000, 5, 10, 1, 1.2f),
-            new MvpWeaponDefinition(3, "機関砲", 5, .1, 500, 2000, .4f, .2f, 0, 1)
+            new MvpWeaponDefinition(3, "機関砲", 5, .1, 500, 2000, .4f, .2f, 0, 1),
+            new MvpWeaponDefinition(4, "1.5GWビーム砲", 200, 3, 500, 10000, 3, 5, 20, 1.8f),
+            new MvpWeaponDefinition(5, "1.5GWビーム砲(パルス)", 40, .5, 400, 4000, .5f, 1, 1, 1.2f)
         });
         public static IReadOnlyList<MvpWeaponDefinition> Entries => entries;
         public static bool Contains(int localId) => localId >= 0 && localId < entries.Count;
@@ -63,7 +70,7 @@ namespace Script
         internal static BattleshipWeaponRuntime CreateRuntime(int localId, int seed, int sameWeaponTurretCount)
         {
             var data = Get(localId);
-            return new BattleshipWeaponRuntime {
+            var runtime = new BattleshipWeaponRuntime {
                 Definition = data, Kind = (BattleshipWeaponKind)localId, Grade = 1,
                 Power = data.Power, Penetration = data.Penetration, Speed = data.Speed,
                 Interval = data.ReloadSeconds, Timer = data.ReloadSeconds,
@@ -74,8 +81,28 @@ namespace Script
                 // Explicit test defaults, not a decision about the missing catalogue values.
                 TargetCategories = data.TargetCategories ?? WeaponTargetCategory.Ship,
                 Spread = ComposeSpread(data.BaseSpreadDegrees ?? 0, sameWeaponTurretCount),
-                Effects = new ProjectileEffectSettings { heat = data.Heat, em = data.Em, basicHitCoefficient = data.BaseHitCoefficient }
+                Effects = new ProjectileEffectSettings { heat = data.Heat, em = data.Em,
+                    coreAttributeMultiplier = data.CoreMultiplier, basicHitCoefficient = data.BaseHitCoefficient }
             };
+            if (data.IsBeam) ApplyBeamAmmo(runtime, BattleshipProjectile.Affect.Photon);
+            return runtime;
+        }
+
+        internal static void ApplyBeamAmmo(BattleshipWeaponRuntime weapon, BattleshipProjectile.Affect affect)
+        {
+            if (!weapon.Definition.IsBeam || !Enum.IsDefined(typeof(BattleshipProjectile.Affect), affect) || !ProjectileEffects.IsEnergy(affect))
+                throw new ArgumentOutOfRangeException(nameof(affect));
+            var data = weapon.Definition;
+            weapon.Affect = affect; weapon.Speed = data.SpeedFor(affect);
+            weapon.ExplosionRadius = ProjectileEffects.ExplosionRadius(data.Power, affect);
+            weapon.Effects.photonDps = data.Power;
+            weapon.Effects.beamDuration = data.LocalId == 5 ? .5f : 1f;
+            weapon.Effects.beamRange = data.Range;
+            weapon.Effects.heat = data.Heat;
+            // Electron has its own accumulation path; do not add EM twice.
+            weapon.Effects.em = 0;
+            weapon.Effects.electronEm = data.EmFor(affect);
+            weapon.Effects.coreAttributeMultiplier = data.CoreMultiplier;
         }
     }
 }

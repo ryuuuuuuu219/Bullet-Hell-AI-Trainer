@@ -105,13 +105,13 @@ public static class ScriptRegressionChecks
             Check(ReferenceEquals(Field(near, "attackTarget"), ally), "Enemy acquires ally");
             var parts = (List<BattleshipSection>)Field(near, "sections");
             Call(parts[1], "Hit", 40d, 1d);
-            Check(parts[1].CurrentHealth == 60 && near.CoreHealth == 260, "Damage applied exactly once");
+            Check(parts[1].CurrentHealth == 60 && near.CoreHealth == 300, "Armor damage does not reduce core HP");
             ally.targetSelectionMode = BattleshipInstance.TargetSelectionMode.Covered;
             Call(ally, "SelectAttackTarget");
             Check(ReferenceEquals(Field(ally, "attackTarget"), near), "Lowest health target");
             Call(parts[0], "Hit", 30d, .5d);
-            Check(parts[0].CurrentHealth == 90 && parts[1].CurrentHealth == 50 && near.CoreHealth == 230,
-                "Core distributes damage once");
+            Check(parts[0].CurrentHealth == 70 && parts[1].CurrentHealth == 60 && near.CoreHealth == 270,
+                "Core hit damages only the core once");
             near.transform.position = new Vector3(2000, 0); far.gameObject.SetActive(false);
             Call(ally, "SelectAttackTarget");
             Check(Field(ally, "attackTarget") == null, "Clear missing target");
@@ -270,7 +270,8 @@ public static class ScriptRegressionChecks
         {
             Call(parts[i], "Initialize", ship, i,
                 i == 0 ? BattleshipSectionRole.Core : i == 1 ? BattleshipSectionRole.Armor : BattleshipSectionRole.Turret, null);
-            parts[i].transform.localPosition = i == 0 ? new Vector3(0, 30) : new Vector3((i - 1) * 10, 0);
+            // HE radius is launch power * 1.5 = 90 U; keep the core outside that radius.
+            parts[i].transform.localPosition = i == 0 ? new Vector3(0, 200) : new Vector3((i - 1) * 10, 0);
             parts[i].GetComponent<PolygonCollider2D>().SetPath(0, new[] {
                 new Vector2(-2,-2), new Vector2(2,-2), new Vector2(2,2), new Vector2(-2,2) });
         }
@@ -294,13 +295,12 @@ public static class ScriptRegressionChecks
                 .1f, 15f, ship, 60d, 1d, reports.Add, BattleshipProjectile.Affect.HE, 15f);
             Call(projectile, "SimulateStep", .03f);
             double armorDamage = 60d;
-            double turretDamage = 60d;
             Check(Math.Abs(projectile.transform.position.x - 19998f) < .05f, "HE detonates at armor surface");
             Check(Math.Abs(parts[1].CurrentHealth - (100d - armorDamage)) < .01, $"HE full blast bypasses armor: {parts[1].CurrentHealth}");
             Check(Math.Abs(parts[2].CurrentHealth - 40d) < .01,
                 $"Full blast hits a section once despite duplicate colliders: HP={parts[2].CurrentHealth}, projectile={projectile.transform.position}, armor={parts[1].transform.position}, turret={parts[2].transform.position}, reports={string.Join(";", reports)}");
             Check(parts[0].CurrentHealth == 100d, "Section outside blast stays intact");
-            Check(Math.Abs(ship.CoreHealth - (300d - armorDamage - turretDamage)) < .01, "Full blast damage counted once in ship health");
+            Check(Math.Abs(ship.CoreHealth - 300d) < .01, "Blast outside core does not reduce core HP");
             Check(projectile.RemainingPower == 0d && reports.Count == 1, "HE detonates once and stops");
             Call(projectile, "SimulateStep", .03f);
             Check(Math.Abs(parts[2].CurrentHealth - 40d) < .01 && reports.Count == 1, "HE cannot damage again before deferred destruction");
@@ -463,7 +463,7 @@ public static class ScriptRegressionChecks
             Call(projectile, "SimulateStep", .02f);
             Check(Math.Abs(parts[2].CurrentHealth - 10d) < 1e-6 && reports.Count == 2,
                 "Swept collision reaches second section at high speed");
-            Check(Math.Abs(ship.CoreHealth - 120d) < 1e-6, "Damage counted once per section");
+            Check(Math.Abs(ship.CoreHealth - 300d) < 1e-6, "Non-core projectile hits do not reduce core HP");
             Check(parts[0].CurrentHealth == 100d, "Off-path section not hit");
             parts[1].Mode = ArmorMode.ERA;
             Call(parts[1], "Recover", 90d);

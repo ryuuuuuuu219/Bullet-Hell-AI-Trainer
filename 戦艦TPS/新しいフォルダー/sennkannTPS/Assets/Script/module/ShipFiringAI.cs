@@ -47,7 +47,8 @@ namespace Script
         // Per firing ship, per section: turret / Basic / ERA / AEM / core.
         public float[] sectionWeights = { 1, 1, 1, 1, 1 };
         public WeaponTargetCategory[] weaponCategories = {
-            WeaponTargetCategory.Ship, WeaponTargetCategory.Ship, WeaponTargetCategory.Ship, WeaponTargetCategory.Ship };
+            WeaponTargetCategory.Ship, WeaponTargetCategory.Ship, WeaponTargetCategory.Ship, WeaponTargetCategory.Ship,
+            WeaponTargetCategory.Ship, WeaponTargetCategory.Ship };
         private BattleshipInstance owner;
         private BattleshipSection[] mounts;
         private void Awake() { owner = GetComponent<BattleshipInstance>(); }

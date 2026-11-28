@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Script
 {
+    public enum CannonMode { Powder, Railgun }
     [Serializable]
     public sealed class ShipArmorSettings
     {
@@ -27,8 +28,12 @@ namespace Script
         public int endSearchLimit = 1200;
         public int shipClass;
         public int coreHPSettingID;
-        public int[] weaponIDs = { 0, 1, 2, 3, -1, -1, -1 };
+        public int[] weaponIDs = { 0, 1, 2, 3, 4, 5, -1 };
         public int[] weaponCounts = { 4, 0, 0, 6, 0, 0, 0 };
+        // Indexed by MVP local weapon ID, independent of the seven build slots.
+        // Missing field in old saves means Powder for every weapon.
+        public CannonMode[] cannonModes = new CannonMode[4];
+        public CannonMode GetCannonMode(int localId) => cannonModes == null || localId >= 4 ? CannonMode.Powder : cannonModes[localId];
         public ShipArmorSettings[] armor = { new ShipArmorSettings { count = 2 }, new ShipArmorSettings(), new ShipArmorSettings() };
         public float baseSpeed = 250;
         public float baseTurnSpeed = 25;
@@ -64,6 +69,9 @@ namespace Script
                 armor.Any(a => a.count < 0 || a.count > 60 || a.hpSettingID < 0 || a.hpSettingID > 4 ||
                     a.defenseThicknessSettingID < 0 || a.defenseThicknessSettingID > 4) || armor.Sum(a => a.count) > 60)
                 error = "兵装または装甲の設定が範囲外です（総装甲数0～60）。";
+            else if (cannonModes != null && (cannonModes.Length != 4 ||
+                cannonModes.Any(mode => !Enum.IsDefined(typeof(CannonMode), mode)) || cannonModes[2] != CannonMode.Powder))
+                error = "砲方式はMVP4種に対応する配列で指定し、ミサイルにレールガンは指定できません。";
             else if (!FiniteNonnegative(baseSpeed) || !FiniteNonnegative(baseTurnSpeed) ||
                 !FiniteNonnegative(generatorSpeed) || !FiniteNonnegative(generatorTurn) ||
                 !FiniteNonnegative(sectionSize) || sectionSize <= 0)

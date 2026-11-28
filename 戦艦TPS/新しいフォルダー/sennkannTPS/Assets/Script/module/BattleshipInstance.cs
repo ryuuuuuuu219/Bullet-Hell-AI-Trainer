@@ -19,7 +19,7 @@ namespace Script
 
     /// <summary>区画、資源、移動、対象選択、砲撃をまとめる艦船の実行時本体。</summary>
     [DefaultExecutionOrder(20)]
-    public sealed class BattleshipInstance : MonoBehaviour
+    public sealed partial class BattleshipInstance : MonoBehaviour
     {
         // Shared center-to-center range for threat detection and attack acquisition.
         public const float EncounterDistance = 1500f;
@@ -44,9 +44,10 @@ namespace Script
         {
             heatAccumulation += Math.Max(0, heat) * (1 - (constructionData?.heatGainReduction ?? 0));
             emAccumulation += Math.Max(0, em) * (1 - (constructionData?.emGainReduction ?? 0));
-            if (constructionData != null) heatAccumulation = Math.Min(150 + constructionData.heatCapOffset, heatAccumulation);
+            heatAccumulation = Math.Min(150 + (constructionData?.heatCapOffset ?? 0), heatAccumulation);
             emAccumulation = Math.Min(150 + (constructionData?.emCapOffset ?? 0), emAccumulation);
             if (emAccumulation > 100) empActive = true;
+            if (heatAccumulation > 100 && !fireActive) { fireActive = true; fireElapsed = 0; }
         }
 
         [SerializeField] private BattleshipClass shipClass;
@@ -127,10 +128,7 @@ namespace Script
 
         private void Update()
         {
-            heatAccumulation = Math.Max(0, heatAccumulation - 5d * Time.deltaTime);
-            emAccumulation = Math.Max(0, emAccumulation - 5d * Time.deltaTime);
-            if (emAccumulation > 100) empActive = true;
-            if (emAccumulation <= 0) empActive = false;
+            TickStatus(Time.deltaTime);
             if (stationaryTestTarget || !IsAlive || Time.deltaTime <= 0) return;
             float dt = Time.deltaTime;
             if (!IsAlive) return;

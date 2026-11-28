@@ -16,6 +16,23 @@ namespace Script
         private BattleshipSection[] movementTrialTurrets;
         private string generationInputError;
         private string savedBuildError;
+        private CannonMode[] cannonModes = new CannonMode[4];
+        private int cannonModeMenu = -1;
+
+        private void DrawCannonMode(int id)
+        {
+            if (id == 2 || id >= 4) return;
+            GUILayout.BeginVertical(GUILayout.Width(120));
+            if (GUILayout.Button((cannonModes[id] == CannonMode.Powder ? "装薬砲" : "レールガン") + " ↓"))
+                cannonModeMenu = cannonModeMenu == id ? -1 : id;
+            if (cannonModeMenu == id) for (int mode = 0; mode < 2; mode++)
+                if (GUILayout.Button(mode == 0 ? "装薬砲" : "レールガン"))
+                {
+                    cannonModes[id] = (CannonMode)mode; cannonModeMenu = -1;
+                    if (HasFinished) DrawFrame();
+                }
+            GUILayout.EndVertical();
+        }
 
         public bool TryGetBuild(out ShipBuildData data, out string error, bool requireCountMatch = true)
         {
@@ -41,7 +58,8 @@ namespace Script
                 shipClass = (int)shipClass, coreHPSettingID = coreHPSettingID,
                 baseSpeed = speed, baseTurnSpeed = turn, generatorSpeed = gv, generatorTurn = gr, sectionSize = sectionWorldSize,
                 radarCorrection = radar, heatGainReduction = heatReduction, emGainReduction = emReduction, heatCapOffset = heatCap, emCapOffset = emCap };
-            for (int i = 0; i < 4; i++) data.weaponCounts[i] = requestedWeaponCounts[i];
+            data.cannonModes = (CannonMode[])cannonModes.Clone();
+            for (int i = 0; i < requestedWeaponCounts.Length; i++) data.weaponCounts[i] = requestedWeaponCounts[i];
             for (int i = 0; i < 3; i++) data.armor[i] = new ShipArmorSettings {
                 count = requestedArmorCounts[i], hpSettingID = armorHPSettings[i], defenseThicknessSettingID = armorDefenseSettings[i] };
             return data.TryCreateConstructionSnapshot(out data, out error, requireCountMatch);
@@ -49,6 +67,7 @@ namespace Script
 
         private void ApplySavedBuild(ShipBuildData data)
         {
+            for (int i = 0; i < 4; i++) cannonModes[i] = data.GetCannonMode(i);
             seed = data.seed; targetSections = data.referenceSections; maximumAttempts = data.maximumAttempts;
             seedText = seed.ToString(CultureInfo.InvariantCulture);
             targetText = targetSections.ToString(CultureInfo.InvariantCulture);

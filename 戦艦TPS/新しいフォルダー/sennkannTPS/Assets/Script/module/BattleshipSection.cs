@@ -6,7 +6,7 @@ namespace Script
 {
     public enum BattleshipSectionRole { Core, Armor, Turret }
     public enum ArmorMode { [InspectorName("ベーシック")] Basic, ERA, [InspectorName("対電磁処理装甲")] AntiEM }
-    internal enum BattleshipWeaponKind { SmallGun, HeavyGun, AntiShipMissile, MachineGun }
+    internal enum BattleshipWeaponKind { SmallGun, HeavyGun, AntiShipMissile, MachineGun, Beam, PulseBeam }
 
     internal sealed class BattleshipWeaponRuntime
     {
@@ -15,6 +15,7 @@ namespace Script
         public double Penetration = 1;
         public BattleshipWeaponKind Kind;
         public int Grade;
+        public CannonMode CannonMode;
         public float Power;
         public BattleshipProjectile.Affect Affect = BattleshipProjectile.Affect.AP;
         public double ExplosionRadius = 1d;
@@ -91,6 +92,10 @@ namespace Script
         public bool IsAttached { get; private set; } = true;
         public BattleshipInstance Owner => owner;
         internal BattleshipWeaponRuntime ConstructionWeapon => weapon;
+        public CannonMode CannonMode => weapon?.CannonMode ?? CannonMode.Powder;
+        private float ReloadSeconds(float seconds) => Mathf.Max(0, seconds) *
+            (CannonMode == CannonMode.Railgun && owner != null && owner.EmpActive
+                ? 1 - Mathf.Clamp((float)owner.EmAccumulation, 0, 100) / 100f : 1);
         public IReadOnlyList<BattleshipSection> Neighbors => neighbors;
 
         internal void Initialize(BattleshipInstance value, int id, BattleshipSectionRole role,
@@ -181,6 +186,8 @@ namespace Script
                 : 1f; // Legacy/non-geometric hits use perpendicular impact.
             LastImpactAngle = Mathf.Acos(cosine) * Mathf.Rad2Deg;
             LastEffectiveArmor = Armor <= 0 ? 0 : cosine <= .000001f ? double.PositiveInfinity : Armor / cosine;
+            if (!physical && Role == BattleshipSectionRole.Armor && armorMode == ArmorMode.AntiEM)
+                LastEffectiveArmor *= 1.5;
             double before = CurrentHealth;
             // Version 2 applies HP damage even when armor stops the projectile.
             double gateArmor = affect == BattleshipProjectile.Affect.HESH ? Armor : LastEffectiveArmor;
@@ -203,8 +210,12 @@ namespace Script
             if (affect == BattleshipProjectile.Affect.Electron) damage = 0;
             if (singleSection) owner.ReceiveSingleSectionHit(this, damage);
             else owner.ReceiveHitWithArmor(this, damage, 0d);
-            if (settings != null) owner.AccumulateImpact(settings.heat,
-                affect == BattleshipProjectile.Affect.Electron ? settings.electronEm : settings.em);
+            if (settings != null)
+            {
+                float multiplier = Role == BattleshipSectionRole.Core ? settings.coreAttributeMultiplier : 1;
+                owner.AccumulateImpact(settings.heat * multiplier,
+                    (affect == BattleshipProjectile.Affect.Electron ? settings.electronEm : settings.em) * multiplier);
+            }
             UpdateOpacity();
             HitResolved?.Invoke(position, CurrentHealth, before - CurrentHealth, MaximumHealth);
             penetration = afterPenetration / (bonus ? 2d : 1d);
@@ -234,7 +245,7 @@ namespace Script
                 ? firing.weaponCategories[id] : WeaponTargetCategory.None;
             LockedWeaponTarget = firing.FindTarget(FiringPosition, weapon.Definition.Range, categories, LockedWeaponTarget);
             if (weapon.Interval <= 0 || float.IsNaN(weapon.Interval) || float.IsInfinity(weapon.Interval)) return;
-            weapon.Timer += seconds;
+            weapon.Timer += ReloadSeconds(seconds);
             if (LockedWeaponTarget == null)
             { weapon.Timer = Mathf.Min(weapon.Timer, weapon.Interval); return; }
             while (weapon.Timer >= weapon.Interval)
@@ -257,7 +268,7 @@ namespace Script
         internal void TickWeapon(float seconds)
         {
             if (weapon == null || owner == null || !owner.IsAlive) return;
-            weapon.Timer += seconds;
+            weapon.Timer += ReloadSeconds(seconds);
             while (weapon.Timer >= weapon.Interval)
             {
                 weapon.Timer -= weapon.Interval;
@@ -273,7 +284,7 @@ namespace Script
         {
             if (!IsAttached || weapon == null || owner == null || !owner.IsAlive || weapon.Interval <= 0) return;
             // Idle time loads one shot, never a backlog of volleys.
-            weapon.Timer = Mathf.Min(weapon.Interval, weapon.Timer + Mathf.Max(0, seconds));
+            weapon.Timer = Mathf.Min(weapon.Interval, weapon.Timer + ReloadSeconds(seconds));
             if (!aimPoint.HasValue || weapon.Timer < weapon.Interval) return;
             weapon.Timer = 0;
             Vector2 direction = aimPoint.Value - FiringPosition;

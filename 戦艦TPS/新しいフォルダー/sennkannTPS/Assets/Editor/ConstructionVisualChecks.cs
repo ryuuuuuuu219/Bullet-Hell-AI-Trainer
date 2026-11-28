@@ -14,7 +14,7 @@ public static class ConstructionVisualChecks
     private static TilingTestScene view;
     private static int stage, frame;
     private static string destination;
-    private static readonly string[] names = { "facilities", "facilities-middle", "facilities-lower", "performance", "performance-lower", "armor" };
+    private static readonly string[] names = { "facilities", "facilities-middle", "facilities-lower", "performance", "performance-lower", "armor", "cannon-modes", "beam-mounts" };
     public static void Capture()
     {
         var gameView = EditorWindow.GetWindow(typeof(Editor).Assembly.GetType("UnityEditor.GameView"));
@@ -71,8 +71,18 @@ public static class ConstructionVisualChecks
     {
         int index = stage / 2;
         var tab = typeof(TilingTestScene).GetField("constructionTab", Hidden);
-        tab.SetValue(view, Enum.ToObject(tab.FieldType, index <= 2 ? 3 : index <= 4 ? 4 : 2));
-        typeof(TilingTestScene).GetField("panelScroll", Hidden).SetValue(view, new Vector2(0, index == 1 ? 130 : index == 2 || index == 4 ? 10000 : 0));
+        tab.SetValue(view, Enum.ToObject(tab.FieldType, index <= 2 ? 3 : index <= 4 ? 4 : index == 5 ? 2 : 1));
+        if (index == 6) typeof(TilingTestScene).GetField("cannonModeMenu", Hidden).SetValue(view, 0);
+        if (index == 7)
+        {
+            var data = new ShipBuildData { referenceSections=14, weaponCounts=new[]{4,0,0,6,1,1,0} };
+            typeof(TilingTestScene).GetMethod("ApplySavedBuild", Hidden).Invoke(view,new object[]{data});
+            typeof(TilingTestScene).GetField("cannonModeMenu", Hidden).SetValue(view,-1);
+            if (!view.TryGetBuild(out var restored,out _) || restored.weaponCounts[4]!=1 || restored.weaponCounts[5]!=1)
+                throw new Exception("Beam construction UI round trip failed");
+            view.GenerateForValidation();
+        }
+        typeof(TilingTestScene).GetField("panelScroll", Hidden).SetValue(view, new Vector2(0, index == 7 ? 10000 : index == 6 ? 190 : index == 1 ? 130 : index == 2 || index == 4 ? 10000 : 0));
         frame = Time.frameCount;
     }
     private static void Finish(int code)

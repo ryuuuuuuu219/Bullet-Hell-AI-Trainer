@@ -1,0 +1,68 @@
+using System;
+using System.Linq;
+using UnityEngine;
+
+namespace Script
+{
+    public sealed partial class BattleshipInstance
+    {
+        private bool fireActive;
+        private double fireElapsed;
+        public bool FireActive => fireActive;
+        internal Func<float> IgnitionRoll = () => UnityEngine.Random.value;
+
+        private void RollIgnitions(BattleshipSection core)
+        {
+            // Snapshot before explosions destroy mounts: each eligible mount gets one independent roll.
+            var mounts = sections.Where(s => s != null && s.IsAttached && s.CurrentHealth > 0 &&
+                s.Role == BattleshipSectionRole.Turret && s.CannonMode == CannonMode.Powder &&
+                s.ConstructionWeapon != null &&
+                (s.ConstructionWeapon.Kind == BattleshipWeaponKind.SmallGun ||
+                 s.ConstructionWeapon.Kind == BattleshipWeaponKind.HeavyGun ||
+                 s.ConstructionWeapon.Kind == BattleshipWeaponKind.MachineGun)).ToArray();
+            var centers = mounts.Where(s => IgnitionRoll() < .02f).Select(s => s.WorldCenter).ToArray();
+            bool magazine = mounts.Length > 0 && IgnitionRoll() < mounts.Length * .005f;
+            Vector2 coreCenter = core.WorldCenter;
+            foreach (var center in centers) ApplyIgnition(center, coreHealthLimit * .25);
+            if (magazine) ApplyIgnition(coreCenter, coreHealthLimit * .75);
+        }
+
+        internal void ApplyIgnition(Vector2 center, double power)
+        {
+            foreach (var section in sections.ToArray())
+            {
+                if (section == null || !section.IsAttached || section.CurrentHealth <= 0) continue;
+                double distance = Vector2.Distance(center, section.WorldCenter);
+                if (distance <= power * 3)
+                    ReceiveSingleSectionHit(section, power / Math.Max(1, distance));
+            }
+        }
+
+        // Advance at status-event boundaries so long frames do not skip fire ticks or recovery.
+        internal void TickStatus(double seconds)
+        {
+            if (!IsAlive || seconds <= 0 || double.IsNaN(seconds) || double.IsInfinity(seconds)) return;
+            if (heatAccumulation > 100 && !fireActive) { fireActive=true; fireElapsed=0; }
+            if (emAccumulation > 100) empActive=true;
+            while (seconds > .0000001 && IsAlive)
+            {
+                double step = fireActive ? Math.Min(seconds, Math.Min(2-fireElapsed, heatAccumulation/5)) : seconds;
+                heatAccumulation=Math.Max(0,heatAccumulation-5*step);
+                emAccumulation=Math.Max(0,emAccumulation-5*step);
+                if (emAccumulation <= 0) empActive=false;
+                seconds-=step;
+                if (!fireActive) continue;
+                fireElapsed+=step;
+                if (heatAccumulation <= .0000001) { heatAccumulation=0; fireActive=false; fireElapsed=0; continue; }
+                if (fireElapsed + .0000001 < 2) continue;
+                fireElapsed=0;
+                var core=sections.FirstOrDefault(s=>s!=null && s.IsAttached && s.Role==BattleshipSectionRole.Core);
+                if (core != null)
+                {
+                    ReceiveSingleSectionHit(core,coreHealthLimit*(heatAccumulation/100)*.02);
+                    if (IsAlive) RollIgnitions(core);
+                }
+            }
+        }
+    }
+}
