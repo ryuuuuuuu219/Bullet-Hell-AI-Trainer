@@ -5,6 +5,20 @@ using UnityEngine;
 
 namespace Script
 {
+    [Serializable]
+    public struct PlanetStageSettings
+    {
+        public Vector2 center;
+        public float radius, gravitySpeed;
+        public bool Contains(Vector2 position) => (position-center).sqrMagnitude < radius*radius;
+        public static Vector2 GravityAt(PlanetStageSettings[] planets, Vector2 position)
+        {
+            Vector2 sum=Vector2.zero;
+            foreach(var planet in planets) sum+=(planet.center-position).normalized*planet.gravitySpeed;
+            return sum;
+        }
+    }
+
     [CreateAssetMenu(menuName="AYBS/Stage")]
     public sealed class StageData : ScriptableObject
     {
@@ -13,7 +27,7 @@ namespace Script
         public Vector2 playerPosition;
         public float playerHeading;
         public float halfExtent=30000;
-        public float planetRadius, planetPhaseDegrees, planetDistanceFactor, gravitySpeed;
+        public PlanetStageSettings[] planets=Array.Empty<PlanetStageSettings>();
         public float retreatHpRatio;
         public int retreatFlagshipCount;
         public Vector2 retreatDirection;
@@ -22,7 +36,6 @@ namespace Script
         public string[] victoryTargetIds=Array.Empty<string>();
         public string[] protectionTargetIds=Array.Empty<string>();
         public string[] unresolved=Array.Empty<string>();
-        public Vector2 PlanetCenter => new Vector2(Mathf.Cos(planetPhaseDegrees*Mathf.Deg2Rad),Mathf.Sin(planetPhaseDegrees*Mathf.Deg2Rad))*(planetRadius+halfExtent*planetDistanceFactor);
 
         internal static bool Finite(float n) => !float.IsNaN(n) && !float.IsInfinity(n);
         internal static bool Finite(Vector2 p) => Finite(p.x) && Finite(p.y);
@@ -33,7 +46,9 @@ namespace Script
             Require(unresolved!=null && unresolved.Length==0,"Unresolved stage fields");
             Require(Finite(halfExtent) && halfExtent>0 && Finite(playerPosition) && Finite(playerHeading),"Invalid player spawn/extent");
             Require(Mathf.Abs(playerPosition.x)<=halfExtent && Mathf.Abs(playerPosition.y)<=halfExtent,"Player spawn outside battle bounds");
-            Require(Finite(planetRadius) && planetRadius>=0 && Finite(planetPhaseDegrees) && Finite(planetDistanceFactor) && planetDistanceFactor>=0 && Finite(gravitySpeed) && gravitySpeed>=0,"Invalid planet fields");
+            Require(planets!=null,"Missing planet array");
+            foreach(var planet in planets)
+                Require(Finite(planet.center) && Finite(planet.radius) && planet.radius>0 && Finite(planet.gravitySpeed) && planet.gravitySpeed>=0,"Invalid planet fields");
             Require(Finite(retreatHpRatio) && retreatHpRatio>=0 && retreatHpRatio<=1 && retreatFlagshipCount>=0,"Invalid retreat condition");
             Require(Finite(retreatDirection) && (!retreatDirectionSpecified || retreatDirection.sqrMagnitude>0),"Invalid retreat direction");
             Require(retreatFlagshipCount==0 || retreatDirectionSpecified,"Retreat direction required");

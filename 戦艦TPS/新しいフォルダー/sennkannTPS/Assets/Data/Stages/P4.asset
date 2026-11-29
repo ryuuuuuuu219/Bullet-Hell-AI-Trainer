@@ -17,10 +17,10 @@ MonoBehaviour:
   playerPosition: {x: -10000, y: 0}
   playerHeading: 0
   halfExtent: 30000
-  planetRadius: 30000
-  planetPhaseDegrees: 315
-  planetDistanceFactor: 1.3
-  gravitySpeed: 5
+  planets:
+  - center: {x: 48790.36, y: -48790.375}
+    radius: 30000
+    gravitySpeed: 5
   retreatHpRatio: 0
   retreatFlagshipCount: 0
   retreatDirection: {x: 0, y: 0}

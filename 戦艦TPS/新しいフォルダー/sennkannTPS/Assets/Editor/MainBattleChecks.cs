@@ -58,12 +58,22 @@ public static class MainBattleChecks
         {
             Check(b.Formation.Ships.Count==13,"P4 twelve enemies plus player");
             foreach(var ship in b.Formation.Ships.Values) Check(ship.GetComponent<ShipMovement>().Velocity==Vector2.zero,"spawn zero velocity");
-            var m=b.Player.GetComponent<ShipMovement>(); var pos=(Vector2)m.transform.position; m.Tick(1);
-            Check(Vector2.Distance(m.transform.position,pos+(stage.PlanetCenter-pos).normalized*5)<.01,"ship gravity 5 U/s");
-            m.gravitySpeed=0; m.transform.position=new Vector3(29999,0); m.SetThrottle(ShipThrottle.AheadFull); m.Tick(1);
+            var m=b.Player.GetComponent<ShipMovement>();
+            var oldCenter=new Vector2(Mathf.Cos(315*Mathf.Deg2Rad),Mathf.Sin(315*Mathf.Deg2Rad))*(30000+30000*1.3f);
+            Check(Vector2.Distance(stage.planets[0].center,oldCenter)<.01f,"P4 migration preserves old position");
+            var pair=new[]{new PlanetStageSettings {center=new Vector2(100,0),radius=1,gravitySpeed=3},new PlanetStageSettings {center=new Vector2(0,100),radius=1,gravitySpeed=4}};
+            Check(PlanetStageSettings.GravityAt(pair,Vector2.zero)==new Vector2(3,4),"two planets sum vectors");
+            m.planets=pair; m.transform.position=Vector3.zero; m.Tick(1);
+            Check(Vector2.Distance(m.transform.position,new Vector2(3,4))<.001f,"ship applies summed gravity");
+            pair[1].center=new Vector2(-100,0); pair[1].gravitySpeed=3;
+            Check(PlanetStageSettings.GravityAt(pair,Vector2.zero)==Vector2.zero,"opposite gravity cancels");
+            m.planets=stage.planets; m.transform.position=stage.playerPosition;
+ var pos=(Vector2)m.transform.position; m.Tick(1);
+            Check(Vector2.Distance(m.transform.position,pos+(stage.planets[0].center-pos).normalized*5)<.01,"ship gravity 5 U/s");
+            m.planets=Array.Empty<PlanetStageSettings>(); m.transform.position=new Vector3(29999,0); m.SetThrottle(ShipThrottle.AheadFull); m.Tick(1);
             Check(m.transform.position.x==30000 && m.Velocity.x>0,"boundary clamps without velocity reset");
-            m.transform.position=new Vector3(29000,-29000); m.gravityCenter=new Vector2(31000,-29000); m.planetRadius=1500; m.Tick(10);
-            Check(Vector2.Distance(m.transform.position,m.gravityCenter)>=1499.9f,"planet forbids entry");
+            m.transform.position=new Vector3(29000,-29000); m.planets=new[]{new PlanetStageSettings {center=new Vector2(31000,-29000),radius=1500}}; m.Tick(10);
+            Check(Vector2.Distance(m.transform.position,m.planets[0].center)>=1499.9f,"planet forbids entry");
             Sink(b.Formation.Ships["corvette-a-01"]); b.Tick(0); Check(b.Result==null,"corvette is not victory target");
             Disarm(b.Formation.Ships["miner-01"]); b.Tick(0); Check(b.Result==null,"enemy neutralization does not win main battle");
             Sink(b.Formation.Ships["miner-01"]); b.RetreatHeld=true; b.Tick(10);
@@ -102,11 +112,29 @@ public static class MainBattleChecks
             Check(b.Result.reason=="護衛対象全滅","escort loss highest priority"); UnityEngine.Object.DestroyImmediate(b.gameObject);
             copy.protectionTargetIds=Array.Empty<string>(); copy.retreatFlagshipCount=1; copy.retreatHpRatio=1; copy.retreatDirection=Vector2.right; copy.retreatDirectionSpecified=true;
             b=Create(copy); b.Tick(0);
-            var miner=b.Formation.Ships["miner-01"]; var motor=miner.GetComponent<ShipMovement>(); miner.transform.position=new Vector3(30000,0); motor.gravitySpeed=0; motor.Tick(.01f); b.Tick(0);
+            var miner=b.Formation.Ships["miner-01"]; var motor=miner.GetComponent<ShipMovement>(); miner.transform.position=new Vector3(30000,0); motor.planets=Array.Empty<PlanetStageSettings>(); motor.Tick(.01f); b.Tick(0);
             Check(b.Result.outcome==BattleOutcome.Victory && b.Result.retreatingShips.Length==1 && b.Result.retreatingShips[0].instanceId=="miner-01" && b.Result.retreatingShips[0].coreHpRatio==1,"retreat boundary ID and HP result, objective disappearance wins");
             UnityEngine.Object.DestroyImmediate(b.gameObject);
-            copy.planetPhaseDegrees=45; copy.planetDistanceFactor=1; copy.formation.ships[0].position=new Vector2(9000,29000);
+            copy.planets=new[]{new PlanetStageSettings {center=new Vector2(29000,29000),radius=30000}}; copy.formation.ships[0].position=new Vector2(9000,29000);
             bool rejected=false; try { MainBattle.ValidateStage(copy); } catch(ArgumentException) { rejected=true; } Check(rejected,"invalid spawn rejected");
+            copy.formation.ships[0].position=stage.formation.ships[0].position;
+            copy.planets=new[]{stage.planets[0],new PlanetStageSettings {center=copy.playerPosition,radius=10}};
+            rejected=false; try { MainBattle.ValidateStage(copy); } catch(ArgumentException) { rejected=true; } Check(rejected,"second planet rejects player spawn");
+            copy.planets[1].center=new Vector2(-20000,20000);
+            b=Create(copy);
+            Check(b.GetComponentsInChildren<LineRenderer>().Count(l=>l.name.StartsWith("Planet "))==2,"two planets rendered");
+            var movement=b.Player.GetComponent<ShipMovement>();
+            movement.planets=new[]{new PlanetStageSettings {center=new Vector2(20000,20000),radius=100},new PlanetStageSettings {center=new Vector2(0,100),radius=50}};
+            movement.transform.position=Vector3.zero; movement.transform.rotation=Quaternion.identity;
+            movement.SetThrottle(ShipThrottle.AheadFull); movement.Tick(100f/movement.Performance.MaximumSpeed);
+            Check(!movement.planets.Any(p=>p.Contains(movement.transform.position)),"second planet blocks movement");
+            UnityEngine.Object.DestroyImmediate(b.gameObject);
+            copy.planets=Array.Empty<PlanetStageSettings>(); MainBattle.ValidateStage(copy);
+            b=Create(copy); Check(!b.GetComponentsInChildren<LineRenderer>().Any(l=>l.name.StartsWith("Planet ")),"empty planet list renders none");
+            UnityEngine.Object.DestroyImmediate(b.gameObject);
+            copy.planets=new[]{new PlanetStageSettings {center=new Vector2(float.NaN,0),radius=10}};
+            rejected=false; try { MainBattle.ValidateStage(copy); } catch(ArgumentException) { rejected=true; } Check(rejected,"invalid planet rejected");
+            Debug.Log("MULTI_PLANET_PASS: summed and cancelling gravity, multiple circles, second planet spawn/movement exclusion, no planets, invalid values");
         }
         finally { UnityEngine.Object.DestroyImmediate(copy.formation); UnityEngine.Object.DestroyImmediate(copy); }
         Debug.Log("PHASE16_RULES_PASS: P4, objective-only victory, priority, retreat timer, rewards, gravity, planet, boundary and retreat IDs");
@@ -142,10 +170,14 @@ public static class MainBattleChecks
                 bool beam=kind=="Beam" || kind=="PulseBeam",missile=kind=="AntiShipMissile";
                 Check(affect==(beam ? BattleshipProjectile.Affect.Electron : missile ? BattleshipProjectile.Affect.HESH : BattleshipProjectile.Affect.APCR),"ammo applied by category");
                 var root=new GameObject("Test shot"); root.transform.SetParent(b.transform);
+                b.Player.GetComponent<ShipMovement>().planets=new[]{new PlanetStageSettings {center=new Vector2(100,0),radius=1,gravitySpeed=2},new PlanetStageSettings {center=new Vector2(0,100),radius=1,gravitySpeed=3}};
                 typeof(BattleshipProjectile).GetMethod("Fire",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{mount,weapon,Vector2.up,null,root.transform});
                 var shot=root.GetComponentInChildren<BattleshipProjectile>();
-                float gravity=(float)typeof(BattleshipProjectile).GetField("gravitySpeed",Hidden).GetValue(shot);
-                Check(gravity==(beam || missile ? 0 : 5),"only real shell weapons get planetary gravity");
+                var fields=(PlanetStageSettings[])typeof(BattleshipProjectile).GetField("planets",Hidden).GetValue(shot);
+                float gravity=fields.Sum(p=>p.gravitySpeed);
+                Check(gravity==(beam || missile ? 0 : 5) && fields.Length==(beam || missile ? 0 : 2),"only real shell weapons get all planetary gravity");
+                b.Player.GetComponent<ShipMovement>().planets[0].gravitySpeed=99;
+                Check(fields.Length==0 || fields[0].gravitySpeed==2,"projectile planet snapshot is independent");
                 if(beam) beams++; else if(missile) missiles++; else shells++;
             }
             Check(shells==3 && missiles==1 && beams==2,"all weapon families tested");

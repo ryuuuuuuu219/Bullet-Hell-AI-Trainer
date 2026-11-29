@@ -86,7 +86,7 @@ public static class StageDataSetup
         {
             var stage=ScriptableObject.CreateInstance<StageData>(); stage.stageId="B24-P4"; stage.formation=formation;
             stage.playerPosition=new Vector2(-10000,0); stage.playerHeading=0;
-            stage.planetRadius=30000; stage.planetPhaseDegrees=315; stage.planetDistanceFactor=1.3f; stage.gravitySpeed=5;
+            stage.planets=new[]{new PlanetStageSettings {center=new Vector2(48790.36f,-48790.375f),radius=30000,gravitySpeed=5}};
             stage.dropweight=new[]{1,.2f,0,0,0,0,0}; stage.victoryTargetIds=new[]{"miner-01"};
             stage.Validate(); AssetDatabase.CreateAsset(stage,stagePath);
         }

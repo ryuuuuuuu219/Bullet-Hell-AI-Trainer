@@ -240,7 +240,7 @@ public static class ConstructionMovementChecks
             Check(!a.EmpActive, "EMP recovers at zero");
 
             motor.halfExtent = 30000;
-            motor.gravityCenter = new Vector2(0, 1000); motor.gravitySpeed = 5;
+            motor.planets = new[]{new PlanetStageSettings {center=new Vector2(0,1000),radius=1,gravitySpeed=5}};
             motor.SetThrottle(ShipThrottle.Stop); a.transform.position = Vector3.zero;
             motor.Tick(.5f); Near(a.transform.position.y, 2.5, "gravity is velocity times delta time");
             motor.Tick(.5f); Near(a.transform.position.y, 5, "gravity does not accumulate acceleration");

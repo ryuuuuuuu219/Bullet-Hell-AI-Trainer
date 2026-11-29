@@ -12,9 +12,7 @@ namespace Script
     {
         public bool playerControlled;
         public float halfExtent = 30000;
-        public Vector2 gravityCenter;
-        public float gravitySpeed;
-        public float planetRadius;
+        public PlanetStageSettings[] planets=Array.Empty<PlanetStageSettings>();
         public bool exitAtBoundary;
         public event Action BoundaryExited;
         public ShipPerformance Performance { get; private set; }
@@ -83,20 +81,22 @@ namespace Script
         {
             transform.Rotate(0, 0, Mathf.Clamp(TurnInput, -1, 1) * turn * seconds);
             Vector2 position = transform.position;
-            Vector2 gravity = (gravityCenter - position).normalized * gravitySpeed;
+            Vector2 gravity = PlanetStageSettings.GravityAt(planets, position);
             Velocity = (Vector2)transform.up * (Performance.MaximumSpeed * ThrottleFraction(AppliedThrottle)) + gravity;
             Vector2 next = position + Velocity * seconds;
             float bound = Mathf.Max(0, halfExtent);
             if(exitAtBoundary && (Mathf.Abs(position.x)>=bound || Mathf.Abs(position.y)>=bound || Mathf.Abs(next.x)>=bound || Mathf.Abs(next.y)>=bound))
             { transform.position=new Vector3(next.x,next.y,transform.position.z); exitAtBoundary=false; BoundaryExited?.Invoke(); return; }
             next=new Vector2(Mathf.Clamp(next.x,-bound,bound),Mathf.Clamp(next.y,-bound,bound));
-            if(planetRadius>0 && (next-gravityCenter).sqrMagnitude<planetRadius*planetRadius)
+            foreach(var planet in planets)
             {
-                Vector2 outward=(next-gravityCenter).normalized;
-                if(outward==Vector2.zero) outward=(position-gravityCenter).normalized;
-                next=gravityCenter+outward*planetRadius;
-                if(Mathf.Abs(next.x)>bound || Mathf.Abs(next.y)>bound) next=position;
+                if(!planet.Contains(next)) continue;
+                Vector2 outward=(next-planet.center).normalized;
+                if(outward==Vector2.zero) outward=(position-planet.center).normalized;
+                next=planet.center+outward*planet.radius;
             }
+            // A projection may enter another planet or leave the square. Keep the last valid position.
+            if(Mathf.Abs(next.x)>bound || Mathf.Abs(next.y)>bound || Array.Exists(planets,p=>p.Contains(next))) next=position;
             transform.position = new Vector3(next.x,next.y,transform.position.z);
         }
     }

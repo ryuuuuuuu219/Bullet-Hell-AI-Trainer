@@ -45,9 +45,9 @@ namespace Script
         public static void ValidateStage(StageData value)
         {
             value.Validate();
-            if(value.halfExtent!=30000 || value.planetRadius<=0 || value.planetDistanceFactor<1 || value.planetDistanceFactor>Mathf.Sqrt(2))
+            if(value.halfExtent!=30000)
                 throw new ArgumentException("主戦闘の領域・惑星設定が不正です。");
-            bool Inside(Vector2 p)=>(p-value.PlanetCenter).sqrMagnitude<value.planetRadius*value.planetRadius;
+            bool Inside(Vector2 p)=>value.planets.Any(planet=>planet.Contains(p));
             if(Inside(value.playerPosition) || value.formation.ships.Any(s=>Inside(value.formation.origin+s.position)))
                 throw new ArgumentException("初期座標が惑星の侵入禁止領域内です。");
         }
@@ -69,13 +69,14 @@ namespace Script
             foreach(var pair in Formation.Ships)
             {
                 var ship=pair.Value; var motor=ship.GetComponent<ShipMovement>();
-                motor.gravityCenter=stage.PlanetCenter; motor.gravitySpeed=stage.gravitySpeed; motor.planetRadius=stage.planetRadius; motor.halfExtent=stage.halfExtent;
+                motor.planets=(PlanetStageSettings[])stage.planets.Clone(); motor.halfExtent=stage.halfExtent;
                 ship.GetComponent<ShipFiringAI>().ProjectileRoot=bullets.transform;
                 if(pair.Key!="player") { string id=pair.Key; motor.BoundaryExited+=()=>Leave(id); }
             }
             mounts=Player.GetComponentsInChildren<BattleshipSection>(); view=Camera.main; ApplyAmmo();
             foreach(var mount in mounts) mount.ManualMissileTarget=Formation.VictoryTargets[0].GetComponent<WeaponTarget>();
-            DrawCircle("Planet",stage.PlanetCenter,stage.planetRadius,new Color(.3f,.5f,1),128);
+            for(int i=0;i<stage.planets.Length;i++)
+                DrawCircle("Planet "+i,stage.planets[i].center,stage.planets[i].radius,new Color(.3f,.5f,1),128);
             var border=new GameObject("Battle boundary").AddComponent<LineRenderer>(); border.transform.SetParent(round.transform); border.sharedMaterial=material;
             border.loop=true; border.positionCount=4; border.widthMultiplier=100; border.startColor=border.endColor=Color.gray;
             border.SetPositions(new[]{new Vector3(-30000,-30000),new Vector3(30000,-30000),new Vector3(30000,30000),new Vector3(-30000,30000)});

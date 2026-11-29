@@ -12,8 +12,7 @@ namespace Script
         public MvpWeaponDefinition WeaponDefinition { get; private set; }
 
         private BattleshipInstance owner;
-        private Vector2 gravityCenter;
-        private float gravitySpeed;
+        private PlanetStageSettings[] planets=System.Array.Empty<PlanetStageSettings>();
         private BattleshipWeaponKind kind;
         private Vector2 direction;
         private double power;
@@ -66,7 +65,7 @@ namespace Script
             projectile.tracksTarget = missileTarget != null;
             projectile.kind = weapon.Kind;
             if((weapon.Kind==BattleshipWeaponKind.SmallGun || weapon.Kind==BattleshipWeaponKind.HeavyGun || weapon.Kind==BattleshipWeaponKind.MachineGun) && source.Owner.TryGetComponent(out ShipMovement motor))
-            { projectile.gravityCenter=motor.gravityCenter; projectile.gravitySpeed=motor.gravitySpeed; }
+            { projectile.planets=(PlanetStageSettings[])motor.planets.Clone(); }
             projectile.direction = direction.sqrMagnitude > 0 ? direction.normalized : Vector2.up;
             projectile.power = weapon.Power;
             projectile.ProjectileAffect = weapon.Affect;
@@ -125,8 +124,7 @@ namespace Script
             if (dt <= 0) return;
             EnsureFlight();
             flight.Direction = direction;
-            Vector2 drift=Vector2.zero;
-            if(gravitySpeed!=0) drift=(gravityCenter-flight.Position).normalized*gravitySpeed;
+            Vector2 drift=PlanetStageSettings.GravityAt(planets,flight.Position);
             flight.Advance(dt, speed, decay,drift);
             power = flight.Power; penetration = flight.Penetration; direction = flight.Direction;
             transform.position = new Vector3(flight.Position.x, flight.Position.y, transform.position.z);
