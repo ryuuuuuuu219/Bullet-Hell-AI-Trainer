@@ -270,6 +270,7 @@ MonoBehaviour:
     planetIndex: 6
     point: 5
   systemController: {fileID: 0}
+  p4MainStage: {fileID: 11400000, guid: e4083e06380568847adba24ee60172e1, type: 2}
 --- !u!4 &1689443150
 Transform:
   m_ObjectHideFlags: 0

@@ -31,7 +31,7 @@ namespace Script
             result = null;
             error = null;
             float[][] values = {
-                new[] { 0f }, new[] { 0f }, Array.Empty<float>(), new[] { data.radarCorrection }, Array.Empty<float>(),
+                new[] { data.spreadReduction }, new[] { data.reloadReduction }, Array.Empty<float>(), new[] { data.radarCorrection }, Array.Empty<float>(),
                 new[] { data.baseTurnSpeed }, new[] { data.baseSpeed }, new[] { data.generatorSpeed, data.generatorTurn },
                 new[] { data.heatGainReduction }, new[] { data.emGainReduction }, new[] { data.heatCapOffset }, new[] { data.emCapOffset }
             };
@@ -89,8 +89,9 @@ namespace Script
                 if (parameters.Count != Fields[id].Length) return false;
                 parsed[id] = parameters;
             }
-            // Scatter/loader non-MVP values need unresolved range/order rules.
-            if (parsed[0]["spreadReduction"] != 0 || parsed[1]["reloadReduction"] != 0) return false;
+            data.spreadReduction = parsed[0]["spreadReduction"];
+            data.reloadReduction = parsed[1]["reloadReduction"];
+            if (data.spreadReduction < 0 || data.spreadReduction > 1 || data.reloadReduction < 0 || data.reloadReduction > 1) return false;
             data.baseTurnSpeed = parsed[(int)BuildEquipmentID.BowThruster]["turnSpeed"];
             data.baseSpeed = parsed[(int)BuildEquipmentID.Thruster]["speed"];
             data.generatorSpeed = parsed[(int)BuildEquipmentID.Generator]["speedMultiplier"];

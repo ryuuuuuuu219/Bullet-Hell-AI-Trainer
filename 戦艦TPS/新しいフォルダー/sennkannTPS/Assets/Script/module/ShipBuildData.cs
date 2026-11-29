@@ -26,7 +26,6 @@ namespace Script
         public bool formEnds = true;
         public int endSearchDepth = 6;
         public int endSearchLimit = 1200;
-        public int shipClass;
         public int coreHPSettingID;
         public int[] weaponIDs = { 0, 1, 2, 3, 4, 5, -1 };
         public int[] weaponCounts = { 4, 0, 0, 6, 0, 0, 0 };
@@ -45,6 +44,11 @@ namespace Script
         public float emGainReduction;
         public float heatCapOffset;
         public float emCapOffset;
+        public string[] equipmentInstanceIds = Array.Empty<string>();
+        public string tacticInstanceId;
+        public float spreadReduction, reloadReduction;
+        public int aircraftCapacity;
+        public float launchInterval = 2, barrierRefraction = .9f, barrierReduction;
 
         public static readonly double[] CoreHP = { 500, 1000, 2000, 5000, 10000, 15000, 20000, 25000, 30000, 40000, 50000 };
         public static readonly double[] ArmorHP = { 10, 50, 100, 150, 200 };
@@ -57,7 +61,7 @@ namespace Script
         {
             error = null;
             if (version != 1 || coreHPSettingID < 0 || coreHPSettingID >= CoreHP.Length ||
-                shipClass < 0 || shipClass > 3 || referenceSections < 1 || referenceSections > 128 ||
+                referenceSections < 1 || referenceSections > 128 ||
                 maximumAttempts < 1 || maximumAttempts > 2000 || endSearchDepth < 1 || endSearchDepth > 12 ||
                 endSearchLimit < 1 || endSearchLimit > 10000)
                 error = "建造設定のID・区画数・生成条件が範囲外です。";
@@ -81,6 +85,10 @@ namespace Script
                 error = "設備性能の範囲：命中補正1～100、軽減率0～0.99、蓄積上限補正−49～0です。";
             else if (!IsValidStartAngle(triangleStart, startAngle))
                 error = "初期形状が左右対称になる角度を選んでください。";
+            else if (!InRange(spreadReduction,0,1) || !InRange(reloadReduction,0,1) ||
+                aircraftCapacity<0 || aircraftCapacity>40 || !InRange(launchInterval,.1f,2) ||
+                !InRange(barrierRefraction,.58f,.9f) || !InRange(barrierReduction,0,.9999f))
+                error = "設備の追加性能が定義範囲外です。";
             else if (requireCountMatch && referenceSections != weaponCounts.Sum() + armor.Sum(a => a.count))
                 error = "目安区画数＝砲塔区画数＋装甲区画数にしてください（コアの+1は不要）。";
             return error == null;
@@ -96,6 +104,9 @@ namespace Script
             snapshot = null;
             if (!Validate(out error, requireCountMatch) || !ShipEquipmentValues.TryEncode(this, out var values, out error)) return false;
             snapshot = Snapshot();
+            snapshot.launchInterval = float.Parse(RewardRandom.Format(launchInterval), System.Globalization.CultureInfo.InvariantCulture);
+            snapshot.barrierRefraction = float.Parse(RewardRandom.Format(barrierRefraction), System.Globalization.CultureInfo.InvariantCulture);
+            snapshot.barrierReduction = float.Parse(RewardRandom.Format(barrierReduction), System.Globalization.CultureInfo.InvariantCulture);
             return values.TryApply(snapshot, out error) && snapshot.Validate(out error, requireCountMatch);
         }
 

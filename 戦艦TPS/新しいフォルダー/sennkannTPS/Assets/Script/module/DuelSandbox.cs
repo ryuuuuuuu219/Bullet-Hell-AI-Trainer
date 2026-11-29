@@ -137,6 +137,12 @@ namespace Script
             round.SetActive(false); // Stops movement, status damage and every in-flight shot together.
         }
 
+        public void StopForSessionExit()
+        {
+            if (round != null) round.SetActive(false);
+            enabled=false;
+        }
+
         private void LateUpdate()
         {
             if (view == null || PlayerShip == null || EnemyShip == null || Result != DuelResult.Running) return;

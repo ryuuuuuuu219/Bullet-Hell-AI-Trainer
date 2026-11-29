@@ -14,6 +14,9 @@ namespace Script
         public float halfExtent = 30000;
         public Vector2 gravityCenter;
         public float gravitySpeed;
+        public float planetRadius;
+        public bool exitAtBoundary;
+        public event Action BoundaryExited;
         public ShipPerformance Performance { get; private set; }
         public ShipThrottle Command { get; private set; } = ShipThrottle.Stop;
         public ShipThrottle AppliedThrottle { get; private set; } = ShipThrottle.Stop;
@@ -84,7 +87,17 @@ namespace Script
             Velocity = (Vector2)transform.up * (Performance.MaximumSpeed * ThrottleFraction(AppliedThrottle)) + gravity;
             Vector2 next = position + Velocity * seconds;
             float bound = Mathf.Max(0, halfExtent);
-            transform.position = new Vector3(Mathf.Clamp(next.x, -bound, bound), Mathf.Clamp(next.y, -bound, bound), transform.position.z);
+            if(exitAtBoundary && (Mathf.Abs(position.x)>=bound || Mathf.Abs(position.y)>=bound || Mathf.Abs(next.x)>=bound || Mathf.Abs(next.y)>=bound))
+            { transform.position=new Vector3(next.x,next.y,transform.position.z); exitAtBoundary=false; BoundaryExited?.Invoke(); return; }
+            next=new Vector2(Mathf.Clamp(next.x,-bound,bound),Mathf.Clamp(next.y,-bound,bound));
+            if(planetRadius>0 && (next-gravityCenter).sqrMagnitude<planetRadius*planetRadius)
+            {
+                Vector2 outward=(next-gravityCenter).normalized;
+                if(outward==Vector2.zero) outward=(position-gravityCenter).normalized;
+                next=gravityCenter+outward*planetRadius;
+                if(Mathf.Abs(next.x)>bound || Mathf.Abs(next.y)>bound) next=position;
+            }
+            transform.position = new Vector3(next.x,next.y,transform.position.z);
         }
     }
 }

@@ -66,7 +66,7 @@ public static class CombatHitChecks
                 void Set(string name, object value) => type.GetField(name, Hidden).SetValue(flight, value);
                 Set("Position", position); Set("Direction", Vector2.right); Set("Power", 50d); Set("Penetration", 2d);
                 Set("Radius", 1f); Set("Affect", affect); Set("Settings", settings); Set("Owner", source);
-                Set("SourceClass", source.ShipClass); Set("Material", material);
+                Set("Material", material);
                 return flight;
             }
             Vector2 origin = (Vector2)parts[0].GetComponent<Renderer>().bounds.center - Vector2.right * 2000;
@@ -98,7 +98,7 @@ public static class CombatHitChecks
             target.GetComponent<WeaponTarget>().Evasion = .5f;
             settings.hitSample = () => { rolls++; return .99; }; rolls = 0;
             void Blast() => typeof(ExplosionEffect).GetMethod("Detonate", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null,
-                new object[] { (Vector2)target.transform.position, 5000d, 1d, 2d, source, source.ShipClass, material,
+                new object[] { (Vector2)target.transform.position, 5000d, 1d, 2d, source, material,
                     null, BattleshipProjectile.Affect.HE, settings });
             Blast(); Check(rolls == blastCandidates, "AoE independently rolls once per overlapping section");
             Check(parts.Select(p => p.CurrentHealth).SequenceEqual(health), "AoE miss no HP change");

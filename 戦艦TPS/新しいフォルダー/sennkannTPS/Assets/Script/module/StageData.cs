@@ -1,0 +1,90 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace Script
+{
+    [CreateAssetMenu(menuName="AYBS/Stage")]
+    public sealed class StageData : ScriptableObject
+    {
+        public string stageId;
+        public EnemyFormationData formation;
+        public Vector2 playerPosition;
+        public float playerHeading;
+        public float halfExtent=30000;
+        public float planetRadius, planetPhaseDegrees, planetDistanceFactor, gravitySpeed;
+        public float retreatHpRatio;
+        public int retreatFlagshipCount;
+        public Vector2 retreatDirection;
+        public bool retreatDirectionSpecified;
+        public float[] dropweight=new float[7];
+        public string[] victoryTargetIds=Array.Empty<string>();
+        public string[] protectionTargetIds=Array.Empty<string>();
+        public string[] unresolved=Array.Empty<string>();
+        public Vector2 PlanetCenter => new Vector2(Mathf.Cos(planetPhaseDegrees*Mathf.Deg2Rad),Mathf.Sin(planetPhaseDegrees*Mathf.Deg2Rad))*(planetRadius+halfExtent*planetDistanceFactor);
+
+        internal static bool Finite(float n) => !float.IsNaN(n) && !float.IsInfinity(n);
+        internal static bool Finite(Vector2 p) => Finite(p.x) && Finite(p.y);
+        static void Require(bool ok,string message) { if(!ok) throw new ArgumentException(message); }
+        public void Validate()
+        {
+            Require(!string.IsNullOrWhiteSpace(stageId),"Stage ID is required");
+            Require(unresolved!=null && unresolved.Length==0,"Unresolved stage fields");
+            Require(Finite(halfExtent) && halfExtent>0 && Finite(playerPosition) && Finite(playerHeading),"Invalid player spawn/extent");
+            Require(Mathf.Abs(playerPosition.x)<=halfExtent && Mathf.Abs(playerPosition.y)<=halfExtent,"Player spawn outside battle bounds");
+            Require(Finite(planetRadius) && planetRadius>=0 && Finite(planetPhaseDegrees) && Finite(planetDistanceFactor) && planetDistanceFactor>=0 && Finite(gravitySpeed) && gravitySpeed>=0,"Invalid planet fields");
+            Require(Finite(retreatHpRatio) && retreatHpRatio>=0 && retreatHpRatio<=1 && retreatFlagshipCount>=0,"Invalid retreat condition");
+            Require(Finite(retreatDirection) && (!retreatDirectionSpecified || retreatDirection.sqrMagnitude>0),"Invalid retreat direction");
+            Require(retreatFlagshipCount==0 || retreatDirectionSpecified,"Retreat direction required");
+            new BattleRewardRules { dropweight=dropweight }.Validate();
+            Require(formation!=null && !string.IsNullOrWhiteSpace(formation.formationId),"Formation ID is required");
+            Require(!formation.formationId.Contains("/"),"Formation ID cannot contain /");
+            Require(formation.unresolved!=null && formation.unresolved.Length==0,"Unresolved formation fields");
+            Require(Finite(formation.origin),"Invalid formation origin");
+            Require(formation.shipTypes!=null && formation.ships!=null && formation.ships.Length>0 && formation.shipTypes.Length==formation.ships.Length,"ShipType/ship count mismatch");
+            Require(formation.presets!=null,"Missing preset table");
+            var presets=new Dictionary<ShipType,ShipPresetData>();
+            foreach(var preset in formation.presets)
+            {
+                Require(preset!=null,"Null preset"); preset.Resolve();
+                Require(!presets.ContainsKey(preset.shipType),"Duplicate preset type"); presets.Add(preset.shipType,preset);
+            }
+            var ids=new HashSet<string>(StringComparer.Ordinal) { "player" };
+            var positions=new HashSet<Vector2> { playerPosition };
+            for(int i=0;i<formation.ships.Length;i++)
+            {
+                var ship=formation.ships[i];
+                Require(ship!=null && !string.IsNullOrWhiteSpace(ship.instanceId),"Missing ship ID");
+                Require(!ship.instanceId.Contains("/"),"Ship ID cannot contain /");
+                Require(ids.Add(ship.instanceId),"Duplicate/reserved ship ID");
+                Require(presets.ContainsKey(formation.shipTypes[i]),"Unknown or unmapped ShipType");
+                var position=formation.origin+ship.position;
+                Require(Finite(position) && Finite(ship.rotationDeg) && Mathf.Abs(position.x)<=halfExtent && Mathf.Abs(position.y)<=halfExtent,"Invalid enemy placement");
+                Require(positions.Add(position),"Duplicate initial position");
+                Require(ship.steeringSpecified,"Steering AI is unspecified");
+                Require(ship.major!=AIType.Obs || ship.orbitCenterSpecified,"Fixed orbit center is unspecified");
+                new ShipSteeringSettings { major=ship.major,fallback=ship.fallback,orbitCenterPosition=ship.orbitCenterPosition,orbitRadius=ship.orbitRadius }.Validate();
+            }
+            void Target(string id,bool required)
+            {
+                Require(!required || !string.IsNullOrWhiteSpace(id),"Required steering target is missing");
+                Require(string.IsNullOrEmpty(id) || ids.Contains(id),"Unknown target ID: "+id);
+            }
+            foreach(var ship in formation.ships)
+            {
+                Target(ship.attackTargetId,ship.major!=AIType.AC && ship.major!=AIType.DF);
+                Target(ship.escortTargetId,ship.major==AIType.DF);
+                Target(ship.fallbackTargetId,ship.fallback!=AIType.AC);
+                Require(ship.attackTargetId!=ship.instanceId && ship.escortTargetId!=ship.instanceId && ship.fallbackTargetId!=ship.instanceId,"Self steering reference");
+            }
+            void Targets(string[] values,bool required)
+            {
+                Require(values!=null && (!required || values.Length>0),"Missing outcome targets");
+                Require(values.Distinct(StringComparer.Ordinal).Count()==values.Length,"Duplicate outcome target");
+                foreach(var id in values) { Require(!string.IsNullOrWhiteSpace(id),"Empty outcome target ID"); Target(id,true); }
+            }
+            Targets(victoryTargetIds,true); Targets(protectionTargetIds,false);
+        }
+    }
+}

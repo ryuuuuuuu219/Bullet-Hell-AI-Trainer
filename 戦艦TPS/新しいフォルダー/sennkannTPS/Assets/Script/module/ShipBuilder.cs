@@ -67,7 +67,7 @@ namespace Script
         {
             if (!source.TryCreateConstructionSnapshot(out var data, out string error, false)) throw new ArgumentException(error);
             var ship = root.AddComponent<BattleshipInstance>();
-            var random = new System.Random(unchecked(data.seed * 397) ^ data.shipClass * 7919 ^ tiles.Length);
+            var random = new System.Random(unchecked(data.seed * 397) ^ tiles.Length);
             int turretCount = Math.Min(tiles.Length - 1, data.weaponCounts.Sum());
             int armorCount = tiles.Length - 1 - turretCount;
             var roles = Enumerable.Repeat(BattleshipSectionRole.Armor, armorCount)
@@ -97,6 +97,9 @@ namespace Script
                 {
                     int weaponId = weapons[weaponIndex++];
                     weapon = MvpWeaponCatalog.CreateRuntime(weaponId, data.seed + i, mountedCounts[weaponId]);
+                    weapon.Spread *= 1-data.spreadReduction;
+                    weapon.Interval = Math.Max(.1f,weapon.Interval*(1-data.reloadReduction));
+                    weapon.Timer = weapon.Interval;
                     weapon.CannonMode = data.GetCannonMode(weaponId);
                 }
                 section.Initialize(ship, i, role, weapon);
@@ -123,7 +126,7 @@ namespace Script
                     Math.Abs(a.X - b.X) < TilingGenerator.Epsilon && Math.Abs(a.Y - b.Y) < TilingGenerator.Epsilon));
                 if (shared >= 2) { sections[i].AddNeighbor(sections[j]); sections[j].AddNeighbor(sections[i]); }
             }
-            ship.Initialize((BattleshipClass)data.shipClass, data.referenceSections, tiles.Length, data.seed, sections, stationary);
+            ship.Initialize(data.referenceSections, tiles.Length, data.seed, sections, stationary);
             ship.ApplyConstruction(data, playerControlled);
             ship.GetComponent<ShipMovement>().enabled = !stationary;
             root.AddComponent<WeaponTarget>();

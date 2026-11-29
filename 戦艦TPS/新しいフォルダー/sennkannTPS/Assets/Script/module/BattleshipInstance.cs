@@ -5,17 +5,6 @@ using UnityEngine;
 
 namespace Script
 {
-    public enum BattleshipClass
-    {
-        [InspectorName("フリゲート艦")]
-        Frigate,
-        [InspectorName("駆逐艦")]
-        Destroyer,
-        [InspectorName("巡洋艦")]
-        Cruiser,
-        [InspectorName("戦艦")]
-        Battleship
-    }
 
     /// <summary>区画、資源、移動、対象選択、砲撃をまとめる艦船の実行時本体。</summary>
     [DefaultExecutionOrder(20)]
@@ -31,6 +20,7 @@ namespace Script
         [Min(1)] public int barrierReferenceSections = 24;
         public bool barrierReduceOnExit;
         [Range(0f, 1f)] public float barrierReduction = .1f;
+        public float barrierRefraction = .8f;
         public float BarrierRadius => Mathf.Min(LivingSectionCount * 40f, Mathf.Sqrt(Mathf.Max(1, barrierReferenceSections)) * 150f);
         [SerializeField] private double heatAccumulation;
         [SerializeField] private double emAccumulation;
@@ -50,7 +40,6 @@ namespace Script
             if (heatAccumulation > 100 && !fireActive) { fireActive = true; fireElapsed = 0; }
         }
 
-        [SerializeField] private BattleshipClass shipClass;
         [SerializeField] private int requestedSections;
         [SerializeField] private int actualSections;
         [SerializeField] private int generationSeed;
@@ -72,6 +61,8 @@ namespace Script
         internal void ApplyConstruction(ShipBuildData data, bool playerControlled)
         {
             constructionData = data.Snapshot();
+            if (data.equipmentInstanceIds != null && data.equipmentInstanceIds.Length == 12)
+            { barrierReduction = data.barrierReduction; barrierRefraction = data.barrierRefraction; }
             coreHealthLimit = coreHealth = ShipBuildData.CoreHP[data.coreHPSettingID];
             constructionMovement = GetComponent<ShipMovement>();
             if (constructionMovement == null) constructionMovement = gameObject.AddComponent<ShipMovement>();
@@ -79,7 +70,6 @@ namespace Script
         }
 
         public static IReadOnlyList<BattleshipInstance> Active => active;
-        public BattleshipClass ShipClass => shipClass;
         public int RequestedSections => requestedSections;
         public int ActualSections => actualSections;
         public int GenerationSeed => generationSeed;
@@ -111,12 +101,11 @@ namespace Script
 
         private void OnDisable() => active.Remove(this);
 
-        internal void Initialize(BattleshipClass value,
+        internal void Initialize(
             int requested, int actual, int seed, IReadOnlyList<BattleshipSection> createdSections,
             bool stationary = false)
         {
             stationaryTestTarget = stationary;
-            shipClass = value;
             requestedSections = requested;
             actualSections = actual;
             generationSeed = seed;
@@ -192,7 +181,7 @@ namespace Script
             else
             {
                 BattleshipInstance threat = active
-                    .Where(x => x != this && x.IsAlive && x.shipClass >= shipClass &&
+                    .Where(x => x != this && x.IsAlive && CombatHitRules.Eligible(x, this, null) &&
                         ((Vector2)(x.transform.position - transform.position)).sqrMagnitude <= EncounterDistance * EncounterDistance)
                     .OrderBy(x => ((Vector2)(x.transform.position - transform.position)).sqrMagnitude)
                     .FirstOrDefault();
@@ -200,21 +189,19 @@ namespace Script
                 else if (AttackTarget != null)
                 {
                     Vector2 toward = TargetPosition(AttackTarget) - position;
-                    desired = shipClass <= BattleshipClass.Destroyer
-                        ? toward
-                        : new Vector2(toward.y, -toward.x);
+                    desired = new Vector2(toward.y, -toward.x);
                 }
                 else desired = -position;
             }
 
-            float speed = SpeedFor(shipClass);
+            float speed = 50f;
             if (desired.sqrMagnitude <= 1f)
             {
                 if (AttackTarget == null && position.sqrMagnitude <= 1f) return;
                 desired = transform.up;
             }
             float desiredAngle = Mathf.Atan2(desired.y, desired.x) * Mathf.Rad2Deg - 90f;
-            float angle = Mathf.MoveTowardsAngle(transform.eulerAngles.z, desiredAngle, TurnSpeedFor(shipClass) * seconds);
+            float angle = Mathf.MoveTowardsAngle(transform.eulerAngles.z, desiredAngle, 60f * seconds);
             transform.rotation = Quaternion.Euler(0, 0, angle);
             Vector2 next = position + (Vector2)transform.up * (speed * seconds);
             transform.position = new Vector3(Mathf.Clamp(next.x, -half, half - 0.001f),
@@ -314,7 +301,6 @@ namespace Script
         }
 
 
-        private string Id => "battleship-" + shipClass.ToString().ToLowerInvariant();
 
         private bool ValidTarget(object target) => target switch
         {
@@ -341,20 +327,6 @@ namespace Script
 
         private float DistanceSquared(object target) => (TargetPosition(target) - (Vector2)transform.position).sqrMagnitude;
 
-        private static float SpeedFor(BattleshipClass value) => value switch
-        {
-            BattleshipClass.Frigate => 100f,
-            BattleshipClass.Destroyer => 80f,
-            BattleshipClass.Cruiser => 50f,
-            _ => 30f
-        };
 
-        private static float TurnSpeedFor(BattleshipClass value) => value switch
-        {
-            BattleshipClass.Frigate => 120f,
-            BattleshipClass.Destroyer => 90f,
-            BattleshipClass.Cruiser => 60f,
-            _ => 30f
-        };
     }
 }

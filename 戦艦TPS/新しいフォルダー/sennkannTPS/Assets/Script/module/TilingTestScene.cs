@@ -8,7 +8,6 @@ namespace Script
 {
     public sealed partial class TilingTestScene : MonoBehaviour
     {
-        private enum ShipClass { Frigate, Destroyer, Cruiser, Battleship }
         private enum SectionRole { Core, Armor, Turret }
         private enum WeaponKind { SmallGun, HeavyGun, AntiShipMissile, MachineGun }
 
@@ -70,7 +69,6 @@ namespace Script
         [SerializeField] private Shader tileShader = null;
         [Header("砲台射撃テスト")]
         [SerializeField] private bool enableTurretTest = false;
-        [SerializeField] private ShipClass shipClass = ShipClass.Cruiser;
         [SerializeField, Min(1f)] private float sectionWorldSize = 100f;
         [SerializeField, Min(0f)] private float spPerSection = 100f;
         [SerializeField] private Vector2 bodyForward = Vector2.up;
@@ -301,7 +299,7 @@ namespace Script
         private void SetupTurrets(TilingGenerator.Tile[] tiles, List<GameObject> sectionObjects)
         {
             turrets.Clear(); armorCount = 0;
-            turretRandom = new System.Random(unchecked(seed * 397) ^ (int)shipClass * 7919 ^ tiles.Length);
+            turretRandom = new System.Random(unchecked(seed * 397) ^ tiles.Length);
             maximumShipSp = Mathf.Max(0f, spPerSection) * tiles.Length;
             shipSp = maximumShipSp;
             if (tiles.Length == 0) return;
@@ -342,7 +340,7 @@ namespace Script
 
             ColorizeSection(sectionObjects[0], new Color(.32f, .95f, .48f), "Core");
             sections.Add(CreateTestSection(sectionObjects[0], 0, BattleshipSectionRole.Core));
-            var choices = BuildWeaponChoices(shipClass);
+            var choices = BuildWeaponChoices();
             List<WeaponChoice> manualChoices = null;
             int manualTurretIndex = 0;
             if (manualWeaponAllocation)
@@ -404,7 +402,7 @@ namespace Script
                 sections[i].AddNeighbor(sections[j]);
                 sections[j].AddNeighbor(sections[i]);
             }
-            testTarget.Initialize((BattleshipClass)shipClass, targetSections, tiles.Length,
+            testTarget.Initialize(targetSections, tiles.Length,
                 seed, sections, stationary: true);
             SetupBarrierOutline();
             Physics2D.SyncTransforms();
@@ -605,7 +603,7 @@ namespace Script
             }
         }
 
-        private static List<WeaponChoice> BuildWeaponChoices(ShipClass rank)
+        private static List<WeaponChoice> BuildWeaponChoices()
         {
             var result = new List<WeaponChoice>
             {
@@ -613,22 +611,15 @@ namespace Script
                 new WeaponChoice { Kind = WeaponKind.SmallGun, Grade = 2, Weight = 3 },
                 new WeaponChoice { Kind = WeaponKind.MachineGun, Grade = 1, Weight = 4 }
             };
-            if ((int)rank >= (int)ShipClass.Destroyer)
-            {
-                result.Add(new WeaponChoice { Kind = WeaponKind.SmallGun, Grade = 3, Weight = 5 });
-                result.Add(new WeaponChoice { Kind = WeaponKind.MachineGun, Grade = 2, Weight = 6 });
-                result.Add(new WeaponChoice { Kind = WeaponKind.HeavyGun, Grade = 1, Weight = 15 });
-                result.Add(new WeaponChoice { Kind = WeaponKind.SmallGun, Grade = 1, Weight = 8 });
-                result.Add(new WeaponChoice { Kind = WeaponKind.MachineGun, Grade = 2, Weight = 10 });
-            }
-            if ((int)rank >= (int)ShipClass.Cruiser)
-            {
-                result.Add(new WeaponChoice { Kind = WeaponKind.AntiShipMissile, Grade = 1, Weight = 35 });
-                result.Add(new WeaponChoice { Kind = WeaponKind.SmallGun, Grade = 1, Weight = 20 });
-                result.Add(new WeaponChoice { Kind = WeaponKind.MachineGun, Grade = 2, Weight = 25 });
-            }
-            if ((int)rank >= (int)ShipClass.Battleship)
-                result.Add(new WeaponChoice { Kind = WeaponKind.HeavyGun, Grade = 2, Weight = 60 });
+            // Fixed legacy preview pool; construction weapons use the build catalog.
+            result.Add(new WeaponChoice { Kind = WeaponKind.SmallGun, Grade = 3, Weight = 5 });
+            result.Add(new WeaponChoice { Kind = WeaponKind.MachineGun, Grade = 2, Weight = 6 });
+            result.Add(new WeaponChoice { Kind = WeaponKind.HeavyGun, Grade = 1, Weight = 15 });
+            result.Add(new WeaponChoice { Kind = WeaponKind.SmallGun, Grade = 1, Weight = 8 });
+            result.Add(new WeaponChoice { Kind = WeaponKind.MachineGun, Grade = 2, Weight = 10 });
+            result.Add(new WeaponChoice { Kind = WeaponKind.AntiShipMissile, Grade = 1, Weight = 35 });
+            result.Add(new WeaponChoice { Kind = WeaponKind.SmallGun, Grade = 1, Weight = 20 });
+            result.Add(new WeaponChoice { Kind = WeaponKind.MachineGun, Grade = 2, Weight = 25 });
             return result;
         }
 
@@ -859,7 +850,7 @@ namespace Script
             GUILayout.Label("装甲種の割当位置はシードで固定します。", labelStyle);
         }
 
-        private enum ConstructionTab { Hull, Weapons, Armor, Facilities, Performance }
+        private enum ConstructionTab { Hull, Weapons, Armor, Facilities, Tactics, Performance }
         private ConstructionTab constructionTab = ConstructionTab.Hull;
         private const string ShipBuildPrefix = "ShipBuild.";
 
@@ -868,8 +859,6 @@ namespace Script
             seed = PlayerPrefs.GetInt(ShipBuildPrefix + "Seed", seed);
             targetSections = Mathf.Clamp(PlayerPrefs.GetInt(ShipBuildPrefix + "TargetSections", targetSections), 1, 128);
             maximumAttempts = Mathf.Clamp(PlayerPrefs.GetInt(ShipBuildPrefix + "MaxAttempts", maximumAttempts), 1, 2000);
-            int selectedClass = PlayerPrefs.GetInt(ShipBuildPrefix + "ShipClass", (int)shipClass);
-            if (System.Enum.IsDefined(typeof(ShipClass), selectedClass)) shipClass = (ShipClass)selectedClass;
             triangleStart = PlayerPrefs.GetInt(ShipBuildPrefix + "TriangleStart", triangleStart ? 1 : 0) != 0;
             int squareAngle = PlayerPrefs.GetInt(ShipBuildPrefix + "SquareAngle", (int)squareStartAngle);
             int triangleAngle = PlayerPrefs.GetInt(ShipBuildPrefix + "TriangleAngle", (int)triangleStartAngle);
@@ -974,7 +963,7 @@ namespace Script
                 if (testLauncher != null) testLauncher.Cancel();
                 if (HasFinished) DrawFrame();
             }
-            GUILayout.Label($"艦種 {shipClass} / 砲塔 {turrets.Count} / 装甲区画 {armorCount}", labelStyle);
+            GUILayout.Label($"砲塔 {turrets.Count} / 装甲区画 {armorCount}", labelStyle);
             GUILayout.Label(protectionTestMode ? "防護分析が有効な間は砲塔の自動射撃を停止" : "砲塔はマウス位置へ自動射撃", labelStyle);
             GUILayout.Label(
     enableTurretTest ? "砲塔試験：ON（マウス位置へ自動射撃）"
@@ -1022,7 +1011,7 @@ namespace Script
         private void DrawPerformanceTab()
         {
             GUILayout.Label("艦船性能確認", labelStyle);
-            GUILayout.Label($"艦種：{shipClass} / シード：{seed} / 目標区画数：{targetSections}", labelStyle);
+            GUILayout.Label($"シード：{seed} / 目標区画数：{targetSections}", labelStyle);
             GUILayout.Label($"実際の区画数：{DisplayedTileCount} / 砲塔：{TurretCount} / 装甲区画：{armorCount}", labelStyle);
             GUILayout.Label(manualWeaponAllocation ? $"指定兵装：{RequestedTurretTotal} 基（区画上限適用後 {TurretCount} 基）" : "兵装：従来のランダム構成", labelStyle);
             GUILayout.Label($"装甲：指定数 Basic {requestedArmorCounts[0]}, ERA {requestedArmorCounts[1]}, AEM {requestedArmorCounts[2]}（不足分Basic）", labelStyle);
@@ -1047,9 +1036,9 @@ namespace Script
             GUILayout.BeginArea(new Rect(12, 8, Screen.width / scale - 24, Screen.height * .33f / scale - 8));
             GUILayout.Label("艦船建造 / Ship Construction", labelStyle);
             int selectedTab = GUILayout.Toolbar((int)constructionTab,
-                new[] { "船体", "兵装", "装甲", "施設", "性能確認" });
+                new[] { "船体", "兵装", "装甲", "施設", "戦術", "性能確認" });
             if (selectedTab != (int)constructionTab) { StopMovementTrial(); panelScroll = Vector2.zero; }
-            constructionTab = (ConstructionTab)Mathf.Clamp(selectedTab, 0, 4);
+            constructionTab = (ConstructionTab)Mathf.Clamp(selectedTab, 0, 5);
             GUILayout.Space(7);
             panelScroll = GUILayout.BeginScrollView(panelScroll);
             switch (constructionTab)
@@ -1058,6 +1047,7 @@ namespace Script
                 case ConstructionTab.Weapons: DrawWeaponsTab(); break;
                 case ConstructionTab.Armor: DrawArmorTab(); break;
                 case ConstructionTab.Facilities: DrawFacilitiesTab(); break;
+                case ConstructionTab.Tactics: DrawTacticsTab(); break;
                 case ConstructionTab.Performance: DrawPerformanceTab(); break;
             }
 

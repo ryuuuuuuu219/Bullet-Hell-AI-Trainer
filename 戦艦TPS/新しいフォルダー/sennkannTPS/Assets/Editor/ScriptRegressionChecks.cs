@@ -35,7 +35,7 @@ public static class ScriptRegressionChecks
         }
         Call(sections[0], "AddNeighbor", sections[1]);
         Call(sections[0], "AddNeighbor", sections[2]);
-        Call(ship, "Initialize", BattleshipClass.Frigate, 3, 3, 1, sections, false);
+        Call(ship, "Initialize",  3, 3, 1, sections, false);
         return ship;
     }
     public static void Run() => RunChecks(false);
@@ -334,7 +334,7 @@ public static class ScriptRegressionChecks
             void RestoreTarget()
             {
                 Call(armor, "Recover", 100d);
-                Call(ship, "Initialize", BattleshipClass.Frigate, 3, 3, 1, new List<BattleshipSection>(parts), true);
+                Call(ship, "Initialize",  3, 3, 1, new List<BattleshipSection>(parts), true);
             }
             Call(armor, "Initialize", ship, 1, BattleshipSectionRole.Armor, null);
             object[] hit = { 80d, 1d, Vector2.zero, incident, Vector2.left, Vector2.zero,

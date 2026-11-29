@@ -3,8 +3,8 @@ using UnityEngine;
 
 namespace Script
 {
-    // Implementation-local names, not persistent stage/save IDs.
-    public enum AIType { C1, C2, TOr, Obs, DF, AC, BS }
+    // Persisted by stage assets from phase 14. Do not reorder/reuse these values.
+    public enum AIType { C1=0, C2=1, TOr=2, Obs=3, DF=4, AC=5, BS=6 }
 
     [Serializable]
     public sealed class ShipSteeringSettings

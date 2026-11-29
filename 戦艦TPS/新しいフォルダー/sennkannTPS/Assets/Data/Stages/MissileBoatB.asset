@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f9593c1820062247b09752032374601, type: 3}
+  m_Name: MissileBoatB
+  m_EditorClassIdentifier: Assembly-CSharp::Script.ShipPresetData
+  shipType: 6
+  displayName: "\u30DF\u30B5\u30A4\u30EB\u8247B"
+  build:
+    version: 1
+    seed: 1106
+    referenceSections: 11
+    maximumAttempts: 160
+    triangleStart: 0
+    startAngle: 0
+    formEnds: 1
+    endSearchDepth: 6
+    endSearchLimit: 1200
+    coreHPSettingID: 1
+    weaponIDs: 000000000100000002000000030000000400000005000000ffffffff
+    weaponCounts: 01000000000000000600000001000000000000000000000000000000
+    cannonModes: 00000000000000000000000000000000
+    armor:
+    - count: 3
+      hpSettingID: 1
+      defenseThicknessSettingID: 1
+    - count: 0
+      hpSettingID: 1
+      defenseThicknessSettingID: 1
+    - count: 0
+      hpSettingID: 1
+      defenseThicknessSettingID: 1
+    baseSpeed: 310
+    baseTurnSpeed: 28
+    generatorSpeed: 1
+    generatorTurn: 1
+    sectionSize: 100
+    radarCorrection: 1
+    heatGainReduction: 0
+    emGainReduction: 0
+    heatCapOffset: 0
+    emCapOffset: 0
+    equipmentInstanceIds: []
+    tacticInstanceId: 
+    spreadReduction: 0
+    reloadReduction: 0
+    aircraftCapacity: 0
+    launchInterval: 2
+    barrierRefraction: 0.9
+    barrierReduction: 0
+  unresolved: []

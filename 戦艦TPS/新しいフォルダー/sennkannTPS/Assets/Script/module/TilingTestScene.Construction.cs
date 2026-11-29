@@ -55,18 +55,22 @@ namespace Script
             data = new ShipBuildData { seed = buildSeed, referenceSections = count, maximumAttempts = attempts,
                 triangleStart = triangleStart, startAngle = (int)(triangleStart ? triangleStartAngle : squareStartAngle),
                 formEnds = formEnds, endSearchDepth = endSearchDepth, endSearchLimit = endSearchLimit,
-                shipClass = (int)shipClass, coreHPSettingID = coreHPSettingID,
+                coreHPSettingID = coreHPSettingID,
                 baseSpeed = speed, baseTurnSpeed = turn, generatorSpeed = gv, generatorTurn = gr, sectionSize = sectionWorldSize,
                 radarCorrection = radar, heatGainReduction = heatReduction, emGainReduction = emReduction, heatCapOffset = heatCap, emCapOffset = emCap };
             data.cannonModes = (CannonMode[])cannonModes.Clone();
             for (int i = 0; i < requestedWeaponCounts.Length; i++) data.weaponCounts[i] = requestedWeaponCounts[i];
             for (int i = 0; i < 3; i++) data.armor[i] = new ShipArmorSettings {
                 count = requestedArmorCounts[i], hpSettingID = armorHPSettings[i], defenseThicknessSettingID = armorDefenseSettings[i] };
+            if (UsesInventory && !TryApplyOwnedEquipment(data,out error)) return false;
             return data.TryCreateConstructionSnapshot(out data, out error, requireCountMatch);
         }
 
         private void ApplySavedBuild(ShipBuildData data)
         {
+            selectedEquipment=data.equipmentInstanceIds == null ? System.Array.Empty<string>() : (string[])data.equipmentInstanceIds.Clone();
+            selectedTactic=data.tacticInstanceId;
+            tacticSelection=null; tacticLoadError=null;
             for (int i = 0; i < 4; i++) cannonModes[i] = data.GetCannonMode(i);
             seed = data.seed; targetSections = data.referenceSections; maximumAttempts = data.maximumAttempts;
             seedText = seed.ToString(CultureInfo.InvariantCulture);
@@ -75,7 +79,7 @@ namespace Script
             triangleStart = data.triangleStart;
             if (triangleStart) triangleStartAngle = (StartAngle)data.startAngle; else squareStartAngle = (StartAngle)data.startAngle;
             formEnds = data.formEnds; endSearchDepth = data.endSearchDepth; endSearchLimit = data.endSearchLimit;
-            shipClass = (ShipClass)data.shipClass; coreHPSettingID = data.coreHPSettingID; sectionWorldSize = data.sectionSize;
+            coreHPSettingID = data.coreHPSettingID; sectionWorldSize = data.sectionSize;
             manualWeaponAllocation = manualArmorAllocation = true;
             System.Array.Clear(requestedWeaponCounts, 0, requestedWeaponCounts.Length);
             for (int i = 0; i < 7; i++) if (data.weaponIDs[i] >= 0) requestedWeaponCounts[data.weaponIDs[i]] += data.weaponCounts[i];
@@ -127,6 +131,7 @@ namespace Script
 
         private void DrawEngineSettings()
         {
+            if (UsesInventory) { DrawOwnedEquipment(); return; }
             speedText = DrawNumericField("スラスター補正前速力（U/s）", speedText);
             turnText = DrawNumericField("バウスラスター補正前旋回（deg/s）", turnText);
             generatorSpeedText = DrawNumericField("ジェネレーター速力倍率", generatorSpeedText);

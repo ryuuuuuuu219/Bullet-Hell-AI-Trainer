@@ -528,7 +528,7 @@ namespace StellarSystem
             float x = Mathf.Max(Side, Screen.width - DetailSide);
             float panelWidth = Screen.width - x;
             float contentWidth = Mathf.Max(1, panelWidth - 28);
-            float footerHeight = 145f;
+            float footerHeight = 225f;
             float footerY = Screen.height - footerHeight - 14f;
 
             Fill(new Rect(x, 0, panelWidth, Screen.height), new Color(.045f, .07f, .11f));
@@ -586,8 +586,30 @@ namespace StellarSystem
             GUI.enabled = previousEnabled;
             GUI.enabled = previousEnabled && (currentFleet == null || !currentFleet.IsTraveling);
             if (GUILayout.Button("独立戦闘試験（工程09）", GUILayout.Height(36))) StartIndependentBattleTest();
+            if (GUILayout.Button("報酬付き試験出撃（所持品へ反映）", GUILayout.Height(36))) StartRewardBattleTest();
+            if (GUILayout.Button("P4 主戦闘（工程16先行）", GUILayout.Height(36))) StartP4MainBattle();
             GUI.enabled = previousEnabled;
             GUILayout.EndArea();
+        }
+
+        public StageData p4MainStage;
+        public MainBattleResult LastMainBattleResult { get; private set; }
+        public void StartP4MainBattle()
+        {
+            var fleet=GetComponent<FleetManager>();
+            if(fleet!=null && fleet.IsTraveling) { sortieMessage="航行中は試験開始できません。"; return; }
+            if(!ShipBuildStore.TryLoad(out var design,out string error))
+            { sortieMessage=error ?? "先に建造画面で自艦を保存してください。"; return; }
+            if(!MainBattleTransition.TryStart(p4MainStage,design,result=> {
+                LastMainBattleResult=result.Snapshot();
+                if(result.returnToBase)
+                {
+                    fleet?.ReturnToHomeBase();
+                    var state=CaptureViewState(); state.planetID=4; state.lagrangeID=2; RestoreViewState(state);
+                }
+                systemController.Pause();
+                sortieMessage=$"主戦闘結果: {result.reason} / 全回復 / {result.rewardSummary ?? "仮報酬を破棄"}";
+            },out error)) sortieMessage=error;
         }
 
         public void StartIndependentBattleTest()
@@ -599,6 +621,25 @@ namespace StellarSystem
             if (!BattleTransition.TryStart(data, result =>
                 sortieMessage = $"試験結果: {result.outcome} / 自艦HP {result.player.coreHP:F0}（戦役への影響なし）", out error))
                 sortieMessage = error;
+        }
+
+        public void StartRewardBattleTest()
+        {
+            if(!ShipBuildStore.TryLoad(out var design,out string error))
+            { sortieMessage=error ?? "先に建造画面で自艦を保存してください。"; return; }
+            try
+            {
+                var inventory=InventoryStore.Default.Load();
+                InventoryStore.ApplyEquipment(design,inventory);
+                InventoryStore.ValidateWeapons(design,inventory);
+                InventoryStore.ValidateTactic(design,inventory);
+                var data=new BattleStartData { encounterId=Guid.NewGuid().ToString("N"), player=design,
+                    enemy=DuelSandbox.TestDesign(), rewards=new BattleRewardRules { stageClear=true } };
+                if(!BattleTransition.TryStart(data,result=>sortieMessage=$"報酬試験結果: {result.outcome} / "+
+                    (result.outcome==BattleOutcome.Victory || result.outcome==BattleOutcome.Retreat ? "報酬確定済み" : "仮報酬を破棄")+
+                    "（戦役攻略は変更なし）",out error)) sortieMessage=error;
+            }
+            catch(Exception ex) { sortieMessage=ex.Message; }
         }
 
         // シーン遷移用。表示と選択の状態だけを保存する（航行中は建造に遷移できない）。

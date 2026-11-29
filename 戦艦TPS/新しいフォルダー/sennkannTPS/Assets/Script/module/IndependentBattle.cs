@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 namespace Script
 {
-    public enum BattleOutcome { Victory, Defeat, Cancelled }
+    public enum BattleOutcome { Victory, Defeat, Cancelled, Retreat }
 
     [Serializable]
     public sealed class BattleStartData
@@ -14,6 +14,7 @@ namespace Script
         public ShipBuildData player, enemy;
         public AIType playerAI = AIType.BS, enemyAI = AIType.BS;
         public bool automaticPlayer;
+        public BattleRewardRules rewards;
         public bool automaticPlacement = true;
         public Vector2 playerPosition = new Vector2(-1200, 0), enemyPosition = new Vector2(1200, 0);
         public float playerHeading = 0, enemyHeading = 180;
@@ -22,6 +23,7 @@ namespace Script
         public bool Validate(out string error)
         {
             error = null;
+            try { rewards?.Validate(); } catch(Exception ex) { error=ex.Message; return false; }
             if (string.IsNullOrWhiteSpace(encounterId) || player == null || enemy == null)
             { error = "戦闘IDと両艦の建造データが必要です。"; return false; }
             if (!player.TryCreateConstructionSnapshot(out _, out error) || !enemy.TryCreateConstructionSnapshot(out _, out error)) return false;
@@ -58,6 +60,7 @@ namespace Script
     public static class BattleTransition
     {
         public static IndependentBattle Active { get; private set; }
+        public static bool IsBusy => Active != null || returning;
         private static Scene callerScene, battleScene;
         private static GameObject[] callerRoots;
         private static bool[] enabledRoots;
@@ -78,7 +81,7 @@ namespace Script
         public static bool TryStart(BattleStartData data, Action<BattleResultData> onReturn, out string error)
         {
             error = null;
-            if (!Application.isPlaying || Active != null || returning)
+            if (!Application.isPlaying || Active != null || returning || MainBattleTransition.IsBusy)
             { error = "戦闘開始はPlay Mode中、他の試験戦闘がない場合のみ可能です。"; return false; }
             if (data == null) { error = "開始データがありません。"; return false; }
             var snapshot = data.Snapshot();
@@ -146,7 +149,7 @@ namespace Script
     }
 
     [DefaultExecutionOrder(60)]
-    public sealed class IndependentBattle : MonoBehaviour
+    public sealed partial class IndependentBattle : MonoBehaviour
     {
         public DuelSandbox Duel { get; private set; }
         public BattleResultData Result => result?.Snapshot();
@@ -160,6 +163,7 @@ namespace Script
         internal void Initialize(BattleStartData data)
         {
             start = data;
+            InitializeRewards();
             Duel = gameObject.AddComponent<DuelSandbox>(); Duel.SessionControlled = true;
             if (!Duel.Configure(data.player, data.enemy, data.playerAI, data.enemyAI, out string error)) throw new ArgumentException(error);
             Duel.Restart(data.automaticPlayer);
@@ -170,10 +174,11 @@ namespace Script
             playerIds = playerSections.Select(s => s.SectionId).ToArray(); enemyIds = enemySections.Select(s => s.SectionId).ToArray();
             playerHP = Duel.PlayerShip.CoreHealth; enemyHP = Duel.EnemyShip.CoreHealth;
         }
-        private void Update() => CaptureResult();
+        private void Update() { CaptureResult(); TickRetreat(); }
         public void CaptureResult()
         {
             if (result != null || Duel == null) return;
+            ObserveRewardKill();
             Duel.EvaluateResult();
             if (Duel.Result != DuelResult.Running)
                 Capture(Duel.Result == DuelResult.Victory ? BattleOutcome.Victory : BattleOutcome.Defeat);
@@ -182,6 +187,8 @@ namespace Script
         {
             result = new BattleResultData { encounterId=start.encounterId, outcome=outcome, elapsedSeconds=Duel.Elapsed,
                 player=State(Duel.PlayerShip,playerSections,playerIds,playerHP), enemy=State(Duel.EnemyShip,enemySections,enemyIds,enemyHP) };
+            SettleRewards();
+            if(outcome==BattleOutcome.Retreat || outcome==BattleOutcome.Cancelled) Duel.StopForSessionExit();
         }
         private static BattleShipResult State(BattleshipInstance ship, BattleshipSection[] sections, int[] ids, double initial)
             => new BattleShipResult { coreHP=ship == null ? 0 : Math.Max(0,ship.CoreHealth), initialCoreHP=initial,
@@ -192,6 +199,7 @@ namespace Script
         {
             CaptureResult();
             if (result == null || returned) return;
+            if (!SettleRewards()) return;
             returned=true; BattleTransition.Return(this,result);
         }
         public void CancelTest()
@@ -203,8 +211,9 @@ namespace Script
         }
         private void OnGUI()
         {
-            GUILayout.BeginArea(new Rect(10,275,420,100),GUI.skin.box);
-            GUILayout.Label("独立戦闘試験 / 工程09（報酬・戦役への影響なし）");
+            GUILayout.BeginArea(new Rect(10,275,420,230),GUI.skin.box);
+            GUILayout.Label(start.rewards==null ? "独立戦闘試験 / 工程09（報酬・戦役への影響なし）" : "報酬付き試験出撃 / 工程12（所持品へ反映）");
+            DrawRewards();
             if (result != null)
             { if (GUILayout.Button("結果を返してマップへ戻る")) ReturnToCaller(); }
             else if (GUILayout.Button("試験を中断して戻る")) CancelTest();

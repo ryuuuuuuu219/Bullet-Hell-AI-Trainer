@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Script
@@ -12,7 +12,8 @@ namespace Script
         public MvpWeaponDefinition WeaponDefinition { get; private set; }
 
         private BattleshipInstance owner;
-        private BattleshipClass sourceClass;
+        private Vector2 gravityCenter;
+        private float gravitySpeed;
         private BattleshipWeaponKind kind;
         private Vector2 direction;
         private double power;
@@ -63,8 +64,9 @@ namespace Script
             projectile.fixedAimPoint = aimPoint;
             projectile.guidanceTarget = missileTarget;
             projectile.tracksTarget = missileTarget != null;
-            projectile.sourceClass = source.Owner.ShipClass;
             projectile.kind = weapon.Kind;
+            if((weapon.Kind==BattleshipWeaponKind.SmallGun || weapon.Kind==BattleshipWeaponKind.HeavyGun || weapon.Kind==BattleshipWeaponKind.MachineGun) && source.Owner.TryGetComponent(out ShipMovement motor))
+            { projectile.gravityCenter=motor.gravityCenter; projectile.gravitySpeed=motor.gravitySpeed; }
             projectile.direction = direction.sqrMagnitude > 0 ? direction.normalized : Vector2.up;
             projectile.power = weapon.Power;
             projectile.ProjectileAffect = weapon.Affect;
@@ -111,7 +113,7 @@ namespace Script
                 flight = new ProjectileFlight {
                     Position = transform.position, Direction = direction, Power = power, Penetration = penetration,
                     Affect = ProjectileAffect, Settings = effects ?? new ProjectileEffectSettings(), Radius = radius,
-                    BlastRadius = (float)explosionRadius, Owner = owner, SourceClass = sourceClass,
+                    BlastRadius = (float)explosionRadius, Owner = owner,
                     Material = GetComponent<LineRenderer>()?.sharedMaterial
                 };
                 gameObject.AddComponent<ProjectileContact>().Initialize(flight);
@@ -123,7 +125,9 @@ namespace Script
             if (dt <= 0) return;
             EnsureFlight();
             flight.Direction = direction;
-            flight.Advance(dt, speed, decay);
+            Vector2 drift=Vector2.zero;
+            if(gravitySpeed!=0) drift=(gravityCenter-flight.Position).normalized*gravitySpeed;
+            flight.Advance(dt, speed, decay,drift);
             power = flight.Power; penetration = flight.Penetration; direction = flight.Direction;
             transform.position = new Vector3(flight.Position.x, flight.Position.y, transform.position.z);
             if (flight.Stopped) Destroy(gameObject);
@@ -195,7 +199,7 @@ namespace Script
 
         // Damage is instantaneous. The expanding ring is visual only.
         internal static void Detonate(Vector2 position, double radius, double power, double penetration,
-            BattleshipInstance owner, BattleshipClass sourceClass, Material material,
+            BattleshipInstance owner, Material material,
             BattleshipInstance onlyTarget = null, BattleshipProjectile.Affect affect = BattleshipProjectile.Affect.HE,
             ProjectileEffectSettings settings = null)
         {
@@ -219,7 +223,7 @@ namespace Script
                 var section = collider.GetComponentInParent<BattleshipSection>();
                 if (section != null)
                 {
-                    if (!section.IsAttached || !CombatHitRules.Eligible(section.Owner, owner, sourceClass, onlyTarget)) continue;
+                    if (!section.IsAttached || !CombatHitRules.Eligible(section.Owner, owner, onlyTarget)) continue;
                     var polygon = section.GetComponent<PolygonCollider2D>();
                     if (polygon == null || !polygon.enabled ||
                         (polygon.ClosestPoint(position) - position).sqrMagnitude > radius * radius || !sections.Add(section)) continue;
@@ -402,7 +406,6 @@ namespace Script
         internal BattleshipProjectile.Affect Affect;
         internal ProjectileEffectSettings Settings;
         internal BattleshipInstance Owner, OnlyTarget;
-        internal BattleshipClass SourceClass;
         internal float Radius, BlastRadius;
         internal Material Material;
         internal System.Action<string> Report;
@@ -425,20 +428,27 @@ namespace Script
             Contact?.StopContact();
             if (ProjectileEffects.Explodes(Affect))
                 ExplosionEffect.Detonate(Position, BlastRadius, System.Math.Max(0, blastPower), Penetration,
-                    Owner, SourceClass, Material, OnlyTarget, Affect, Settings);
+                    Owner, Material, OnlyTarget, Affect, Settings);
             Power = 0;
         }
         private bool Eligible(BattleshipInstance ship)
-            => !evadedShips.Contains(ship) && CombatHitRules.Eligible(ship, Owner, SourceClass, OnlyTarget);
+            => !evadedShips.Contains(ship) && CombatHitRules.Eligible(ship, Owner, OnlyTarget);
 
-        internal void Advance(float seconds, float speed, double decay = 0)
+        internal void Advance(float seconds, float speed, double decay = 0, Vector2 drift = default)
         {
             if (Stopped) { Finish(Power); return; }
             int slices = 0;
             while (seconds > .000001f && !Stopped && slices++ < 10000)
             {
                 float step = Affect == BattleshipProjectile.Affect.Plasma ? Mathf.Min(seconds, plasmaTimer) : seconds;
-                Sweep(speed * step);
+                Vector2 velocity=Direction*speed+drift;
+                if(drift==Vector2.zero) Sweep(speed*step);
+                else if(velocity.sqrMagnitude>0)
+                {
+                    Direction=velocity.normalized;
+                    Sweep(velocity.magnitude*step);
+                    Direction=(Direction*velocity.magnitude-drift).normalized;
+                }
                 Power = System.Math.Max(0, Power - decay * step);
                 if (Stopped) Finish(Power);
                 seconds -= step;
@@ -534,7 +544,7 @@ namespace Script
                 Path.Add(Position);
                 if (barrier != null)
                 {
-                    Direction = ProjectileEffects.Refract(Direction, normal, entering ? 1f / .8f : .8f).normalized;
+                    Direction = ProjectileEffects.Refract(Direction, normal, entering ? 1f / barrier.barrierRefraction : barrier.barrierRefraction).normalized;
                     if (entering || barrier.barrierReduceOnExit)
                         Power *= 1d - Mathf.Clamp01(barrier.barrierReduction * Settings.BarrierMultiplier(Affect));
                     Report?.Invoke($"バリア{(entering ? "進入" : "退出")} / 威力 {Power:0.##}");

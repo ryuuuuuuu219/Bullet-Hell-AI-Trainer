@@ -135,7 +135,7 @@ namespace Script
         private ProjectileFlight NewFlight(double power, double p) => new ProjectileFlight {
             Position = InitialPosition, Direction = InitialVelocity.normalized, Power = power, Penetration = p,
             Affect = affect, Settings = effects, Radius = collisionRadius, BlastRadius = explosionRadius,
-            OnlyTarget = target, Owner = sourceOwner, SourceClass = sourceOwner != null ? sourceOwner.ShipClass : default,
+            OnlyTarget = target, Owner = sourceOwner,
             Material = GetComponent<LineRenderer>().sharedMaterial, Report = report
         };
 

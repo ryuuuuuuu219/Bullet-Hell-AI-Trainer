@@ -71,7 +71,7 @@ public static class ConstructionVisualChecks
     {
         int index = stage / 2;
         var tab = typeof(TilingTestScene).GetField("constructionTab", Hidden);
-        tab.SetValue(view, Enum.ToObject(tab.FieldType, index <= 2 ? 3 : index <= 4 ? 4 : index == 5 ? 2 : 1));
+        tab.SetValue(view, Enum.ToObject(tab.FieldType, index <= 2 ? 3 : index <= 4 ? 5 : index == 5 ? 2 : 1));
         if (index == 6) typeof(TilingTestScene).GetField("cannonModeMenu", Hidden).SetValue(view, 0);
         if (index == 7)
         {

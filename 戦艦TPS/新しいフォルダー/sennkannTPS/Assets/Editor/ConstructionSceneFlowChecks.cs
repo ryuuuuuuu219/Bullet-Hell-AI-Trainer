@@ -64,7 +64,7 @@ public static class ConstructionSceneFlowChecks
                 expected = new ShipBuildData { seed = 42, coreHPSettingID = 2, baseSpeed = 350,
                     generatorSpeed = 1.23459f, heatGainReduction = .12349f, emCapOffset = -49 };
                 typeof(TilingTestScene).GetMethod("ApplySavedBuild", Hidden).Invoke(ui, new object[] { expected });
-                // Simulate typed precision, rather than the four-decimal loaded display.
+                // Legacy free-input fields must not override the owned equipment in the real scene.
                 typeof(TilingTestScene).GetField("generatorSpeedText", Hidden).SetValue(ui, "1.23459");
                 typeof(TilingTestScene).GetField("heatReductionText", Hidden).SetValue(ui, "0.12349");
                 typeof(TilingTestScene).GetField("targetText", Hidden).SetValue(ui, "13");
@@ -72,6 +72,7 @@ public static class ConstructionSceneFlowChecks
                 Check(SceneManager.GetActiveScene().name == SceneTransitionManager.ConstructionSceneName, "Invalid design changed scene");
                 Check(PlayerPrefs.GetString(ShipBuildStore.Key) == draftSave, "Draft overwrote committed design");
                 typeof(TilingTestScene).GetField("targetText", Hidden).SetValue(ui, "12");
+                InventoryStore.ApplyEquipment(expected, InventoryStore.Default.Load());
                 Check(expected.TryCreateConstructionSnapshot(out expected, out var error), error);
                 Check(exit.TryCommitAndReturn(out error), error);
             } else if (stage == 2) {

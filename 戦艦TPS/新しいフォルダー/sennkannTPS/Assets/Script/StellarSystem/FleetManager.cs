@@ -61,6 +61,14 @@ namespace StellarSystem
             return departurePosition + (arrivalPosition - departurePosition) * ratio;
         }
 
+        public void ReturnToHomeBase()
+        {
+            traveling=false; arrived=true; stationedPlanetID=4; stationedLagrangeID=2;
+            currentPosition=TargetPosition(4,2,clock.currentTime);
+            if(route!=null) route.enabled=false;
+            clock.CancelScheduledStop(); clock.Pause(); message="P4L2へ復帰・全回復";
+        }
+
         private void Awake()
         {
             map = GetComponent<StellarSystemMap>();

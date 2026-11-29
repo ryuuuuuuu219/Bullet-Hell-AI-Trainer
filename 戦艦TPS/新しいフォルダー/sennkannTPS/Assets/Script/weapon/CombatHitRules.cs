@@ -27,15 +27,15 @@ namespace Script
         }
 
         internal static bool Eligible(BattleshipInstance target, BattleshipInstance owner,
-            BattleshipClass legacyClass, BattleshipInstance onlyTarget)
+            BattleshipInstance onlyTarget)
         {
             if (target == null || !target.IsAlive) return false;
             if (onlyTarget != null) return target == onlyTarget; // Explicit protection-test target.
             if (target == owner) return false;
-            if (owner != null && owner.HasConstructionData)
+            if (owner != null)
                 return owner.TryGetComponent(out IFF sourceIff) && target.TryGetComponent(out IFF targetIff) &&
                     sourceIff.IsFriend != targetIff.IsFriend;
-            return target.ShipClass < legacyClass; // Isolated legacy prototype behavior.
+            return false; // No implicit target selection without an owner or explicit test target.
         }
 
         internal static bool Allows(BattleshipInstance target, BattleshipProjectile.Affect affect, ProjectileEffectSettings settings)
