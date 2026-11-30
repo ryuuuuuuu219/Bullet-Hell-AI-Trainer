@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f09bd7b1ee3c3324fb516709788f1f05, type: 3}
+  m_Name: IP105_Formation
+  m_EditorClassIdentifier: Assembly-CSharp::Script.EnemyFormationData
+  formationId: IP105_Formation
+  origin: {x: 0, y: 0}
+  shipTypes: 08000000090000000600000009000000070000000900000006000000050000000700000006000000
+  ships:
+  - instanceId: IP105_Ship_001
+    position: {x: 623.3736, y: 206.48831}
+    rotationDeg: 90
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP105_Ship_002
+    position: {x: -1726.6333, y: -686.2286}
+    rotationDeg: 225
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP105_Ship_003
+    position: {x: -2078.3237, y: 61.61021}
+    rotationDeg: 270
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP105_Ship_004
+    position: {x: 684.3638, y: 189.02858}
+    rotationDeg: 270
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP105_Ship_005
+    position: {x: -2066.239, y: 1043.9115}
+    rotationDeg: 45
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP105_Ship_006
+    position: {x: 2139.8208, y: -90.8079}
+    rotationDeg: 270
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP105_Ship_007
+    position: {x: 2336.303, y: -167.65323}
+    rotationDeg: 225
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP105_Ship_008
+    position: {x: -458.40045, y: 458.35425}
+    rotationDeg: 225
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP105_Ship_009
+    position: {x: -1026.5435, y: -914.9875}
+    rotationDeg: 225
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP105_Ship_010
+    position: {x: 2443.251, y: -427.64407}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  presets:
+  - {fileID: 11400000, guid: 2f8401c227f5b61408b6af4aa7fe57e5, type: 2}
+  - {fileID: 11400000, guid: db9644362a50b344ba3919195f0c889f, type: 2}
+  - {fileID: 11400000, guid: 5ab70e2c4746d3142a9eea05154839c3, type: 2}
+  - {fileID: 11400000, guid: e3848c90dd73c104d9d00679dd6eb87a, type: 2}
+  - {fileID: 11400000, guid: a05319d45f144b04a8084f5f4dba1b29, type: 2}
+  unresolved: []

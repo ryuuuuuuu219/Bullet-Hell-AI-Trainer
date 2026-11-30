@@ -1,0 +1,194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f09bd7b1ee3c3324fb516709788f1f05, type: 3}
+  m_Name: IP140_Formation
+  m_EditorClassIdentifier: Assembly-CSharp::Script.EnemyFormationData
+  formationId: IP140_Formation
+  origin: {x: 0, y: 0}
+  shipTypes: 0b0000000800000007000000080000000a0000000a000000090000000a0000000a0000000a00000009000000070000000a000000
+  ships:
+  - instanceId: IP140_Ship_001
+    position: {x: -1452.0247, y: -1064.3021}
+    rotationDeg: 315
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_002
+    position: {x: -79.8991, y: 2058.2844}
+    rotationDeg: 90
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_003
+    position: {x: -761.0135, y: 1175.715}
+    rotationDeg: 315
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_004
+    position: {x: 1238.9823, y: -1945.6703}
+    rotationDeg: 0
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_005
+    position: {x: 1187.9873, y: -1610.9188}
+    rotationDeg: 90
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_006
+    position: {x: 203.2317, y: -2147.3333}
+    rotationDeg: 225
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_007
+    position: {x: -1582.7233, y: -940.0745}
+    rotationDeg: 0
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_008
+    position: {x: 430.94376, y: 1880.1564}
+    rotationDeg: 315
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_009
+    position: {x: 2103.497, y: -1232.168}
+    rotationDeg: 315
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_010
+    position: {x: 726.3846, y: 2374.934}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_011
+    position: {x: 1907.2786, y: 1606.3605}
+    rotationDeg: 0
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_012
+    position: {x: 413.21848, y: -379.3357}
+    rotationDeg: 135
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: IP140_Ship_013
+    position: {x: 2111.3054, y: -299.29904}
+    rotationDeg: 270
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 0
+    fallback: 0
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: player
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  presets:
+  - {fileID: 11400000, guid: fcbe98b8102207b4985b85a78e6f6b95, type: 2}
+  - {fileID: 11400000, guid: 2f8401c227f5b61408b6af4aa7fe57e5, type: 2}
+  - {fileID: 11400000, guid: e3848c90dd73c104d9d00679dd6eb87a, type: 2}
+  - {fileID: 11400000, guid: f281818403b55d34fa85dd80594c461d, type: 2}
+  - {fileID: 11400000, guid: db9644362a50b344ba3919195f0c889f, type: 2}
+  unresolved: []

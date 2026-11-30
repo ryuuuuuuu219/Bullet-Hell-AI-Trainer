@@ -61,15 +61,15 @@ namespace Script
                 if (mount != null) mount.TickAutomaticWeapon(seconds, this);
         }
 
-        internal WeaponTarget FindTarget(Vector2 origin, float range, WeaponTargetCategory categories, WeaponTarget current)
+        internal WeaponTarget FindTarget(Vector2 origin, float range, WeaponTargetCategory categories, WeaponTarget current, bool nearestSection = false)
         {
-            if (Valid(current, origin, range, categories)) return current;
+            if (Valid(current, origin, range, categories, nearestSection)) return current;
             WeaponTarget best = null;
             float nearest = float.PositiveInfinity;
             foreach (var target in WeaponTarget.Active)
             {
-                if (!Valid(target, origin, range, categories)) continue;
-                float distance = (target.Position - origin).sqrMagnitude;
+                if (!Valid(target, origin, range, categories, nearestSection)) continue;
+                float distance = TargetDistanceSquared(target, origin, nearestSection);
                 // Equal distance: stable instance order for this runtime, not a persistent ID rule.
                 if (distance < nearest || (distance == nearest && (best == null || target.GetInstanceID() < best.GetInstanceID())))
                 { nearest = distance; best = target; }
@@ -77,10 +77,22 @@ namespace Script
             return best;
         }
 
-        private bool Valid(WeaponTarget target, Vector2 origin, float range, WeaponTargetCategory categories)
+        private bool Valid(WeaponTarget target, Vector2 origin, float range, WeaponTargetCategory categories, bool nearestSection)
             => target != null && target.Alive && target.Ship != owner && owner.TryGetComponent(out IFF iff) &&
                 target.IsFriend != iff.IsFriend && (categories & target.category) != 0 &&
-                (target.Position - origin).sqrMagnitude <= range * range;
+                TargetDistanceSquared(target, origin, nearestSection) <= range * range;
+
+        internal static float TargetDistanceSquared(WeaponTarget target, Vector2 origin, bool nearestSection)
+        {
+            if (!nearestSection) return (target.Position - origin).sqrMagnitude;
+            if (target.Ship == null) return float.PositiveInfinity;
+            Physics2D.SyncTransforms();
+            float nearest = float.PositiveInfinity;
+            foreach (var part in target.Ship.GetComponentsInChildren<BattleshipSection>())
+                if (part.IsAttached && part.CurrentHealth > 0 && part.TryGetComponent(out Collider2D collider) && collider.enabled)
+                    nearest = Mathf.Min(nearest, (collider.ClosestPoint(origin) - origin).sqrMagnitude);
+            return nearest;
+        }
 
         internal bool TryAim(WeaponTarget target, System.Random random, out Vector2 position)
         {

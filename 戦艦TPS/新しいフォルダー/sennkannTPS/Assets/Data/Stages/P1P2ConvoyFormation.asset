@@ -1,0 +1,297 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f09bd7b1ee3c3324fb516709788f1f05, type: 3}
+  m_Name: P1P2ConvoyFormation
+  m_EditorClassIdentifier: Assembly-CSharp::Script.EnemyFormationData
+  formationId: B24-P1P2-convoy
+  origin: {x: 20500, y: -20500}
+  shipTypes: 110000001100000011000000110000001100000011000000110000001100000008000000080000000800000008000000090000000900000009000000090000000400000004000000040000000400000004000000
+  ships:
+  - instanceId: convoy-01
+    position: {x: 1850, y: -1600}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 5
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-02
+    position: {x: -2400, y: 1950}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 5
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-03
+    position: {x: 1700, y: 2550}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 5
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-04
+    position: {x: -2200, y: -2150}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 5
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-05
+    position: {x: -400, y: 0}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 5
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-06
+    position: {x: 3050, y: 500}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 5
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-07
+    position: {x: 0, y: -3100}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 5
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-08
+    position: {x: -450, y: 3050}
+    rotationDeg: 180
+    isFlagship: 1
+    steeringSpecified: 1
+    major: 5
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-09
+    position: {x: -3050, y: -150}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 4
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: convoy-04
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 1000
+  - instanceId: convoy-10
+    position: {x: 1250, y: 800}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 4
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: convoy-06
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 1000
+  - instanceId: convoy-11
+    position: {x: -600, y: -1600}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 4
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: convoy-07
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 1000
+  - instanceId: convoy-12
+    position: {x: -850, y: 1550}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 4
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: convoy-08
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 1000
+  - instanceId: convoy-13
+    position: {x: -1750, y: -750}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 4
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: convoy-05
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 1000
+  - instanceId: convoy-14
+    position: {x: 850, y: -600}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 4
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: convoy-01
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 1000
+  - instanceId: convoy-15
+    position: {x: 400, y: 2000}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 4
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: convoy-03
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 1000
+  - instanceId: convoy-16
+    position: {x: -1900, y: 650}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 4
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: convoy-02
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 1000
+  - instanceId: convoy-17
+    position: {x: 2950, y: -850}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 0
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-18
+    position: {x: 1350, y: -2800}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 0
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-19
+    position: {x: 2550, y: 1650}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 0
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-20
+    position: {x: 600, y: -1800}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 0
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  - instanceId: convoy-21
+    position: {x: -1150, y: -2850}
+    rotationDeg: 180
+    isFlagship: 0
+    steeringSpecified: 1
+    major: 0
+    fallback: 5
+    attackTargetId: player
+    escortTargetId: 
+    fallbackTargetId: 
+    orbitCenterPosition: {x: 0, y: 0}
+    orbitCenterSpecified: 0
+    orbitRadius: 0
+  presets:
+  - {fileID: 11400000, guid: b54ce124dca74ae44ae6c8aca99eaaa0, type: 2}
+  - {fileID: 11400000, guid: 2f8401c227f5b61408b6af4aa7fe57e5, type: 2}
+  - {fileID: 11400000, guid: db9644362a50b344ba3919195f0c889f, type: 2}
+  - {fileID: 11400000, guid: 5fd2de31b9eb6474387b80e2b4c5196e, type: 2}
+  unresolved: []

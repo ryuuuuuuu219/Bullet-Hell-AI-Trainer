@@ -735,6 +735,8 @@ namespace Script
 
         private void Fire(TurretRuntime turret, Vector2 target)
         {
+            // Static preview has no opposing ship. Collision bodies are exercised in the battle trial.
+            if (MvpWeaponCatalog.Contains((int)turret.Kind) && MvpWeaponCatalog.Get((int)turret.Kind).IsCollisionBody) return;
             Vector2 direction = target - turret.Position;
             if (direction.sqrMagnitude <= .000001f)
                 direction = bodyForward.sqrMagnitude > 0 ? bodyForward.normalized : Vector2.up;
@@ -761,7 +763,7 @@ namespace Script
         // Manual weapon allocation uses only the weapon kinds already supported by this test scene.
         // Order follows WeaponKind: SmallGun, HeavyGun, AntiShipMissile, MachineGun.
         private bool manualWeaponAllocation;
-        private readonly int[] requestedWeaponCounts = new int[6];
+        private readonly int[] requestedWeaponCounts = new int[7];
         private static readonly string[] weaponKindLabels = MvpWeaponCatalog.Entries.Select(definition => definition.Name).ToArray();
 
         private int RequestedTurretTotal => requestedWeaponCounts.Sum();
@@ -796,7 +798,7 @@ namespace Script
             GUILayout.Label($"指定砲塔数：{RequestedTurretTotal} ／ 現在の使用可能区画：{available}", labelStyle);
             if (RequestedTurretTotal > available)
                 GUILayout.Label("注意：指定数が区画数を超過しています。現状は区画数を上限とし、表の上から優先して配置します。", labelStyle);
-            GUILayout.Label("兵装・装甲の手動指定時はMVP固定性能を使用。データは7枠対応、現在の選択肢はMVP4種＋ビーム砲2種。", labelStyle);
+            GUILayout.Label("兵装・装甲の手動指定時はMVP固定性能を使用。データは7枠対応、現在の選択肢はMVP4種＋ビーム砲2種＋衝突体。衝突体の発動確認は相手艦のいる模擬戦で行ってください。", labelStyle);
         }
 
         // Construction armor quantities are independent from the protection test's global preset.

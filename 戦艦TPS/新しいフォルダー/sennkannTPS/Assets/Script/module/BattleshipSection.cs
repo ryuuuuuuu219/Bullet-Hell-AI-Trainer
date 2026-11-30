@@ -6,7 +6,7 @@ namespace Script
 {
     public enum BattleshipSectionRole { Core, Armor, Turret }
     public enum ArmorMode { [InspectorName("ベーシック")] Basic, ERA, [InspectorName("対電磁処理装甲")] AntiEM }
-    internal enum BattleshipWeaponKind { SmallGun, HeavyGun, AntiShipMissile, MachineGun, Beam, PulseBeam }
+    internal enum BattleshipWeaponKind { SmallGun, HeavyGun, AntiShipMissile, MachineGun, Beam, PulseBeam, CollisionBody }
 
     internal sealed class BattleshipWeaponRuntime
     {
@@ -170,6 +170,12 @@ namespace Script
         internal double HitEffect(double power, ref double penetration, Vector2 position,
             Vector2 incomingDirection, Vector2 surfaceNormal, out Vector2 outgoingDirection,
             BattleshipProjectile.Affect affect, bool firstContact, ProjectileEffectSettings settings)
+            => HitEffectCore(power, ref penetration, position, incomingDirection, surfaceNormal,
+                out outgoingDirection, affect, firstContact, settings, false);
+
+        internal double HitEffectCore(double power, ref double penetration, Vector2 position,
+            Vector2 incomingDirection, Vector2 surfaceNormal, out Vector2 outgoingDirection,
+            BattleshipProjectile.Affect affect, bool firstContact, ProjectileEffectSettings settings, bool collisionBody)
         {
             // Change this output to apply deflection/reflection after impact.
             // Zero stops movement; a non-zero vector supplies the new heading (speed is preserved).
@@ -193,7 +199,10 @@ namespace Script
             double gateArmor = affect == BattleshipProjectile.Affect.HESH ? Armor : LastEffectiveArmor;
             bool bonus = affect == BattleshipProjectile.Affect.APCR && firstContact;
             double workingPenetration = penetration * (bonus ? 2d : 1d);
-            double afterPenetration = ProjectilePenetration.AfterArmor(power, workingPenetration, gateArmor);
+            // Only the collision-body path may retain infinite penetration. Tangential infinite armor stops it.
+            double afterPenetration = collisionBody && double.IsPositiveInfinity(workingPenetration)
+                ? (double.IsNaN(gateArmor) || double.IsInfinity(gateArmor) ? 0 : double.PositiveInfinity)
+                : ProjectilePenetration.AfterArmor(power, workingPenetration, gateArmor);
             double damage = power;
             bool singleSection = affect == BattleshipProjectile.Affect.HEAT || affect == BattleshipProjectile.Affect.HESH;
             if (singleSection && (afterPenetration <= 0 ||
@@ -242,8 +251,8 @@ namespace Script
             if (!IsAttached || CurrentHealth <= 0 || weapon?.Definition == null || owner == null || !owner.IsAlive) return;
             int id = weapon.Definition.LocalId;
             var categories = firing.weaponCategories != null && id < firing.weaponCategories.Length
-                ? firing.weaponCategories[id] : WeaponTargetCategory.None;
-            LockedWeaponTarget = firing.FindTarget(FiringPosition, weapon.Definition.Range, categories, LockedWeaponTarget);
+                ? firing.weaponCategories[id] : weapon.Definition.IsCollisionBody ? weapon.TargetCategories : WeaponTargetCategory.None;
+            LockedWeaponTarget = firing.FindTarget(FiringPosition, weapon.Definition.Range, categories, LockedWeaponTarget, weapon.Definition.IsCollisionBody);
             if (weapon.Interval <= 0 || float.IsNaN(weapon.Interval) || float.IsInfinity(weapon.Interval)) return;
             weapon.Timer += ReloadSeconds(seconds);
             if (LockedWeaponTarget == null)

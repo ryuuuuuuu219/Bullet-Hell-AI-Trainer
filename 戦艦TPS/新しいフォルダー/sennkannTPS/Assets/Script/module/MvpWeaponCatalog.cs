@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Script
 {
-    public enum WeaponCatalogFamily { ProjectileCannon, Autocannon, AntiShipMissile, Beam, PulseBeam }
+    public enum WeaponCatalogFamily { ProjectileCannon, Autocannon, AntiShipMissile, Beam, PulseBeam, CollisionBody }
     [Flags]
     public enum WeaponTargetCategory { None = 0, Ship = 1, Aircraft = 2, Missile = 4 }
 
@@ -30,6 +30,7 @@ namespace Script
         public float BaseHitCoefficient => 1;
         public float? BaseSpreadDegrees => null; // Unspecified by the current catalogue.
         public WeaponTargetCategory? TargetCategories => null;
+        public bool IsCollisionBody => Family == WeaponCatalogFamily.CollisionBody;
         public bool IsMissile => LocalId == 2;
         public bool IsBeam => LocalId == 4 || LocalId == 5;
         public float SpeedFor(BattleshipProjectile.Affect affect) => IsBeam &&
@@ -62,7 +63,8 @@ namespace Script
             new MvpWeaponDefinition(2, "ASM-Block1", 200, 3, 300, 10000, 5, 10, 1, 1.2f, 100, WeaponCatalogFamily.AntiShipMissile, 0),
             new MvpWeaponDefinition(3, "7.7mm機関砲", 5, .1, 500, 2000, .4f, .2f, 0, 1, 100, WeaponCatalogFamily.Autocannon, 0),
             new MvpWeaponDefinition(4, "1.5GWビーム砲", 200, 3, 500, 10000, 3, 5, 20, 1.8f, 100, WeaponCatalogFamily.Beam, 0),
-            new MvpWeaponDefinition(5, "1.5GWビーム砲(パルス)", 40, .5, 400, 4000, .5f, 1, 1, 1.2f, 100, WeaponCatalogFamily.PulseBeam, 0)
+            new MvpWeaponDefinition(5, "1.5GWビーム砲(パルス)", 40, .5, 400, 4000, .5f, 1, 1, 1.2f, 100, WeaponCatalogFamily.PulseBeam, 0),
+            new MvpWeaponDefinition(6, "B24恒星系小惑星弾構成ハル", 2000, double.PositiveInfinity, float.PositiveInfinity, 50, 30, 100, 0, 1.5f, 100, WeaponCatalogFamily.CollisionBody, 0)
         });
         public static IReadOnlyList<MvpWeaponDefinition> Entries => entries;
         public static bool Contains(int localId) => localId >= 0 && localId < entries.Count;

@@ -1,7 +1,7 @@
 # PX「インテグラルプローブ第一障害班」ステージデータ統合版
 
 更新：2026-11-30
-状態：**ゲームデザイン上の主要項目は確定。Unityアセット登録・動作確認は未実施。**
+状態：**2026-12-01にUnityアセット登録・独立主戦闘のPlay Mode検証を実施。マップ追従・攻略保存は未接続。**
 
 > 本書はPXの最終決定事項を実装向けにまとめた設計資料。既存の共通仕様（戦闘、艦体生成、ドロップ、操艦AI）を置き換えるものではない。内部識別子について、使用を提案したものと正式に採用が宣言されたものは区別する。
 
@@ -78,7 +78,7 @@ PX_Base.PositionAt(t) = PX.PositionAt(t)
 | `retreatDirection` | `(0,0)`（未使用値） | 実装表現 |
 | `victoryTargetIds` | `["PX_Ship_001"]` | 勝利条件確定・個体IDは案 |
 | `protectionTargetIds` | `[]` | 単艦撃破ステージの設定 |
-| 難易度 `difficulty` | `6`（整数） | **確定**。現行StageDataへのフィールド追加・報酬接続は別途必要 |
+| 難易度 `difficulty` | `6`（整数） | **確定**。StageData.difficultyと報酬接続は実装済み |
 | `dropweight` | `[1,1,0,0,0,0,0]` | **確定** |
 
 初期艦速は共通仕様に従い0 U/s、マップ上の接近方向によって主戦闘の初期配置を回転させない。
@@ -239,7 +239,7 @@ var build = new ShipBuildData
 3. `seed=233`・三角コア270°で実際に艦体・兵装・装甲が生成されることを検証。`referenceSections=36` の一致を確認。
 4. `PX_Formation.asset` を作成。`EnemyShipData` の主AI `TOr`、代替AI `C1`、双方の対象 `player`、半径3000 Uを設定。
 5. `PX.asset` を作成。`planets=[]`、撤退なし、勝利対象ID、戦術重み、初期座標を設定して `StageData.Validate()` を確認。
-6. **現行 `StageData` に `difficulty` の保存フィールドが未存在**のため、整数1～10000の登録・バリデーション・報酬への接続を追加。
+6. `StageData.difficulty`の保存・範囲検査・報酬接続は実装済み。PXには6を登録。
 7. 恒星系マップのPX拠点位置を第X惑星の `PositionAt(t)` へ接続。現行 `EnemyFleet.Stationary` の固定 `centerX/Y` のみでは天体追従を表せない。
 8. PX拠点到着→主戦闘→勝利→攻略状態保存までの通し検証。
 
@@ -248,7 +248,7 @@ var build = new ShipBuildData
 - 本文の決定値は**仕様確定**であり、すべてが実装済みという意味ではない。
 - 現行 `ShipBuildData` に三角形コア指定 `triangleStart` と回転 `startAngle` は存在し、三角形270°はバリデータ上有効。
 - 現行 `EnemyFormationData` と `StageData` に座標・AI・勝利対象・惑星配列・撤退条件の入力先が存在する。
-- `ShipType` の18～20、ステージ難易度フィールド、PX追従拠点のマップ接続は別途実装・確認が必要。
+- `ShipType` の18・19とPX追従拠点のマップ接続は別途実装。20はPXとして登録、21は長距離砲艇、22はミサイル駆逐艦。ステージ難易度は実装済み。
 
 ## 10. 参照資料
 
@@ -258,3 +258,8 @@ var build = new ShipBuildData
 - `仕様メモ：戦闘AI仕様メモ.txt`：TOr(3000)とC1の操艦規則。
 - `仕様：ドロップ・報酬確定.md`：撃破時5%、戦術1%、難易度の補正規則。
 - Unityコード：`ShipBuildData.cs`、`ShipPresetData.cs`、`EnemyFormationData.cs`、`StageData.cs`、`EnemyFleet.cs`。
+
+
+## 11. 工程14b資産化（2026-12-01）
+
+PX.asset、PX_Formation.asset、PXFastGunboat.assetを登録。候補のstageId=PX／formationId=PX_Formation／instanceId=PX_Ship_001を実装用に採用した。三角コア270°・seed233、兵装・装甲・設備・TOr/C1・難易度6を入力し、生成・低HP時撤退なし・撃破勝利をPlay Mode検証済み。砲方式は本書のとおり既存Powder既定値を使用。上記残作業一覧は資産化前の記録で、現在の残件はマップ追従・攻略保存・通し受入。詳細は[実装記録](../../../企画・開発/資料管理/実装記録：工程14b_PX.md)。

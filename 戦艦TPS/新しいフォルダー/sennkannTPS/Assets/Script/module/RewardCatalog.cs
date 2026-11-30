@@ -38,7 +38,7 @@ namespace Script
         {
             if(item.kind==OwnedItemKind.Equipment) return EquipmentNames[item.family];
             if(item.kind==OwnedItemKind.Tactics) return TacticNames[item.catalogId];
-            return Enumerable.Range(0,6).Select(MvpWeaponCatalog.Get).Single(w=>(int)w.Family==item.family && w.CatalogId==item.catalogId).Name;
+            return MvpWeaponCatalog.Entries.Single(w=>(int)w.Family==item.family && w.CatalogId==item.catalogId).Name;
         }
         // Stable inventory family numbers; catalogue ID is 0 within each equipment family.
         public static readonly string[] EquipmentNames = { "発砲遅延装置", "装填装置", "カタパルト", "レーダー", "電磁バリア",
@@ -97,7 +97,7 @@ namespace Script
                 throw new ArgumentException("所持品データが不正です。");
             if (item.kind == OwnedItemKind.Weapon)
             {
-                if (!Enumerable.Range(0,6).Any(i => { var w=MvpWeaponCatalog.Get(i); return (int)w.Family==item.family && w.CatalogId==item.catalogId; }) || item.performance.Count != 0)
+                if (!MvpWeaponCatalog.Entries.Any(w => (int)w.Family==item.family && w.CatalogId==item.catalogId) || item.performance.Count != 0)
                     throw new ArgumentException("兵装カタログIDが不正です。");
                 return;
             }

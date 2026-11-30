@@ -28,12 +28,20 @@ namespace Script
         }
 
         public static bool TryStart(StageData data, ShipBuildData build, Action<MainBattleResult> onReturn, out string error)
+            => TryStartInternal(data,build,onReturn,false,null,out error);
+
+        public static bool TryStartEncounter(StageData data,ShipBuildData build,ShipDamageState damage,
+            Action<MainBattleResult> onReturn,out string error)
+            => TryStartInternal(data,build,onReturn,true,damage?.Snapshot(),out error);
+
+        private static bool TryStartInternal(StageData data,ShipBuildData build,Action<MainBattleResult> onReturn,
+            bool encounter,ShipDamageState damage,out string error)
         {
             error = null;
             if (!Application.isPlaying || Active != null || returning || BattleTransition.IsBusy)
             { error = "戦闘開始はPlay Mode中、他の戦闘がない場合のみ可能です。"; return false; }
             if (data == null) { error = "開始データがありません。"; return false; }
-            try { MainBattle.ValidateStage(data); } catch(Exception ex) { error=ex.Message; return false; }
+            try { if(encounter) MainBattle.ValidateEncounterStage(data); else MainBattle.ValidateStage(data); } catch(Exception ex) { error=ex.Message; return false; }
             callerScene = SceneManager.GetActiveScene();
             callerRoots = callerScene.GetRootGameObjects();
             enabledRoots = callerRoots.Select(root => root.activeSelf).ToArray();
@@ -45,15 +53,15 @@ namespace Script
             {
                 foreach (var clock in clocks) clock.Pause();
                 foreach (var root in callerRoots) root.SetActive(false);
-                battleScene = SceneManager.CreateScene("MainBattle");
+                battleScene = SceneManager.CreateScene(encounter ? "EncounterBattle" : "MainBattle");
                 SceneManager.SetActiveScene(battleScene);
                 Time.timeScale = 1;
                 var camera = new GameObject("Battle camera").AddComponent<Camera>();
-                camera.tag = "MainCamera"; camera.orthographic = true; camera.orthographicSize = 22000;
+                camera.tag = "MainCamera"; camera.orthographic = true; camera.orthographicSize = encounter ? 2200 : 22000;
                 camera.transform.position = new Vector3(0, 0, -10);
                 camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.025f,.025f,.04f);
                 Active = new GameObject("Independent battle").AddComponent<MainBattle>();
-                Active.Initialize(data,build);
+                Active.Initialize(data,build,isEncounter:encounter,playerDamage:damage);
                 return true;
             }
             catch (Exception ex)

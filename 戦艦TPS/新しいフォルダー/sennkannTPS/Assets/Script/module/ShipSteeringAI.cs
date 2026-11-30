@@ -23,8 +23,8 @@ namespace Script
         public void Validate()
         {
             if (!Enum.IsDefined(typeof(AIType), major) ||
-                (fallback != AIType.AC && fallback != AIType.C1 && fallback != AIType.C2))
-                throw new ArgumentException("Invalid steering AI or fallback (AC/C1/C2 only).");
+                (fallback != AIType.AC && fallback != AIType.C1 && fallback != AIType.C2 && fallback != AIType.BS))
+                throw new ArgumentException("Invalid steering AI or fallback (AC/C1/C2/BS only).");
             if (!Finite(orbitRadius) || orbitRadius < 0 || (major == AIType.DF && orbitRadius <= 0) ||
                 !Finite(orbitCenterPosition.x) || !Finite(orbitCenterPosition.y))
                 throw new ArgumentException("Invalid orbit radius or center.");

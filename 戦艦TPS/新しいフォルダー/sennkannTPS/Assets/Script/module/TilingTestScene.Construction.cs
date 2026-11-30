@@ -59,7 +59,7 @@ namespace Script
                 baseSpeed = speed, baseTurnSpeed = turn, generatorSpeed = gv, generatorTurn = gr, sectionSize = sectionWorldSize,
                 radarCorrection = radar, heatGainReduction = heatReduction, emGainReduction = emReduction, heatCapOffset = heatCap, emCapOffset = emCap };
             data.cannonModes = (CannonMode[])cannonModes.Clone();
-            for (int i = 0; i < requestedWeaponCounts.Length; i++) data.weaponCounts[i] = requestedWeaponCounts[i];
+            for (int i = 0; i < requestedWeaponCounts.Length; i++) { data.weaponIDs[i] = i; data.weaponCounts[i] = requestedWeaponCounts[i]; }
             for (int i = 0; i < 3; i++) data.armor[i] = new ShipArmorSettings {
                 count = requestedArmorCounts[i], hpSettingID = armorHPSettings[i], defenseThicknessSettingID = armorDefenseSettings[i] };
             if (UsesInventory && !TryApplyOwnedEquipment(data,out error)) return false;

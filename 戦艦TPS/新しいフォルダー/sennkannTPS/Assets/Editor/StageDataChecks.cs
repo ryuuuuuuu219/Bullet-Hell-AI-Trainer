@@ -67,7 +67,7 @@ public static class StageDataChecks
         BattleshipInstance player=null; ResolvedStageFormation runtime=null; StageData copy=null;
         try
         {
-            var presets=AssetDatabase.FindAssets("t:ShipPresetData",new[]{StageDataSetup.Folder}); Check(presets.Length==17,"17 authored presets");
+            var presets=AssetDatabase.FindAssets("t:ShipPresetData",new[]{StageDataSetup.Folder}); Check(presets.Length>=17,"baseline presets retained");
             foreach(var guid in presets)
             {
                 var preset=AssetDatabase.LoadAssetAtPath<ShipPresetData>(AssetDatabase.GUIDToAssetPath(guid)); var build=preset.Resolve();
@@ -98,7 +98,7 @@ public static class StageDataChecks
                 }
                 UnityEngine.Object.DestroyImmediate(ship.gameObject);
             }
-            Debug.Log("PHASE14_PRESETS_PASS: all 17 presets build");
+            Debug.Log("PHASE14_PRESETS_PASS: all registered presets build");
             player=ShipBuilder.Build(new ShipBuildData(),material,stage.playerPosition,stage.playerHeading,true,true);
             runtime=StageFormationRuntime.Spawn(stage,player,material);
             Check(runtime.Ships.Count==13 && runtime.Flagships.Length==1 && runtime.VictoryTargets.Length==1 && runtime.ProtectionTargets.Length==0,"resolved arrays");

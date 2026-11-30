@@ -27,6 +27,8 @@ namespace Script
         public int endSearchDepth = 6;
         public int endSearchLimit = 1200;
         public int coreHPSettingID;
+        // Zero preserves legacy core HP * 20%; a positive value is an explicit preset HP.
+        public double turretHPOverride;
         public int[] weaponIDs = { 0, 1, 2, 3, 4, 5, -1 };
         public int[] weaponCounts = { 4, 0, 0, 6, 0, 0, 0 };
         // Indexed by MVP local weapon ID, independent of the seven build slots.
@@ -54,7 +56,7 @@ namespace Script
         public static readonly double[] ArmorHP = { 10, 50, 100, 150, 200 };
         public static readonly float[] Thickness = { 25, 50, 100, 200, 300 };
         public static readonly double[] Interception = { .10, .12, .15, .20, .25 };
-        public double TurretHP => CoreHP[coreHPSettingID] * .2;
+        public double TurretHP => turretHPOverride > 0 ? turretHPOverride : CoreHP[coreHPSettingID] * .2;
         public ShipBuildData Snapshot() => JsonUtility.FromJson<ShipBuildData>(JsonUtility.ToJson(this));
 
         public bool Validate(out string error, bool requireCountMatch = true)
@@ -65,6 +67,8 @@ namespace Script
                 maximumAttempts < 1 || maximumAttempts > 2000 || endSearchDepth < 1 || endSearchDepth > 12 ||
                 endSearchLimit < 1 || endSearchLimit > 10000)
                 error = "建造設定のID・区画数・生成条件が範囲外です。";
+            else if (double.IsNaN(turretHPOverride) || double.IsInfinity(turretHPOverride) || turretHPOverride < 0)
+                error = "砲塔HPは0（コアHPの20%）または有限の正数を指定してください。";
             else if (weaponIDs == null || weaponCounts == null || weaponIDs.Length != 7 || weaponCounts.Length != 7 ||
                 armor == null || armor.Length != 3 || armor.Any(a => a == null))
                 error = "兵装は7枠、装甲はBasic・ERA・AEMの3枠で指定してください。";

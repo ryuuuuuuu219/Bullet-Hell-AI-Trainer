@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: P1
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: B24-P1
+  difficulty: 1
+  formation: {fileID: 11400000, guid: e57627a97d3b6234785eb7512a46bad9, type: 2}
+  playerPosition: {x: -22500, y: 22500}
+  playerHeading: 0
+  halfExtent: 30000
+  planets:
+  - center: {x: 1650300, y: 0}
+    radius: 1608300
+    gravitySpeed: 6
+  retreatHpRatio: 0
+  retreatFlagshipCount: 0
+  retreatDirection: {x: 0, y: 0}
+  retreatDirectionSpecified: 0
+  dropweight:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  victoryTargetIds:
+  - convoy-01
+  - convoy-02
+  - convoy-03
+  - convoy-04
+  - convoy-05
+  - convoy-06
+  - convoy-07
+  - convoy-08
+  protectionTargetIds: []
+  unresolved: []

@@ -1,0 +1,2452 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88aa8449a0f30384689d27c0aa477d00, type: 3}
+  m_Name: IPFleets
+  m_EditorClassIdentifier: Assembly-CSharp::Script.IPFleetCatalog
+  sourceSha256: 49bf0c51fae395336f41b19efc314ae761a9ef4250688776c34f36e06bbc363a
+  fleets:
+  - id: 0
+    code: IP000
+    proposedStageId: IP000_Encounter
+    formation: {fileID: 11400000, guid: ebc7d61e855147c4cb0036a0fcae005c, type: 2}
+    semiMajorAxisAU: 8.219178082192
+    eccentricity: 0.307553443809
+    periapsisDegrees: 139.069874781718
+    phaseDegrees: 98.342413324128
+    periodDays: 2023.225768172
+    periodMultiplier: 0.953317783141
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 1
+    code: IP001
+    proposedStageId: IP001_Encounter
+    formation: {fileID: 11400000, guid: 8471b245601647246bc388d8bc1cd8df, type: 2}
+    semiMajorAxisAU: 8.401826484018
+    eccentricity: 0.068971366976
+    periapsisDegrees: 320.443599307894
+    phaseDegrees: 323.903793142753
+    periodDays: 2349.060257131
+    periodMultiplier: 1.059246086753
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 2
+    code: IP002
+    proposedStageId: IP002_Encounter
+    formation: {fileID: 11400000, guid: 8d360e4346003464e9f30f2286987ed9, type: 2}
+    semiMajorAxisAU: 8.584474885845
+    eccentricity: 0.317188398271
+    periapsisDegrees: 228.474634821299
+    phaseDegrees: 35.288752246991
+    periodDays: 1877.931869145
+    periodMultiplier: 0.811152461817
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 3
+    code: IP003
+    proposedStageId: IP003_Encounter
+    formation: {fileID: 11400000, guid: 0a82ff34f17d31b4193b89e363654938, type: 2}
+    semiMajorAxisAU: 8.767123287671
+    eccentricity: 0.08590200476
+    periapsisDegrees: 69.319078019201
+    phaseDegrees: 339.807742278605
+    periodDays: 2697.508947491
+    periodMultiplier: 1.11711734114
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 4
+    code: IP004
+    proposedStageId: IP004_Encounter
+    formation: {fileID: 11400000, guid: 9850fac7c07e1d44c8fc947dfe52e473, type: 2}
+    semiMajorAxisAU: 8.949771689498
+    eccentricity: 0.066834220879
+    periapsisDegrees: 304.700847599335
+    phaseDegrees: 359.577350514785
+    periodDays: 2912.979735252
+    periodMultiplier: 1.157613752696
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 5
+    code: IP005
+    proposedStageId: IP005_Encounter
+    formation: {fileID: 11400000, guid: bd68d2bb4d5825e4bb0de0a2b54c06c8, type: 2}
+    semiMajorAxisAU: 9.132420091324
+    eccentricity: 0.181545587601
+    periapsisDegrees: 306.532989413265
+    phaseDegrees: 148.385066126854
+    periodDays: 3017.636307225
+    periodMultiplier: 1.151715633513
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 6
+    code: IP006
+    proposedStageId: IP006_Encounter
+    formation: {fileID: 11400000, guid: 926a3eb42363cce42bc59ca019d232e0, type: 2}
+    semiMajorAxisAU: 9.315068493151
+    eccentricity: 0.220526605722
+    periapsisDegrees: 246.603233637129
+    phaseDegrees: 135.784413345484
+    periodDays: 3189.334119076
+    periodMultiplier: 1.169978931054
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 7
+    code: IP007
+    proposedStageId: IP007_Encounter
+    formation: {fileID: 11400000, guid: de70909ea4c546941921e61fd888dfb2, type: 2}
+    semiMajorAxisAU: 9.497716894977
+    eccentricity: 0.410566006111
+    periapsisDegrees: 190.170852352653
+    phaseDegrees: 335.707884060175
+    periodDays: 3302.545068692
+    periodMultiplier: 1.165360893114
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 8
+    code: IP008
+    proposedStageId: IP008_Encounter
+    formation: {fileID: 11400000, guid: 025e6cba987a0fd47a988f2d77a7a1dd, type: 2}
+    semiMajorAxisAU: 9.680365296804
+    eccentricity: 0.018533949711
+    periapsisDegrees: 191.543737261685
+    phaseDegrees: 290.101248422381
+    periodDays: 2512.86629664
+    periodMultiplier: 0.853563855842
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 9
+    code: IP009
+    proposedStageId: IP009_Encounter
+    formation: {fileID: 11400000, guid: 2f329f83df61e4644a384af04961f066, type: 2}
+    semiMajorAxisAU: 9.86301369863
+    eccentricity: 0.343002909502
+    periapsisDegrees: 295.20704404861
+    phaseDegrees: 81.453870665215
+    periodDays: 2557.11992609
+    periodMultiplier: 0.836723470096
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 10
+    code: IP010
+    proposedStageId: IP010_Encounter
+    formation: {fileID: 11400000, guid: 407b3fbfac55c7b44bd259a521dd47ad, type: 2}
+    semiMajorAxisAU: 10.045662100457
+    eccentricity: 0.20658293868
+    periapsisDegrees: 224.585475093462
+    phaseDegrees: 292.71054626152
+    periodDays: 2906.791490938
+    periodMultiplier: 0.916868126786
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 11
+    code: IP011
+    proposedStageId: IP011_Encounter
+    formation: {fileID: 11400000, guid: e75e632a9a12a4c46bd409df53bb99fe, type: 2}
+    semiMajorAxisAU: 10.228310502283
+    eccentricity: 0.392180854514
+    periapsisDegrees: 68.040750921357
+    phaseDegrees: 103.963385353549
+    periodDays: 3764.379995883
+    periodMultiplier: 1.145343557292
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 12
+    code: IP012
+    proposedStageId: IP012_Encounter
+    formation: {fileID: 11400000, guid: 08a5cb45b8195ff4d905a9bc7cbef4bd, type: 2}
+    semiMajorAxisAU: 10.41095890411
+    eccentricity: 0.05850427637
+    periapsisDegrees: 108.246078791506
+    phaseDegrees: 147.64046348988
+    periodDays: 3122.523872921
+    periodMultiplier: 0.917010757427
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 13
+    code: IP013
+    proposedStageId: IP013_Encounter
+    formation: {fileID: 11400000, guid: e8e3647e4e3db3c40bc7f1be999c2088, type: 2}
+    semiMajorAxisAU: 10.593607305936
+    eccentricity: 0.197996609829
+    periapsisDegrees: 322.923304444104
+    phaseDegrees: 64.176257817297
+    periodDays: 4170.388567966
+    periodMultiplier: 1.18287515122
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 14
+    code: IP014
+    proposedStageId: IP014_Encounter
+    formation: {fileID: 11400000, guid: 8cfed9786f47dad4ea02f00725cb5cf8, type: 2}
+    semiMajorAxisAU: 10.776255707763
+    eccentricity: 0.040471741445
+    periapsisDegrees: 352.234495094148
+    phaseDegrees: 68.146091888071
+    periodDays: 3335.211674001
+    periodMultiplier: 0.914192708951
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 15
+    code: IP015
+    proposedStageId: IP015_Encounter
+    formation: {fileID: 11400000, guid: ca1e1381b6c322840ba56175ffa01192, type: 2}
+    semiMajorAxisAU: 10.958904109589
+    eccentricity: 0.09578865703
+    periapsisDegrees: 198.684345130415
+    phaseDegrees: 172.990260918528
+    periodDays: 3670.726240228
+    periodMultiplier: 0.972899253018
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 16
+    code: IP016
+    proposedStageId: IP016_Encounter
+    formation: {fileID: 11400000, guid: 679f5910a16604c41a73d224cfab5852, type: 2}
+    semiMajorAxisAU: 11.141552511416
+    eccentricity: 0.128681010062
+    periapsisDegrees: 164.02863994898
+    phaseDegrees: 325.192372481178
+    periodDays: 3790.512898374
+    periodMultiplier: 0.971978555043
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 17
+    code: IP017
+    proposedStageId: IP017_Encounter
+    formation: {fileID: 11400000, guid: 01d3938929b8a4b44b814502267efca4, type: 2}
+    semiMajorAxisAU: 11.324200913242
+    eccentricity: 0.167658998795
+    periapsisDegrees: 199.561785686097
+    phaseDegrees: 297.027410105371
+    periodDays: 4576.924960726
+    periodMultiplier: 1.13607966801
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 18
+    code: IP018
+    proposedStageId: IP018_Encounter
+    formation: {fileID: 11400000, guid: c229f5e7800ada045affde22905f0be5, type: 2}
+    semiMajorAxisAU: 11.506849315068
+    eccentricity: 0.073009829106
+    periapsisDegrees: 288.989563088261
+    phaseDegrees: 55.022429682085
+    periodDays: 3981.979132841
+    periodMultiplier: 0.957273981942
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 19
+    code: IP019
+    proposedStageId: IP019_Encounter
+    formation: {fileID: 11400000, guid: ee1964acfd9406744abce19ba0b2ec6e, type: 2}
+    semiMajorAxisAU: 11.689497716895
+    eccentricity: 0.135171603153
+    periapsisDegrees: 150.918517447248
+    phaseDegrees: 137.165764214416
+    periodDays: 3693.880890725
+    periodMultiplier: 0.86048105667
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 20
+    code: IP020
+    proposedStageId: IP020_Encounter
+    formation: {fileID: 11400000, guid: ba677ffa14101f648ac4ceab1bc97fc9, type: 2}
+    semiMajorAxisAU: 11.872146118721
+    eccentricity: 0.223480707531
+    periapsisDegrees: 60.314974855102
+    phaseDegrees: 117.235617439067
+    periodDays: 5203.350312104
+    periodMultiplier: 1.175099730086
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 21
+    code: IP021
+    proposedStageId: IP021_Encounter
+    formation: {fileID: 11400000, guid: a1f0dbc2d212f20449d43c6847aaabda, type: 2}
+    semiMajorAxisAU: 12.054794520548
+    eccentricity: 0.179165736702
+    periapsisDegrees: 98.113120966979
+    phaseDegrees: 249.371284461067
+    periodDays: 5189.319981901
+    periodMultiplier: 1.136687159559
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 22
+    code: IP022
+    proposedStageId: IP022_Encounter
+    formation: {fileID: 11400000, guid: 5e9ea0169af67bf4abe5dea4c6ac5bdd, type: 2}
+    semiMajorAxisAU: 12.237442922374
+    eccentricity: 0.048941620325
+    periapsisDegrees: 133.082669687139
+    phaseDegrees: 344.599116931214
+    periodDays: 3980.97129882
+    periodMultiplier: 0.846170373288
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 23
+    code: IP023
+    proposedStageId: IP023_Encounter
+    formation: {fileID: 11400000, guid: ceb7d7ca5634cef44b18b1b43e874d24, type: 2}
+    semiMajorAxisAU: 12.420091324201
+    eccentricity: 0.06027190645
+    periapsisDegrees: 111.37363370781
+    phaseDegrees: 70.953504008872
+    periodDays: 4601.664996651
+    periodMultiplier: 0.949544991908
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 24
+    code: IP024
+    proposedStageId: IP024_Encounter
+    formation: {fileID: 11400000, guid: 6f6d21acc87bb00429b5282180a57f36, type: 2}
+    semiMajorAxisAU: 12.602739726027
+    eccentricity: 0.07402161933
+    periapsisDegrees: 49.285055982988
+    phaseDegrees: 345.328602301472
+    periodDays: 5979.292034728
+    periodMultiplier: 1.198312137349
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 25
+    code: IP025
+    proposedStageId: IP025_Encounter
+    formation: {fileID: 11400000, guid: 64b8e8870d79df34997036fde133e562, type: 2}
+    semiMajorAxisAU: 12.785388127854
+    eccentricity: 0.065605916376
+    periapsisDegrees: 184.90820131324
+    phaseDegrees: 37.415788781187
+    periodDays: 5717.037773437
+    periodMultiplier: 1.113251671767
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 26
+    code: IP026
+    proposedStageId: IP026_Encounter
+    formation: {fileID: 11400000, guid: fc127a13899b3ca47bb2c7092aa73526, type: 2}
+    semiMajorAxisAU: 12.96803652968
+    eccentricity: 0.162816784478
+    periapsisDegrees: 185.440948310987
+    phaseDegrees: 6.905325423043
+    periodDays: 5842.344855004
+    periodMultiplier: 1.105831267005
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 27
+    code: IP027
+    proposedStageId: IP027_Encounter
+    formation: {fileID: 11400000, guid: 095f9ec2555243d429cab1849e7f2f82, type: 2}
+    semiMajorAxisAU: 13.150684931507
+    eccentricity: 0.164006007243
+    periapsisDegrees: 77.384452017467
+    phaseDegrees: 327.028264098586
+    periodDays: 4570.983815214
+    periodMultiplier: 0.84132358746
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 28
+    code: IP028
+    proposedStageId: IP028_Encounter
+    formation: {fileID: 11400000, guid: 3fae9b9c3b5ec84439546a35050c77de, type: 2}
+    semiMajorAxisAU: 13.333333333333
+    eccentricity: 0.045710930463
+    periapsisDegrees: 245.252106413227
+    phaseDegrees: 232.321700324959
+    periodDays: 5341.966316241
+    periodMultiplier: 0.956475388193
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 29
+    code: IP029
+    proposedStageId: IP029_Encounter
+    formation: {fileID: 11400000, guid: 5da4874a06da656439d813903ea8a653, type: 2}
+    semiMajorAxisAU: 13.51598173516
+    eccentricity: 0.169216501609
+    periapsisDegrees: 77.677404812286
+    phaseDegrees: 128.098003459782
+    periodDays: 6483.48770553
+    periodMultiplier: 1.129701294772
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 30
+    code: IP030
+    proposedStageId: IP030_Encounter
+    formation: {fileID: 11400000, guid: c47a99a0b5d15ac499b39f31279b13dd, type: 2}
+    semiMajorAxisAU: 13.698630136986
+    eccentricity: 0.280450597003
+    periapsisDegrees: 255.760885014875
+    phaseDegrees: 225.585367808385
+    periodDays: 6962.800641336
+    periodMultiplier: 1.181081340233
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 31
+    code: IP031
+    proposedStageId: IP031_Encounter
+    formation: {fileID: 11400000, guid: 5b4c1caf26e828b4ab869022842c2050, type: 2}
+    semiMajorAxisAU: 13.881278538813
+    eccentricity: 0.169752627596
+    periapsisDegrees: 270.652249635615
+    phaseDegrees: 106.516605441789
+    periodDays: 5556.533021453
+    periodMultiplier: 0.917899407225
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 32
+    code: IP032
+    proposedStageId: IP032_Encounter
+    formation: {fileID: 11400000, guid: af475081f2283334e868414a02c285b6, type: 2}
+    semiMajorAxisAU: 14.063926940639
+    eccentricity: 0.019281745479
+    periapsisDegrees: 265.78352239023
+    phaseDegrees: 348.662133355357
+    periodDays: 5916.22501611
+    periodMultiplier: 0.95209790046
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 33
+    code: IP033
+    proposedStageId: IP033_Encounter
+    formation: {fileID: 11400000, guid: caf2e3633eafebe46abbc3b2bba205bc, type: 2}
+    semiMajorAxisAU: 14.246575342466
+    eccentricity: 0.234630574394
+    periapsisDegrees: 262.792811748443
+    phaseDegrees: 244.405069956785
+    periodDays: 7474.356198368
+    periodMultiplier: 1.172203354095
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 34
+    code: IP034
+    proposedStageId: IP034_Encounter
+    formation: {fileID: 11400000, guid: 4a4354050abd0284eb8c3f9aadd906d0, type: 2}
+    semiMajorAxisAU: 14.429223744292
+    eccentricity: 0.491161852897
+    periapsisDegrees: 206.804080522152
+    phaseDegrees: 303.753301355363
+    periodDays: 7743.204024257
+    periodMultiplier: 1.183817877768
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 35
+    code: IP035
+    proposedStageId: IP035_Encounter
+    formation: {fileID: 11400000, guid: 87ee1182261617141b5c06cccc9f1644, type: 2}
+    semiMajorAxisAU: 14.611872146119
+    eccentricity: 0.167134987774
+    periapsisDegrees: 62.16871248324
+    phaseDegrees: 297.670908768297
+    periodDays: 6510.738375463
+    periodMultiplier: 0.970663378101
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 36
+    code: IP036
+    proposedStageId: IP036_Encounter
+    formation: {fileID: 11400000, guid: fee558794f790354eaac7c1bb50b0e34, type: 2}
+    semiMajorAxisAU: 14.794520547945
+    eccentricity: 0.146180973101
+    periapsisDegrees: 289.664723197175
+    phaseDegrees: 279.486640821478
+    periodDays: 6636.075434782
+    periodMultiplier: 0.965071856202
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 37
+    code: IP037
+    proposedStageId: IP037_Encounter
+    formation: {fileID: 11400000, guid: 08dca02adcc8e5241a37f56c33e6b730, type: 2}
+    semiMajorAxisAU: 14.977168949772
+    eccentricity: 0.026674896681
+    periapsisDegrees: 107.555052065373
+    phaseDegrees: 23.589828683812
+    periodDays: 6364.03472823
+    periodMultiplier: 0.90307373298
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 38
+    code: IP038
+    proposedStageId: IP038_Encounter
+    formation: {fileID: 11400000, guid: 454a656c3bc93f445ab4ff1477561331, type: 2}
+    semiMajorAxisAU: 15.159817351598
+    eccentricity: 0.449637295264
+    periapsisDegrees: 287.376477226227
+    phaseDegrees: 65.306901213002
+    periodDays: 7715.490567044
+    periodMultiplier: 1.068625994374
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 39
+    code: IP039
+    proposedStageId: IP039_Encounter
+    formation: {fileID: 11400000, guid: 8bd7458fec7b43e4091c91715d7423b0, type: 2}
+    semiMajorAxisAU: 15.342465753425
+    eccentricity: 0.391771059476
+    periapsisDegrees: 76.560038491798
+    phaseDegrees: 260.417239914347
+    periodDays: 7967.943253859
+    periodMultiplier: 1.077472103201
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 40
+    code: IP040
+    proposedStageId: IP040_Encounter
+    formation: {fileID: 11400000, guid: e2251c5e5dfd97f418385576dbea82c5, type: 2}
+    semiMajorAxisAU: 15.525114155251
+    eccentricity: 0.116489063539
+    periapsisDegrees: 142.440454352689
+    phaseDegrees: 9.273197360259
+    periodDays: 6881.994020411
+    periodMultiplier: 0.908855445834
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 41
+    code: IP041
+    proposedStageId: IP041_Encounter
+    formation: {fileID: 11400000, guid: 6ee0e350b5d477e4587e8c39c31a53ce, type: 2}
+    semiMajorAxisAU: 15.707762557078
+    eccentricity: 0.199983418238
+    periapsisDegrees: 292.945731293574
+    phaseDegrees: 179.59491830611
+    periodDays: 8146.898437431
+    periodMultiplier: 1.051026761049
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 42
+    code: IP042
+    proposedStageId: IP042_Encounter
+    formation: {fileID: 11400000, guid: cf6f9d020cbd6bd48ac615c3d2f2d484, type: 2}
+    semiMajorAxisAU: 15.890410958904
+    eccentricity: 0.146795511717
+    periapsisDegrees: 261.244752698776
+    phaseDegrees: 84.909361411139
+    periodDays: 8454.443265439
+    periodMultiplier: 1.065773415818
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 43
+    code: IP043
+    proposedStageId: IP043_Encounter
+    formation: {fileID: 11400000, guid: 6f3d2e1ac67472d4fb115e1ecfeee9ff, type: 2}
+    semiMajorAxisAU: 16.073059360731
+    eccentricity: 0.035230265628
+    periapsisDegrees: 129.224966943181
+    phaseDegrees: 259.334912644823
+    periodDays: 9019.908078924
+    periodMultiplier: 1.111360972696
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 44
+    code: IP044
+    proposedStageId: IP044_Encounter
+    formation: {fileID: 11400000, guid: bd9c2beff7a016241ab89617f062ea7e, type: 2}
+    semiMajorAxisAU: 16.255707762557
+    eccentricity: 0.196403833198
+    periapsisDegrees: 303.053843124295
+    phaseDegrees: 335.64319953727
+    periodDays: 9502.578388125
+    periodMultiplier: 1.144668737749
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 45
+    code: IP045
+    proposedStageId: IP045_Encounter
+    formation: {fileID: 11400000, guid: 2370f7b11144e3b469bf1f0baf6149eb, type: 2}
+    semiMajorAxisAU: 16.438356164384
+    eccentricity: 0.310596381667
+    periapsisDegrees: 204.507556973784
+    phaseDegrees: 45.709418265259
+    periodDays: 9347.456504534
+    periodMultiplier: 1.101100116098
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 46
+    code: IP046
+    proposedStageId: IP046_Encounter
+    formation: {fileID: 11400000, guid: 63a37b368bbe7f849809bb12ef18eff7, type: 2}
+    semiMajorAxisAU: 16.62100456621
+    eccentricity: 0.356024480981
+    periapsisDegrees: 87.683929810548
+    phaseDegrees: 209.927402273601
+    periodDays: 7853.946148072
+    periodMultiplier: 0.904947758845
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 47
+    code: IP047
+    proposedStageId: IP047_Encounter
+    formation: {fileID: 11400000, guid: d1663046e4376e14bbe174735eed4d56, type: 2}
+    semiMajorAxisAU: 16.803652968037
+    eccentricity: 0.52078100896
+    periapsisDegrees: 123.045354197199
+    phaseDegrees: 182.691060451294
+    periodDays: 8139.352183643
+    periodMultiplier: 0.917555959139
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 48
+    code: IP048
+    proposedStageId: IP048_Encounter
+    formation: {fileID: 11400000, guid: 32000cf5ed6a77a43837feaa49268879, type: 2}
+    semiMajorAxisAU: 16.986301369863
+    eccentricity: 0.014409082792
+    periapsisDegrees: 274.819212560333
+    phaseDegrees: 20.923098674913
+    periodDays: 8668.475104846
+    periodMultiplier: 0.956302262985
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 49
+    code: IP049
+    proposedStageId: IP049_Encounter
+    formation: {fileID: 11400000, guid: 71515010f13d7f34299d0af8601bf6c1, type: 2}
+    semiMajorAxisAU: 17.168949771689
+    eccentricity: 0.217018511417
+    periapsisDegrees: 214.032636768087
+    phaseDegrees: 229.099836180905
+    periodDays: 9162.922651385
+    periodMultiplier: 0.989456458489
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 50
+    code: IP050
+    proposedStageId: IP050_Encounter
+    formation: {fileID: 11400000, guid: 333a4b6a2d220554f8ea7d6fe6bef5b8, type: 2}
+    semiMajorAxisAU: 17.351598173516
+    eccentricity: 0.093056357854
+    periapsisDegrees: 5.12838266062
+    phaseDegrees: 111.95088961684
+    periodDays: 9665.302030044
+    periodMultiplier: 1.02184869246
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 51
+    code: IP051
+    proposedStageId: IP051_Encounter
+    formation: {fileID: 11400000, guid: 974c3b9f73fe0d7438d8e084f7225ead, type: 2}
+    semiMajorAxisAU: 17.534246575342
+    eccentricity: 0.129669071494
+    periapsisDegrees: 236.997782864908
+    phaseDegrees: 281.599317103587
+    periodDays: 8309.320674769
+    periodMultiplier: 0.860283172324
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 52
+    code: IP052
+    proposedStageId: IP052_Encounter
+    formation: {fileID: 11400000, guid: 501590f6892b4bc438a759a2ce9b2f4e, type: 2}
+    semiMajorAxisAU: 17.716894977169
+    eccentricity: 0.153089549298
+    periapsisDegrees: 288.367493974094
+    phaseDegrees: 266.870571307151
+    periodDays: 10264.715504554
+    periodMultiplier: 1.040930713238
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 53
+    code: IP053
+    proposedStageId: IP053_Encounter
+    formation: {fileID: 11400000, guid: ade4ec0f3955f9644b304d77e81fc73f, type: 2}
+    semiMajorAxisAU: 17.899543378995
+    eccentricity: 0.512071882726
+    periapsisDegrees: 283.306889766786
+    phaseDegrees: 49.170396945471
+    periodDays: 8984.109937813
+    periodMultiplier: 0.892567934294
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 54
+    code: IP054
+    proposedStageId: IP054_Encounter
+    formation: {fileID: 11400000, guid: 9b412f3163987ed4083396054c1a202c, type: 2}
+    semiMajorAxisAU: 18.082191780822
+    eccentricity: 0.167214920337
+    periapsisDegrees: 200.077687839761
+    phaseDegrees: 99.696045741425
+    periodDays: 11471.132616219
+    periodMultiplier: 1.116745691872
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 55
+    code: IP055
+    proposedStageId: IP055_Encounter
+    formation: {fileID: 11400000, guid: 3a5a1124b4713dd4fa9f8b3adb5675b2, type: 2}
+    semiMajorAxisAU: 18.264840182648
+    eccentricity: 0.030564955984
+    periapsisDegrees: 263.37264760226
+    phaseDegrees: 108.76252021755
+    periodDays: 9739.094338373
+    periodMultiplier: 0.929259365924
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 56
+    code: IP056
+    proposedStageId: IP056_Encounter
+    formation: {fileID: 11400000, guid: 8fb26b8def8570148bcefd0afdad5d86, type: 2}
+    semiMajorAxisAU: 18.447488584475
+    eccentricity: 0.106379219233
+    periapsisDegrees: 30.245934422066
+    phaseDegrees: 176.935971447011
+    periodDays: 11487.137569397
+    periodMultiplier: 1.074453064659
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 57
+    code: IP057
+    proposedStageId: IP057_Encounter
+    formation: {fileID: 11400000, guid: da39d509b08ccc947914deb1d90e4ff2, type: 2}
+    semiMajorAxisAU: 18.630136986301
+    eccentricity: 0.219066620369
+    periapsisDegrees: 123.846893379282
+    phaseDegrees: 150.832171364923
+    periodDays: 11814.402544261
+    periodMultiplier: 1.083502193851
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 58
+    code: IP058
+    proposedStageId: IP058_Encounter
+    formation: {fileID: 11400000, guid: ba4b30bc16f94f6429f507c9767865df, type: 2}
+    semiMajorAxisAU: 18.812785388128
+    eccentricity: 0.064530594141
+    periapsisDegrees: 90.839441633319
+    phaseDegrees: 273.105096576144
+    periodDays: 9048.346615219
+    periodMultiplier: 0.813791508098
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 59
+    code: IP059
+    proposedStageId: IP059_Encounter
+    formation: {fileID: 11400000, guid: 3703aecfc85c3c942a7e5659c81364ac, type: 2}
+    semiMajorAxisAU: 18.995433789954
+    eccentricity: 0.067375069335
+    periapsisDegrees: 73.788918368475
+    phaseDegrees: 115.93999629022
+    periodDays: 10646.02746166
+    periodMultiplier: 0.939159331121
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 60
+    code: IP060
+    proposedStageId: IP060_Encounter
+    formation: {fileID: 11400000, guid: 8763e26e4c414554eaf7f57915decc99, type: 2}
+    semiMajorAxisAU: 19.178082191781
+    eccentricity: 0.014715338959
+    periapsisDegrees: 347.896739594974
+    phaseDegrees: 164.942469011102
+    periodDays: 12962.262479886
+    periodMultiplier: 1.121813307869
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 61
+    code: IP061
+    proposedStageId: IP061_Encounter
+    formation: {fileID: 11400000, guid: 0946b6692de40404ca4e0f51ce537f96, type: 2}
+    semiMajorAxisAU: 19.360730593607
+    eccentricity: 0.189208137681
+    periapsisDegrees: 314.157191830583
+    phaseDegrees: 187.602793476994
+    periodDays: 11329.602354921
+    periodMultiplier: 0.962102429022
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 62
+    code: IP062
+    proposedStageId: IP062_Encounter
+    formation: {fileID: 11400000, guid: 5606cf4655d45864e8479160ccae8296, type: 2}
+    semiMajorAxisAU: 19.543378995434
+    eccentricity: 0.292561625244
+    periapsisDegrees: 249.237538388814
+    phaseDegrees: 133.151528789493
+    periodDays: 9603.657558102
+    periodMultiplier: 0.80036388712
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 63
+    code: IP063
+    proposedStageId: IP063_Encounter
+    formation: {fileID: 11400000, guid: 9ca4052135f59454db4786c57f953dfb, type: 2}
+    semiMajorAxisAU: 19.72602739726
+    eccentricity: 0.195598603087
+    periapsisDegrees: 271.204071794559
+    phaseDegrees: 359.336296039099
+    periodDays: 14029.363121096
+    periodMultiplier: 1.147648304851
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 64
+    code: IP064
+    proposedStageId: IP064_Encounter
+    formation: {fileID: 11400000, guid: 230f3eee6179f4c498a6fac844f38839, type: 2}
+    semiMajorAxisAU: 19.908675799087
+    eccentricity: 0.034058370806
+    periapsisDegrees: 254.639699693901
+    phaseDegrees: 143.327458442326
+    periodDays: 14883.837255179
+    periodMultiplier: 1.195309279623
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 65
+    code: IP065
+    proposedStageId: IP065_Encounter
+    formation: {fileID: 11400000, guid: 8b3118aa78967094d9d461fb8bc5402e, type: 2}
+    semiMajorAxisAU: 20.091324200913
+    eccentricity: 0.294015630755
+    periapsisDegrees: 345.59911707946
+    phaseDegrees: 209.264126350538
+    periodDays: 11601.611623853
+    periodMultiplier: 0.914853021831
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 66
+    code: IP066
+    proposedStageId: IP066_Encounter
+    formation: {fileID: 11400000, guid: 3b446f8297e20b64b8be04675244627f, type: 2}
+    semiMajorAxisAU: 20.27397260274
+    eccentricity: 0.181111557421
+    periapsisDegrees: 95.009752661624
+    phaseDegrees: 160.711699122684
+    periodDays: 11471.352626135
+    periodMultiplier: 0.888356014068
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 67
+    code: IP067
+    proposedStageId: IP067_Encounter
+    formation: {fileID: 11400000, guid: bb6d73e1ee3acaa41b7505c3e0d32cc2, type: 2}
+    semiMajorAxisAU: 20.456621004566
+    eccentricity: 0.224600940198
+    periapsisDegrees: 148.244254952011
+    phaseDegrees: 312.285598671487
+    periodDays: 13157.315775413
+    periodMultiplier: 1.000805369749
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 68
+    code: IP068
+    proposedStageId: IP068_Encounter
+    formation: {fileID: 11400000, guid: 23976ad0d55725a4c8c0f7ff3750bd89, type: 2}
+    semiMajorAxisAU: 20.639269406393
+    eccentricity: 0.119278290091
+    periapsisDegrees: 165.979141663149
+    phaseDegrees: 140.659789154969
+    periodDays: 13601.499639204
+    periodMultiplier: 1.016361678282
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 69
+    code: IP069
+    proposedStageId: IP069_Encounter
+    formation: {fileID: 11400000, guid: dd43088be467ded4d844530b94e15e90, type: 2}
+    semiMajorAxisAU: 20.821917808219
+    eccentricity: 0.10528341171
+    periapsisDegrees: 306.062019535308
+    phaseDegrees: 204.016444946599
+    periodDays: 12615.016138336
+    periodMultiplier: 0.926182310749
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 70
+    code: IP070
+    proposedStageId: IP070_Encounter
+    formation: {fileID: 11400000, guid: aa4740e9de1c91d4cb4002943c1d0653, type: 2}
+    semiMajorAxisAU: 21.004566210046
+    eccentricity: 0.136252005851
+    periapsisDegrees: 165.189691579186
+    phaseDegrees: 20.697139902289
+    periodDays: 12535.798177901
+    periodMultiplier: 0.904429428676
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 71
+    code: IP071
+    proposedStageId: IP071_Encounter
+    formation: {fileID: 11400000, guid: fb32039b7cf608541ae393e947e9e8f9, type: 2}
+    semiMajorAxisAU: 21.187214611872
+    eccentricity: 0.064534190859
+    periapsisDegrees: 111.055270800235
+    phaseDegrees: 30.728585316861
+    periodDays: 12565.879023934
+    periodMultiplier: 0.891036039472
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 72
+    code: IP072
+    proposedStageId: IP072_Encounter
+    formation: {fileID: 11400000, guid: c9ff986ad3d8ed24b908ac78a4230bba, type: 2}
+    semiMajorAxisAU: 21.369863013699
+    eccentricity: 0.115333949882
+    periapsisDegrees: 122.713713293206
+    phaseDegrees: 139.427112167412
+    periodDays: 13632.422546565
+    periodMultiplier: 0.950210203731
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 73
+    code: IP073
+    proposedStageId: IP073_Encounter
+    formation: {fileID: 11400000, guid: b5e6dc196ccd0df4298016550ce986e0, type: 2}
+    semiMajorAxisAU: 21.552511415525
+    eccentricity: 0.028918947774
+    periapsisDegrees: 49.588959015148
+    phaseDegrees: 73.180121149659
+    periodDays: 15113.734956588
+    periodMultiplier: 1.035681363947
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 74
+    code: IP074
+    proposedStageId: IP074_Encounter
+    formation: {fileID: 11400000, guid: 9714727ec75c04142adbc8be63d2d518, type: 2}
+    semiMajorAxisAU: 21.735159817352
+    eccentricity: 0.208121926066
+    periapsisDegrees: 115.197539165022
+    phaseDegrees: 359.053880054229
+    periodDays: 13416.466211626
+    periodMultiplier: 0.903987848737
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 75
+    code: IP075
+    proposedStageId: IP075_Encounter
+    formation: {fileID: 11400000, guid: fd09aaa351702414892848d4aa320cf2, type: 2}
+    semiMajorAxisAU: 21.917808219178
+    eccentricity: 0.081837729756
+    periapsisDegrees: 114.252274227403
+    phaseDegrees: 173.392615704838
+    periodDays: 12736.093027973
+    periodMultiplier: 0.843902172375
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 76
+    code: IP076
+    proposedStageId: IP076_Encounter
+    formation: {fileID: 11400000, guid: 51aeeee23f0b28c49b970d665ed7f49c, type: 2}
+    semiMajorAxisAU: 22.100456621005
+    eccentricity: 0.055584211311
+    periapsisDegrees: 87.193774832303
+    phaseDegrees: 272.766046420722
+    periodDays: 15913.583512112
+    periodMultiplier: 1.037088029017
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 77
+    code: IP077
+    proposedStageId: IP077_Encounter
+    formation: {fileID: 11400000, guid: 79197be5146075745a0535d3c05191e0, type: 2}
+    semiMajorAxisAU: 22.283105022831
+    eccentricity: 0.025702576671
+    periapsisDegrees: 83.229396515084
+    phaseDegrees: 287.186377899744
+    periodDays: 15841.534728841
+    periodMultiplier: 1.015537504305
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 78
+    code: IP078
+    proposedStageId: IP078_Encounter
+    formation: {fileID: 11400000, guid: cad41a6a5bb6a094a96e4bb8dfa3408a, type: 2}
+    semiMajorAxisAU: 22.465753424658
+    eccentricity: 0.080622618447
+    periapsisDegrees: 301.286564224751
+    phaseDegrees: 353.616383758597
+    periodDays: 17420.42139093
+    periodMultiplier: 1.098668840509
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 79
+    code: IP079
+    proposedStageId: IP079_Encounter
+    formation: {fileID: 11400000, guid: 766cd271edc0e8d49b9ebdd456b47c65, type: 2}
+    semiMajorAxisAU: 22.648401826484
+    eccentricity: 0.201852193527
+    periapsisDegrees: 22.572119822134
+    phaseDegrees: 261.499832778322
+    periodDays: 19053.039202427
+    periodMultiplier: 1.182331512829
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 80
+    code: IP080
+    proposedStageId: IP080_Encounter
+    formation: {fileID: 11400000, guid: 1a8460ce279ce484d825b3421f228476, type: 2}
+    semiMajorAxisAU: 22.831050228311
+    eccentricity: 0.237879701661
+    periapsisDegrees: 104.260899474204
+    phaseDegrees: 84.754407514135
+    periodDays: 17965.181200958
+    periodMultiplier: 1.097058913217
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 81
+    code: IP081
+    proposedStageId: IP081_Encounter
+    formation: {fileID: 11400000, guid: 7cf35adb2246a6c4c9f3c52425cb0df6, type: 2}
+    semiMajorAxisAU: 23.013698630137
+    eccentricity: 0.025291999185
+    periapsisDegrees: 159.36960322608
+    phaseDegrees: 247.590635515161
+    periodDays: 15300.461110113
+    periodMultiplier: 0.919563666949
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 82
+    code: IP082
+    proposedStageId: IP082_Encounter
+    formation: {fileID: 11400000, guid: bfcecf82240d36841a394d1660806bbd, type: 2}
+    semiMajorAxisAU: 23.196347031963
+    eccentricity: 0.276360556509
+    periapsisDegrees: 85.940260038061
+    phaseDegrees: 178.832739981176
+    periodDays: 19549.166123522
+    periodMultiplier: 1.15648277745
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 83
+    code: IP083
+    proposedStageId: IP083_Encounter
+    formation: {fileID: 11400000, guid: 5ca8cb984a4e23241853589bd8ddc0c2, type: 2}
+    semiMajorAxisAU: 23.37899543379
+    eccentricity: 0.344635146934
+    periapsisDegrees: 141.800068939196
+    phaseDegrees: 93.785010007914
+    periodDays: 16634.926854889
+    periodMultiplier: 0.968766986617
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 84
+    code: IP084
+    proposedStageId: IP084_Encounter
+    formation: {fileID: 11400000, guid: 7f6d02b28a2dc99488ed17da4fe667b2, type: 2}
+    semiMajorAxisAU: 23.561643835616
+    eccentricity: 0.278424800349
+    periapsisDegrees: 103.494964688042
+    phaseDegrees: 113.216181745732
+    periodDays: 18208.302561086
+    periodMultiplier: 1.044019030307
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 85
+    code: IP085
+    proposedStageId: IP085_Encounter
+    formation: {fileID: 11400000, guid: e0ca50fe561d89749877c7b2b7aa863a, type: 2}
+    semiMajorAxisAU: 23.744292237443
+    eccentricity: 0.240771942112
+    periapsisDegrees: 256.762206874192
+    phaseDegrees: 230.441434111469
+    periodDays: 19270.160277149
+    periodMultiplier: 1.087970191422
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 86
+    code: IP086
+    proposedStageId: IP086_Encounter
+    formation: {fileID: 11400000, guid: 0c5e81bf80a7ae04ea012c0c096531b2, type: 2}
+    semiMajorAxisAU: 23.926940639269
+    eccentricity: 0.065130467919
+    periapsisDegrees: 87.211356792402
+    phaseDegrees: 219.338675102923
+    periodDays: 18766.836019806
+    periodMultiplier: 1.04343846473
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 87
+    code: IP087
+    proposedStageId: IP087_Encounter
+    formation: {fileID: 11400000, guid: bc11a92c270a48b44acd4b0a3df3af99, type: 2}
+    semiMajorAxisAU: 24.109589041096
+    eccentricity: 0.33757974684
+    periapsisDegrees: 49.535520111891
+    phaseDegrees: 162.013819892053
+    periodDays: 16268.034086134
+    periodMultiplier: 0.890852053905
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 88
+    code: IP088
+    proposedStageId: IP088_Encounter
+    formation: {fileID: 11400000, guid: 29a47e86009314140a3c791861e10718, type: 2}
+    semiMajorAxisAU: 24.292237442922
+    eccentricity: 0.079199081073
+    periapsisDegrees: 269.582573060746
+    phaseDegrees: 345.084492842442
+    periodDays: 15915.917921527
+    periodMultiplier: 0.858512816915
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 89
+    code: IP089
+    proposedStageId: IP089_Encounter
+    formation: {fileID: 11400000, guid: 004d2289a652b11439a65d0576bf3900, type: 2}
+    semiMajorAxisAU: 24.474885844749
+    eccentricity: 0.223928321771
+    periapsisDegrees: 250.591237087658
+    phaseDegrees: 340.854390517082
+    periodDays: 22381.139842027
+    periodMultiplier: 1.189298793761
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 90
+    code: IP090
+    proposedStageId: IP090_Encounter
+    formation: {fileID: 11400000, guid: 50287c082a49998468d290a8979a3d9d, type: 2}
+    semiMajorAxisAU: 24.657534246575
+    eccentricity: 0.198269479712
+    periapsisDegrees: 335.925518907657
+    phaseDegrees: 304.558623714298
+    periodDays: 20916.040535219
+    periodMultiplier: 1.095040828628
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 91
+    code: IP091
+    proposedStageId: IP091_Encounter
+    formation: {fileID: 11400000, guid: 4f6ec45f8ee08c9488111e3a13255b91, type: 2}
+    semiMajorAxisAU: 24.840182648402
+    eccentricity: 0.511679458591
+    periapsisDegrees: 276.520212719628
+    phaseDegrees: 94.802622798495
+    periodDays: 16380.451877449
+    periodMultiplier: 0.845018925581
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 92
+    code: IP092
+    proposedStageId: IP092_Encounter
+    formation: {fileID: 11400000, guid: e0c1745d874357f41bafe97d49a18b03, type: 2}
+    semiMajorAxisAU: 25.022831050228
+    eccentricity: 0.132410566025
+    periapsisDegrees: 214.803964816185
+    phaseDegrees: 354.486750857102
+    periodDays: 19465.781567685
+    periodMultiplier: 0.989575844664
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 93
+    code: IP093
+    proposedStageId: IP093_Encounter
+    formation: {fileID: 11400000, guid: deff9f5f308a9a842983a4efbea45364, type: 2}
+    semiMajorAxisAU: 25.205479452055
+    eccentricity: 0.204277077509
+    periapsisDegrees: 305.870265291067
+    phaseDegrees: 176.837969002221
+    periodDays: 16947.326384188
+    periodMultiplier: 0.849104993695
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 94
+    code: IP094
+    proposedStageId: IP094_Encounter
+    formation: {fileID: 11400000, guid: c9f47891cb045234ca4a81916685925d, type: 2}
+    semiMajorAxisAU: 25.388127853881
+    eccentricity: 0.250693348692
+    periapsisDegrees: 2.606677793823
+    phaseDegrees: 165.857797935914
+    periodDays: 19198.990651308
+    periodMultiplier: 0.948128433707
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 95
+    code: IP095
+    proposedStageId: IP095_Encounter
+    formation: {fileID: 11400000, guid: 11ced6f3d1a19754285fca7c7bafe30f, type: 2}
+    semiMajorAxisAU: 25.570776255708
+    eccentricity: 0.122965191531
+    periapsisDegrees: 268.028638225193
+    phaseDegrees: 11.610459089409
+    periodDays: 23906.31173722
+    periodMultiplier: 1.163790697295
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 96
+    code: IP096
+    proposedStageId: IP096_Encounter
+    formation: {fileID: 11400000, guid: 521cded10aceb854c8ffaf9b6f384afb, type: 2}
+    semiMajorAxisAU: 25.753424657534
+    eccentricity: 0.049860928961
+    periapsisDegrees: 352.033208903876
+    phaseDegrees: 88.818153866948
+    periodDays: 19088.118718645
+    periodMultiplier: 0.916100829646
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 97
+    code: IP097
+    proposedStageId: IP097_Encounter
+    formation: {fileID: 11400000, guid: ecfa95dcbbc393b40a8fe4cc979bc918, type: 2}
+    semiMajorAxisAU: 25.936073059361
+    eccentricity: 0.047094968386
+    periapsisDegrees: 345.183338039749
+    phaseDegrees: 21.938907848348
+    periodDays: 21606.535957388
+    periodMultiplier: 1.02241410026
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 98
+    code: IP098
+    proposedStageId: IP098_Encounter
+    formation: {fileID: 11400000, guid: 399a31ec1cf83964db6815a0677d5ba6, type: 2}
+    semiMajorAxisAU: 26.118721461187
+    eccentricity: 0.146784969219
+    periapsisDegrees: 353.547410033585
+    phaseDegrees: 181.674920878658
+    periodDays: 19067.881394131
+    periodMultiplier: 0.889710551839
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 99
+    code: IP099
+    proposedStageId: IP099_Encounter
+    formation: {fileID: 11400000, guid: 927c70f310bf67b41b59d29444e352f7, type: 2}
+    semiMajorAxisAU: 26.301369863014
+    eccentricity: 0.029318235118
+    periapsisDegrees: 114.851060602902
+    phaseDegrees: 332.707326451503
+    periodDays: 20298.49571006
+    periodMultiplier: 0.93402229811
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 100
+    code: IP100
+    proposedStageId: IP100_Encounter
+    formation: {fileID: 11400000, guid: 97626f075ffa28d41a85bab33fa20fe7, type: 2}
+    semiMajorAxisAU: 26.48401826484
+    eccentricity: 0.086166507391
+    periapsisDegrees: 210.644292211122
+    phaseDegrees: 233.845136879088
+    periodDays: 19418.871831968
+    periodMultiplier: 0.881264681423
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 101
+    code: IP101
+    proposedStageId: IP101_Encounter
+    formation: {fileID: 11400000, guid: 6bbf9908f4fdcfd4e912a1f2ff9f8ed5, type: 2}
+    semiMajorAxisAU: 26.666666666667
+    eccentricity: 0.122807088042
+    periapsisDegrees: 291.641068635501
+    phaseDegrees: 168.243621534719
+    periodDays: 23036.763235872
+    periodMultiplier: 1.031179146139
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 102
+    code: IP102
+    proposedStageId: IP102_Encounter
+    formation: {fileID: 11400000, guid: 9ef2cb633ff4ddd43a0c6378e2d92e7c, type: 2}
+    semiMajorAxisAU: 26.849315068493
+    eccentricity: 0.042119729479
+    periapsisDegrees: 73.978048980007
+    phaseDegrees: 289.205613493134
+    periodDays: 27038.766812105
+    periodMultiplier: 1.193907238268
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 103
+    code: IP103
+    proposedStageId: IP103_Encounter
+    formation: {fileID: 11400000, guid: 26b4cb68e0a4f7a4a9638f99409ac293, type: 2}
+    semiMajorAxisAU: 27.03196347032
+    eccentricity: 0.142767666302
+    periapsisDegrees: 99.626307683217
+    phaseDegrees: 125.489821711204
+    periodDays: 19792.935649611
+    periodMultiplier: 0.862194317559
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 104
+    code: IP104
+    proposedStageId: IP104_Encounter
+    formation: {fileID: 11400000, guid: 55d57525e17eb5b408c19512ceacde3f, type: 2}
+    semiMajorAxisAU: 27.214611872146
+    eccentricity: 0.275177179025
+    periapsisDegrees: 221.770442485052
+    phaseDegrees: 96.165988286227
+    periodDays: 20982.476386097
+    periodMultiplier: 0.901784114223
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 105
+    code: IP105
+    proposedStageId: IP105_Encounter
+    formation: {fileID: 11400000, guid: 6b98b2f3b89050f469f8c86e9b13ef5a, type: 2}
+    semiMajorAxisAU: 27.397260273973
+    eccentricity: 0.261637386693
+    periapsisDegrees: 69.514152122348
+    phaseDegrees: 206.865293257078
+    periodDays: 21421.029537184
+    periodMultiplier: 0.908398056263
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 106
+    code: IP106
+    proposedStageId: IP106_Encounter
+    formation: {fileID: 11400000, guid: ca452a7e57750104bab042e7a1275bd6, type: 2}
+    semiMajorAxisAU: 27.579908675799
+    eccentricity: 0.062214756742
+    periapsisDegrees: 189.76610325775
+    phaseDegrees: 104.280035853108
+    periodDays: 24666.546760006
+    periodMultiplier: 1.032221340568
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 107
+    code: IP107
+    proposedStageId: IP107_Encounter
+    formation: {fileID: 11400000, guid: 85b37ec76595c1a4685ec28888816f7c, type: 2}
+    semiMajorAxisAU: 27.762557077626
+    eccentricity: 0.099328609805
+    periapsisDegrees: 82.769763281791
+    phaseDegrees: 276.110481743235
+    periodDays: 20472.78562092
+    periodMultiplier: 0.845489341697
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 108
+    code: IP108
+    proposedStageId: IP108_Encounter
+    formation: {fileID: 11400000, guid: e122e747e970ddb499b4da70e034781a, type: 2}
+    semiMajorAxisAU: 27.945205479452
+    eccentricity: 0.260447858867
+    periapsisDegrees: 94.936556072997
+    phaseDegrees: 195.623947275583
+    periodDays: 22301.476488536
+    periodMultiplier: 0.909010980865
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 109
+    code: IP109
+    proposedStageId: IP109_Encounter
+    formation: {fileID: 11400000, guid: 8e29b919c972d0743b1fe0175061fd32, type: 2}
+    semiMajorAxisAU: 28.127853881279
+    eccentricity: 0.095877569878
+    periapsisDegrees: 159.850130927532
+    phaseDegrees: 231.307467088042
+    periodDays: 26536.728072214
+    periodMultiplier: 1.067638697557
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 110
+    code: IP110
+    proposedStageId: IP110_Encounter
+    formation: {fileID: 11400000, guid: 8b05860115eecde44aac74cda7d71f0b, type: 2}
+    semiMajorAxisAU: 28.310502283105
+    eccentricity: 0.000361982941
+    periapsisDegrees: 46.082437246854
+    phaseDegrees: 111.365185601993
+    periodDays: 30168.000742483
+    periodMultiplier: 1.198123283634
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 111
+    code: IP111
+    proposedStageId: IP111_Encounter
+    formation: {fileID: 11400000, guid: dee93d07748714a429487b1191f70e33, type: 2}
+    semiMajorAxisAU: 28.493150684932
+    eccentricity: 0.172392005192
+    periapsisDegrees: 237.399826000822
+    phaseDegrees: 7.049166212057
+    periodDays: 25541.433145894
+    periodMultiplier: 1.001415801154
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 112
+    code: IP112
+    proposedStageId: IP112_Encounter
+    formation: {fileID: 11400000, guid: 0ed9e72934b2e0f4bbaf7e81160a902e, type: 2}
+    semiMajorAxisAU: 28.675799086758
+    eccentricity: 0.013530174913
+    periapsisDegrees: 64.899795925975
+    phaseDegrees: 86.936502279881
+    periodDays: 25467.427998639
+    periodMultiplier: 0.98583482681
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 113
+    code: IP113
+    proposedStageId: IP113_Encounter
+    formation: {fileID: 11400000, guid: b622fe96917e9f3418c0af7d2954f797, type: 2}
+    semiMajorAxisAU: 28.858447488584
+    eccentricity: 0.311729045785
+    periapsisDegrees: 112.371467929985
+    phaseDegrees: 75.03049733182
+    periodDays: 24041.927675824
+    periodMultiplier: 0.918911077039
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 114
+    code: IP114
+    proposedStageId: IP114_Encounter
+    formation: {fileID: 11400000, guid: 1d7b3ccf970931c4bb21966e4d0fbcf7, type: 2}
+    semiMajorAxisAU: 29.041095890411
+    eccentricity: 0.310158751444
+    periapsisDegrees: 70.953976144429
+    phaseDegrees: 312.252508429762
+    periodDays: 26773.720942378
+    periodMultiplier: 1.010491950229
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 115
+    code: IP115
+    proposedStageId: IP115_Encounter
+    formation: {fileID: 11400000, guid: d54893ac2ee4f9e4dad457f462ca9a31, type: 2}
+    semiMajorAxisAU: 29.223744292237
+    eccentricity: 0.016469758993
+    periapsisDegrees: 327.706507821889
+    phaseDegrees: 353.944633552093
+    periodDays: 27924.343543853
+    periodMultiplier: 1.040785855321
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 116
+    code: IP116
+    proposedStageId: IP116_Encounter
+    formation: {fileID: 11400000, guid: 0850ce2bd7a708641b38503614c1288f, type: 2}
+    semiMajorAxisAU: 29.406392694064
+    eccentricity: 0.257151933375
+    periapsisDegrees: 202.3851525608
+    phaseDegrees: 161.871902636132
+    periodDays: 24958.735188977
+    periodMultiplier: 0.918732744869
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 117
+    code: IP117
+    proposedStageId: IP117_Encounter
+    formation: {fileID: 11400000, guid: d03b1ab804356a8408972275fd34db84, type: 2}
+    semiMajorAxisAU: 29.58904109589
+    eccentricity: 0.008717069728
+    periapsisDegrees: 79.714600183808
+    phaseDegrees: 0.78721380541
+    periodDays: 22403.12783
+    periodMultiplier: 0.814511090633
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 118
+    code: IP118
+    proposedStageId: IP118_Encounter
+    formation: {fileID: 11400000, guid: 1bae6c56095260a439830d9808860448, type: 2}
+    semiMajorAxisAU: 29.771689497717
+    eccentricity: 0.336898061015
+    periapsisDegrees: 195.418292670802
+    phaseDegrees: 164.404550721008
+    periodDays: 24016.032942127
+    periodMultiplier: 0.86247087091
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 119
+    code: IP119
+    proposedStageId: IP119_Encounter
+    formation: {fileID: 11400000, guid: 5751751830bfbcf4bb681a68b11ed852, type: 2}
+    semiMajorAxisAU: 29.954337899543
+    eccentricity: 0.002417010658
+    periapsisDegrees: 117.216084968517
+    phaseDegrees: 59.41548581008
+    periodDays: 29871.415745363
+    periodMultiplier: 1.059708662765
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 120
+    code: IP120
+    proposedStageId: IP120_Encounter
+    formation: {fileID: 11400000, guid: d468228a9e5dd984ab758181e9b7802d, type: 2}
+    semiMajorAxisAU: 30.13698630137
+    eccentricity: 0.384177168583
+    periapsisDegrees: 150.816969271655
+    phaseDegrees: 124.05596131048
+    periodDays: 30132.483788006
+    periodMultiplier: 1.056052277428
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 121
+    code: IP121
+    proposedStageId: IP121_Encounter
+    formation: {fileID: 11400000, guid: 1fb98c212895d224c85cf1235f30433b, type: 2}
+    semiMajorAxisAU: 30.319634703196
+    eccentricity: 0.288555389995
+    periapsisDegrees: 206.989014573171
+    phaseDegrees: 31.864459548635
+    periodDays: 29349.209876237
+    periodMultiplier: 1.016245445301
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 122
+    code: IP122
+    proposedStageId: IP122_Encounter
+    formation: {fileID: 11400000, guid: 560e72dd234853f458831066b23b02d5, type: 2}
+    semiMajorAxisAU: 30.502283105023
+    eccentricity: 0.397106162607
+    periapsisDegrees: 169.017861275768
+    phaseDegrees: 236.290215559568
+    periodDays: 30956.137721016
+    periodMultiplier: 1.05908837768
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 123
+    code: IP123
+    proposedStageId: IP123_Encounter
+    formation: {fileID: 11400000, guid: 5a2defbaf827be44da5df9855bfd5ca5, type: 2}
+    semiMajorAxisAU: 30.684931506849
+    eccentricity: 0.132405499508
+    periapsisDegrees: 189.516502653659
+    phaseDegrees: 187.994181014302
+    periodDays: 27506.67879132
+    periodMultiplier: 0.929903681072
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 124
+    code: IP124
+    proposedStageId: IP124_Encounter
+    formation: {fileID: 11400000, guid: 01cd6c10b14e45f4a8297c463ebde738, type: 2}
+    semiMajorAxisAU: 30.867579908676
+    eccentricity: 0.187504532134
+    periapsisDegrees: 286.434569998635
+    phaseDegrees: 341.458524520763
+    periodDays: 25967.367514956
+    periodMultiplier: 0.867506803837
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 125
+    code: IP125
+    proposedStageId: IP125_Encounter
+    formation: {fileID: 11400000, guid: 8e28b6ae777872340a5f9729da453986, type: 2}
+    semiMajorAxisAU: 31.050228310502
+    eccentricity: 0.136128242311
+    periapsisDegrees: 289.386730885477
+    phaseDegrees: 336.776917778746
+    periodDays: 24279.919198324
+    periodMultiplier: 0.801618568774
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 126
+    code: IP126
+    proposedStageId: IP126_Encounter
+    formation: {fileID: 11400000, guid: 8138e425911337d418b876c51b25f33a, type: 2}
+    semiMajorAxisAU: 31.232876712329
+    eccentricity: 0.045327010558
+    periapsisDegrees: 62.65047727898
+    phaseDegrees: 256.579723175473
+    periodDays: 31863.961436069
+    periodMultiplier: 1.039742799246
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 127
+    code: IP127
+    proposedStageId: IP127_Encounter
+    formation: {fileID: 11400000, guid: 9ead8c25edfe14d4abff78e040de2afd, type: 2}
+    semiMajorAxisAU: 31.415525114155
+    eccentricity: 0.130820776434
+    periapsisDegrees: 189.426995625153
+    phaseDegrees: 237.340292409563
+    periodDays: 26542.968778782
+    periodMultiplier: 0.856073348601
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 128
+    code: IP128
+    proposedStageId: IP128_Encounter
+    formation: {fileID: 11400000, guid: bc87e934cbfc20b47b105e77e6bf3a3f, type: 2}
+    semiMajorAxisAU: 31.598173515982
+    eccentricity: 0.18536209533
+    periapsisDegrees: 31.990235968586
+    phaseDegrees: 229.936908850025
+    periodDays: 36150.66678549
+    periodMultiplier: 1.152504102976
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 129
+    code: IP129
+    proposedStageId: IP129_Encounter
+    formation: {fileID: 11400000, guid: da5e65e4752faf44d896f7d224dd6103, type: 2}
+    semiMajorAxisAU: 31.780821917808
+    eccentricity: 0.087150213468
+    periapsisDegrees: 282.929513222087
+    phaseDegrees: 69.405185646957
+    periodDays: 25611.107929518
+    periodMultiplier: 0.807138835874
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 130
+    code: IP130
+    proposedStageId: IP130_Encounter
+    formation: {fileID: 11400000, guid: c58470a830750a8458f599c0b300a705, type: 2}
+    semiMajorAxisAU: 31.963470319635
+    eccentricity: 0.007326770557
+    periapsisDegrees: 113.680363858449
+    phaseDegrees: 11.085788511063
+    periodDays: 36559.358093918
+    periodMultiplier: 1.139044886662
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 131
+    code: IP131
+    proposedStageId: IP131_Encounter
+    formation: {fileID: 11400000, guid: 9d8bd0679022ae443af77c8d69e56a8a, type: 2}
+    semiMajorAxisAU: 32.146118721461
+    eccentricity: 0.00207243007
+    periapsisDegrees: 310.046322830463
+    phaseDegrees: 102.24482725931
+    periodDays: 28068.651392666
+    periodMultiplier: 0.86459871434
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 132
+    code: IP132
+    proposedStageId: IP132_Encounter
+    formation: {fileID: 11400000, guid: 612a83180fef49f49b440607fa781986, type: 2}
+    semiMajorAxisAU: 32.328767123288
+    eccentricity: 0.169719882939
+    periapsisDegrees: 94.095829832725
+    phaseDegrees: 134.003668163885
+    periodDays: 31610.930766179
+    periodMultiplier: 0.962740241409
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 133
+    code: IP133
+    proposedStageId: IP133_Encounter
+    formation: {fileID: 11400000, guid: f4cc3c93bb17be94e8efffe28015ef64, type: 2}
+    semiMajorAxisAU: 32.511415525114
+    eccentricity: 0.290595095474
+    periapsisDegrees: 114.986130933577
+    phaseDegrees: 310.539034765264
+    periodDays: 37102.359853307
+    periodMultiplier: 1.117325995276
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 134
+    code: IP134
+    proposedStageId: IP134_Encounter
+    formation: {fileID: 11400000, guid: 93e4da89754da4d49955f9465bfa5d80, type: 2}
+    semiMajorAxisAU: 32.694063926941
+    eccentricity: 0.079426170245
+    periapsisDegrees: 297.441787007293
+    phaseDegrees: 12.976949758736
+    periodDays: 27530.01864733
+    periodMultiplier: 0.819820583202
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 135
+    code: IP135
+    proposedStageId: IP135_Encounter
+    formation: {fileID: 11400000, guid: 17901bda1f465b24f84ec0689cfa5811, type: 2}
+    semiMajorAxisAU: 32.876712328767
+    eccentricity: 0.084161400374
+    periapsisDegrees: 297.844738748681
+    phaseDegrees: 239.042867163416
+    periodDays: 35763.090526444
+    periodMultiplier: 1.053194072409
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 136
+    code: IP136
+    proposedStageId: IP136_Encounter
+    formation: {fileID: 11400000, guid: 65845ac88efa1d14e8a71df7698c2540, type: 2}
+    semiMajorAxisAU: 33.059360730594
+    eccentricity: 0.043582640901
+    periapsisDegrees: 312.970365861831
+    phaseDegrees: 137.244522432101
+    periodDays: 39526.191948483
+    periodMultiplier: 1.151187857076
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 137
+    code: IP137
+    proposedStageId: IP137_Encounter
+    formation: {fileID: 11400000, guid: 0aaefe1a4eb05cd47af2ca322a348c6f, type: 2}
+    semiMajorAxisAU: 33.24200913242
+    eccentricity: 0.240012047497
+    periapsisDegrees: 152.546541506284
+    phaseDegrees: 239.377853230641
+    periodDays: 30397.116366607
+    periodMultiplier: 0.875604499085
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 138
+    code: IP138
+    proposedStageId: IP138_Encounter
+    formation: {fileID: 11400000, guid: 21bcf1e0a2b3ea94fad1189c4abac660, type: 2}
+    semiMajorAxisAU: 33.424657534247
+    eccentricity: 0.097182292435
+    periapsisDegrees: 44.158017979507
+    phaseDegrees: 158.045983445572
+    periodDays: 30613.136669537
+    periodMultiplier: 0.872215951981
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 139
+    code: IP139
+    proposedStageId: IP139_Encounter
+    formation: {fileID: 11400000, guid: f36c1233f2623a3479211d0085e8bfe2, type: 2}
+    semiMajorAxisAU: 33.607305936073
+    eccentricity: 0.06332690705
+    periapsisDegrees: 289.475858402557
+    phaseDegrees: 278.481703258581
+    periodDays: 42197.067965307
+    periodMultiplier: 1.189227665058
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 140
+    code: IP140
+    proposedStageId: IP140_Encounter
+    formation: {fileID: 11400000, guid: 2d0e143b297562f47a9451767e2a2342, type: 2}
+    semiMajorAxisAU: 33.7899543379
+    eccentricity: 0.007042879819
+    periapsisDegrees: 102.18544558891
+    phaseDegrees: 290.005083129355
+    periodDays: 40494.585402448
+    periodMultiplier: 1.128942634289
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 141
+    code: IP141
+    proposedStageId: IP141_Encounter
+    formation: {fileID: 11400000, guid: 192eba20bb71ed447958d35b8b7b0002, type: 2}
+    semiMajorAxisAU: 33.972602739726
+    eccentricity: 0.03823822606
+    periapsisDegrees: 322.597526438809
+    phaseDegrees: 119.868337549554
+    periodDays: 32824.558136073
+    periodMultiplier: 0.905297611383
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 142
+    code: IP142
+    proposedStageId: IP142_Encounter
+    formation: {fileID: 11400000, guid: d255ec0199b0a324b8e7cf38ff0eb495, type: 2}
+    semiMajorAxisAU: 34.155251141553
+    eccentricity: 0.036371472126
+    periapsisDegrees: 231.407567895596
+    phaseDegrees: 112.492040855913
+    periodDays: 29565.86629615
+    periodMultiplier: 0.806725472056
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 143
+    code: IP143
+    proposedStageId: IP143_Encounter
+    formation: {fileID: 11400000, guid: ba195f596048cb3428da457689447141, type: 2}
+    semiMajorAxisAU: 34.337899543379
+    eccentricity: 0.080685033271
+    periapsisDegrees: 27.601825373714
+    phaseDegrees: 276.184083273026
+    periodDays: 42036.029632378
+    periodMultiplier: 1.134813164736
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 144
+    code: IP144
+    proposedStageId: IP144_Encounter
+    formation: {fileID: 11400000, guid: 6f5fb35fdfa0f7d409bcb348bd497c9b, type: 2}
+    semiMajorAxisAU: 34.520547945205
+    eccentricity: 0.301974545405
+    periapsisDegrees: 127.99771832821
+    phaseDegrees: 174.577400810962
+    periodDays: 43529.733739389
+    periodMultiplier: 1.16273508333
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 145
+    code: IP145
+    proposedStageId: IP145_Encounter
+    formation: {fileID: 11400000, guid: 45261b89c3d2207449d55d806ed8fde9, type: 2}
+    semiMajorAxisAU: 34.703196347032
+    eccentricity: 0.270588218759
+    periapsisDegrees: 97.783348114869
+    phaseDegrees: 17.311476380813
+    periodDays: 33897.359265239
+    periodMultiplier: 0.895936105653
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 146
+    code: IP146
+    proposedStageId: IP146_Encounter
+    formation: {fileID: 11400000, guid: 6b891eb9d2d58244d87621caad30a29e, type: 2}
+    semiMajorAxisAU: 34.885844748858
+    eccentricity: 0.217984607376
+    periapsisDegrees: 317.71722693449
+    phaseDegrees: 158.39928323013
+    periodDays: 44175.178818353
+    periodMultiplier: 1.155393595909
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 147
+    code: IP147
+    proposedStageId: IP147_Encounter
+    formation: {fileID: 11400000, guid: d1792b60d764ea643b6b1734c76bb32b, type: 2}
+    semiMajorAxisAU: 35.068493150685
+    eccentricity: 0.066926993571
+    periapsisDegrees: 264.351054677937
+    phaseDegrees: 239.600498410712
+    periodDays: 42906.855092542
+    periodMultiplier: 1.110561466401
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 148
+    code: IP148
+    proposedStageId: IP148_Encounter
+    formation: {fileID: 11400000, guid: 727d4261d68a3e047b0b1602f16c2a56, type: 2}
+    semiMajorAxisAU: 35.251141552511
+    eccentricity: 0.180808021081
+    periapsisDegrees: 318.342322808415
+    phaseDegrees: 0.849105532786
+    periodDays: 35804.369255277
+    periodMultiplier: 0.917148761071
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 149
+    code: IP149
+    proposedStageId: IP149_Encounter
+    formation: {fileID: 11400000, guid: 46e44e99e494ee943b058c2b89f8312c, type: 2}
+    semiMajorAxisAU: 35.433789954338
+    eccentricity: 0.076910751342
+    periapsisDegrees: 2.600777049068
+    phaseDegrees: 320.898459140848
+    periodDays: 35408.042022351
+    periodMultiplier: 0.897670237922
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 150
+    code: IP150
+    proposedStageId: IP150_Encounter
+    formation: {fileID: 11400000, guid: f968ff0e9ea0d654cbcce3e70059383d, type: 2}
+    semiMajorAxisAU: 35.616438356164
+    eccentricity: 0.117655006548
+    periapsisDegrees: 2.413124791162
+    phaseDegrees: 100.534802676071
+    periodDays: 34808.967576326
+    periodMultiplier: 0.87345451488
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 151
+    code: IP151
+    proposedStageId: IP151_Encounter
+    formation: {fileID: 11400000, guid: a4dc8253d079ab8418ad388fd81402b8, type: 2}
+    semiMajorAxisAU: 35.799086757991
+    eccentricity: 0.324546587877
+    periapsisDegrees: 275.828914883388
+    phaseDegrees: 352.99163084659
+    periodDays: 36768.275101326
+    periodMultiplier: 0.913228566378
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 152
+    code: IP152
+    proposedStageId: IP152_Encounter
+    formation: {fileID: 11400000, guid: b0a1acc21a1a67441bbbbcc9be37c028, type: 2}
+    semiMajorAxisAU: 35.981735159817
+    eccentricity: 0.097470725716
+    periapsisDegrees: 160.379284526737
+    phaseDegrees: 100.978574674077
+    periodDays: 43777.260356596
+    periodMultiplier: 1.076302877391
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 153
+    code: IP153
+    proposedStageId: IP153_Encounter
+    formation: {fileID: 11400000, guid: 58d13019930f09e46b1cb8424ae19707, type: 2}
+    semiMajorAxisAU: 36.164383561644
+    eccentricity: 0.106330410107
+    periapsisDegrees: 96.838302107937
+    phaseDegrees: 46.341354637959
+    periodDays: 40392.954015512
+    periodMultiplier: 0.983090748054
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 154
+    code: IP154
+    proposedStageId: IP154_Encounter
+    formation: {fileID: 11400000, guid: 1cc57a6490a04f44fbb6df91694f6779, type: 2}
+    semiMajorAxisAU: 36.34703196347
+    eccentricity: 0.152429703545
+    periapsisDegrees: 311.356485610875
+    phaseDegrees: 31.630437617487
+    periodDays: 41151.959367845
+    periodMultiplier: 0.991522878496
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 155
+    code: IP155
+    proposedStageId: IP155_Encounter
+    formation: {fileID: 11400000, guid: 16aedf5b6dc5cca4e98cf9d745461de4, type: 2}
+    semiMajorAxisAU: 36.529680365297
+    eccentricity: 0.255089078882
+    periapsisDegrees: 240.646973382456
+    phaseDegrees: 186.438030143808
+    periodDays: 35881.427164977
+    periodMultiplier: 0.85590998242
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 156
+    code: IP156
+    proposedStageId: IP156_Encounter
+    formation: {fileID: 11400000, guid: 44f0a738d8281a040a703fa19e49b4bf, type: 2}
+    semiMajorAxisAU: 36.712328767123
+    eccentricity: 0.506295304705
+    periapsisDegrees: 32.700773810204
+    phaseDegrees: 230.95345015398
+    periodDays: 43820.823316711
+    periodMultiplier: 1.03492002999
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 157
+    code: IP157
+    proposedStageId: IP157_Encounter
+    formation: {fileID: 11400000, guid: 704a1e5092967344687127377e5a0184, type: 2}
+    semiMajorAxisAU: 36.89497716895
+    eccentricity: 0.142106665968
+    periapsisDegrees: 269.414474748134
+    phaseDegrees: 277.616371057641
+    periodDays: 50950.318163089
+    periodMultiplier: 1.191413552005
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 158
+    code: IP158
+    proposedStageId: IP158_Encounter
+    formation: {fileID: 11400000, guid: 5068ca04e28cbc0479cb821b19e67923, type: 2}
+    semiMajorAxisAU: 37.077625570776
+    eccentricity: 0.09383220804
+    periapsisDegrees: 58.453996992369
+    phaseDegrees: 131.434736688283
+    periodDays: 48924.40991544
+    periodMultiplier: 1.132796490262
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 159
+    code: IP159
+    proposedStageId: IP159_Encounter
+    formation: {fileID: 11400000, guid: 1e0ffac620d47814c9d651673d7015f6, type: 2}
+    semiMajorAxisAU: 37.260273972603
+    eccentricity: 0.250266534468
+    periapsisDegrees: 292.047936194402
+    phaseDegrees: 270.354181298028
+    periodDays: 38654.533992673
+    periodMultiplier: 0.886254557233
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 160
+    code: IP160
+    proposedStageId: IP160_Encounter
+    formation: {fileID: 11400000, guid: 66990d19113aba244b998091ed309cc7, type: 2}
+    semiMajorAxisAU: 37.442922374429
+    eccentricity: 0.020784006571
+    periapsisDegrees: 244.799707005735
+    phaseDegrees: 129.090903007047
+    periodDays: 52139.503097007
+    periodMultiplier: 1.183797831616
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 161
+    code: IP161
+    proposedStageId: IP161_Encounter
+    formation: {fileID: 11400000, guid: 2c143ef5a72180d4783c8b051cfe956b, type: 2}
+    semiMajorAxisAU: 37.625570776256
+    eccentricity: 0.230323861418
+    periapsisDegrees: 275.001986686933
+    phaseDegrees: 144.026717908339
+    periodDays: 36337.208963874
+    periodMultiplier: 0.817025290373
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 162
+    code: IP162
+    proposedStageId: IP162_Encounter
+    formation: {fileID: 11400000, guid: dbde6cd6dec08f448b4498d4896a47e7, type: 2}
+    semiMajorAxisAU: 37.808219178082
+    eccentricity: 0.161144987766
+    periapsisDegrees: 64.689246002969
+    phaseDegrees: 234.169350705226
+    periodDays: 45631.122737364
+    periodMultiplier: 1.016105583877
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 163
+    code: IP163
+    proposedStageId: IP163_Encounter
+    formation: {fileID: 11400000, guid: 6ffa21007310465488e9d7562070f19e, type: 2}
+    semiMajorAxisAU: 37.990867579909
+    eccentricity: 0.315493356645
+    periapsisDegrees: 211.340930807821
+    phaseDegrees: 329.495945798406
+    periodDays: 49624.926402923
+    periodMultiplier: 1.094439049104
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 164
+    code: IP164
+    proposedStageId: IP164_Encounter
+    formation: {fileID: 11400000, guid: 5afc673c9abccc946ba46bc4d63b068c, type: 2}
+    semiMajorAxisAU: 38.173515981735
+    eccentricity: 0.111036743824
+    periapsisDegrees: 11.256808390908
+    phaseDegrees: 347.926693158735
+    periodDays: 48703.371862488
+    periodMultiplier: 1.063860861103
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 165
+    code: IP165
+    proposedStageId: IP165_Encounter
+    formation: {fileID: 11400000, guid: fbd7e87d093e17644865052d3aeaa0d9, type: 2}
+    semiMajorAxisAU: 38.356164383562
+    eccentricity: 0.139505905497
+    periapsisDegrees: 143.252864574979
+    phaseDegrees: 64.925753592153
+    periodDays: 54574.220858726
+    periodMultiplier: 1.180775488093
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 166
+    code: IP166
+    proposedStageId: IP166_Encounter
+    formation: {fileID: 11400000, guid: 7cd084947eea2c044b3ad5704c0ecf49, type: 2}
+    semiMajorAxisAU: 38.538812785388
+    eccentricity: 0.226040880151
+    periapsisDegrees: 324.055102020838
+    phaseDegrees: 167.075526786179
+    periodDays: 45512.498167008
+    periodMultiplier: 0.975403114969
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 6
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 167
+    code: IP167
+    proposedStageId: IP167_Encounter
+    formation: {fileID: 11400000, guid: 41fd63afe82271a41a6f47fc2f175fc0, type: 2}
+    semiMajorAxisAU: 38.721461187215
+    eccentricity: 0.093917991316
+    periapsisDegrees: 119.787223123683
+    phaseDegrees: 319.51832905447
+    periodDays: 47301.898372939
+    periodMultiplier: 1.004211575488
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 168
+    code: IP168
+    proposedStageId: IP168_Encounter
+    formation: {fileID: 11400000, guid: cb62f9b8c6765db498072bf5280bfdd9, type: 2}
+    semiMajorAxisAU: 38.904109589041
+    eccentricity: 0.031996539786
+    periapsisDegrees: 303.691394616456
+    phaseDegrees: 151.594017232394
+    periodDays: 39555.533041618
+    periodMultiplier: 0.831890967412
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: -1, y: 0}
+    retreatDirectionSpecified: 1
+  - id: 169
+    code: IP169
+    proposedStageId: IP169_Encounter
+    formation: {fileID: 11400000, guid: de6d5bd4fe6362d4d9b6ef858ce58eda, type: 2}
+    semiMajorAxisAU: 39.086757990868
+    eccentricity: 0.02718869333
+    periapsisDegrees: 208.598258439422
+    phaseDegrees: 131.451132050309
+    periodDays: 55725.458700818
+    periodMultiplier: 1.161032774948
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 4
+    retreatDirection: {x: 0, y: -1}
+    retreatDirectionSpecified: 1
+  - id: 170
+    code: IP170
+    proposedStageId: IP170_Encounter
+    formation: {fileID: 11400000, guid: 5f3ff207a1afaf44583bce57e21de2f2, type: 2}
+    semiMajorAxisAU: 39.269406392694
+    eccentricity: 0.066759143545
+    periapsisDegrees: 343.710433374427
+    phaseDegrees: 233.162085591545
+    periodDays: 48397.944442584
+    periodMultiplier: 0.999006631632
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 5
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 171
+    code: IP171
+    proposedStageId: IP171_Encounter
+    formation: {fileID: 11400000, guid: cce83c278d66e3a4bbec416235577fae, type: 2}
+    semiMajorAxisAU: 39.452054794521
+    eccentricity: 0.152554681665
+    periapsisDegrees: 151.997326065816
+    phaseDegrees: 281.624127953115
+    periodDays: 40943.797579176
+    periodMultiplier: 0.837334515479
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 9
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 172
+    code: IP172
+    proposedStageId: IP172_Encounter
+    formation: {fileID: 11400000, guid: ab77c731f0ae6cd41a96a1b903965a9d, type: 2}
+    semiMajorAxisAU: 39.634703196347
+    eccentricity: 0.075666309888
+    periapsisDegrees: 161.09456231829
+    phaseDegrees: 90.635796820983
+    periodDays: 57859.379766341
+    periodMultiplier: 1.172391552349
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 8
+    retreatDirection: {x: 0, y: 1}
+    retreatDirectionSpecified: 1
+  - id: 173
+    code: IP173
+    proposedStageId: IP173_Encounter
+    formation: {fileID: 11400000, guid: 9f728b739010c3c4e86afb7045f87679, type: 2}
+    semiMajorAxisAU: 39.817351598174
+    eccentricity: 0.384278095268
+    periapsisDegrees: 323.989215661665
+    phaseDegrees: 348.516530242199
+    periodDays: 45363.73184571
+    periodMultiplier: 0.910781418526
+    retreatHpRatio: 0.75
+    retreatFlagshipCount: 7
+    retreatDirection: {x: 1, y: 0}
+    retreatDirectionSpecified: 1

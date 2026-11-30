@@ -10,7 +10,12 @@ namespace Script
     {
         public Vector2 center;
         public float radius, gravitySpeed;
-        public bool Contains(Vector2 position) => (position-center).sqrMagnitude < radius*radius;
+        public bool Contains(Vector2 position)
+        {
+            // Large B24 radii need double intermediates; a point exactly on the surface is outside.
+            double x=(double)position.x-center.x, y=(double)position.y-center.y;
+            return x*x+y*y < (double)radius*radius;
+        }
         public static Vector2 GravityAt(PlanetStageSettings[] planets, Vector2 position)
         {
             Vector2 sum=Vector2.zero;
@@ -23,6 +28,7 @@ namespace Script
     public sealed class StageData : ScriptableObject
     {
         public string stageId;
+        [Range(1,10000)] public int difficulty=1;
         public EnemyFormationData formation;
         public Vector2 playerPosition;
         public float playerHeading;
@@ -43,6 +49,7 @@ namespace Script
         public void Validate()
         {
             Require(!string.IsNullOrWhiteSpace(stageId),"Stage ID is required");
+            Require(difficulty>=1 && difficulty<=10000,"Difficulty must be 1..10000");
             Require(unresolved!=null && unresolved.Length==0,"Unresolved stage fields");
             Require(Finite(halfExtent) && halfExtent>0 && Finite(playerPosition) && Finite(playerHeading),"Invalid player spawn/extent");
             Require(Mathf.Abs(playerPosition.x)<=halfExtent && Mathf.Abs(playerPosition.y)<=halfExtent,"Player spawn outside battle bounds");
@@ -66,6 +73,9 @@ namespace Script
                 Require(!presets.ContainsKey(preset.shipType),"Duplicate preset type"); presets.Add(preset.shipType,preset);
             }
             var ids=new HashSet<string>(StringComparer.Ordinal) { "player" };
+            // Placement uses the core object's transform position only. Meshes, colliders,
+            // section centroids and hull extents may overlap or cross the battle bounds.
+            Require(!planets.Any(p=>p.Contains(playerPosition)),"Player core position inside planet");
             var positions=new HashSet<Vector2> { playerPosition };
             for(int i=0;i<formation.ships.Length;i++)
             {
@@ -76,7 +86,8 @@ namespace Script
                 Require(presets.ContainsKey(formation.shipTypes[i]),"Unknown or unmapped ShipType");
                 var position=formation.origin+ship.position;
                 Require(Finite(position) && Finite(ship.rotationDeg) && Mathf.Abs(position.x)<=halfExtent && Mathf.Abs(position.y)<=halfExtent,"Invalid enemy placement");
-                Require(positions.Add(position),"Duplicate initial position");
+                Require(positions.Add(position),"Duplicate initial core position");
+                Require(!planets.Any(p=>p.Contains(position)),"Enemy core position inside planet");
                 Require(ship.steeringSpecified,"Steering AI is unspecified");
                 Require(ship.major!=AIType.Obs || ship.orbitCenterSpecified,"Fixed orbit center is unspecified");
                 new ShipSteeringSettings { major=ship.major,fallback=ship.fallback,orbitCenterPosition=ship.orbitCenterPosition,orbitRadius=ship.orbitRadius }.Validate();

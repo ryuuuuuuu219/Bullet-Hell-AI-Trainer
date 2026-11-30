@@ -44,6 +44,11 @@ namespace Script
         internal static void FireTracked(BattleshipSection source, BattleshipWeaponRuntime weapon, Vector2 direction,
             Vector2? aimPoint, Transform projectileParent, WeaponTarget missileTarget)
         {
+            if (weapon.Definition != null && weapon.Definition.IsCollisionBody)
+            {
+                FireCollisionBody(source, weapon, direction, missileTarget);
+                return;
+            }
             var obj = new GameObject($"{weapon.Kind} {weapon.Grade} Bullet");
             var sourceRenderer = source.GetComponent<Renderer>();
             Material sourceMaterial = sourceRenderer != null ? sourceRenderer.sharedMaterial : null;
@@ -86,6 +91,33 @@ namespace Script
             if (projectile.ProjectileAffect == Affect.HE)
                 projectile.flight.FuseDistance = Vector2.Distance(source.FiringPosition,
                     aimPoint ?? source.Owner.CurrentTargetPosition);
+        }
+
+        // Infinite speed is a synchronous sweep over the finite, currently loaded combat geometry.
+        // Range gates activation, as for other AP weapons; it does not truncate penetration at 50 U.
+        private static void FireCollisionBody(BattleshipSection source, BattleshipWeaponRuntime weapon,
+            Vector2 direction, WeaponTarget target)
+        {
+            var firing = source.Owner.GetComponent<ShipFiringAI>();
+            if (target == null && firing != null)
+            {
+                target = firing.FindTarget(source.FiringPosition, weapon.Definition.Range,
+                    WeaponTargetCategory.Ship, null, true);
+                if (target == null || !firing.TryAim(target, weapon.Random, out Vector2 aim)) return;
+                direction = (aim - source.FiringPosition).normalized;
+            }
+            if (target == null || !target.Alive || ShipFiringAI.TargetDistanceSquared(target,
+                source.FiringPosition, true) > weapon.Definition.Range * weapon.Definition.Range) return;
+            float distance = weapon.Definition.Range;
+            foreach (var ship in BattleshipInstance.ActiveShips)
+                foreach (var part in ship.GetComponentsInChildren<BattleshipSection>())
+                    if (part.IsAttached && part.TryGetComponent(out Collider2D collider))
+                        distance = Mathf.Max(distance, Vector2.Distance(source.FiringPosition, collider.bounds.center)
+                            + collider.bounds.extents.magnitude + 1);
+            var instant = new ProjectileFlight { Position = source.FiringPosition, Direction = direction,
+                Power = weapon.Power, Penetration = weapon.Penetration, Affect = Affect.AP,
+                Settings = weapon.Effects.Snapshot(), Owner = source.Owner, CollisionBody = true, Radius = 0 };
+            instant.Sweep(distance);
         }
 
         private void Update()
@@ -401,6 +433,7 @@ namespace Script
     {
         internal Vector2 Position, Direction;
         internal double Power, Penetration;
+        internal bool CollisionBody;
         internal BattleshipProjectile.Affect Affect;
         internal ProjectileEffectSettings Settings;
         internal BattleshipInstance Owner, OnlyTarget;
@@ -511,7 +544,7 @@ namespace Script
                     try
                     {
                         Physics2D.queriesHitTriggers = true;
-                        if (Affect == BattleshipProjectile.Affect.Photon)
+                        if (CollisionBody || Affect == BattleshipProjectile.Affect.Photon)
                             Physics2D.Raycast(Position, Direction, filter, hits, distance);
                         else Physics2D.CircleCast(Position, Radius, Direction, filter, hits, distance);
                     }
@@ -580,8 +613,8 @@ namespace Script
                         if (damaged.Add(section))
                         {
                             double beforePower = Power, beforeHP = section.CurrentHealth, beforeP = Penetration;
-                            Power = section.HitEffect(Power, ref Penetration, point, Direction, normal, out Vector2 next,
-                                Affect, firstContact, Settings);
+                            Power = section.HitEffectCore(Power, ref Penetration, point, Direction, normal, out Vector2 next,
+                                Affect, firstContact, Settings, CollisionBody);
                             firstContact = false;
                             if (Stopped) Finish(beforePower);
                             if (!Stopped) Direction = next.normalized;

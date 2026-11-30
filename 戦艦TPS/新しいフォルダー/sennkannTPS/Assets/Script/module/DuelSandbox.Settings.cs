@@ -83,7 +83,7 @@ namespace Script
                 armor.hpSettingID = IntSlider("区画HP", armor.hpSettingID, 4, ShipBuildData.ArmorHP[armor.hpSettingID].ToString("F0"));
                 armor.defenseThicknessSettingID = IntSlider("装甲厚", armor.defenseThicknessSettingID, 4, ShipBuildData.Thickness[armor.defenseThicknessSettingID].ToString("F0"));
             }
-            GUILayout.Label("兵装マウント数（MVP4種＋ビーム砲2種）");
+            GUILayout.Label("兵装マウント数（MVP4種＋ビーム砲2種＋衝突体）");
             if (data.cannonModes == null) data.cannonModes = new CannonMode[4];
             for (int i = 0; i < MvpWeaponCatalog.Entries.Count; i++)
             {

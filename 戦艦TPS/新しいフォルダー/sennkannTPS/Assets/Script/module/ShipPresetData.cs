@@ -10,7 +10,9 @@ namespace Script
         MissileBoatA=5, MissileBoatB=6, MissileBoatC=7, RailSniperBoatA=8, RailSniperBoatB=9,
         HeavyGunboatA=10, HeavyGunboatB=11, HeavyGunboatC=12,
         HeavyCorvetteA=13, HeavyCorvetteB=14, HeavyCorvetteC=15, ModifiedMiningBoat=16,
-        HydrogenTransport=17
+        HydrogenTransport=17,
+        AsteroidProjectile=18, P7ControlCore=19,
+        PXFastGunboat=20, LongRangeGunboat=21, MissileDestroyer=22
     }
 
     [CreateAssetMenu(menuName="AYBS/Ship preset")]

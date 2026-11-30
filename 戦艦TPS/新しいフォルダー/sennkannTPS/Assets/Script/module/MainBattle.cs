@@ -14,6 +14,7 @@ namespace Script
         public BattleOutcome outcome;
         public bool returnToBase,fullyRecovered=true;
         public RetreatShipResult[] retreatingShips;
+        public ShipDamageState playerDamage;
         public MainBattleResult Snapshot()=>JsonUtility.FromJson<MainBattleResult>(JsonUtility.ToJson(this));
     }
 
@@ -29,6 +30,7 @@ namespace Script
         public bool AutoReturn=true;
         public bool RewardsSettled=>rewards!=null && rewards.Finished;
         StageData stage;
+        bool encounter;
         MainBattleResult result;
         GameObject round,bullets;
         Material material;
@@ -47,13 +49,18 @@ namespace Script
             value.Validate();
             if(value.halfExtent!=30000)
                 throw new ArgumentException("主戦闘の領域・惑星設定が不正です。");
-            bool Inside(Vector2 p)=>value.planets.Any(planet=>planet.Contains(p));
-            if(Inside(value.playerPosition) || value.formation.ships.Any(s=>Inside(value.formation.origin+s.position)))
-                throw new ArgumentException("初期座標が惑星の侵入禁止領域内です。");
         }
-        public void Initialize(StageData source,ShipBuildData build,InventoryStore inventory=null,RewardRandom draws=null)
+        public static void ValidateEncounterStage(StageData value)
         {
-            ValidateStage(source);
+            value.Validate();
+            if(value.halfExtent!=2500 || !value.playerPosition.Equals(Vector2.zero) || value.playerHeading!=0)
+                throw new ArgumentException("道中戦闘は5,000 U領域・原点・右向き開始です。");
+        }
+        public void Initialize(StageData source,ShipBuildData build,InventoryStore inventory=null,RewardRandom draws=null,
+            bool isEncounter=false,ShipDamageState playerDamage=null)
+        {
+            if(isEncounter) ValidateEncounterStage(source); else ValidateStage(source);
+            encounter=isEncounter;
             store=inventory ?? InventoryStore.Default; var owned=store.Load();
             build=build.Snapshot(); InventoryStore.ApplyEquipment(build,owned); InventoryStore.ValidateWeapons(build,owned); InventoryStore.ValidateTactic(build,owned);
             stage=Instantiate(source); stage.formation=Instantiate(source.formation);
@@ -63,6 +70,7 @@ namespace Script
             round=new GameObject("Main battle round"); round.transform.SetParent(transform);
             bullets=new GameObject("Main battle projectiles"); bullets.transform.SetParent(round.transform);
             Player=ShipBuilder.Build(build,material,stage.playerPosition,stage.playerHeading,true,true); Player.transform.SetParent(round.transform);
+            Player.RestoreDamage(playerDamage);
             Formation=StageFormationRuntime.Spawn(stage,Player,material); Formation.Root.transform.SetParent(round.transform);
             for(int i=0;i<stage.formation.ships.Length;i++) enemyBuilds.Add(stage.formation.ships[i].instanceId,
                 stage.formation.presets.Single(p=>p.shipType==stage.formation.shipTypes[i]).Resolve());
@@ -79,8 +87,8 @@ namespace Script
                 DrawCircle("Planet "+i,stage.planets[i].center,stage.planets[i].radius,new Color(.3f,.5f,1),
                     (int)Math.Min(16384,Math.Max(128,Math.Ceiling(Math.PI/(2*Math.Asin(Math.Sqrt(.5/Math.Max(1,stage.planets[i].radius))))))));
             var border=new GameObject("Battle boundary").AddComponent<LineRenderer>(); border.transform.SetParent(round.transform); border.sharedMaterial=material;
-            border.loop=true; border.positionCount=4; border.widthMultiplier=100; border.startColor=border.endColor=Color.gray;
-            border.SetPositions(new[]{new Vector3(-30000,-30000),new Vector3(30000,-30000),new Vector3(30000,30000),new Vector3(-30000,30000)});
+            border.loop=true; border.positionCount=4; border.widthMultiplier=encounter ? 10 : 100; border.startColor=border.endColor=Color.gray;
+            border.SetPositions(new[]{new Vector3(-stage.halfExtent,-stage.halfExtent),new Vector3(stage.halfExtent,-stage.halfExtent),new Vector3(stage.halfExtent,stage.halfExtent),new Vector3(-stage.halfExtent,stage.halfExtent)});
         }
         string battleId;
         void DrawCircle(string title,Vector2 center,float radius,Color color,int count)
@@ -107,7 +115,7 @@ namespace Script
                     var weapons=design.weaponIDs.Where((id,i)=>id>=0 && design.weaponCounts[i]>0).Distinct().ToArray();
                     if(weapons.Length==0) throw new InvalidOperationException("撃破敵の兵装候補がありません。");
                     return RewardCatalog.Weapon(weapons[(int)(random.Unit()*weapons.Length)]);
-                },()=>RewardCatalog.Equipment((int)(random.Unit()*12),random,1));
+                },()=>RewardCatalog.Equipment((int)(random.Unit()*12),random,stage.difficulty));
             }
         }
         public void Tick(float dt)
@@ -145,7 +153,9 @@ namespace Script
         void Complete(BattleOutcome outcome,string reason)
         {
             result=new MainBattleResult {battleId=battleId,stageId=stage.stageId,outcome=outcome,reason=reason,
-                returnToBase=outcome==BattleOutcome.Defeat || outcome==BattleOutcome.Retreat,retreatingShips=retreating.ToArray()};
+                returnToBase=outcome==BattleOutcome.Defeat || outcome==BattleOutcome.Retreat,retreatingShips=retreating.ToArray(),
+                fullyRecovered=!encounter || outcome!=BattleOutcome.Victory,
+                playerDamage=encounter && outcome==BattleOutcome.Victory ? Player.CaptureDamage() : null};
             foreach(var component in round.GetComponentsInChildren<MonoBehaviour>()) component.enabled=false;
             bullets.SetActive(false); Settle();
         }
@@ -175,7 +185,7 @@ namespace Script
         {
             if(view==null || Player==null) return;
             view.transform.position=new Vector3(Player.transform.position.x,Player.transform.position.y,-10);
-            if(Mouse.current!=null) view.orthographicSize=Mathf.Clamp(view.orthographicSize-Mouse.current.scroll.ReadValue().y*10,1000,30000);
+            if(Mouse.current!=null) view.orthographicSize=Mathf.Clamp(view.orthographicSize-Mouse.current.scroll.ReadValue().y*10,encounter ? 250 : 1000,encounter ? 2500 : 30000);
         }
         void OnGUI()
         {
