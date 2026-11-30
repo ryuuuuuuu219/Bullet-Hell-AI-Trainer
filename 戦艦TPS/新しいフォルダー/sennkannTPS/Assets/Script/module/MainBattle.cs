@@ -76,7 +76,8 @@ namespace Script
             mounts=Player.GetComponentsInChildren<BattleshipSection>(); view=Camera.main; ApplyAmmo();
             foreach(var mount in mounts) mount.ManualMissileTarget=Formation.VictoryTargets[0].GetComponent<WeaponTarget>();
             for(int i=0;i<stage.planets.Length;i++)
-                DrawCircle("Planet "+i,stage.planets[i].center,stage.planets[i].radius,new Color(.3f,.5f,1),128);
+                DrawCircle("Planet "+i,stage.planets[i].center,stage.planets[i].radius,new Color(.3f,.5f,1),
+                    (int)Math.Min(16384,Math.Max(128,Math.Ceiling(Math.PI/(2*Math.Asin(Math.Sqrt(.5/Math.Max(1,stage.planets[i].radius))))))));
             var border=new GameObject("Battle boundary").AddComponent<LineRenderer>(); border.transform.SetParent(round.transform); border.sharedMaterial=material;
             border.loop=true; border.positionCount=4; border.widthMultiplier=100; border.startColor=border.endColor=Color.gray;
             border.SetPositions(new[]{new Vector3(-30000,-30000),new Vector3(30000,-30000),new Vector3(30000,30000),new Vector3(-30000,30000)});

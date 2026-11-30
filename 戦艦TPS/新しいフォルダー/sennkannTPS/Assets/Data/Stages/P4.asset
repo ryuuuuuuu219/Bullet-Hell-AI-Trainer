@@ -18,8 +18,8 @@ MonoBehaviour:
   playerHeading: 0
   halfExtent: 30000
   planets:
-  - center: {x: 48790.36, y: -48790.375}
-    radius: 30000
+  - center: {x: 284553.867, y: -284553.954}
+    radius: 363420
     gravitySpeed: 5
   retreatHpRatio: 0
   retreatFlagshipCount: 0

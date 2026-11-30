@@ -60,7 +60,8 @@ public static class MainBattleChecks
             foreach(var ship in b.Formation.Ships.Values) Check(ship.GetComponent<ShipMovement>().Velocity==Vector2.zero,"spawn zero velocity");
             var m=b.Player.GetComponent<ShipMovement>();
             var oldCenter=new Vector2(Mathf.Cos(315*Mathf.Deg2Rad),Mathf.Sin(315*Mathf.Deg2Rad))*(30000+30000*1.3f);
-            Check(Vector2.Distance(stage.planets[0].center,oldCenter)<.01f,"P4 migration preserves old position");
+            Check(Mathf.Abs(stage.planets[0].center.magnitude-stage.planets[0].radius-(oldCenter.magnitude-30000))<.1f,"P4 radius migration preserves origin surface distance");
+            Check(Vector2.Distance(stage.planets[0].center.normalized,oldCenter.normalized)<.000001f,"P4 radius migration preserves direction");
             var pair=new[]{new PlanetStageSettings {center=new Vector2(100,0),radius=1,gravitySpeed=3},new PlanetStageSettings {center=new Vector2(0,100),radius=1,gravitySpeed=4}};
             Check(PlanetStageSettings.GravityAt(pair,Vector2.zero)==new Vector2(3,4),"two planets sum vectors");
             m.planets=pair; m.transform.position=Vector3.zero; m.Tick(1);
