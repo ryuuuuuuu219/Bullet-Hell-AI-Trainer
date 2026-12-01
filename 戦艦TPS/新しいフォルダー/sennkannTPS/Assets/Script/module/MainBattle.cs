@@ -92,7 +92,9 @@ namespace Script
                 if(pair.Key!="player") { string id=pair.Key; motor.BoundaryExited+=()=>Leave(id); }
             }
             mounts=Player.GetComponentsInChildren<BattleshipSection>(); view=Camera.main; ApplyAmmo();
-            foreach(var mount in mounts) mount.ManualMissileTarget=Formation.VictoryTargets[0].GetComponent<WeaponTarget>();
+            CurrentZoomSizeID = MaxZoomSizeID;
+            view.orthographicSize = ZoomSize[CurrentZoomSizeID];
+            foreach (var mount in mounts) mount.ManualMissileTarget=Formation.VictoryTargets[0].GetComponent<WeaponTarget>();
             for(int i=0;i<stage.planets.Length;i++)
                 DrawCircle("Planet "+i,stage.planets[i].center,stage.planets[i].radius,new Color(.3f,.5f,1),
                     (int)Math.Min(16384,Math.Max(128,Math.Ceiling(Math.PI/(2*Math.Asin(Math.Sqrt(.5/Math.Max(1,stage.planets[i].radius))))))));
@@ -280,7 +282,7 @@ namespace Script
         }
 
         int MaxZoomSizeID => encounter ? 4 : 8; 
-        float[] ZoomSize => new float[] { 100f, 200f, 400f, 800f, 1600f, 3200f, 6400f, 12800f, 25600f };
+        float[] ZoomSize => new float[] { 25600, 12800, 6400, 3200, 1600, 800, 400, 200, 100 };
         int CurrentZoomSizeID = 0;
 
         Rect ZoomRect => new Rect(
@@ -289,6 +291,17 @@ namespace Script
             220,
             50
         );
+        void ChangeZoom(int offset)
+        {
+            CurrentZoomSizeID = Mathf.Clamp(
+                CurrentZoomSizeID + offset,
+                0,
+                MaxZoomSizeID
+            );
+
+            view.orthographicSize = ZoomSize[CurrentZoomSizeID];
+        }
+
         void DrawZoom()
         {
             if (view == null) return;
@@ -297,9 +310,7 @@ namespace Script
             GUILayout.BeginHorizontal();
 
             if (GUILayout.Button("-", GUILayout.Width(40)))
-            {
-                view.orthographicSize = ZoomSize[Mathf.Clamp(--CurrentZoomSizeID, 0, MaxZoomSizeID)];
-            }
+                ChangeZoom(-1);
 
             GUILayout.Label(
                 view.orthographicSize.ToString("F0"),
@@ -307,9 +318,7 @@ namespace Script
             );
 
             if (GUILayout.Button("+", GUILayout.Width(40)))
-            {
-                view.orthographicSize = ZoomSize[Mathf.Clamp(++CurrentZoomSizeID, 0, MaxZoomSizeID)];
-            }
+                ChangeZoom(1);
 
             GUILayout.EndHorizontal();
             GUILayout.EndArea();
