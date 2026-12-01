@@ -54,7 +54,7 @@ public static class ConvoyStageSetup
             string stagePath=folder+"/P"+n+".asset";
             var stage=AssetDatabase.LoadAssetAtPath<StageData>(stagePath);
             if(stage!=null) { stage.Validate(); continue; }
-            stage=ScriptableObject.CreateInstance<StageData>(); stage.stageId="B24-P"+n;
+            stage=ScriptableObject.CreateInstance<StageData>(); stage.stageId="P"+n; stage.factionName="停泊中水素輸送船団";
             stage.formation=formation; stage.difficulty=1;
             stage.playerPosition=new Vector2(-22500,22500); stage.playerHeading=0;
             stage.planets=new[]{new PlanetStageSettings {center=new Vector2(n==1 ? 1650300 : 1644380,0),radius=n==1 ? 1608300 : 1602380,gravitySpeed=6}};

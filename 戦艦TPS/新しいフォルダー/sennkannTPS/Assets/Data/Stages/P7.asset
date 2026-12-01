@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: P7
   m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
   stageId: P7
+  factionName: 小惑星弾管制システム
   difficulty: 5
   formation: {fileID: 11400000, guid: 63b26ca7b86672541ae31f85230ceb18, type: 2}
   playerPosition: {x: 0, y: -25000}

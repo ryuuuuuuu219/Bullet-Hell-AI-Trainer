@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a5a03ab590e9c34aa2a31e6568c5f0a, type: 3}
   m_Name: EncounterFleets
   m_EditorClassIdentifier: Assembly-CSharp::Script.B24EncounterFleetCatalog
-  sourceSha256: 84f455378f4a59603d2a1bbcae41fa2d50441260c815f0369645574568025588
+  sourceSha256: 937806eaee6c41c269ec0c557bd44c0335ea90d47e4117e35ed4b2b68a87d038
   sourceCoordinateDivisor: 12
   fleets:
   - shortCode: P1D1
     fleetId: P1_DefenseFleet_01
     baseId: P1
-    proposedStageId: B24-P1D1
+    proposedStageId: P1D1
     formation: {fileID: 11400000, guid: d38d333b5d3d8634e8f0f47ab4e0ddc9, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -27,7 +27,7 @@ MonoBehaviour:
   - shortCode: P1D2
     fleetId: P1_DefenseFleet_02
     baseId: P1
-    proposedStageId: B24-P1D2
+    proposedStageId: P1D2
     formation: {fileID: 11400000, guid: f2842bd5ea932c348b2ec979464de8fa, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -36,7 +36,7 @@ MonoBehaviour:
   - shortCode: P2D1
     fleetId: P2_DefenseFleet_01
     baseId: P2
-    proposedStageId: B24-P2D1
+    proposedStageId: P2D1
     formation: {fileID: 11400000, guid: af7ba4a3d36a1194d913a4cc8d171256, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -45,7 +45,7 @@ MonoBehaviour:
   - shortCode: P2D2
     fleetId: P2_DefenseFleet_02
     baseId: P2
-    proposedStageId: B24-P2D2
+    proposedStageId: P2D2
     formation: {fileID: 11400000, guid: aed288d0f37d95746b083f502c70e717, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -54,7 +54,7 @@ MonoBehaviour:
   - shortCode: P5L3D1
     fleetId: P5L3_DefenseFleet_01
     baseId: P5L3
-    proposedStageId: B24-P5L3D1
+    proposedStageId: P5L3D1
     formation: {fileID: 11400000, guid: d5d152f1ae36e224eba5ef22c6ddcd47, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -63,7 +63,7 @@ MonoBehaviour:
   - shortCode: P5L3D2
     fleetId: P5L3_DefenseFleet_02
     baseId: P5L3
-    proposedStageId: B24-P5L3D2
+    proposedStageId: P5L3D2
     formation: {fileID: 11400000, guid: a2464f0bc4be6e1448d7ac1c5f47b670, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -72,7 +72,7 @@ MonoBehaviour:
   - shortCode: P5L4D1
     fleetId: P5L4_DefenseFleet_01
     baseId: P5L4
-    proposedStageId: B24-P5L4D1
+    proposedStageId: P5L4D1
     formation: {fileID: 11400000, guid: dbc994d7053651045bb96bcafb181357, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -81,7 +81,7 @@ MonoBehaviour:
   - shortCode: P5L4D2
     fleetId: P5L4_DefenseFleet_02
     baseId: P5L4
-    proposedStageId: B24-P5L4D2
+    proposedStageId: P5L4D2
     formation: {fileID: 11400000, guid: 8decbab4517942d4f8dde7631b9cc012, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -90,7 +90,7 @@ MonoBehaviour:
   - shortCode: P5L5D1
     fleetId: P5L5_DefenseFleet_01
     baseId: P5L5
-    proposedStageId: B24-P5L5D1
+    proposedStageId: P5L5D1
     formation: {fileID: 11400000, guid: f34e7a92f5987ff4f9b905128b073ce1, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -99,7 +99,7 @@ MonoBehaviour:
   - shortCode: P5L5D2
     fleetId: P5L5_DefenseFleet_02
     baseId: P5L5
-    proposedStageId: B24-P5L5D2
+    proposedStageId: P5L5D2
     formation: {fileID: 11400000, guid: e0393ae8cbd779341a43d683a12411ad, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -108,7 +108,7 @@ MonoBehaviour:
   - shortCode: P6L1D1
     fleetId: P6L1_DefenseFleet_01
     baseId: P6L1
-    proposedStageId: B24-P6L1D1
+    proposedStageId: P6L1D1
     formation: {fileID: 11400000, guid: 20ac1d77e6f4ce744a04173e5ff74d3c, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -117,7 +117,7 @@ MonoBehaviour:
   - shortCode: P6L1D2
     fleetId: P6L1_DefenseFleet_02
     baseId: P6L1
-    proposedStageId: B24-P6L1D2
+    proposedStageId: P6L1D2
     formation: {fileID: 11400000, guid: b79c7511974fa994fbfc538a186d6ce0, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -126,7 +126,7 @@ MonoBehaviour:
   - shortCode: P6D1
     fleetId: P6_DefenseFleet_01
     baseId: P6
-    proposedStageId: B24-P6D1
+    proposedStageId: P6D1
     formation: {fileID: 11400000, guid: 212041985908fa64d870228a2a4d44ea, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -135,7 +135,7 @@ MonoBehaviour:
   - shortCode: P6D2
     fleetId: P6_DefenseFleet_02
     baseId: P6
-    proposedStageId: B24-P6D2
+    proposedStageId: P6D2
     formation: {fileID: 11400000, guid: 36687f62b6a1b3241862c5f0aaffa171, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -144,7 +144,7 @@ MonoBehaviour:
   - shortCode: P6L2D1
     fleetId: P6L2_DefenseFleet_01
     baseId: P6L2
-    proposedStageId: B24-P6L2D1
+    proposedStageId: P6L2D1
     formation: {fileID: 11400000, guid: 0ef3374a8fb0941498e7c97815dd1c86, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -153,7 +153,7 @@ MonoBehaviour:
   - shortCode: P6L2D2
     fleetId: P6L2_DefenseFleet_02
     baseId: P6L2
-    proposedStageId: B24-P6L2D2
+    proposedStageId: P6L2D2
     formation: {fileID: 11400000, guid: 03c9734f90bbff248b733af7b5dedf8d, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -162,7 +162,7 @@ MonoBehaviour:
   - shortCode: P7D1
     fleetId: P7_DefenseFleet_01
     baseId: P7
-    proposedStageId: B24-P7D1
+    proposedStageId: P7D1
     formation: {fileID: 11400000, guid: 5ec5f66e5d0ad02479742592bee3c13f, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 8
@@ -171,7 +171,7 @@ MonoBehaviour:
   - shortCode: P7D2
     fleetId: P7_DefenseFleet_02
     baseId: P7
-    proposedStageId: B24-P7D2
+    proposedStageId: P7D2
     formation: {fileID: 11400000, guid: d3d57aa004cfea541b98f0be6d821029, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 8
@@ -180,7 +180,7 @@ MonoBehaviour:
   - shortCode: PXD1
     fleetId: PX_DefenseFleet_01
     baseId: PX
-    proposedStageId: B24-PXD1
+    proposedStageId: PXD1
     formation: {fileID: 11400000, guid: c4a10ad2a35b2844b91a4391333d00e4, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -189,7 +189,7 @@ MonoBehaviour:
   - shortCode: PXD2
     fleetId: PX_DefenseFleet_02
     baseId: PX
-    proposedStageId: B24-PXD2
+    proposedStageId: PXD2
     formation: {fileID: 11400000, guid: f4b926a461020084386ed91edbb6b4db, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -198,7 +198,7 @@ MonoBehaviour:
   - shortCode: P1A1
     fleetId: P1_AttackFleet_01
     baseId: P1
-    proposedStageId: B24-P1A1
+    proposedStageId: P1A1
     formation: {fileID: 11400000, guid: 33984f1fa886b0b44b3e5484f435479d, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -207,7 +207,7 @@ MonoBehaviour:
   - shortCode: P1A2
     fleetId: P1_AttackFleet_02
     baseId: P1
-    proposedStageId: B24-P1A2
+    proposedStageId: P1A2
     formation: {fileID: 11400000, guid: 9781329e3893f4b4898cd495724810f3, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -216,7 +216,7 @@ MonoBehaviour:
   - shortCode: P2A1
     fleetId: P2_AttackFleet_01
     baseId: P2
-    proposedStageId: B24-P2A1
+    proposedStageId: P2A1
     formation: {fileID: 11400000, guid: c1ea91297dba6a14ea467c985dcfd6ac, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -225,7 +225,7 @@ MonoBehaviour:
   - shortCode: P2A2
     fleetId: P2_AttackFleet_02
     baseId: P2
-    proposedStageId: B24-P2A2
+    proposedStageId: P2A2
     formation: {fileID: 11400000, guid: 219accc99ab705c49884959b32e2f739, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -234,7 +234,7 @@ MonoBehaviour:
   - shortCode: P5L3A1
     fleetId: P5L3_AttackFleet_01
     baseId: P5L3
-    proposedStageId: B24-P5L3A1
+    proposedStageId: P5L3A1
     formation: {fileID: 11400000, guid: 4b6c0f637dd22274f8d7054639c504ac, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -243,7 +243,7 @@ MonoBehaviour:
   - shortCode: P5L3A2
     fleetId: P5L3_AttackFleet_02
     baseId: P5L3
-    proposedStageId: B24-P5L3A2
+    proposedStageId: P5L3A2
     formation: {fileID: 11400000, guid: a7bd1c0af50bff644b25a1ad49526ec5, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -252,7 +252,7 @@ MonoBehaviour:
   - shortCode: P5L4A1
     fleetId: P5L4_AttackFleet_01
     baseId: P5L4
-    proposedStageId: B24-P5L4A1
+    proposedStageId: P5L4A1
     formation: {fileID: 11400000, guid: 0f824c11b9eeffa4bbd282172bcbbe95, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -261,7 +261,7 @@ MonoBehaviour:
   - shortCode: P5L4A2
     fleetId: P5L4_AttackFleet_02
     baseId: P5L4
-    proposedStageId: B24-P5L4A2
+    proposedStageId: P5L4A2
     formation: {fileID: 11400000, guid: 9e60f17d258e1584291ee44d35800e33, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -270,7 +270,7 @@ MonoBehaviour:
   - shortCode: P5L5A1
     fleetId: P5L5_AttackFleet_01
     baseId: P5L5
-    proposedStageId: B24-P5L5A1
+    proposedStageId: P5L5A1
     formation: {fileID: 11400000, guid: 6f447cd0da63cd14daab7998109a6b2d, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -279,7 +279,7 @@ MonoBehaviour:
   - shortCode: P5L5A2
     fleetId: P5L5_AttackFleet_02
     baseId: P5L5
-    proposedStageId: B24-P5L5A2
+    proposedStageId: P5L5A2
     formation: {fileID: 11400000, guid: f38c355a6f45dbe4ebf242b68e2ad221, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 17
@@ -288,7 +288,7 @@ MonoBehaviour:
   - shortCode: P6L1A1
     fleetId: P6L1_AttackFleet_01
     baseId: P6L1
-    proposedStageId: B24-P6L1A1
+    proposedStageId: P6L1A1
     formation: {fileID: 11400000, guid: 40e6085d4ee0f0a488b00c6ec451a6f5, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -297,7 +297,7 @@ MonoBehaviour:
   - shortCode: P6L1A2
     fleetId: P6L1_AttackFleet_02
     baseId: P6L1
-    proposedStageId: B24-P6L1A2
+    proposedStageId: P6L1A2
     formation: {fileID: 11400000, guid: ef5fca1a4d12d654f8ab3157c54f020b, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -306,7 +306,7 @@ MonoBehaviour:
   - shortCode: P6A1
     fleetId: P6_AttackFleet_01
     baseId: P6
-    proposedStageId: B24-P6A1
+    proposedStageId: P6A1
     formation: {fileID: 11400000, guid: 9cc141b99c355d243be21410b463f01f, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -315,7 +315,7 @@ MonoBehaviour:
   - shortCode: P6A2
     fleetId: P6_AttackFleet_02
     baseId: P6
-    proposedStageId: B24-P6A2
+    proposedStageId: P6A2
     formation: {fileID: 11400000, guid: 610e69b4e3916554aa0e3281fdfecbd7, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -324,7 +324,7 @@ MonoBehaviour:
   - shortCode: P6L2A1
     fleetId: P6L2_AttackFleet_01
     baseId: P6L2
-    proposedStageId: B24-P6L2A1
+    proposedStageId: P6L2A1
     formation: {fileID: 11400000, guid: 8e7980dd4bf57b44fb09b5e32a3e10b1, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -333,7 +333,7 @@ MonoBehaviour:
   - shortCode: P6L2A2
     fleetId: P6L2_AttackFleet_02
     baseId: P6L2
-    proposedStageId: B24-P6L2A2
+    proposedStageId: P6L2A2
     formation: {fileID: 11400000, guid: a6136b7b88286cc42ae83440ed1b1d88, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -342,7 +342,7 @@ MonoBehaviour:
   - shortCode: P7A1
     fleetId: P7_AttackFleet_01
     baseId: P7
-    proposedStageId: B24-P7A1
+    proposedStageId: P7A1
     formation: {fileID: 11400000, guid: 5b9730cecc466ec4a94614f2f9584544, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -351,7 +351,7 @@ MonoBehaviour:
   - shortCode: P7A2
     fleetId: P7_AttackFleet_02
     baseId: P7
-    proposedStageId: B24-P7A2
+    proposedStageId: P7A2
     formation: {fileID: 11400000, guid: 34bdea93c7e8ff049902d2bcdf6eadcd, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -360,7 +360,7 @@ MonoBehaviour:
   - shortCode: P7A3
     fleetId: P7_AttackFleet_03
     baseId: P7
-    proposedStageId: B24-P7A3
+    proposedStageId: P7A3
     formation: {fileID: 11400000, guid: e48e4b6ae8f30404cbdb549f488701ce, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 5
@@ -369,7 +369,7 @@ MonoBehaviour:
   - shortCode: PXA1
     fleetId: PX_AttackFleet_01
     baseId: PX
-    proposedStageId: B24-PXA1
+    proposedStageId: PXA1
     formation: {fileID: 11400000, guid: 71b6dcd48e3b5554580ea82b1e1cc0b7, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6
@@ -378,7 +378,7 @@ MonoBehaviour:
   - shortCode: PXA2
     fleetId: PX_AttackFleet_02
     baseId: PX
-    proposedStageId: B24-PXA2
+    proposedStageId: PXA2
     formation: {fileID: 11400000, guid: 0c2dba284881f4c409456adc3305de1f, type: 2}
     retreatHpRatio: 0.75
     retreatFlagshipCount: 6

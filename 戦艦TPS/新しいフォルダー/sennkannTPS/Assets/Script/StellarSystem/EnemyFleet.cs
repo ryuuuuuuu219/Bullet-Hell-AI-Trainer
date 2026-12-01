@@ -10,6 +10,11 @@ namespace StellarSystem
     [RequireComponent(typeof(EngageCollider))]
     public sealed class EnemyFleet : MonoBehaviour
     {
+        [NonSerialized] public CampaignRetreatRoute retreatRoute;
+        public Script.StageData encounterStage;
+        public StellarSystemMap centerMap;
+        public string centerBaseId;
+        public double availableFromDay;
         public string fleetName = "敵哨戒艦隊";
         public EnemyMovementMode movementMode = EnemyMovementMode.EllipticalPatrol;
         [Header("軌道中心または静止座標 (AU)")]
@@ -33,7 +38,8 @@ namespace StellarSystem
 
         public Position2D PositionAt(double day)
         {
-            var center = new Position2D(centerX, centerY);
+            if(retreatRoute!=null)return retreatRoute.PositionAt(day);
+            var center = centerMap!=null && !string.IsNullOrEmpty(centerBaseId) ? CampaignFleetRegistry.BasePosition(centerMap,centerBaseId,day) : new Position2D(centerX, centerY);
             double angle = phaseDegrees * Math.PI / 180;
             switch (movementMode)
             {
@@ -61,10 +67,11 @@ namespace StellarSystem
         {
             get
             {
+                if(retreatRoute!=null)return CampaignRetreatRoute.Speed;
                 if (movementMode == EnemyMovementMode.LinearAttack)
                     return Math.Sqrt(velocityX * velocityX + velocityY * velocityY);
                 if (movementMode == EnemyMovementMode.CircularDefense)
-                    return periodDays > 0 ? 2 * Math.PI * orbitRadiusAU / periodDays : 0;
+                    return (periodDays > 0 ? 2 * Math.PI * orbitRadiusAU / periodDays : 0) + (centerMap!=null && !string.IsNullOrEmpty(centerBaseId) ? CampaignFleetRegistry.BaseSpeedBound(centerMap,centerBaseId) : 0);
                 if (movementMode == EnemyMovementMode.EllipticalPatrol && periodDays > 0 && eccentricity >= 0 && eccentricity < 1)
                     return 2 * Math.PI * semiMajorAxisAU / periodDays * Math.Sqrt((1 + eccentricity) / (1 - eccentricity));
                 return 0;
@@ -92,6 +99,8 @@ namespace StellarSystem
         private void LateUpdate()
         {
             if (marker == null || clock == null) return;
+            marker.enabled=clock.currentTime>=availableFromDay && GetComponent<EngageCollider>().encounterEnabled;
+            if(!marker.enabled)return;
             Position2D p = PositionAt(clock.currentTime);
             float radius = mapCamera != null ? Mathf.Max(0.00001f,
                 2 * mapCamera.orthographicSize / Mathf.Max(1, Screen.height) * 6) : .02f;

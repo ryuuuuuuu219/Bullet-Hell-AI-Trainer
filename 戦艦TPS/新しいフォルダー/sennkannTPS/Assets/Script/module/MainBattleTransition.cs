@@ -9,8 +9,9 @@ namespace Script
     public static class MainBattleTransition
     {
         public static MainBattle Active { get; private set; }
-        public static bool IsBusy => Active != null || returning;
-        private static Scene callerScene, battleScene;
+        public static bool IsBusy => Active != null || returning || Debrief != null;
+        public static DebriefScene Debrief {get;private set;}
+        private static Scene callerScene, battleScene, debriefScene;
         private static GameObject[] callerRoots;
         private static bool[] enabledRoots;
         private static SystemController[] clocks;
@@ -22,23 +23,33 @@ namespace Script
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetSession()
         {
-            Active = null; returning = false; callback = null;
+            Active = null; Debrief=null; returning = false; callback = null;
             callerScene = default; battleScene = default;
             callerRoots = null; enabledRoots = null; clocks = null; pausedClocks = null;
         }
 
-        public static bool TryStart(StageData data, ShipBuildData build, Action<MainBattleResult> onReturn, out string error)
-            => TryStartInternal(data,build,onReturn,false,null,out error);
+        public static bool TryStart(StageData data, ShipBuildData build, Action<MainBattleResult> onReturn, out string error,ShipDamageState damage=null,RetreatShipResult[] enemySurvivors=null)
+            => TryStartInternal(data,build,onReturn,false,damage?.Snapshot(),out error,enemySurvivors);
 
         public static bool TryStartEncounter(StageData data,ShipBuildData build,ShipDamageState damage,
-            Action<MainBattleResult> onReturn,out string error)
-            => TryStartInternal(data,build,onReturn,true,damage?.Snapshot(),out error);
+            Action<MainBattleResult> onReturn,out string error,RetreatShipResult[] survivors=null)
+        {
+            if(survivors==null)return TryStartInternal(data,build,onReturn,true,damage?.Snapshot(),out error);
+            StageData temporary=null;
+            try
+            {
+                temporary=RetreatFormationRuntime.CreateEncounter(data,survivors);
+                return TryStartInternal(temporary,build,onReturn,true,damage?.Snapshot(),out error,survivors);
+            }
+            catch(Exception ex){error=ex.Message;return false;}
+            finally{RetreatFormationRuntime.Release(temporary);}
+        }
 
         private static bool TryStartInternal(StageData data,ShipBuildData build,Action<MainBattleResult> onReturn,
-            bool encounter,ShipDamageState damage,out string error)
+            bool encounter,ShipDamageState damage,out string error,RetreatShipResult[] survivors=null)
         {
             error = null;
-            if (!Application.isPlaying || Active != null || returning || BattleTransition.IsBusy)
+            if (!Application.isPlaying || Active != null || returning || Debrief != null || BattleTransition.IsBusy)
             { error = "戦闘開始はPlay Mode中、他の戦闘がない場合のみ可能です。"; return false; }
             if (data == null) { error = "開始データがありません。"; return false; }
             try { if(encounter) MainBattle.ValidateEncounterStage(data); else MainBattle.ValidateStage(data); } catch(Exception ex) { error=ex.Message; return false; }
@@ -61,7 +72,7 @@ namespace Script
                 camera.transform.position = new Vector3(0, 0, -10);
                 camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.025f,.025f,.04f);
                 Active = new GameObject("Independent battle").AddComponent<MainBattle>();
-                Active.Initialize(data,build,isEncounter:encounter,playerDamage:damage);
+                Active.Initialize(data,build,isEncounter:encounter,playerDamage:damage,enemySurvivors:survivors);
                 return true;
             }
             catch (Exception ex)
@@ -79,18 +90,42 @@ namespace Script
             }
         }
 
-        internal static void Return(MainBattle battle, MainBattleResult result)
+        internal static bool TryShowDebrief(MainBattle battle,MainBattleResult result,out string error)
         {
-            if (returning || Active != battle || result == null) return;
-            returning = true;
-            var deliver = callback; callback = null;
-            foreach (var root in battleScene.GetRootGameObjects()) root.SetActive(false);
-            RestoreCaller(); Active = null;
-            var unload = SceneManager.UnloadSceneAsync(battleScene);
-            if (unload != null) unload.completed += _ => returning = false;
-            else returning = false;
-            // Deliver exactly once, after restoring the caller; no rewards or persistent mutations here.
-            deliver?.Invoke(result.Snapshot());
+            error=null;
+            if(returning || Active!=battle || result==null){error="結果遷移の状態が一致しません。";return false;}
+            try
+            {
+                debriefScene=SceneManager.CreateScene("Debriefing");
+                SceneManager.SetActiveScene(debriefScene);
+                var camera=new GameObject("Debrief camera").AddComponent<Camera>();
+                camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.black;
+                Debrief=new GameObject("Debrief result").AddComponent<DebriefScene>();
+                Debrief.Initialize(result,()=>callback?.Invoke(result.Snapshot()),ReturnToCaller);
+                foreach(var root in battleScene.GetRootGameObjects())root.SetActive(false);
+                return true;
+            }
+            catch(Exception ex)
+            {
+                error="結果シーンを開けません: "+ex.Message;
+                Debrief=null;SceneManager.SetActiveScene(battleScene);
+                if(debriefScene.IsValid() && debriefScene.isLoaded)SceneManager.UnloadSceneAsync(debriefScene);
+                return false;
+            }
+        }
+
+        public static void ReturnToCaller()
+        {
+            if(returning || Debrief==null || !Debrief.Ready)return;
+            returning=true;callback=null;
+            foreach(var root in debriefScene.GetRootGameObjects())root.SetActive(false);
+            RestoreCaller();Active=null;Debrief=null;
+            int remaining=2;
+            Action finished=()=>{if(--remaining==0)returning=false;};
+            var battleUnload=SceneManager.UnloadSceneAsync(battleScene);
+            if(battleUnload!=null)battleUnload.completed+=_=>finished();else finished();
+            var resultUnload=SceneManager.UnloadSceneAsync(debriefScene);
+            if(resultUnload!=null)resultUnload.completed+=_=>finished();else finished();
         }
 
         private static void RestoreCaller()

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
   m_Name: P2
   m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
-  stageId: B24-P2
+  stageId: P2
+  factionName: 停泊中水素輸送船団
   difficulty: 1
   formation: {fileID: 11400000, guid: e57627a97d3b6234785eb7512a46bad9, type: 2}
   playerPosition: {x: -22500, y: 22500}

@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP119
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP119
+  factionName: 第119遊弋部隊
+  difficulty: 11
+  formation: {fileID: 11400000, guid: 5751751830bfbcf4bb681a68b11ed852, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 3915.155, y: 2285.7373}
+    radius: 800.13074
+    gravitySpeed: 64.02092
+  - center: {x: -2557.7166, y: 3254.6233}
+    radius: 394.7275
+    gravitySpeed: 15.58098
+  - center: {x: -4501.9653, y: 3457.695}
+    radius: 2312.7346
+    gravitySpeed: 534.87415
+  - center: {x: 3785.0295, y: 285.50134}
+    radius: 491.54346
+    gravitySpeed: 24.161497
+  - center: {x: -4874.3057, y: 3000.1702}
+    radius: 2667.744
+    gravitySpeed: 711.6857
+  - center: {x: 1486.8988, y: 4051.0923}
+    radius: 2733.4749
+    gravitySpeed: 747.1885
+  - center: {x: -2469.0894, y: 4126.4414}
+    radius: 1248.1348
+    gravitySpeed: 155.78404
+  - center: {x: -3608.639, y: -3498.1787}
+    radius: 432.2946
+    gravitySpeed: 18.68786
+  - center: {x: 3202.1199, y: 4568.75}
+    radius: 1466.4594
+    gravitySpeed: 215.05031
+  - center: {x: -2325.1152, y: 4928.753}
+    radius: 2623.5588
+    gravitySpeed: 688.3061
+  - center: {x: -3967.5132, y: 4893.3857}
+    radius: 4431.171
+    gravitySpeed: 1963.5276
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 7
+  retreatDirection: {x: 1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.36216277
+  - 0.76654464
+  - 0.61483586
+  - 0.9533345
+  - 0.6933375
+  - 0.8175144
+  - 0.07304722
+  victoryTargetIds:
+  - IP119_Ship_001
+  - IP119_Ship_002
+  - IP119_Ship_003
+  - IP119_Ship_004
+  - IP119_Ship_005
+  - IP119_Ship_006
+  - IP119_Ship_007
+  - IP119_Ship_008
+  - IP119_Ship_009
+  - IP119_Ship_010
+  - IP119_Ship_011
+  protectionTargetIds: []
+  unresolved: []

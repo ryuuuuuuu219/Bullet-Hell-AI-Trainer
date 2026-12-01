@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: PXA1
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: PXA1
+  factionName: 第X惑星第1迎撃部隊
+  difficulty: 5
+  formation: {fileID: 11400000, guid: 71b6dcd48e3b5554580ea82b1e1cc0b7, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 1683.8124, y: -4433.0923}
+    radius: 1631.3193
+    gravitySpeed: 266.12027
+  - center: {x: 245.91962, y: -3511.9858}
+    radius: 773.37305
+    gravitySpeed: 59.81059
+  - center: {x: -4315.3345, y: -3529.6196}
+    radius: 1031.9667
+    gravitySpeed: 106.49552
+  - center: {x: 1919.1517, y: 2527.1516}
+    radius: 907.04706
+    gravitySpeed: 82.27344
+  - center: {x: -3973.5989, y: -4022.8357}
+    radius: 2156.5674
+    gravitySpeed: 465.07828
+  - center: {x: 4856.597, y: -3558.205}
+    radius: 517.7784
+    gravitySpeed: 26.809444
+  - center: {x: -4700.5425, y: -242.39462}
+    radius: 2609.2502
+    gravitySpeed: 680.81866
+  - center: {x: 3738.3093, y: 787.8162}
+    radius: 1406.7087
+    gravitySpeed: 197.88295
+  - center: {x: 4000.3274, y: -821.3887}
+    radius: 371.3731
+    gravitySpeed: 13.791799
+  - center: {x: -783.7503, y: -4892.712}
+    radius: 2666.228
+    gravitySpeed: 710.8772
+  - center: {x: -3114.7207, y: -4755.4785}
+    radius: 1954.0736
+    gravitySpeed: 381.84036
+  - center: {x: 4816.3706, y: 1531.8441}
+    radius: 753.0734
+    gravitySpeed: 56.71196
+  - center: {x: 2757.3787, y: 4914.7183}
+    radius: 419.65128
+    gravitySpeed: 17.61072
+  - center: {x: 2989.727, y: 2625.4265}
+    radius: 201.96474
+    gravitySpeed: 4.0789757
+  - center: {x: -3035.3506, y: 886.3921}
+    radius: 1345.9448
+    gravitySpeed: 181.15675
+  - center: {x: -3911.5981, y: 3130.1414}
+    radius: 1943.4999
+    gravitySpeed: 377.71918
+  - center: {x: 4726.8647, y: 4885.9585}
+    radius: 736.7121
+    gravitySpeed: 54.27447
+  - center: {x: -1590.9027, y: -3899.3308}
+    radius: 364.83972
+    gravitySpeed: 13.310802
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 6
+  retreatDirection: {x: -1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.053150747
+  - 0.075320974
+  - 0.5036453
+  - 0.1239242
+  - 0.5945505
+  - 0.53496015
+  - 0.9058125
+  victoryTargetIds:
+  - PXA1_Ship_001
+  - PXA1_Ship_002
+  - PXA1_Ship_003
+  - PXA1_Ship_004
+  - PXA1_Ship_005
+  - PXA1_Ship_006
+  - PXA1_Ship_007
+  - PXA1_Ship_008
+  - PXA1_Ship_009
+  protectionTargetIds: []
+  unresolved: []

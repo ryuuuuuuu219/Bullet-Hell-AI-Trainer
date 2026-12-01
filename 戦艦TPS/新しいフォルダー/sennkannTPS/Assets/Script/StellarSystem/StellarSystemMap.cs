@@ -298,6 +298,17 @@ namespace StellarSystem
         private void OnGUI()
         {
             Styles();
+            var suspension=GetComponent<CampaignFleetRegistry>();
+            if(suspension!=null && suspension.SuspendBlocked)
+            {
+                systemController.Pause();
+                GUILayout.BeginArea(new Rect(30,30,600,260),GUI.skin.box);
+                GUILayout.Label("ソーティーを中断保存しています。再開すると保存を消費します。");
+                if(!string.IsNullOrEmpty(suspension.SuspendError))GUILayout.Label(suspension.SuspendError);
+                if(GUILayout.Button("中断したソーティーを再開"))suspension.ResumeSortie();
+                GUILayout.Label("再開後は一時停止状態です。「再生」で航行を続けます。");
+                GUILayout.EndArea();return;
+            }
             if (validationError != null) { GUI.Label(new Rect(20, 20, 700, 200), validationError, body); return; }
             float width = Mathf.Max(1, Screen.width - Side - DetailSide);
             Rect map = new Rect(Side, 0, width, Screen.height);
@@ -413,6 +424,12 @@ namespace StellarSystem
             if (GUILayout.Button(systemController.isPaused ? "▶ 再生" : "Ⅱ 一時停止", button))
             { if (systemController.isPaused) systemController.Resume(); else systemController.Pause(); }
             GUILayout.EndHorizontal();
+            var suspension=GetComponent<CampaignFleetRegistry>();
+            if(suspension!=null)
+            {
+                if(GUILayout.Button("ソーティーを中断保存",button))suspension.SuspendSortie();
+                if(!string.IsNullOrEmpty(suspension.SuspendError))GUILayout.Label(suspension.SuspendError,small);
+            }
             GUILayout.Label("時間送り：" + systemController.timeScale + " 日／秒", small);
             GUILayout.BeginHorizontal();
             foreach (double rate in new[] { 1d, 10d, 100d, 1000d })
@@ -572,6 +589,18 @@ namespace StellarSystem
                 : selectedStage == null ? "目的地を選択してください。"
                 : !canAct ? "この地点では現在操作できません。" : "";
             GUILayout.Label(status, small, GUILayout.Height(36));
+            var campaignRegistry=GetComponent<CampaignFleetRegistry>();
+            if(campaignRegistry!=null && !string.IsNullOrEmpty(campaignRegistry.ProgressError))
+            {
+                GUILayout.Label(campaignRegistry.ProgressError,small);
+                if(GUILayout.Button("攻略状態の保存・読込を再試行"))campaignRegistry.RetryProgressSave();
+            }
+            var arrivalBridge=GetComponent<MainBattleArrivalBridge>();
+            if(arrivalBridge!=null && !string.IsNullOrEmpty(arrivalBridge.Error))
+            {
+                GUILayout.Label(arrivalBridge.Error,small);
+                if(!string.IsNullOrEmpty(arrivalBridge.PendingBaseId) && GUILayout.Button("主戦闘の開始を再試行"))arrivalBridge.TryBegin();
+            }
             bool previousEnabled = GUI.enabled;
             GUI.enabled = previousEnabled && canAct;
             if (GUILayout.Button(isConstructionBase ? "建造" : "出撃", GUILayout.Height(42)))
@@ -596,12 +625,31 @@ namespace StellarSystem
         public MainBattleResult LastMainBattleResult { get; private set; }
         public void StartP4MainBattle()
         {
+            if(GetComponent<CampaignFleetRegistry>()?.SuspendBlocked==true)return;
+            if(!string.IsNullOrEmpty(GetComponent<CampaignFleetRegistry>()?.ProgressError))return;
             var fleet=GetComponent<FleetManager>();
             if(fleet!=null && fleet.IsTraveling) { sortieMessage="航行中は試験開始できません。"; return; }
             if(!ShipBuildStore.TryLoad(out var design,out string error))
             { sortieMessage=error ?? "先に建造画面で自艦を保存してください。"; return; }
-            if(!MainBattleTransition.TryStart(p4MainStage,design,result=> {
+            StageData prepared=null;RetreatShipResult[] mergedHealth=null;
+            try
+            {
+                var registry=GetComponent<CampaignFleetRegistry>();
+                if(registry!=null)prepared=registry.PrepareBaseBattle("P4",p4MainStage,out mergedHealth);
+            }
+            catch(Exception ex){sortieMessage=ex.Message;return;}
+            bool started;bool progressApplied=false;
+            try { started=MainBattleTransition.TryStart(prepared!=null?prepared:p4MainStage,design,result=> {
+                GetComponent<CampaignFleetRegistry>()?.RecordDebrief(result,p4MainStage);
                 LastMainBattleResult=result.Snapshot();
+                GetComponent<EncounterBattleBridge>()?.ClearDamage();
+                if(!progressApplied)
+                {
+                    GetComponent<CampaignFleetRegistry>()?.CompleteBaseBattle("P4",result);
+                    var progressError=GetComponent<CampaignFleetRegistry>()?.ProgressError;
+                    if(!string.IsNullOrEmpty(progressError))throw new InvalidOperationException(progressError);
+                    progressApplied=true;
+                }
                 if(result.returnToBase)
                 {
                     fleet?.ReturnToHomeBase();
@@ -609,11 +657,14 @@ namespace StellarSystem
                 }
                 systemController.Pause();
                 sortieMessage=$"主戦闘結果: {result.reason} / 全回復 / {result.rewardSummary ?? "仮報酬を破棄"}";
-            },out error)) sortieMessage=error;
+            },out error,GetComponent<EncounterBattleBridge>()?.PlayerDamage,mergedHealth); }
+            finally { RetreatFormationRuntime.Release(prepared); }
+            if(!started)sortieMessage=error;
         }
 
         public void StartIndependentBattleTest()
         {
+            if(GetComponent<CampaignFleetRegistry>()?.SuspendBlocked==true)return;
             if (!ShipBuildStore.TryLoad(out ShipBuildData design, out string error))
             { sortieMessage = error ?? "先に建造画面で自艦を保存してください。"; return; }
             var data = new BattleStartData { encounterId = Guid.NewGuid().ToString("N"),
@@ -625,6 +676,7 @@ namespace StellarSystem
 
         public void StartRewardBattleTest()
         {
+            if(GetComponent<CampaignFleetRegistry>()?.SuspendBlocked==true)return;
             if(!ShipBuildStore.TryLoad(out var design,out string error))
             { sortieMessage=error ?? "先に建造画面で自艦を保存してください。"; return; }
             try
@@ -669,6 +721,8 @@ namespace StellarSystem
 
         private void RequestSortie()
         {
+            if(GetComponent<CampaignFleetRegistry>()?.SuspendBlocked==true)return;
+            if (!string.IsNullOrEmpty(GetComponent<CampaignFleetRegistry>()?.ProgressError)) return;
             if (selectedStage == null || !selectedStage.allowSortie ||
                 (selectedStage.planetID == PlayerBasePlanetID && selectedStage.lagrangeID == PlayerBaseLagrangeID)) return;
             if (SortieRequested == null)

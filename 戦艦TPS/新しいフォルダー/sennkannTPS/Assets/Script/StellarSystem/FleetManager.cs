@@ -9,7 +9,7 @@ namespace StellarSystem
     [DisallowMultipleComponent]
     [RequireComponent(typeof(StellarSystemMap))]
     [RequireComponent(typeof(EngageCollider))]
-    public sealed class FleetManager : MonoBehaviour
+    public sealed partial class FleetManager : MonoBehaviour
     {
         [Header("自艦隊の移動速度（AU/日）")]
         [Min(0.001f)] public float speedAUPerDay = 0.2f;
@@ -51,6 +51,8 @@ namespace StellarSystem
         public double CourseSpeedAUPerDay => speedAUPerDay;
         public event Action CourseStarted;
         public event Action CourseArrived;
+        public int DestinationPlanetID=>stationedPlanetID;
+        public int DestinationLagrangeID=>stationedLagrangeID;
 
         // 出撃時の固定直線航路。画面上の表示位置とは独立して時刻から直接求める。
         public Position2D PositionAt(double day)
@@ -63,6 +65,7 @@ namespace StellarSystem
 
         public void ReturnToHomeBase()
         {
+            GetComponent<CampaignFleetRegistry>()?.AccrueDebriefDistance(clock.currentTime,true);
             traveling=false; arrived=true; stationedPlanetID=4; stationedLagrangeID=2;
             currentPosition=TargetPosition(4,2,clock.currentTime);
             if(route!=null) route.enabled=false;
@@ -105,6 +108,7 @@ namespace StellarSystem
             double now = clock.currentTime;
             if (traveling)
             {
+                GetComponent<CampaignFleetRegistry>()?.AccrueDebriefDistance(now);
                 currentPosition = PositionAt(now);
                 if (route != null)
                 {
@@ -157,6 +161,7 @@ namespace StellarSystem
 
         private void OnSortieRequested(int planetID, int lagrangeID)
         {
+            if(GetComponent<CampaignFleetRegistry>()?.SuspendBlocked==true)return;
             if (traveling) return;
             if (map == null || clock == null) return;
             if (planetID < 1 || planetID > map.planets.Length || lagrangeID < -1 || lagrangeID > 5 || lagrangeID == 0) return;
@@ -176,6 +181,8 @@ namespace StellarSystem
                 arrived = true;
                 clock.Pause();
                 message = "目的地に到着";
+                clock.CancelScheduledStop();
+                CourseArrived?.Invoke();
                 return;
             }
             departurePosition = origin;
@@ -195,11 +202,13 @@ namespace StellarSystem
             if (route != null) route.enabled = true;
             clock.ScheduleStop(arrivalDay);
             clock.Resume();
+            GetComponent<CampaignFleetRegistry>()?.BeginDebriefCourse();
             CourseStarted?.Invoke();
         }
 
         private void OnClockStopped(double stopDay)
         {
+            GetComponent<CampaignFleetRegistry>()?.AccrueDebriefDistance(stopDay);
             if (!traveling || stopDay + 1e-7 < arrivalDay) return;
             traveling = false;
             arrived = true;

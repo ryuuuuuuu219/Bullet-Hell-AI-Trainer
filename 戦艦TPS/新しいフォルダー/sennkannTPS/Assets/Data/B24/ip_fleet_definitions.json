@@ -49,7 +49,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP000_Formation",
-      "stageIdCandidate": "IP000_Encounter",
+      "stageIdCandidate": "IP000",
       "ships": [
         {
           "instanceId": "IP000_Ship_001",
@@ -240,7 +240,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP001_Formation",
-      "stageIdCandidate": "IP001_Encounter",
+      "stageIdCandidate": "IP001",
       "ships": [
         {
           "instanceId": "IP001_Ship_001",
@@ -389,7 +389,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP002_Formation",
-      "stageIdCandidate": "IP002_Encounter",
+      "stageIdCandidate": "IP002",
       "ships": [
         {
           "instanceId": "IP002_Ship_001",
@@ -538,7 +538,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP003_Formation",
-      "stageIdCandidate": "IP003_Encounter",
+      "stageIdCandidate": "IP003",
       "ships": [
         {
           "instanceId": "IP003_Ship_001",
@@ -715,7 +715,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP004_Formation",
-      "stageIdCandidate": "IP004_Encounter",
+      "stageIdCandidate": "IP004",
       "ships": [
         {
           "instanceId": "IP004_Ship_001",
@@ -906,7 +906,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP005_Formation",
-      "stageIdCandidate": "IP005_Encounter",
+      "stageIdCandidate": "IP005",
       "ships": [
         {
           "instanceId": "IP005_Ship_001",
@@ -1111,7 +1111,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP006_Formation",
-      "stageIdCandidate": "IP006_Encounter",
+      "stageIdCandidate": "IP006",
       "ships": [
         {
           "instanceId": "IP006_Ship_001",
@@ -1316,7 +1316,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP007_Formation",
-      "stageIdCandidate": "IP007_Encounter",
+      "stageIdCandidate": "IP007",
       "ships": [
         {
           "instanceId": "IP007_Ship_001",
@@ -1437,7 +1437,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP008_Formation",
-      "stageIdCandidate": "IP008_Encounter",
+      "stageIdCandidate": "IP008",
       "ships": [
         {
           "instanceId": "IP008_Ship_001",
@@ -1558,7 +1558,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP009_Formation",
-      "stageIdCandidate": "IP009_Encounter",
+      "stageIdCandidate": "IP009",
       "ships": [
         {
           "instanceId": "IP009_Ship_001",
@@ -1707,7 +1707,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP010_Formation",
-      "stageIdCandidate": "IP010_Encounter",
+      "stageIdCandidate": "IP010",
       "ships": [
         {
           "instanceId": "IP010_Ship_001",
@@ -1828,7 +1828,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP011_Formation",
-      "stageIdCandidate": "IP011_Encounter",
+      "stageIdCandidate": "IP011",
       "ships": [
         {
           "instanceId": "IP011_Ship_001",
@@ -2033,7 +2033,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP012_Formation",
-      "stageIdCandidate": "IP012_Encounter",
+      "stageIdCandidate": "IP012",
       "ships": [
         {
           "instanceId": "IP012_Ship_001",
@@ -2210,7 +2210,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP013_Formation",
-      "stageIdCandidate": "IP013_Encounter",
+      "stageIdCandidate": "IP013",
       "ships": [
         {
           "instanceId": "IP013_Ship_001",
@@ -2401,7 +2401,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP014_Formation",
-      "stageIdCandidate": "IP014_Encounter",
+      "stageIdCandidate": "IP014",
       "ships": [
         {
           "instanceId": "IP014_Ship_001",
@@ -2606,7 +2606,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP015_Formation",
-      "stageIdCandidate": "IP015_Encounter",
+      "stageIdCandidate": "IP015",
       "ships": [
         {
           "instanceId": "IP015_Ship_001",
@@ -2839,7 +2839,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP016_Formation",
-      "stageIdCandidate": "IP016_Encounter",
+      "stageIdCandidate": "IP016",
       "ships": [
         {
           "instanceId": "IP016_Ship_001",
@@ -3058,7 +3058,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP017_Formation",
-      "stageIdCandidate": "IP017_Encounter",
+      "stageIdCandidate": "IP017",
       "ships": [
         {
           "instanceId": "IP017_Ship_001",
@@ -3291,7 +3291,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP018_Formation",
-      "stageIdCandidate": "IP018_Encounter",
+      "stageIdCandidate": "IP018",
       "ships": [
         {
           "instanceId": "IP018_Ship_001",
@@ -3482,7 +3482,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP019_Formation",
-      "stageIdCandidate": "IP019_Encounter",
+      "stageIdCandidate": "IP019",
       "ships": [
         {
           "instanceId": "IP019_Ship_001",
@@ -3715,7 +3715,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP020_Formation",
-      "stageIdCandidate": "IP020_Encounter",
+      "stageIdCandidate": "IP020",
       "ships": [
         {
           "instanceId": "IP020_Ship_001",
@@ -3948,7 +3948,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP021_Formation",
-      "stageIdCandidate": "IP021_Encounter",
+      "stageIdCandidate": "IP021",
       "ships": [
         {
           "instanceId": "IP021_Ship_001",
@@ -4139,7 +4139,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP022_Formation",
-      "stageIdCandidate": "IP022_Encounter",
+      "stageIdCandidate": "IP022",
       "ships": [
         {
           "instanceId": "IP022_Ship_001",
@@ -4330,7 +4330,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP023_Formation",
-      "stageIdCandidate": "IP023_Encounter",
+      "stageIdCandidate": "IP023",
       "ships": [
         {
           "instanceId": "IP023_Ship_001",
@@ -4549,7 +4549,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP024_Formation",
-      "stageIdCandidate": "IP024_Encounter",
+      "stageIdCandidate": "IP024",
       "ships": [
         {
           "instanceId": "IP024_Ship_001",
@@ -4684,7 +4684,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP025_Formation",
-      "stageIdCandidate": "IP025_Encounter",
+      "stageIdCandidate": "IP025",
       "ships": [
         {
           "instanceId": "IP025_Ship_001",
@@ -4889,7 +4889,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP026_Formation",
-      "stageIdCandidate": "IP026_Encounter",
+      "stageIdCandidate": "IP026",
       "ships": [
         {
           "instanceId": "IP026_Ship_001",
@@ -5094,7 +5094,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP027_Formation",
-      "stageIdCandidate": "IP027_Encounter",
+      "stageIdCandidate": "IP027",
       "ships": [
         {
           "instanceId": "IP027_Ship_001",
@@ -5257,7 +5257,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP028_Formation",
-      "stageIdCandidate": "IP028_Encounter",
+      "stageIdCandidate": "IP028",
       "ships": [
         {
           "instanceId": "IP028_Ship_001",
@@ -5462,7 +5462,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP029_Formation",
-      "stageIdCandidate": "IP029_Encounter",
+      "stageIdCandidate": "IP029",
       "ships": [
         {
           "instanceId": "IP029_Ship_001",
@@ -5611,7 +5611,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP030_Formation",
-      "stageIdCandidate": "IP030_Encounter",
+      "stageIdCandidate": "IP030",
       "ships": [
         {
           "instanceId": "IP030_Ship_001",
@@ -5774,7 +5774,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP031_Formation",
-      "stageIdCandidate": "IP031_Encounter",
+      "stageIdCandidate": "IP031",
       "ships": [
         {
           "instanceId": "IP031_Ship_001",
@@ -6007,7 +6007,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP032_Formation",
-      "stageIdCandidate": "IP032_Encounter",
+      "stageIdCandidate": "IP032",
       "ships": [
         {
           "instanceId": "IP032_Ship_001",
@@ -6170,7 +6170,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP033_Formation",
-      "stageIdCandidate": "IP033_Encounter",
+      "stageIdCandidate": "IP033",
       "ships": [
         {
           "instanceId": "IP033_Ship_001",
@@ -6403,7 +6403,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP034_Formation",
-      "stageIdCandidate": "IP034_Encounter",
+      "stageIdCandidate": "IP034",
       "ships": [
         {
           "instanceId": "IP034_Ship_001",
@@ -6622,7 +6622,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP035_Formation",
-      "stageIdCandidate": "IP035_Encounter",
+      "stageIdCandidate": "IP035",
       "ships": [
         {
           "instanceId": "IP035_Ship_001",
@@ -6827,7 +6827,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP036_Formation",
-      "stageIdCandidate": "IP036_Encounter",
+      "stageIdCandidate": "IP036",
       "ships": [
         {
           "instanceId": "IP036_Ship_001",
@@ -6976,7 +6976,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP037_Formation",
-      "stageIdCandidate": "IP037_Encounter",
+      "stageIdCandidate": "IP037",
       "ships": [
         {
           "instanceId": "IP037_Ship_001",
@@ -7181,7 +7181,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP038_Formation",
-      "stageIdCandidate": "IP038_Encounter",
+      "stageIdCandidate": "IP038",
       "ships": [
         {
           "instanceId": "IP038_Ship_001",
@@ -7414,7 +7414,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP039_Formation",
-      "stageIdCandidate": "IP039_Encounter",
+      "stageIdCandidate": "IP039",
       "ships": [
         {
           "instanceId": "IP039_Ship_001",
@@ -7563,7 +7563,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP040_Formation",
-      "stageIdCandidate": "IP040_Encounter",
+      "stageIdCandidate": "IP040",
       "ships": [
         {
           "instanceId": "IP040_Ship_001",
@@ -7740,7 +7740,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP041_Formation",
-      "stageIdCandidate": "IP041_Encounter",
+      "stageIdCandidate": "IP041",
       "ships": [
         {
           "instanceId": "IP041_Ship_001",
@@ -7903,7 +7903,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP042_Formation",
-      "stageIdCandidate": "IP042_Encounter",
+      "stageIdCandidate": "IP042",
       "ships": [
         {
           "instanceId": "IP042_Ship_001",
@@ -8052,7 +8052,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP043_Formation",
-      "stageIdCandidate": "IP043_Encounter",
+      "stageIdCandidate": "IP043",
       "ships": [
         {
           "instanceId": "IP043_Ship_001",
@@ -8173,7 +8173,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP044_Formation",
-      "stageIdCandidate": "IP044_Encounter",
+      "stageIdCandidate": "IP044",
       "ships": [
         {
           "instanceId": "IP044_Ship_001",
@@ -8308,7 +8308,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP045_Formation",
-      "stageIdCandidate": "IP045_Encounter",
+      "stageIdCandidate": "IP045",
       "ships": [
         {
           "instanceId": "IP045_Ship_001",
@@ -8443,7 +8443,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP046_Formation",
-      "stageIdCandidate": "IP046_Encounter",
+      "stageIdCandidate": "IP046",
       "ships": [
         {
           "instanceId": "IP046_Ship_001",
@@ -8648,7 +8648,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP047_Formation",
-      "stageIdCandidate": "IP047_Encounter",
+      "stageIdCandidate": "IP047",
       "ships": [
         {
           "instanceId": "IP047_Ship_001",
@@ -8853,7 +8853,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP048_Formation",
-      "stageIdCandidate": "IP048_Encounter",
+      "stageIdCandidate": "IP048",
       "ships": [
         {
           "instanceId": "IP048_Ship_001",
@@ -8974,7 +8974,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP049_Formation",
-      "stageIdCandidate": "IP049_Encounter",
+      "stageIdCandidate": "IP049",
       "ships": [
         {
           "instanceId": "IP049_Ship_001",
@@ -9193,7 +9193,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP050_Formation",
-      "stageIdCandidate": "IP050_Encounter",
+      "stageIdCandidate": "IP050",
       "ships": [
         {
           "instanceId": "IP050_Ship_001",
@@ -9398,7 +9398,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP051_Formation",
-      "stageIdCandidate": "IP051_Encounter",
+      "stageIdCandidate": "IP051",
       "ships": [
         {
           "instanceId": "IP051_Ship_001",
@@ -9575,7 +9575,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP052_Formation",
-      "stageIdCandidate": "IP052_Encounter",
+      "stageIdCandidate": "IP052",
       "ships": [
         {
           "instanceId": "IP052_Ship_001",
@@ -9780,7 +9780,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP053_Formation",
-      "stageIdCandidate": "IP053_Encounter",
+      "stageIdCandidate": "IP053",
       "ships": [
         {
           "instanceId": "IP053_Ship_001",
@@ -10013,7 +10013,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP054_Formation",
-      "stageIdCandidate": "IP054_Encounter",
+      "stageIdCandidate": "IP054",
       "ships": [
         {
           "instanceId": "IP054_Ship_001",
@@ -10148,7 +10148,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP055_Formation",
-      "stageIdCandidate": "IP055_Encounter",
+      "stageIdCandidate": "IP055",
       "ships": [
         {
           "instanceId": "IP055_Ship_001",
@@ -10297,7 +10297,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP056_Formation",
-      "stageIdCandidate": "IP056_Encounter",
+      "stageIdCandidate": "IP056",
       "ships": [
         {
           "instanceId": "IP056_Ship_001",
@@ -10488,7 +10488,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP057_Formation",
-      "stageIdCandidate": "IP057_Encounter",
+      "stageIdCandidate": "IP057",
       "ships": [
         {
           "instanceId": "IP057_Ship_001",
@@ -10679,7 +10679,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP058_Formation",
-      "stageIdCandidate": "IP058_Encounter",
+      "stageIdCandidate": "IP058",
       "ships": [
         {
           "instanceId": "IP058_Ship_001",
@@ -10898,7 +10898,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP059_Formation",
-      "stageIdCandidate": "IP059_Encounter",
+      "stageIdCandidate": "IP059",
       "ships": [
         {
           "instanceId": "IP059_Ship_001",
@@ -11131,7 +11131,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP060_Formation",
-      "stageIdCandidate": "IP060_Encounter",
+      "stageIdCandidate": "IP060",
       "ships": [
         {
           "instanceId": "IP060_Ship_001",
@@ -11322,7 +11322,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP061_Formation",
-      "stageIdCandidate": "IP061_Encounter",
+      "stageIdCandidate": "IP061",
       "ships": [
         {
           "instanceId": "IP061_Ship_001",
@@ -11555,7 +11555,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP062_Formation",
-      "stageIdCandidate": "IP062_Encounter",
+      "stageIdCandidate": "IP062",
       "ships": [
         {
           "instanceId": "IP062_Ship_001",
@@ -11676,7 +11676,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP063_Formation",
-      "stageIdCandidate": "IP063_Encounter",
+      "stageIdCandidate": "IP063",
       "ships": [
         {
           "instanceId": "IP063_Ship_001",
@@ -11853,7 +11853,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP064_Formation",
-      "stageIdCandidate": "IP064_Encounter",
+      "stageIdCandidate": "IP064",
       "ships": [
         {
           "instanceId": "IP064_Ship_001",
@@ -12002,7 +12002,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP065_Formation",
-      "stageIdCandidate": "IP065_Encounter",
+      "stageIdCandidate": "IP065",
       "ships": [
         {
           "instanceId": "IP065_Ship_001",
@@ -12179,7 +12179,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP066_Formation",
-      "stageIdCandidate": "IP066_Encounter",
+      "stageIdCandidate": "IP066",
       "ships": [
         {
           "instanceId": "IP066_Ship_001",
@@ -12328,7 +12328,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP067_Formation",
-      "stageIdCandidate": "IP067_Encounter",
+      "stageIdCandidate": "IP067",
       "ships": [
         {
           "instanceId": "IP067_Ship_001",
@@ -12449,7 +12449,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP068_Formation",
-      "stageIdCandidate": "IP068_Encounter",
+      "stageIdCandidate": "IP068",
       "ships": [
         {
           "instanceId": "IP068_Ship_001",
@@ -12570,7 +12570,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP069_Formation",
-      "stageIdCandidate": "IP069_Encounter",
+      "stageIdCandidate": "IP069",
       "ships": [
         {
           "instanceId": "IP069_Ship_001",
@@ -12747,7 +12747,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP070_Formation",
-      "stageIdCandidate": "IP070_Encounter",
+      "stageIdCandidate": "IP070",
       "ships": [
         {
           "instanceId": "IP070_Ship_001",
@@ -12910,7 +12910,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP071_Formation",
-      "stageIdCandidate": "IP071_Encounter",
+      "stageIdCandidate": "IP071",
       "ships": [
         {
           "instanceId": "IP071_Ship_001",
@@ -13143,7 +13143,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP072_Formation",
-      "stageIdCandidate": "IP072_Encounter",
+      "stageIdCandidate": "IP072",
       "ships": [
         {
           "instanceId": "IP072_Ship_001",
@@ -13348,7 +13348,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP073_Formation",
-      "stageIdCandidate": "IP073_Encounter",
+      "stageIdCandidate": "IP073",
       "ships": [
         {
           "instanceId": "IP073_Ship_001",
@@ -13511,7 +13511,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP074_Formation",
-      "stageIdCandidate": "IP074_Encounter",
+      "stageIdCandidate": "IP074",
       "ships": [
         {
           "instanceId": "IP074_Ship_001",
@@ -13660,7 +13660,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP075_Formation",
-      "stageIdCandidate": "IP075_Encounter",
+      "stageIdCandidate": "IP075",
       "ships": [
         {
           "instanceId": "IP075_Ship_001",
@@ -13851,7 +13851,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP076_Formation",
-      "stageIdCandidate": "IP076_Encounter",
+      "stageIdCandidate": "IP076",
       "ships": [
         {
           "instanceId": "IP076_Ship_001",
@@ -14028,7 +14028,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP077_Formation",
-      "stageIdCandidate": "IP077_Encounter",
+      "stageIdCandidate": "IP077",
       "ships": [
         {
           "instanceId": "IP077_Ship_001",
@@ -14177,7 +14177,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP078_Formation",
-      "stageIdCandidate": "IP078_Encounter",
+      "stageIdCandidate": "IP078",
       "ships": [
         {
           "instanceId": "IP078_Ship_001",
@@ -14312,7 +14312,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP079_Formation",
-      "stageIdCandidate": "IP079_Encounter",
+      "stageIdCandidate": "IP079",
       "ships": [
         {
           "instanceId": "IP079_Ship_001",
@@ -14447,7 +14447,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP080_Formation",
-      "stageIdCandidate": "IP080_Encounter",
+      "stageIdCandidate": "IP080",
       "ships": [
         {
           "instanceId": "IP080_Ship_001",
@@ -14568,7 +14568,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP081_Formation",
-      "stageIdCandidate": "IP081_Encounter",
+      "stageIdCandidate": "IP081",
       "ships": [
         {
           "instanceId": "IP081_Ship_001",
@@ -14731,7 +14731,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP082_Formation",
-      "stageIdCandidate": "IP082_Encounter",
+      "stageIdCandidate": "IP082",
       "ships": [
         {
           "instanceId": "IP082_Ship_001",
@@ -14936,7 +14936,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP083_Formation",
-      "stageIdCandidate": "IP083_Encounter",
+      "stageIdCandidate": "IP083",
       "ships": [
         {
           "instanceId": "IP083_Ship_001",
@@ -15085,7 +15085,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP084_Formation",
-      "stageIdCandidate": "IP084_Encounter",
+      "stageIdCandidate": "IP084",
       "ships": [
         {
           "instanceId": "IP084_Ship_001",
@@ -15304,7 +15304,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP085_Formation",
-      "stageIdCandidate": "IP085_Encounter",
+      "stageIdCandidate": "IP085",
       "ships": [
         {
           "instanceId": "IP085_Ship_001",
@@ -15537,7 +15537,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP086_Formation",
-      "stageIdCandidate": "IP086_Encounter",
+      "stageIdCandidate": "IP086",
       "ships": [
         {
           "instanceId": "IP086_Ship_001",
@@ -15714,7 +15714,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP087_Formation",
-      "stageIdCandidate": "IP087_Encounter",
+      "stageIdCandidate": "IP087",
       "ships": [
         {
           "instanceId": "IP087_Ship_001",
@@ -15933,7 +15933,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP088_Formation",
-      "stageIdCandidate": "IP088_Encounter",
+      "stageIdCandidate": "IP088",
       "ships": [
         {
           "instanceId": "IP088_Ship_001",
@@ -16138,7 +16138,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP089_Formation",
-      "stageIdCandidate": "IP089_Encounter",
+      "stageIdCandidate": "IP089",
       "ships": [
         {
           "instanceId": "IP089_Ship_001",
@@ -16315,7 +16315,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP090_Formation",
-      "stageIdCandidate": "IP090_Encounter",
+      "stageIdCandidate": "IP090",
       "ships": [
         {
           "instanceId": "IP090_Ship_001",
@@ -16506,7 +16506,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP091_Formation",
-      "stageIdCandidate": "IP091_Encounter",
+      "stageIdCandidate": "IP091",
       "ships": [
         {
           "instanceId": "IP091_Ship_001",
@@ -16627,7 +16627,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP092_Formation",
-      "stageIdCandidate": "IP092_Encounter",
+      "stageIdCandidate": "IP092",
       "ships": [
         {
           "instanceId": "IP092_Ship_001",
@@ -16762,7 +16762,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP093_Formation",
-      "stageIdCandidate": "IP093_Encounter",
+      "stageIdCandidate": "IP093",
       "ships": [
         {
           "instanceId": "IP093_Ship_001",
@@ -16883,7 +16883,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP094_Formation",
-      "stageIdCandidate": "IP094_Encounter",
+      "stageIdCandidate": "IP094",
       "ships": [
         {
           "instanceId": "IP094_Ship_001",
@@ -17046,7 +17046,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP095_Formation",
-      "stageIdCandidate": "IP095_Encounter",
+      "stageIdCandidate": "IP095",
       "ships": [
         {
           "instanceId": "IP095_Ship_001",
@@ -17237,7 +17237,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP096_Formation",
-      "stageIdCandidate": "IP096_Encounter",
+      "stageIdCandidate": "IP096",
       "ships": [
         {
           "instanceId": "IP096_Ship_001",
@@ -17456,7 +17456,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP097_Formation",
-      "stageIdCandidate": "IP097_Encounter",
+      "stageIdCandidate": "IP097",
       "ships": [
         {
           "instanceId": "IP097_Ship_001",
@@ -17605,7 +17605,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP098_Formation",
-      "stageIdCandidate": "IP098_Encounter",
+      "stageIdCandidate": "IP098",
       "ships": [
         {
           "instanceId": "IP098_Ship_001",
@@ -17740,7 +17740,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP099_Formation",
-      "stageIdCandidate": "IP099_Encounter",
+      "stageIdCandidate": "IP099",
       "ships": [
         {
           "instanceId": "IP099_Ship_001",
@@ -17959,7 +17959,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP100_Formation",
-      "stageIdCandidate": "IP100_Encounter",
+      "stageIdCandidate": "IP100",
       "ships": [
         {
           "instanceId": "IP100_Ship_001",
@@ -18192,7 +18192,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP101_Formation",
-      "stageIdCandidate": "IP101_Encounter",
+      "stageIdCandidate": "IP101",
       "ships": [
         {
           "instanceId": "IP101_Ship_001",
@@ -18369,7 +18369,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP102_Formation",
-      "stageIdCandidate": "IP102_Encounter",
+      "stageIdCandidate": "IP102",
       "ships": [
         {
           "instanceId": "IP102_Ship_001",
@@ -18588,7 +18588,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP103_Formation",
-      "stageIdCandidate": "IP103_Encounter",
+      "stageIdCandidate": "IP103",
       "ships": [
         {
           "instanceId": "IP103_Ship_001",
@@ -18793,7 +18793,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP104_Formation",
-      "stageIdCandidate": "IP104_Encounter",
+      "stageIdCandidate": "IP104",
       "ships": [
         {
           "instanceId": "IP104_Ship_001",
@@ -18998,7 +18998,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP105_Formation",
-      "stageIdCandidate": "IP105_Encounter",
+      "stageIdCandidate": "IP105",
       "ships": [
         {
           "instanceId": "IP105_Ship_001",
@@ -19175,7 +19175,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP106_Formation",
-      "stageIdCandidate": "IP106_Encounter",
+      "stageIdCandidate": "IP106",
       "ships": [
         {
           "instanceId": "IP106_Ship_001",
@@ -19394,7 +19394,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP107_Formation",
-      "stageIdCandidate": "IP107_Encounter",
+      "stageIdCandidate": "IP107",
       "ships": [
         {
           "instanceId": "IP107_Ship_001",
@@ -19571,7 +19571,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP108_Formation",
-      "stageIdCandidate": "IP108_Encounter",
+      "stageIdCandidate": "IP108",
       "ships": [
         {
           "instanceId": "IP108_Ship_001",
@@ -19762,7 +19762,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP109_Formation",
-      "stageIdCandidate": "IP109_Encounter",
+      "stageIdCandidate": "IP109",
       "ships": [
         {
           "instanceId": "IP109_Ship_001",
@@ -19911,7 +19911,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP110_Formation",
-      "stageIdCandidate": "IP110_Encounter",
+      "stageIdCandidate": "IP110",
       "ships": [
         {
           "instanceId": "IP110_Ship_001",
@@ -20032,7 +20032,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP111_Formation",
-      "stageIdCandidate": "IP111_Encounter",
+      "stageIdCandidate": "IP111",
       "ships": [
         {
           "instanceId": "IP111_Ship_001",
@@ -20181,7 +20181,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP112_Formation",
-      "stageIdCandidate": "IP112_Encounter",
+      "stageIdCandidate": "IP112",
       "ships": [
         {
           "instanceId": "IP112_Ship_001",
@@ -20302,7 +20302,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP113_Formation",
-      "stageIdCandidate": "IP113_Encounter",
+      "stageIdCandidate": "IP113",
       "ships": [
         {
           "instanceId": "IP113_Ship_001",
@@ -20423,7 +20423,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP114_Formation",
-      "stageIdCandidate": "IP114_Encounter",
+      "stageIdCandidate": "IP114",
       "ships": [
         {
           "instanceId": "IP114_Ship_001",
@@ -20628,7 +20628,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP115_Formation",
-      "stageIdCandidate": "IP115_Encounter",
+      "stageIdCandidate": "IP115",
       "ships": [
         {
           "instanceId": "IP115_Ship_001",
@@ -20847,7 +20847,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP116_Formation",
-      "stageIdCandidate": "IP116_Encounter",
+      "stageIdCandidate": "IP116",
       "ships": [
         {
           "instanceId": "IP116_Ship_001",
@@ -21038,7 +21038,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP117_Formation",
-      "stageIdCandidate": "IP117_Encounter",
+      "stageIdCandidate": "IP117",
       "ships": [
         {
           "instanceId": "IP117_Ship_001",
@@ -21215,7 +21215,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP118_Formation",
-      "stageIdCandidate": "IP118_Encounter",
+      "stageIdCandidate": "IP118",
       "ships": [
         {
           "instanceId": "IP118_Ship_001",
@@ -21336,7 +21336,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP119_Formation",
-      "stageIdCandidate": "IP119_Encounter",
+      "stageIdCandidate": "IP119",
       "ships": [
         {
           "instanceId": "IP119_Ship_001",
@@ -21527,7 +21527,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP120_Formation",
-      "stageIdCandidate": "IP120_Encounter",
+      "stageIdCandidate": "IP120",
       "ships": [
         {
           "instanceId": "IP120_Ship_001",
@@ -21676,7 +21676,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP121_Formation",
-      "stageIdCandidate": "IP121_Encounter",
+      "stageIdCandidate": "IP121",
       "ships": [
         {
           "instanceId": "IP121_Ship_001",
@@ -21797,7 +21797,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP122_Formation",
-      "stageIdCandidate": "IP122_Encounter",
+      "stageIdCandidate": "IP122",
       "ships": [
         {
           "instanceId": "IP122_Ship_001",
@@ -21932,7 +21932,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP123_Formation",
-      "stageIdCandidate": "IP123_Encounter",
+      "stageIdCandidate": "IP123",
       "ships": [
         {
           "instanceId": "IP123_Ship_001",
@@ -22109,7 +22109,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP124_Formation",
-      "stageIdCandidate": "IP124_Encounter",
+      "stageIdCandidate": "IP124",
       "ships": [
         {
           "instanceId": "IP124_Ship_001",
@@ -22286,7 +22286,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP125_Formation",
-      "stageIdCandidate": "IP125_Encounter",
+      "stageIdCandidate": "IP125",
       "ships": [
         {
           "instanceId": "IP125_Ship_001",
@@ -22407,7 +22407,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP126_Formation",
-      "stageIdCandidate": "IP126_Encounter",
+      "stageIdCandidate": "IP126",
       "ships": [
         {
           "instanceId": "IP126_Ship_001",
@@ -22556,7 +22556,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP127_Formation",
-      "stageIdCandidate": "IP127_Encounter",
+      "stageIdCandidate": "IP127",
       "ships": [
         {
           "instanceId": "IP127_Ship_001",
@@ -22775,7 +22775,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP128_Formation",
-      "stageIdCandidate": "IP128_Encounter",
+      "stageIdCandidate": "IP128",
       "ships": [
         {
           "instanceId": "IP128_Ship_001",
@@ -22938,7 +22938,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP129_Formation",
-      "stageIdCandidate": "IP129_Encounter",
+      "stageIdCandidate": "IP129",
       "ships": [
         {
           "instanceId": "IP129_Ship_001",
@@ -23157,7 +23157,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP130_Formation",
-      "stageIdCandidate": "IP130_Encounter",
+      "stageIdCandidate": "IP130",
       "ships": [
         {
           "instanceId": "IP130_Ship_001",
@@ -23278,7 +23278,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP131_Formation",
-      "stageIdCandidate": "IP131_Encounter",
+      "stageIdCandidate": "IP131",
       "ships": [
         {
           "instanceId": "IP131_Ship_001",
@@ -23483,7 +23483,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP132_Formation",
-      "stageIdCandidate": "IP132_Encounter",
+      "stageIdCandidate": "IP132",
       "ships": [
         {
           "instanceId": "IP132_Ship_001",
@@ -23632,7 +23632,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP133_Formation",
-      "stageIdCandidate": "IP133_Encounter",
+      "stageIdCandidate": "IP133",
       "ships": [
         {
           "instanceId": "IP133_Ship_001",
@@ -23781,7 +23781,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP134_Formation",
-      "stageIdCandidate": "IP134_Encounter",
+      "stageIdCandidate": "IP134",
       "ships": [
         {
           "instanceId": "IP134_Ship_001",
@@ -24014,7 +24014,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP135_Formation",
-      "stageIdCandidate": "IP135_Encounter",
+      "stageIdCandidate": "IP135",
       "ships": [
         {
           "instanceId": "IP135_Ship_001",
@@ -24191,7 +24191,7 @@
       "shipCount": 12,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP136_Formation",
-      "stageIdCandidate": "IP136_Encounter",
+      "stageIdCandidate": "IP136",
       "ships": [
         {
           "instanceId": "IP136_Ship_001",
@@ -24396,7 +24396,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP137_Formation",
-      "stageIdCandidate": "IP137_Encounter",
+      "stageIdCandidate": "IP137",
       "ships": [
         {
           "instanceId": "IP137_Ship_001",
@@ -24615,7 +24615,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP138_Formation",
-      "stageIdCandidate": "IP138_Encounter",
+      "stageIdCandidate": "IP138",
       "ships": [
         {
           "instanceId": "IP138_Ship_001",
@@ -24792,7 +24792,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP139_Formation",
-      "stageIdCandidate": "IP139_Encounter",
+      "stageIdCandidate": "IP139",
       "ships": [
         {
           "instanceId": "IP139_Ship_001",
@@ -24955,7 +24955,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP140_Formation",
-      "stageIdCandidate": "IP140_Encounter",
+      "stageIdCandidate": "IP140",
       "ships": [
         {
           "instanceId": "IP140_Ship_001",
@@ -25174,7 +25174,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP141_Formation",
-      "stageIdCandidate": "IP141_Encounter",
+      "stageIdCandidate": "IP141",
       "ships": [
         {
           "instanceId": "IP141_Ship_001",
@@ -25295,7 +25295,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP142_Formation",
-      "stageIdCandidate": "IP142_Encounter",
+      "stageIdCandidate": "IP142",
       "ships": [
         {
           "instanceId": "IP142_Ship_001",
@@ -25486,7 +25486,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP143_Formation",
-      "stageIdCandidate": "IP143_Encounter",
+      "stageIdCandidate": "IP143",
       "ships": [
         {
           "instanceId": "IP143_Ship_001",
@@ -25663,7 +25663,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP144_Formation",
-      "stageIdCandidate": "IP144_Encounter",
+      "stageIdCandidate": "IP144",
       "ships": [
         {
           "instanceId": "IP144_Ship_001",
@@ -25854,7 +25854,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP145_Formation",
-      "stageIdCandidate": "IP145_Encounter",
+      "stageIdCandidate": "IP145",
       "ships": [
         {
           "instanceId": "IP145_Ship_001",
@@ -26017,7 +26017,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP146_Formation",
-      "stageIdCandidate": "IP146_Encounter",
+      "stageIdCandidate": "IP146",
       "ships": [
         {
           "instanceId": "IP146_Ship_001",
@@ -26180,7 +26180,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP147_Formation",
-      "stageIdCandidate": "IP147_Encounter",
+      "stageIdCandidate": "IP147",
       "ships": [
         {
           "instanceId": "IP147_Ship_001",
@@ -26343,7 +26343,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP148_Formation",
-      "stageIdCandidate": "IP148_Encounter",
+      "stageIdCandidate": "IP148",
       "ships": [
         {
           "instanceId": "IP148_Ship_001",
@@ -26520,7 +26520,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP149_Formation",
-      "stageIdCandidate": "IP149_Encounter",
+      "stageIdCandidate": "IP149",
       "ships": [
         {
           "instanceId": "IP149_Ship_001",
@@ -26697,7 +26697,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP150_Formation",
-      "stageIdCandidate": "IP150_Encounter",
+      "stageIdCandidate": "IP150",
       "ships": [
         {
           "instanceId": "IP150_Ship_001",
@@ -26888,7 +26888,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP151_Formation",
-      "stageIdCandidate": "IP151_Encounter",
+      "stageIdCandidate": "IP151",
       "ships": [
         {
           "instanceId": "IP151_Ship_001",
@@ -27107,7 +27107,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP152_Formation",
-      "stageIdCandidate": "IP152_Encounter",
+      "stageIdCandidate": "IP152",
       "ships": [
         {
           "instanceId": "IP152_Ship_001",
@@ -27340,7 +27340,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP153_Formation",
-      "stageIdCandidate": "IP153_Encounter",
+      "stageIdCandidate": "IP153",
       "ships": [
         {
           "instanceId": "IP153_Ship_001",
@@ -27559,7 +27559,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP154_Formation",
-      "stageIdCandidate": "IP154_Encounter",
+      "stageIdCandidate": "IP154",
       "ships": [
         {
           "instanceId": "IP154_Ship_001",
@@ -27722,7 +27722,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP155_Formation",
-      "stageIdCandidate": "IP155_Encounter",
+      "stageIdCandidate": "IP155",
       "ships": [
         {
           "instanceId": "IP155_Ship_001",
@@ -27857,7 +27857,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP156_Formation",
-      "stageIdCandidate": "IP156_Encounter",
+      "stageIdCandidate": "IP156",
       "ships": [
         {
           "instanceId": "IP156_Ship_001",
@@ -28090,7 +28090,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP157_Formation",
-      "stageIdCandidate": "IP157_Encounter",
+      "stageIdCandidate": "IP157",
       "ships": [
         {
           "instanceId": "IP157_Ship_001",
@@ -28239,7 +28239,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP158_Formation",
-      "stageIdCandidate": "IP158_Encounter",
+      "stageIdCandidate": "IP158",
       "ships": [
         {
           "instanceId": "IP158_Ship_001",
@@ -28416,7 +28416,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP159_Formation",
-      "stageIdCandidate": "IP159_Encounter",
+      "stageIdCandidate": "IP159",
       "ships": [
         {
           "instanceId": "IP159_Ship_001",
@@ -28607,7 +28607,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP160_Formation",
-      "stageIdCandidate": "IP160_Encounter",
+      "stageIdCandidate": "IP160",
       "ships": [
         {
           "instanceId": "IP160_Ship_001",
@@ -28826,7 +28826,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP161_Formation",
-      "stageIdCandidate": "IP161_Encounter",
+      "stageIdCandidate": "IP161",
       "ships": [
         {
           "instanceId": "IP161_Ship_001",
@@ -29045,7 +29045,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP162_Formation",
-      "stageIdCandidate": "IP162_Encounter",
+      "stageIdCandidate": "IP162",
       "ships": [
         {
           "instanceId": "IP162_Ship_001",
@@ -29278,7 +29278,7 @@
       "shipCount": 10,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP163_Formation",
-      "stageIdCandidate": "IP163_Encounter",
+      "stageIdCandidate": "IP163",
       "ships": [
         {
           "instanceId": "IP163_Ship_001",
@@ -29455,7 +29455,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP164_Formation",
-      "stageIdCandidate": "IP164_Encounter",
+      "stageIdCandidate": "IP164",
       "ships": [
         {
           "instanceId": "IP164_Ship_001",
@@ -29618,7 +29618,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP165_Formation",
-      "stageIdCandidate": "IP165_Encounter",
+      "stageIdCandidate": "IP165",
       "ships": [
         {
           "instanceId": "IP165_Ship_001",
@@ -29851,7 +29851,7 @@
       "shipCount": 9,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP166_Formation",
-      "stageIdCandidate": "IP166_Encounter",
+      "stageIdCandidate": "IP166",
       "ships": [
         {
           "instanceId": "IP166_Ship_001",
@@ -30014,7 +30014,7 @@
       "shipCount": 7,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP167_Formation",
-      "stageIdCandidate": "IP167_Encounter",
+      "stageIdCandidate": "IP167",
       "ships": [
         {
           "instanceId": "IP167_Ship_001",
@@ -30149,7 +30149,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 180,
       "formationId": "IP168_Formation",
-      "stageIdCandidate": "IP168_Encounter",
+      "stageIdCandidate": "IP168",
       "ships": [
         {
           "instanceId": "IP168_Ship_001",
@@ -30298,7 +30298,7 @@
       "shipCount": 6,
       "retreatDirectionCandidateDegrees": 270,
       "formationId": "IP169_Formation",
-      "stageIdCandidate": "IP169_Encounter",
+      "stageIdCandidate": "IP169",
       "ships": [
         {
           "instanceId": "IP169_Ship_001",
@@ -30419,7 +30419,7 @@
       "shipCount": 8,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP170_Formation",
-      "stageIdCandidate": "IP170_Encounter",
+      "stageIdCandidate": "IP170",
       "ships": [
         {
           "instanceId": "IP170_Ship_001",
@@ -30568,7 +30568,7 @@
       "shipCount": 14,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP171_Formation",
-      "stageIdCandidate": "IP171_Encounter",
+      "stageIdCandidate": "IP171",
       "ships": [
         {
           "instanceId": "IP171_Ship_001",
@@ -30801,7 +30801,7 @@
       "shipCount": 13,
       "retreatDirectionCandidateDegrees": 90,
       "formationId": "IP172_Formation",
-      "stageIdCandidate": "IP172_Encounter",
+      "stageIdCandidate": "IP172",
       "ships": [
         {
           "instanceId": "IP172_Ship_001",
@@ -31020,7 +31020,7 @@
       "shipCount": 11,
       "retreatDirectionCandidateDegrees": 0,
       "formationId": "IP173_Formation",
-      "stageIdCandidate": "IP173_Encounter",
+      "stageIdCandidate": "IP173",
       "ships": [
         {
           "instanceId": "IP173_Ship_001",

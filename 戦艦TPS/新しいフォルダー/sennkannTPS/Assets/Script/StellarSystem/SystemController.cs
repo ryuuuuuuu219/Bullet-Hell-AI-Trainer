@@ -15,6 +15,7 @@ public class SystemController : MonoBehaviour
 
     private void Update()
     {
+        if (GetComponent<StellarSystem.CampaignFleetRegistry>()?.SuspendBlocked == true) { isPaused=true; return; }
         if (isPaused) return;
         if (!IsFinite(timeScale) || timeScale < 0) { isPaused = true; return; }
 
@@ -35,7 +36,7 @@ public class SystemController : MonoBehaviour
     private static bool IsFinite(double n) => !double.IsNaN(n) && !double.IsInfinity(n);
 
     public void Pause() => isPaused = true;
-    public void Resume() => isPaused = false;
+    public void Resume() { if(GetComponent<StellarSystem.CampaignFleetRegistry>()?.SuspendBlocked != true) isPaused=false; }
 
     public void SetTimeScale(double scale)
     {

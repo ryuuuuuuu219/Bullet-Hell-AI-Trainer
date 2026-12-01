@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP108
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP108
+  factionName: 第108遊弋部隊
+  difficulty: 9
+  formation: {fileID: 11400000, guid: e122e747e970ddb499b4da70e034781a, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -4228.0728, y: 3729.1626}
+    radius: 1759.4843
+    gravitySpeed: 309.5785
+  - center: {x: 1753.4031, y: -4487.2866}
+    radius: 2971.1414
+    gravitySpeed: 882.76807
+  - center: {x: 4364.9644, y: -333.62692}
+    radius: 187.7195
+    gravitySpeed: 3.523861
+  - center: {x: -3467.1067, y: -3945.694}
+    radius: 2083.4675
+    gravitySpeed: 434.0837
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 7
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.12732516
+  - 0.7739366
+  - 0.13342722
+  - 0.43785945
+  - 0.6586573
+  - 0.5005503
+  - 0.57585055
+  victoryTargetIds:
+  - IP108_Ship_001
+  - IP108_Ship_002
+  - IP108_Ship_003
+  - IP108_Ship_004
+  - IP108_Ship_005
+  - IP108_Ship_006
+  - IP108_Ship_007
+  - IP108_Ship_008
+  - IP108_Ship_009
+  - IP108_Ship_010
+  - IP108_Ship_011
+  protectionTargetIds: []
+  unresolved: []

@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: P1D1
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: P1D1
+  factionName: 第1惑星第1直掩部隊
+  difficulty: 5
+  formation: {fileID: 11400000, guid: d38d333b5d3d8634e8f0f47ab4e0ddc9, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -1924.1832, y: 4091.8772}
+    radius: 1820.3972
+    gravitySpeed: 331.3846
+  - center: {x: -4501.361, y: -2508.5364}
+    radius: 1760.7378
+    gravitySpeed: 310.01974
+  - center: {x: -2909.8916, y: -3619.8508}
+    radius: 223.18715
+    gravitySpeed: 4.9812503
+  - center: {x: 4790.987, y: 3174.1372}
+    radius: 2003.233
+    gravitySpeed: 401.29425
+  - center: {x: -4969.314, y: -2270.7837}
+    radius: 4064.9426
+    gravitySpeed: 1652.3759
+  - center: {x: -3854.8225, y: -1349.5483}
+    radius: 1079.738
+    gravitySpeed: 116.58342
+  - center: {x: -2424.0464, y: 2617.5632}
+    radius: 1137.5128
+    gravitySpeed: 129.39354
+  - center: {x: -3787.5872, y: 3170.7527}
+    radius: 2733.7722
+    gravitySpeed: 747.3511
+  - center: {x: 4724.208, y: 4240.658}
+    radius: 2780.9465
+    gravitySpeed: 773.36633
+  - center: {x: 726.8694, y: -4452.9346}
+    radius: 1129.2817
+    gravitySpeed: 127.527725
+  - center: {x: -3920.7263, y: -4155.1436}
+    radius: 3815.7537
+    gravitySpeed: 1455.9976
+  - center: {x: 4343.582, y: -974.49225}
+    radius: 109.46521
+    gravitySpeed: 1.1982632
+  - center: {x: -510.71494, y: 4037.9158}
+    radius: 2934.2886
+    gravitySpeed: 861.00494
+  - center: {x: -2380.403, y: 4590.658}
+    radius: 1869.4806
+    gravitySpeed: 349.49576
+  - center: {x: -4774.8457, y: 3321.9524}
+    radius: 478.90317
+    gravitySpeed: 22.934824
+  - center: {x: 3541.5674, y: 4067.1392}
+    radius: 1520.799
+    gravitySpeed: 231.28294
+  - center: {x: -3520.5925, y: -4086.5596}
+    radius: 739.7794
+    gravitySpeed: 54.72736
+  - center: {x: 3708.1802, y: -4138.595}
+    radius: 225.20757
+    gravitySpeed: 5.0718446
+  - center: {x: 3014.5464, y: -1901.0791}
+    radius: 365.59824
+    gravitySpeed: 13.366207
+  - center: {x: -541.4124, y: 4866.863}
+    radius: 2840.3142
+    gravitySpeed: 806.73846
+  - center: {x: 175.18472, y: 1841.9467}
+    radius: 241.80109
+    gravitySpeed: 5.8467765
+  - center: {x: -895.1754, y: -3613.3496}
+    radius: 269.94708
+    gravitySpeed: 7.2871428
+  - center: {x: 4457.095, y: 196.27097}
+    radius: 2432.1118
+    gravitySpeed: 591.5168
+  - center: {x: 4947.4897, y: -3816.3354}
+    radius: 2066.305
+    gravitySpeed: 426.9616
+  - center: {x: -2989.536, y: -2565.9666}
+    radius: 1686.7296
+    gravitySpeed: 284.50568
+  - center: {x: 3486.3328, y: 2340.2808}
+    radius: 237.5716
+    gravitySpeed: 5.6440263
+  - center: {x: -4842.5522, y: -1915.247}
+    radius: 2453.495
+    gravitySpeed: 601.9638
+  - center: {x: -2438.4749, y: -1990.7012}
+    radius: 1004.26337
+    gravitySpeed: 100.85449
+  - center: {x: 4339.0947, y: 518.66785}
+    radius: 1845.118
+    gravitySpeed: 340.44604
+  - center: {x: 1098.2982, y: -4587.9316}
+    radius: 683.6067
+    gravitySpeed: 46.73181
+  - center: {x: -3038.1367, y: -3828.7717}
+    radius: 1169.6497
+    gravitySpeed: 136.80803
+  - center: {x: -3397.8318, y: -931.9482}
+    radius: 1685.737
+    gravitySpeed: 284.17093
+  - center: {x: -3751.1196, y: -3635.6804}
+    radius: 725.73834
+    gravitySpeed: 52.669613
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 6
+  retreatDirection: {x: -1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.5090233
+  - 0.074670024
+  - 0.4694013
+  - 0.21574038
+  - 0.85346
+  - 0.8392712
+  - 0.0065631624
+  victoryTargetIds:
+  - P1D1_Ship_001
+  - P1D1_Ship_002
+  - P1D1_Ship_003
+  - P1D1_Ship_004
+  - P1D1_Ship_005
+  - P1D1_Ship_006
+  - P1D1_Ship_007
+  - P1D1_Ship_008
+  - P1D1_Ship_009
+  - P1D1_Ship_010
+  protectionTargetIds: []
+  unresolved: []

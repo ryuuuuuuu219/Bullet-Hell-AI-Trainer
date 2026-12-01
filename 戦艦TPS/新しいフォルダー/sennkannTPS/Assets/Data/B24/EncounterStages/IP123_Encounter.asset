@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP123
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP123
+  factionName: 第123遊弋部隊
+  difficulty: 11
+  formation: {fileID: 11400000, guid: 5a2defbaf827be44da5df9855bfd5ca5, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -1769.6598, y: 2021.0326}
+    radius: 877.23895
+    gravitySpeed: 76.95482
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 6
+  retreatDirection: {x: 1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.41440782
+  - 0.4552966
+  - 0.37704727
+  - 0.020359466
+  - 0.8242082
+  - 0.16822585
+  - 0.7424294
+  victoryTargetIds:
+  - IP123_Ship_001
+  - IP123_Ship_002
+  - IP123_Ship_003
+  - IP123_Ship_004
+  - IP123_Ship_005
+  - IP123_Ship_006
+  - IP123_Ship_007
+  - IP123_Ship_008
+  - IP123_Ship_009
+  - IP123_Ship_010
+  protectionTargetIds: []
+  unresolved: []

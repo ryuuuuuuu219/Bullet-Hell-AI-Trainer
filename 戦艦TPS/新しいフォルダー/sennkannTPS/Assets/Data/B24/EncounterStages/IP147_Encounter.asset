@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP147
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP147
+  factionName: 第147遊弋部隊
+  difficulty: 16
+  formation: {fileID: 11400000, guid: d1792b60d764ea643b6b1734c76bb32b, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -4956.328, y: 4201.1006}
+    radius: 2219.1433
+    gravitySpeed: 492.45972
+  - center: {x: -3646.177, y: -1864.1879}
+    radius: 2112.329
+    gravitySpeed: 446.19342
+  - center: {x: 4733.6387, y: -4838.189}
+    radius: 3457.9338
+    gravitySpeed: 1195.7306
+  - center: {x: 1353.9231, y: 4045.705}
+    radius: 861.4334
+    gravitySpeed: 74.20675
+  - center: {x: 3687.182, y: -4796.772}
+    radius: 2590.3647
+    gravitySpeed: 670.99896
+  - center: {x: 1376.0978, y: 1079.6957}
+    radius: 130.33453
+    gravitySpeed: 1.698709
+  - center: {x: -2801.4258, y: 4207.2783}
+    radius: 1001.76434
+    gravitySpeed: 100.35318
+  - center: {x: 2627.806, y: -3887.0234}
+    radius: 2103.6738
+    gravitySpeed: 442.54437
+  - center: {x: -4083.41, y: 2153.103}
+    radius: 1081.9786
+    gravitySpeed: 117.06778
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 6
+  retreatDirection: {x: -1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.9403373
+  - 0.6264832
+  - 0.61316913
+  - 0.30315349
+  - 0.1413408
+  - 0.23374394
+  - 0.7704837
+  victoryTargetIds:
+  - IP147_Ship_001
+  - IP147_Ship_002
+  - IP147_Ship_003
+  - IP147_Ship_004
+  - IP147_Ship_005
+  - IP147_Ship_006
+  - IP147_Ship_007
+  - IP147_Ship_008
+  - IP147_Ship_009
+  protectionTargetIds: []
+  unresolved: []

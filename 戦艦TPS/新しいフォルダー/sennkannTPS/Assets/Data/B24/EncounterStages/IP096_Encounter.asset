@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP096
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP096
+  factionName: 第96遊弋部隊
+  difficulty: 9
+  formation: {fileID: 11400000, guid: 521cded10aceb854c8ffaf9b6f384afb, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -3107.0652, y: 1032.7612}
+    radius: 979.0574
+    gravitySpeed: 95.85533
+  - center: {x: 4310.034, y: -2956.7734}
+    radius: 2541.316
+    gravitySpeed: 645.8287
+  - center: {x: 1170.9895, y: -4180.6733}
+    radius: 1841.1611
+    gravitySpeed: 338.98743
+  - center: {x: 4363.216, y: 4477.0825}
+    radius: 3716.2065
+    gravitySpeed: 1381.0192
+  - center: {x: 3911.7363, y: -3027.4517}
+    radius: 1095.8723
+    gravitySpeed: 120.09361
+  - center: {x: -960.85657, y: 3334.946}
+    radius: 798.69434
+    gravitySpeed: 63.791264
+  - center: {x: 3511.093, y: 4261.7583}
+    radius: 3304.8687
+    gravitySpeed: 1092.2157
+  - center: {x: 4346.339, y: -4205.3057}
+    radius: 1480.19
+    gravitySpeed: 219.09622
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 8
+  retreatDirection: {x: -1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.9279741
+  - 0.049371645
+  - 0.053299878
+  - 0.9210136
+  - 0.14299414
+  - 0.5330443
+  - 0.49838278
+  victoryTargetIds:
+  - IP096_Ship_001
+  - IP096_Ship_002
+  - IP096_Ship_003
+  - IP096_Ship_004
+  - IP096_Ship_005
+  - IP096_Ship_006
+  - IP096_Ship_007
+  - IP096_Ship_008
+  - IP096_Ship_009
+  - IP096_Ship_010
+  - IP096_Ship_011
+  - IP096_Ship_012
+  - IP096_Ship_013
+  protectionTargetIds: []
+  unresolved: []

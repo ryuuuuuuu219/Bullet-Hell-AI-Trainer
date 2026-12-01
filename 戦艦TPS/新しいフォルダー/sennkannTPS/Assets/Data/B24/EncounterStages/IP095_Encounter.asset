@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP095
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP095
+  factionName: 第95遊弋部隊
+  difficulty: 13
+  formation: {fileID: 11400000, guid: 11ced6f3d1a19754285fca7c7bafe30f, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 721.4883, y: 2496.915}
+    radius: 708.6009
+    gravitySpeed: 50.21152
+  - center: {x: -4914.1406, y: -2283.0295}
+    radius: 248.37819
+    gravitySpeed: 6.1691723
+  - center: {x: -4503.362, y: 3036.9468}
+    radius: 141.83997
+    gravitySpeed: 2.0118575
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 7
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.88696736
+  - 0.28728494
+  - 0.044346973
+  - 0.3682472
+  - 0.5293253
+  - 0.51457494
+  - 0.030661594
+  victoryTargetIds:
+  - IP095_Ship_001
+  - IP095_Ship_002
+  - IP095_Ship_003
+  - IP095_Ship_004
+  - IP095_Ship_005
+  - IP095_Ship_006
+  - IP095_Ship_007
+  - IP095_Ship_008
+  - IP095_Ship_009
+  - IP095_Ship_010
+  - IP095_Ship_011
+  protectionTargetIds: []
+  unresolved: []

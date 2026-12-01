@@ -15,7 +15,13 @@ namespace Script
         public bool returnToBase,fullyRecovered=true;
         public RetreatShipResult[] retreatingShips;
         public ShipDamageState playerDamage;
-        public MainBattleResult Snapshot()=>JsonUtility.FromJson<MainBattleResult>(JsonUtility.ToJson(this));
+        public MainBattleResult Snapshot()
+        {
+            var copy=JsonUtility.FromJson<MainBattleResult>(JsonUtility.ToJson(this));
+            // Unity inline serialization does not preserve a null serializable class.
+            if(playerDamage==null || fullyRecovered)copy.playerDamage=null;
+            return copy;
+        }
     }
 
     [DefaultExecutionOrder(60)]
@@ -42,6 +48,9 @@ namespace Script
         bool enemiesRetreating,returned;
         float fade;
         string rewardError;
+        string transitionError;
+        public float FadeProgress=>Mathf.Clamp01(fade/Mathf.Max(.01f,FadeSeconds));
+        public bool RetryRewards()=>result!=null && Settle();
         BattleshipSection[] mounts;
         Camera view;
         public static void ValidateStage(StageData value)
@@ -57,7 +66,7 @@ namespace Script
                 throw new ArgumentException("道中戦闘は5,000 U領域・原点・右向き開始です。");
         }
         public void Initialize(StageData source,ShipBuildData build,InventoryStore inventory=null,RewardRandom draws=null,
-            bool isEncounter=false,ShipDamageState playerDamage=null)
+            bool isEncounter=false,ShipDamageState playerDamage=null,RetreatShipResult[] enemySurvivors=null)
         {
             if(isEncounter) ValidateEncounterStage(source); else ValidateStage(source);
             encounter=isEncounter;
@@ -72,6 +81,7 @@ namespace Script
             Player=ShipBuilder.Build(build,material,stage.playerPosition,stage.playerHeading,true,true); Player.transform.SetParent(round.transform);
             Player.RestoreDamage(playerDamage);
             Formation=StageFormationRuntime.Spawn(stage,Player,material); Formation.Root.transform.SetParent(round.transform);
+            if(enemySurvivors!=null)RetreatFormationRuntime.ApplyHealth(Formation,RetreatFormationRuntime.MapHealth(stage,enemySurvivors));
             for(int i=0;i<stage.formation.ships.Length;i++) enemyBuilds.Add(stage.formation.ships[i].instanceId,
                 stage.formation.presets.Single(p=>p.shipType==stage.formation.shipTypes[i]).Resolve());
             foreach(var pair in Formation.Ships)
@@ -101,8 +111,12 @@ namespace Script
         void Leave(string id)
         {
             var ship=Formation.Ships[id];
-            if(!ship.IsAlive || retreating.Any(s=>s.instanceId==id)) return;
-            retreating.Add(new RetreatShipResult {formationId=Formation.FormationId,instanceId=id,coreHpRatio=(float)(ship.CoreHealth/ship.CoreHealthLimit)});
+            if(!ship.IsAlive || !ship.gameObject.activeSelf) return;
+            var data=stage.formation.ships.Single(s=>s.instanceId==id);
+            retreating.Add(new RetreatShipResult {
+                formationId=string.IsNullOrEmpty(data.originalFormationId)?Formation.FormationId:data.originalFormationId,
+                instanceId=string.IsNullOrEmpty(data.originalInstanceId)?id:data.originalInstanceId,
+                coreHpRatio=(float)(ship.CoreHealth/ship.CoreHealthLimit)});
             ship.gameObject.SetActive(false);
         }
         void ObserveDrops()
@@ -123,9 +137,8 @@ namespace Script
             if(stage==null || dt<0 || !StageData.Finite(dt)) return;
             if(result!=null)
             {
-                if(!Settle()) return;
                 fade+=dt;
-                if(AutoReturn && fade>=FadeSeconds) ReturnToMap();
+                if(AutoReturn && RewardsSettled && transitionError==null && fade>=FadeSeconds) ReturnToMap();
                 return;
             }
             ObserveDrops();
@@ -152,7 +165,8 @@ namespace Script
         }
         void Complete(BattleOutcome outcome,string reason)
         {
-            result=new MainBattleResult {battleId=battleId,stageId=stage.stageId,outcome=outcome,reason=reason,
+            var records=CaptureEnemyRecords();
+            result=new MainBattleResult {battleId=battleId,stageId=stage.stageId,factionName=stage.factionName,isEncounter=encounter,enemyRecords=records,outcome=outcome,reason=reason,
                 returnToBase=outcome==BattleOutcome.Defeat || outcome==BattleOutcome.Retreat,retreatingShips=retreating.ToArray(),
                 fullyRecovered=!encounter || outcome!=BattleOutcome.Victory,
                 playerDamage=encounter && outcome==BattleOutcome.Victory ? Player.CaptureDamage() : null};
@@ -167,15 +181,20 @@ namespace Script
                 var reason=result.outcome==BattleOutcome.Victory ? RewardBattleEnd.Victory : result.outcome==BattleOutcome.Retreat ? RewardBattleEnd.Retreat :
                     result.reason=="沈没" ? RewardBattleEnd.Sunk : result.reason=="護衛対象全滅" ? RewardBattleEnd.EscortLost : RewardBattleEnd.Neutralized;
                 bool ok=rewards.Finish(reason,true,false,()=>new BattleRewardRules {dropweight=stage.dropweight}.RollTactics(random),(id,items)=> {
-                    bool saved=store.Commit(id,items); if(saved) result.rewardSummary=items.Count==0 ? "獲得品なし" : string.Join("、",items.Select(RewardCatalog.Name)); return saved; });
+                    var snapshot=items.Select(item=>JsonUtility.FromJson<OwnedItem>(JsonUtility.ToJson(item))).ToArray();
+                    bool saved=store.Commit(id,items); if(saved) { result.awardedItems=snapshot; result.rewardSummary=items.Count==0 ? "獲得品なし" : string.Join("、",items.Select(RewardCatalog.Name)); } return saved; });
                 rewardError=ok ? null : "報酬保存に失敗しました。"; return ok;
             }
             catch(Exception ex) { rewardError=ex.Message; return false; }
         }
-        public void ReturnToMap() { if(result==null || returned || !Settle()) return; returned=true; MainBattleTransition.Return(this,result); }
+        public void ReturnToMap()
+        {
+            if(result==null || returned || !RewardsSettled || FadeProgress<1) return;
+            returned=MainBattleTransition.TryShowDebrief(this,result,out transitionError);
+        }
         void Update()
         {
-            Tick(Time.deltaTime); if(result!=null || mounts==null) return;
+            Tick(result==null ? Time.deltaTime : Time.unscaledDeltaTime); if(result!=null || mounts==null) return;
             Vector2? aim=null; var mouse=Mouse.current;
             if(mouse!=null && mouse.leftButton.isPressed && view!=null)
             { var p=mouse.position.ReadValue(); if(!new Rect(10,10,400,150).Contains(new Vector2(p.x,Screen.height-p.y)) && !AmmoRect.Contains(new Vector2(p.x,Screen.height-p.y))) aim=(Vector2)view.ScreenToWorldPoint(new Vector3(p.x,p.y,-view.transform.position.z)); }
@@ -190,8 +209,9 @@ namespace Script
         void OnGUI()
         {
             if(stage==null) return;
+            if(result!=null) { var color=GUI.color; GUI.color=new Color(0,0,0,FadeProgress); GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture); GUI.color=color; }
             GUILayout.BeginArea(new Rect(10,10,400,150),GUI.skin.box);
-            GUILayout.Label(stage.stageId+" 主戦闘 / "+(result?.reason ?? "戦闘中"));
+            GUILayout.Label(stage.stageId+(encounter ? " 道中戦闘 / " : " 主戦闘 / ")+(result?.reason ?? "戦闘中"));
             if(result==null)
             {
                 RetreatHeld=GUILayout.RepeatButton("撤退（長押し10秒）");
@@ -199,10 +219,10 @@ namespace Script
                 GUILayout.Label($"自艦HP {Player.CoreHealth:F0}/{Player.CoreHealthLimit:F0}　残存攻撃対象 {Formation.VictoryTargets.Count(Present)}");
                 GUILayout.Label("W/S：速度　A/D：旋回　左クリック：射撃\nホイール：ズーム");
             }
+            if(transitionError!=null) { GUILayout.Label(transitionError); if(GUILayout.Button("結果シーンを再試行")) ReturnToMap(); }
             if(rewardError!=null) { GUILayout.Label(rewardError); if(GUILayout.Button("報酬保存を再試行")) Settle(); }
             GUILayout.EndArea();
             if(result==null) DrawAmmo();
-            if(result!=null && RewardsSettled) { var color=GUI.color; GUI.color=new Color(0,0,0,Mathf.Clamp01(fade/Mathf.Max(.01f,FadeSeconds))); GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture); GUI.color=color; }
         }
         void OnDestroy() { if(material!=null) Destroy(material); if(stage!=null) { Destroy(stage.formation); Destroy(stage); } }
     }

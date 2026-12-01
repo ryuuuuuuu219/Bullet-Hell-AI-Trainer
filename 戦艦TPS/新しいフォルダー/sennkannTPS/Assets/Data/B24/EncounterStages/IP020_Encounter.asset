@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP020
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP020
+  factionName: 第20遊弋部隊
+  difficulty: 6
+  formation: {fileID: 11400000, guid: ba677ffa14101f648ac4ceab1bc97fc9, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 159.86041, y: -3885.8792}
+    radius: 1792.6111
+    gravitySpeed: 321.34546
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 9
+  retreatDirection: {x: 0, y: 1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.3463135
+  - 0.5256251
+  - 0.8968489
+  - 0.1711467
+  - 0.8823056
+  - 0.84407306
+  - 0.56067157
+  victoryTargetIds:
+  - IP020_Ship_001
+  - IP020_Ship_002
+  - IP020_Ship_003
+  - IP020_Ship_004
+  - IP020_Ship_005
+  - IP020_Ship_006
+  - IP020_Ship_007
+  - IP020_Ship_008
+  - IP020_Ship_009
+  - IP020_Ship_010
+  - IP020_Ship_011
+  - IP020_Ship_012
+  - IP020_Ship_013
+  - IP020_Ship_014
+  protectionTargetIds: []
+  unresolved: []

@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP111
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP111
+  factionName: 第111遊弋部隊
+  difficulty: 13
+  formation: {fileID: 11400000, guid: dee93d07748714a429487b1191f70e33, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 773.33386, y: 3167.35}
+    radius: 2647.2466
+    gravitySpeed: 700.79144
+  - center: {x: 4795.495, y: -3032.3062}
+    radius: 546.0455
+    gravitySpeed: 29.816566
+  - center: {x: -4566.2773, y: 4107.9565}
+    radius: 2385.9382
+    gravitySpeed: 569.27014
+  - center: {x: 4566.252, y: -3389.872}
+    radius: 664.88715
+    gravitySpeed: 44.207493
+  - center: {x: -948.9453, y: 4057.0088}
+    radius: 2315.021
+    gravitySpeed: 535.93225
+  - center: {x: 1921.5872, y: -4786.5005}
+    radius: 210.75252
+    gravitySpeed: 4.4416623
+  - center: {x: -4892.4575, y: -2841.3271}
+    radius: 1244.819
+    gravitySpeed: 154.95743
+  - center: {x: -314.12247, y: 1444.0288}
+    radius: 105.531876
+    gravitySpeed: 1.1136976
+  - center: {x: 4120.935, y: 4676.844}
+    radius: 649.131
+    gravitySpeed: 42.137104
+  - center: {x: -3838.4883, y: -1417.2931}
+    radius: 646.28516
+    gravitySpeed: 41.76845
+  - center: {x: 4755.0825, y: -119.70461}
+    radius: 1233.6714
+    gravitySpeed: 152.1945
+  - center: {x: 747.1171, y: -4047.778}
+    radius: 144.07957
+    gravitySpeed: 2.0758924
+  - center: {x: -3952.174, y: 45.15123}
+    radius: 495.37253
+    gravitySpeed: 24.539394
+  - center: {x: 2158.442, y: 4076.5315}
+    radius: 2752.2065
+    gravitySpeed: 757.4641
+  - center: {x: 974.2567, y: -4726.885}
+    radius: 2199.713
+    gravitySpeed: 483.8737
+  - center: {x: -4510.801, y: 2100.9036}
+    radius: 1703.9542
+    gravitySpeed: 290.346
+  - center: {x: -3766.4485, y: -1012.5888}
+    radius: 582.88916
+    gravitySpeed: 33.97598
+  - center: {x: 4355.835, y: 2842.4521}
+    radius: 3340.4375
+    gravitySpeed: 1115.8523
+  - center: {x: 752.0173, y: -3488.6985}
+    radius: 1491.7086
+    gravitySpeed: 222.51945
+  - center: {x: 3428.9924, y: 4767.604}
+    radius: 147.11542
+    gravitySpeed: 2.1642947
+  - center: {x: -3461.0378, y: 3401.406}
+    radius: 1770.5144
+    gravitySpeed: 313.47214
+  - center: {x: -4427.2314, y: 2215.2334}
+    radius: 2534.7793
+    gravitySpeed: 642.5106
+  - center: {x: 3499.5764, y: 3942.4373}
+    radius: 2348.742
+    gravitySpeed: 551.6589
+  - center: {x: 3730.0708, y: -532.70386}
+    radius: 987.8233
+    gravitySpeed: 97.57949
+  - center: {x: -4990.2515, y: 893.0184}
+    radius: 908.20074
+    gravitySpeed: 82.48286
+  - center: {x: 424.9988, y: -4749.5796}
+    radius: 274.72632
+    gravitySpeed: 7.547455
+  - center: {x: -342.17926, y: -1636.3458}
+    radius: 1040.4204
+    gravitySpeed: 108.24746
+  - center: {x: 512.4997, y: -3913.9119}
+    radius: 2197.071
+    gravitySpeed: 482.71213
+  - center: {x: 4270.618, y: 4774.171}
+    radius: 2460.3318
+    gravitySpeed: 605.32324
+  - center: {x: -3734.6538, y: 368.9413}
+    radius: 1227.1063
+    gravitySpeed: 150.579
+  - center: {x: 4645.47, y: 3085.8508}
+    radius: 260.6428
+    gravitySpeed: 6.7934666
+  - center: {x: -1441.1904, y: 2487.6436}
+    radius: 105.966545
+    gravitySpeed: 1.1228908
+  - center: {x: 4555.5283, y: 1547.6201}
+    radius: 788.62476
+    gravitySpeed: 62.1929
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 5
+  retreatDirection: {x: 1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.28227776
+  - 0.83437806
+  - 0.08053136
+  - 0.6886594
+  - 0.22724429
+  - 0.8451744
+  - 0.12598506
+  victoryTargetIds:
+  - IP111_Ship_001
+  - IP111_Ship_002
+  - IP111_Ship_003
+  - IP111_Ship_004
+  - IP111_Ship_005
+  - IP111_Ship_006
+  - IP111_Ship_007
+  - IP111_Ship_008
+  protectionTargetIds: []
+  unresolved: []

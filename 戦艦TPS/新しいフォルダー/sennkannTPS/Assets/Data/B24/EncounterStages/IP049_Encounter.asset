@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP049
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP049
+  factionName: 第49遊弋部隊
+  difficulty: 6
+  formation: {fileID: 11400000, guid: 71515010f13d7f34299d0af8601bf6c1, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -2394.6853, y: -2854.7905}
+    radius: 1128.3259
+    gravitySpeed: 127.31194
+  - center: {x: 4849.607, y: 4671.8096}
+    radius: 329.99445
+    gravitySpeed: 10.889633
+  - center: {x: -2124.26, y: 2240.025}
+    radius: 178.1797
+    gravitySpeed: 3.1748006
+  - center: {x: 283.47336, y: -3070.0684}
+    radius: 490.2937
+    gravitySpeed: 24.038792
+  - center: {x: -2614.0605, y: 4283.5415}
+    radius: 2797.986
+    gravitySpeed: 782.8726
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 8
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.025639767
+  - 0.5140302
+  - 0.3829846
+  - 0.094280735
+  - 0.38795164
+  - 0.43960395
+  - 0.49593976
+  victoryTargetIds:
+  - IP049_Ship_001
+  - IP049_Ship_002
+  - IP049_Ship_003
+  - IP049_Ship_004
+  - IP049_Ship_005
+  - IP049_Ship_006
+  - IP049_Ship_007
+  - IP049_Ship_008
+  - IP049_Ship_009
+  - IP049_Ship_010
+  - IP049_Ship_011
+  - IP049_Ship_012
+  - IP049_Ship_013
+  protectionTargetIds: []
+  unresolved: []

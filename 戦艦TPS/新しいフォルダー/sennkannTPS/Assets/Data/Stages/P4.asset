@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
   m_Name: P4
   m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
-  stageId: B24-P4
+  stageId: P4
+  factionName: 宇宙海賊
   formation: {fileID: 11400000, guid: 772aa5b2c52d1e1449ae44bcd471701b, type: 2}
   playerPosition: {x: -10000, y: 0}
   playerHeading: 0

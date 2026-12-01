@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP125
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP125
+  factionName: 第125遊弋部隊
+  difficulty: 12
+  formation: {fileID: 11400000, guid: 8e28b6ae777872340a5f9729da453986, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 3122.9272, y: -2585.203}
+    radius: 1460.3856
+    gravitySpeed: 213.27261
+  - center: {x: -2919.6174, y: 1795.4541}
+    radius: 1824.774
+    gravitySpeed: 332.98004
+  - center: {x: 3897.4712, y: 3148.492}
+    radius: 3248.681
+    gravitySpeed: 1055.3928
+  - center: {x: 4233.0947, y: 3183.5022}
+    radius: 2395.6873
+    gravitySpeed: 573.93176
+  - center: {x: -1766.8936, y: 3817.173}
+    radius: 258.0248
+    gravitySpeed: 6.6576805
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 4
+  retreatDirection: {x: 0, y: 1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.6013262
+  - 0.71374035
+  - 0.5686049
+  - 0.116759546
+  - 0.37837198
+  - 0.054598615
+  - 0.25246155
+  victoryTargetIds:
+  - IP125_Ship_001
+  - IP125_Ship_002
+  - IP125_Ship_003
+  - IP125_Ship_004
+  - IP125_Ship_005
+  - IP125_Ship_006
+  protectionTargetIds: []
+  unresolved: []

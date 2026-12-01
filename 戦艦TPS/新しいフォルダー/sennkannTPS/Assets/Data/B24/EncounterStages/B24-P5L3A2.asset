@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: P5L3A2
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: P5L3A2
+  factionName: 第5惑星L3第2迎撃部隊
+  difficulty: 14
+  formation: {fileID: 11400000, guid: a7bd1c0af50bff644b25a1ad49526ec5, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -4890.6157, y: -3498.5522}
+    radius: 3210.174
+    gravitySpeed: 1030.5217
+  - center: {x: 4732.83, y: 2627.1733}
+    radius: 3048.3645
+    gravitySpeed: 929.2526
+  - center: {x: -1947.4664, y: 4705.4}
+    radius: 986.05774
+    gravitySpeed: 97.23099
+  - center: {x: 2530.7378, y: 2676.6067}
+    radius: 1237.6289
+    gravitySpeed: 153.17253
+  - center: {x: 398.52835, y: 3512.9856}
+    radius: 480.7646
+    gravitySpeed: 23.113459
+  - center: {x: -2680.5732, y: 666.4876}
+    radius: 779.8578
+    gravitySpeed: 60.817818
+  - center: {x: -301.60223, y: 2268.419}
+    radius: 154.25119
+    gravitySpeed: 2.379343
+  - center: {x: -1884.7867, y: 877.01636}
+    radius: 621.78827
+    gravitySpeed: 38.662064
+  - center: {x: 3475.5183, y: 831.4354}
+    radius: 363.48795
+    gravitySpeed: 13.212349
+  - center: {x: 3917.814, y: 3450.0122}
+    radius: 2723.8774
+    gravitySpeed: 741.9508
+  - center: {x: 2984.159, y: -2879.3752}
+    radius: 151.12424
+    gravitySpeed: 2.2838535
+  - center: {x: 2451.1133, y: 3344.6448}
+    radius: 1761.4982
+    gravitySpeed: 310.28757
+  - center: {x: 2275.8394, y: 2085.9192}
+    radius: 1072.6404
+    gravitySpeed: 115.05574
+  - center: {x: 2499.5393, y: -1593.7997}
+    radius: 1167.2833
+    gravitySpeed: 136.25504
+  - center: {x: -340.43713, y: -3134.266}
+    radius: 457.3244
+    gravitySpeed: 20.91456
+  - center: {x: -3424.3274, y: 4405.774}
+    radius: 2673.6777
+    gravitySpeed: 714.8553
+  - center: {x: -3867.5376, y: 4067.376}
+    radius: 1425.1702
+    gravitySpeed: 203.11101
+  - center: {x: 1924.1936, y: -3623.5776}
+    radius: 825.3348
+    gravitySpeed: 68.11775
+  - center: {x: -3359.7634, y: -2298.7205}
+    radius: 489.57388
+    gravitySpeed: 23.968258
+  - center: {x: -2038.6826, y: -2310.2053}
+    radius: 683.9789
+    gravitySpeed: 46.78271
+  - center: {x: -4111.1133, y: 3857.3875}
+    radius: 3328.291
+    gravitySpeed: 1107.7521
+  - center: {x: 3944.5547, y: -1197.8203}
+    radius: 802.1673
+    gravitySpeed: 64.34724
+  - center: {x: 680.36487, y: 36.107307}
+    radius: 554.298
+    gravitySpeed: 30.724625
+  - center: {x: -4346.3345, y: 2692.1335}
+    radius: 3254.6707
+    gravitySpeed: 1059.2881
+  - center: {x: -4292.298, y: -1126.4125}
+    radius: 2228.0964
+    gravitySpeed: 496.44138
+  - center: {x: -4618.434, y: -4722.6606}
+    radius: 1037.5712
+    gravitySpeed: 107.655396
+  - center: {x: 3959.225, y: -910.2152}
+    radius: 655.0149
+    gravitySpeed: 42.90445
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 17
+  retreatDirection: {x: 0, y: 1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.7433681
+  - 0.4669254
+  - 0.5970791
+  - 0.5528198
+  - 0.19383523
+  - 0.7266607
+  - 0.058896717
+  victoryTargetIds:
+  - P5L3A2_Ship_001
+  - P5L3A2_Ship_002
+  - P5L3A2_Ship_003
+  - P5L3A2_Ship_004
+  - P5L3A2_Ship_005
+  - P5L3A2_Ship_006
+  - P5L3A2_Ship_007
+  - P5L3A2_Ship_008
+  - P5L3A2_Ship_009
+  - P5L3A2_Ship_010
+  - P5L3A2_Ship_011
+  - P5L3A2_Ship_012
+  - P5L3A2_Ship_013
+  - P5L3A2_Ship_014
+  - P5L3A2_Ship_015
+  - P5L3A2_Ship_016
+  - P5L3A2_Ship_017
+  - P5L3A2_Ship_018
+  - P5L3A2_Ship_019
+  - P5L3A2_Ship_020
+  - P5L3A2_Ship_021
+  - P5L3A2_Ship_022
+  - P5L3A2_Ship_023
+  - P5L3A2_Ship_024
+  - P5L3A2_Ship_025
+  - P5L3A2_Ship_026
+  protectionTargetIds: []
+  unresolved: []

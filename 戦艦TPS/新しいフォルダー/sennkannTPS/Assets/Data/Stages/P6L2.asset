@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: P6L2
   m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
   stageId: P6L2
+  factionName: 長距離打撃中隊
   difficulty: 4
   formation: {fileID: 11400000, guid: ac484d16b7f51f8478a167e78e7cad93, type: 2}
   playerPosition: {x: 0, y: -25000}

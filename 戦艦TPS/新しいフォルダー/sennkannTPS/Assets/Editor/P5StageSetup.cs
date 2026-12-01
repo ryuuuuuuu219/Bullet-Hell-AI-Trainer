@@ -161,7 +161,7 @@ public static class P5StageSetup
         string path=folder+"/"+id+".asset"; var stage=AssetDatabase.LoadAssetAtPath<StageData>(path);
         if(stage==null)
         {
-            stage=ScriptableObject.CreateInstance<StageData>(); stage.stageId=id; stage.formation=formation;
+            stage=ScriptableObject.CreateInstance<StageData>(); stage.stageId=id; stage.factionName="廃棄戦艦回収体"; stage.formation=formation;
             stage.playerPosition=new Vector2(-30000,-30000); stage.playerHeading=0; stage.difficulty=3;
             stage.retreatHpRatio=.25f; stage.retreatFlagshipCount=1; stage.retreatDirection=new Vector2(1,1); stage.retreatDirectionSpecified=true;
             stage.dropweight=weights; stage.victoryTargetIds=new[]{id+"_Ship_001"};

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: PX
   m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
   stageId: PX
+  factionName: インテグラルプローブ第一障害班
   difficulty: 6
   formation: {fileID: 11400000, guid: e4c5dac8d13a0504ebd014494a254384, type: 2}
   playerPosition: {x: 0, y: -25000}

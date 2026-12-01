@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: P5L5A1
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: P5L5A1
+  factionName: 第5惑星L5第1迎撃部隊
+  difficulty: 14
+  formation: {fileID: 11400000, guid: 6f447cd0da63cd14daab7998109a6b2d, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -4832.235, y: -2775.2573}
+    radius: 742.84985
+    gravitySpeed: 55.18259
+  - center: {x: -4672.555, y: 926.63635}
+    radius: 225.67628
+    gravitySpeed: 5.0929785
+  - center: {x: -3927.1843, y: -4382.797}
+    radius: 258.99448
+    gravitySpeed: 6.7078137
+  - center: {x: 3713.239, y: -4828.717}
+    radius: 2180.2983
+    gravitySpeed: 475.3701
+  - center: {x: -2484.165, y: -4350.2583}
+    radius: 2590.6877
+    gravitySpeed: 671.1663
+  - center: {x: 1435.8889, y: -2626.4688}
+    radius: 620.87665
+    gravitySpeed: 38.548782
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 17
+  retreatDirection: {x: -1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.62794983
+  - 0.902139
+  - 0.63945
+  - 0.7086041
+  - 0.918319
+  - 0.76450664
+  - 0.14897698
+  victoryTargetIds:
+  - P5L5A1_Ship_001
+  - P5L5A1_Ship_002
+  - P5L5A1_Ship_003
+  - P5L5A1_Ship_004
+  - P5L5A1_Ship_005
+  - P5L5A1_Ship_006
+  - P5L5A1_Ship_007
+  - P5L5A1_Ship_008
+  - P5L5A1_Ship_009
+  - P5L5A1_Ship_010
+  - P5L5A1_Ship_011
+  - P5L5A1_Ship_012
+  - P5L5A1_Ship_013
+  - P5L5A1_Ship_014
+  - P5L5A1_Ship_015
+  - P5L5A1_Ship_016
+  - P5L5A1_Ship_017
+  - P5L5A1_Ship_018
+  - P5L5A1_Ship_019
+  - P5L5A1_Ship_020
+  - P5L5A1_Ship_021
+  - P5L5A1_Ship_022
+  - P5L5A1_Ship_023
+  - P5L5A1_Ship_024
+  - P5L5A1_Ship_025
+  - P5L5A1_Ship_026
+  protectionTargetIds: []
+  unresolved: []

@@ -35,7 +35,7 @@ public static class PXStageSetup
         string path=folder+"/PX.asset";var stage=AssetDatabase.LoadAssetAtPath<StageData>(path);
         if(stage==null)
         {
-            stage=ScriptableObject.CreateInstance<StageData>();stage.stageId="PX";stage.formation=formation;
+            stage=ScriptableObject.CreateInstance<StageData>();stage.stageId="PX";stage.factionName="インテグラルプローブ第一障害班";stage.formation=formation;
             stage.playerPosition=new Vector2(0,-25000);stage.playerHeading=90;stage.difficulty=6;
             stage.victoryTargetIds=new[]{"PX_Ship_001"};stage.dropweight=new float[]{1,1,0,0,0,0,0};
             MainBattle.ValidateStage(stage);AssetDatabase.CreateAsset(stage,path);

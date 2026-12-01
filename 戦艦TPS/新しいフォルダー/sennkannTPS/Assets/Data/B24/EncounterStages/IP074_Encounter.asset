@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP074
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP074
+  factionName: 第74遊弋部隊
+  difficulty: 7
+  formation: {fileID: 11400000, guid: 9714727ec75c04142adbc8be63d2d518, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 2556.9307, y: -4854.3765}
+    radius: 1957.6472
+    gravitySpeed: 383.23825
+  - center: {x: 4839.6675, y: 280.80487}
+    radius: 304.54596
+    gravitySpeed: 9.274824
+  - center: {x: 1850.3552, y: 4143.359}
+    radius: 2491.0222
+    gravitySpeed: 620.51917
+  - center: {x: 2800.2202, y: -4404.445}
+    radius: 2226.3713
+    gravitySpeed: 495.67294
+  - center: {x: -732.2361, y: -3968.6023}
+    radius: 2622.948
+    gravitySpeed: 687.9856
+  - center: {x: 3699.075, y: -3970.492}
+    radius: 1479.791
+    gravitySpeed: 218.97815
+  - center: {x: -4823.858, y: -2867.9211}
+    radius: 3840.8855
+    gravitySpeed: 1475.2401
+  - center: {x: -2217.6526, y: 419.00357}
+    radius: 671.84216
+    gravitySpeed: 45.137188
+  - center: {x: 115.876175, y: 3439.6785}
+    radius: 1206.3793
+    gravitySpeed: 145.5351
+  - center: {x: 377.6141, y: 4804.294}
+    radius: 1853.1749
+    gravitySpeed: 343.42572
+  - center: {x: 2739.3188, y: -2232.197}
+    radius: 955.8801
+    gravitySpeed: 91.37068
+  - center: {x: 4666.749, y: -3326.762}
+    radius: 2939.4905
+    gravitySpeed: 864.0604
+  - center: {x: -958.2371, y: 3651.3015}
+    radius: 388.4283
+    gravitySpeed: 15.087655
+  - center: {x: -688.87384, y: -2655.3389}
+    radius: 1340.1986
+    gravitySpeed: 179.61324
+  - center: {x: 616.3719, y: 2632.8643}
+    radius: 1190.0054
+    gravitySpeed: 141.61128
+  - center: {x: -4556.5117, y: -3137.0222}
+    radius: 1706.324
+    gravitySpeed: 291.15414
+  - center: {x: 3567.3997, y: -3605.5176}
+    radius: 2772.854
+    gravitySpeed: 768.87195
+  - center: {x: 1862.3651, y: 4761.198}
+    radius: 2304.4717
+    gravitySpeed: 531.05896
+  - center: {x: 2738.4766, y: -3412.1052}
+    radius: 876.2894
+    gravitySpeed: 76.788315
+  - center: {x: -3559.0154, y: -3805.9795}
+    radius: 2516.7373
+    gravitySpeed: 633.39667
+  - center: {x: 3776.1165, y: -995.3232}
+    radius: 547.09894
+    gravitySpeed: 29.931725
+  - center: {x: 3935.6987, y: -4556.044}
+    radius: 669.31946
+    gravitySpeed: 44.798855
+  - center: {x: -2273.5574, y: 3360.2627}
+    radius: 708.5978
+    gravitySpeed: 50.211082
+  - center: {x: 215.283, y: -3202.49}
+    radius: 1310.1647
+    gravitySpeed: 171.65315
+  - center: {x: -1473.3108, y: 3754.5432}
+    radius: 1658.3851
+    gravitySpeed: 275.02414
+  - center: {x: -4223.497, y: -3855.821}
+    radius: 3143.9763
+    gravitySpeed: 988.4587
+  - center: {x: 4417.466, y: 86.025085}
+    radius: 1266.9485
+    gravitySpeed: 160.51585
+  - center: {x: 1739.3938, y: 1787.627}
+    radius: 267.05356
+    gravitySpeed: 7.13176
+  - center: {x: 4178.2495, y: 2471.6394}
+    radius: 989.5689
+    gravitySpeed: 97.92466
+  - center: {x: 4943.154, y: 2179.616}
+    radius: 1060.1819
+    gravitySpeed: 112.39856
+  - center: {x: 4347.8804, y: -2076.2258}
+    radius: 1424.0732
+    gravitySpeed: 202.79846
+  - center: {x: -1393.358, y: -4065.5093}
+    radius: 1504.5112
+    gravitySpeed: 226.35541
+  - center: {x: -3767.9138, y: -2849.7935}
+    radius: 179.7245
+    gravitySpeed: 3.2300897
+  - center: {x: -626.3514, y: 3837.3086}
+    radius: 333.49173
+    gravitySpeed: 11.121674
+  - center: {x: 3384.2556, y: 4243.638}
+    radius: 570.50494
+    gravitySpeed: 32.54759
+  - center: {x: -2330.3755, y: -3998.151}
+    radius: 2610.1116
+    gravitySpeed: 681.26825
+  - center: {x: -3495.8687, y: -1352.3599}
+    radius: 790.2437
+    gravitySpeed: 62.448513
+  - center: {x: -1605.4346, y: 4084.9626}
+    radius: 816.5249
+    gravitySpeed: 66.671295
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 5
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.70893717
+  - 0.106168754
+  - 0.73939425
+  - 0.12190132
+  - 0.78530526
+  - 0.7715105
+  - 0.83124095
+  victoryTargetIds:
+  - IP074_Ship_001
+  - IP074_Ship_002
+  - IP074_Ship_003
+  - IP074_Ship_004
+  - IP074_Ship_005
+  - IP074_Ship_006
+  - IP074_Ship_007
+  - IP074_Ship_008
+  protectionTargetIds: []
+  unresolved: []

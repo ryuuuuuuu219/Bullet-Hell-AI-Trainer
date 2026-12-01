@@ -38,7 +38,7 @@ public static class P6StageSetup
         string path=folder+"/P6L2.asset"; var stage=AssetDatabase.LoadAssetAtPath<StageData>(path);
         if(stage==null)
         {
-            stage=ScriptableObject.CreateInstance<StageData>();stage.stageId="P6L2";stage.formation=formation;
+            stage=ScriptableObject.CreateInstance<StageData>();stage.stageId="P6L2";stage.factionName="長距離打撃中隊";stage.formation=formation;
             stage.playerPosition=new Vector2(0,-25000);stage.playerHeading=90;stage.difficulty=4;
             stage.retreatHpRatio=.25f;stage.retreatFlagshipCount=8;stage.retreatDirection=Vector2.up;stage.retreatDirectionSpecified=true;
             stage.dropweight=new float[]{0,1,0,.5f,0,0,0};stage.victoryTargetIds=formation.ships.Select(s=>s.instanceId).ToArray();

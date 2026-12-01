@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP047
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP047
+  factionName: 第47遊弋部隊
+  difficulty: 6
+  formation: {fileID: 11400000, guid: d1663046e4376e14bbe174735eed4d56, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 4255.1284, y: -1233.7068}
+    radius: 1964.0895
+    gravitySpeed: 385.76474
+  - center: {x: 1109.9661, y: -4825.915}
+    radius: 921.7725
+    gravitySpeed: 84.96646
+  - center: {x: 1103.1024, y: -4628.8115}
+    radius: 227.2365
+    gravitySpeed: 5.1636424
+  - center: {x: -1158.5886, y: -3942.7698}
+    radius: 2070.1294
+    gravitySpeed: 428.54358
+  - center: {x: 3665.9792, y: 2646.1516}
+    radius: 873.13086
+    gravitySpeed: 76.23575
+  - center: {x: -4809.598, y: 1936.0376}
+    radius: 790.5228
+    gravitySpeed: 62.492634
+  - center: {x: -3518.5017, y: -4995.5493}
+    radius: 337.95975
+    gravitySpeed: 11.4216795
+  - center: {x: 4198.279, y: 364.1654}
+    radius: 287.94443
+    gravitySpeed: 8.2912
+  - center: {x: -152.28192, y: -4863.765}
+    radius: 692.6796
+    gravitySpeed: 47.980507
+  - center: {x: 4802.13, y: 4581.948}
+    radius: 1127.5287
+    gravitySpeed: 127.132095
+  - center: {x: -888.05945, y: -1818.6646}
+    radius: 755.79626
+    gravitySpeed: 57.1228
+  - center: {x: 2770.101, y: -3378.3901}
+    radius: 1403.3964
+    gravitySpeed: 196.95213
+  - center: {x: 4375.725, y: -842.1824}
+    radius: 2036.1652
+    gravitySpeed: 414.59686
+  - center: {x: -3604.839, y: 3587.6448}
+    radius: 820.73193
+    gravitySpeed: 67.36009
+  - center: {x: -2968.023, y: 3593.9702}
+    radius: 1079.8744
+    gravitySpeed: 116.61287
+  - center: {x: 4963.8105, y: 4050.809}
+    radius: 3077.8088
+    gravitySpeed: 947.2907
+  - center: {x: 3742.908, y: -2479.5967}
+    radius: 337.2993
+    gravitySpeed: 11.377081
+  - center: {x: -4783.624, y: -897.40656}
+    radius: 1293.9817
+    gravitySpeed: 167.43886
+  - center: {x: 3959.8777, y: -3063.1135}
+    radius: 1865.9541
+    gravitySpeed: 348.17847
+  - center: {x: -3146.7102, y: -4263.958}
+    radius: 1125.3262
+    gravitySpeed: 126.6359
+  - center: {x: 4715.0786, y: -4967.6953}
+    radius: 1502.4385
+    gravitySpeed: 225.73213
+  - center: {x: 4120.28, y: 3195.3943}
+    radius: 533.927
+    gravitySpeed: 28.507805
+  - center: {x: -2959.2822, y: -2889.1028}
+    radius: 307.67593
+    gravitySpeed: 9.466448
+  - center: {x: 2094.4783, y: -4063.9336}
+    radius: 1634.9934
+    gravitySpeed: 267.32034
+  - center: {x: -4514.2646, y: -3854.5134}
+    radius: 4482.377
+    gravitySpeed: 2009.1703
+  - center: {x: -2482.448, y: -3728.077}
+    radius: 408.02103
+    gravitySpeed: 16.648115
+  - center: {x: 4971.736, y: -2813.9456}
+    radius: 2370.4333
+    gravitySpeed: 561.89545
+  - center: {x: -3552.1897, y: -539.9035}
+    radius: 834.6141
+    gravitySpeed: 69.658066
+  - center: {x: 3949.5374, y: 593.019}
+    radius: 558.24414
+    gravitySpeed: 31.163652
+  - center: {x: 3151.061, y: -1010.9604}
+    radius: 374.18127
+    gravitySpeed: 14.001163
+  - center: {x: -705.451, y: 3578.3855}
+    radius: 1913.5634
+    gravitySpeed: 366.1725
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 8
+  retreatDirection: {x: 1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.5888896
+  - 0.28304213
+  - 0.46090052
+  - 0.39140287
+  - 0.16641463
+  - 0.7888802
+  - 0.021940565
+  victoryTargetIds:
+  - IP047_Ship_001
+  - IP047_Ship_002
+  - IP047_Ship_003
+  - IP047_Ship_004
+  - IP047_Ship_005
+  - IP047_Ship_006
+  - IP047_Ship_007
+  - IP047_Ship_008
+  - IP047_Ship_009
+  - IP047_Ship_010
+  - IP047_Ship_011
+  - IP047_Ship_012
+  protectionTargetIds: []
+  unresolved: []

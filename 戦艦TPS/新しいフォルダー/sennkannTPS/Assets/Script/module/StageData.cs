@@ -28,6 +28,16 @@ namespace Script
     public sealed class StageData : ScriptableObject
     {
         public string stageId;
+        [Tooltip("ステージ定義メモの表示名称。空欄は未指定。識別キーには使用しない。")]
+        public string factionName = "";
+
+        // Compatibility for suspended sorties saved before short-code IDs.
+        public static string NormalizeLegacyId(string id)
+        {
+            if (id == null) return null;
+            id = System.Text.RegularExpressions.Regex.Replace(id, @"^B24-(P(?:\d+|X)(?:L\d+)?(?:[AD]\d+)?)$", "$1");
+            return System.Text.RegularExpressions.Regex.Replace(id, @"^(IP\d{3})_Encounter$", "$1");
+        }
         [Range(1,10000)] public int difficulty=1;
         public EnemyFormationData formation;
         public Vector2 playerPosition;
@@ -76,6 +86,7 @@ namespace Script
             // Placement uses the core object's transform position only. Meshes, colliders,
             // section centroids and hull extents may overlap or cross the battle bounds.
             Require(!planets.Any(p=>p.Contains(playerPosition)),"Player core position inside planet");
+            var originals=new HashSet<string>(StringComparer.Ordinal);
             var positions=new HashSet<Vector2> { playerPosition };
             for(int i=0;i<formation.ships.Length;i++)
             {
@@ -83,6 +94,9 @@ namespace Script
                 Require(ship!=null && !string.IsNullOrWhiteSpace(ship.instanceId),"Missing ship ID");
                 Require(!ship.instanceId.Contains("/"),"Ship ID cannot contain /");
                 Require(ids.Add(ship.instanceId),"Duplicate/reserved ship ID");
+                Require(string.IsNullOrEmpty(ship.originalFormationId)==string.IsNullOrEmpty(ship.originalInstanceId),"Incomplete original ship identity");
+                Require(string.IsNullOrEmpty(ship.originalFormationId) || (!string.IsNullOrWhiteSpace(ship.originalFormationId) && !string.IsNullOrWhiteSpace(ship.originalInstanceId) && !ship.originalFormationId.Contains("/") && !ship.originalInstanceId.Contains("/")),"Invalid original ship identity");
+                Require(originals.Add(RetreatFormationRuntime.OriginalKey(formation,ship)),"Duplicate original ship identity");
                 Require(presets.ContainsKey(formation.shipTypes[i]),"Unknown or unmapped ShipType");
                 var position=formation.origin+ship.position;
                 Require(Finite(position) && Finite(ship.rotationDeg) && Mathf.Abs(position.x)<=halfExtent && Mathf.Abs(position.y)<=halfExtent,"Invalid enemy placement");

@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP018
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP018
+  factionName: 第18遊弋部隊
+  difficulty: 6
+  formation: {fileID: 11400000, guid: c229f5e7800ada045affde22905f0be5, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -4255.497, y: -40.88937}
+    radius: 1404.4015
+    gravitySpeed: 197.23436
+  - center: {x: 4873.598, y: -4081.1306}
+    radius: 3909.6
+    gravitySpeed: 1528.4973
+  - center: {x: -4810.502, y: -204.56142}
+    radius: 431.60147
+    gravitySpeed: 18.627983
+  - center: {x: -949.0139, y: 3089.9504}
+    radius: 1309.4154
+    gravitySpeed: 171.45686
+  - center: {x: 3225.3818, y: 3969.0408}
+    radius: 672.7309
+    gravitySpeed: 45.256687
+  - center: {x: 2435.9949, y: -3965.2056}
+    radius: 1376.3634
+    gravitySpeed: 189.43762
+  - center: {x: -3119.273, y: 3311.4624}
+    radius: 1172.4387
+    gravitySpeed: 137.46126
+  - center: {x: 2940.5042, y: 4892.9478}
+    radius: 2998.9268
+    gravitySpeed: 899.35614
+  - center: {x: 3633.7502, y: -2953.2097}
+    radius: 191.02013
+    gravitySpeed: 3.6488688
+  - center: {x: 4836.0195, y: -3668.4202}
+    radius: 2467.4495
+    gravitySpeed: 608.8307
+  - center: {x: 4292.7163, y: 4195.0557}
+    radius: 2558.5603
+    gravitySpeed: 654.6231
+  - center: {x: -3737.3323, y: -3737.4443}
+    radius: 1828.4095
+    gravitySpeed: 334.30814
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 7
+  retreatDirection: {x: 0, y: 1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.8493637
+  - 0.03845759
+  - 0.8199411
+  - 0.99051666
+  - 0.5943654
+  - 0.46586668
+  - 0.28576463
+  victoryTargetIds:
+  - IP018_Ship_001
+  - IP018_Ship_002
+  - IP018_Ship_003
+  - IP018_Ship_004
+  - IP018_Ship_005
+  - IP018_Ship_006
+  - IP018_Ship_007
+  - IP018_Ship_008
+  - IP018_Ship_009
+  - IP018_Ship_010
+  - IP018_Ship_011
+  protectionTargetIds: []
+  unresolved: []

@@ -92,6 +92,7 @@ public static class MainBattleChecks
             Check(b.Result.outcome==BattleOutcome.Victory && !b.RewardsSettled,"save failure retains outcome");
             b.ReturnToMap(); Check(!b.RewardsSettled,"save failure blocks return");
             File.WriteAllBytes(store.PathName,saved); b.Tick(0);
+            Check(!b.RewardsSettled,"no implicit retry"); b.RetryRewards();
             Check(b.RewardsSettled && store.Load().committedBattles.Count==1,"retry commits original result once");
         }
         finally { UnityEngine.Object.DestroyImmediate(b.gameObject); }
@@ -204,7 +205,7 @@ public static class MainBattleChecks
             }
             else if(phase==1)
             {
-                Check(clock.currentTime==123,"map clock frozen"); battle.RetreatHeld=true; battle.Tick(10); battle.ReturnToMap(); battle.ReturnToMap(); phase=2; frame=Time.frameCount+4;
+                Check(clock.currentTime==123,"map clock frozen"); battle.RetreatHeld=true; battle.Tick(10); battle.Tick(battle.FadeSeconds); battle.ReturnToMap(); battle.ReturnToMap(); MainBattleTransition.Debrief.Back(); phase=2; frame=Time.frameCount+4;
             }
             else if(phase==2)
             {
@@ -216,7 +217,7 @@ public static class MainBattleChecks
                 battle=MainBattleTransition.Active; Check(battle.Player.CoreHealth==battle.Player.CoreHealthLimit,"next battle fully recovered");
                 battle.FadeSeconds=.25f; Sink(battle.Formation.Ships["miner-01"]); battle.Tick(0); battle.Tick(.1f);
                 Check(MainBattleTransition.Active==battle && Time.timeScale==1,"fade keeps game time running before return");
-                battle.Tick(.2f); battle.ReturnToMap(); phase=3; frame=Time.frameCount+4;
+                battle.Tick(.2f); battle.ReturnToMap(); MainBattleTransition.Debrief.Back(); phase=3; frame=Time.frameCount+4;
             }
             else
             {

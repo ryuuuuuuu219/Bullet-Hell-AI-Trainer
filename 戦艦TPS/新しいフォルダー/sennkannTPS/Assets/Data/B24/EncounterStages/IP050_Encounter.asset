@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP050
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP050
+  factionName: 第50遊弋部隊
+  difficulty: 9
+  formation: {fileID: 11400000, guid: 333a4b6a2d220554f8ea7d6fe6bef5b8, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -4699.4644, y: 1349.8785}
+    radius: 1350.3427
+    gravitySpeed: 182.34253
+  - center: {x: -645.5961, y: 4270.6523}
+    radius: 3260.0295
+    gravitySpeed: 1062.7793
+  - center: {x: 3995.5176, y: 4753.786}
+    radius: 3505.879
+    gravitySpeed: 1229.1187
+  - center: {x: 4606.1035, y: -1722.6908}
+    radius: 415.84186
+    gravitySpeed: 17.292444
+  - center: {x: -3961.41, y: -3943.4797}
+    radius: 3813.4866
+    gravitySpeed: 1454.268
+  - center: {x: 3912.9546, y: -2158.0557}
+    radius: 808.9733
+    gravitySpeed: 65.44379
+  - center: {x: 332.796, y: 3421.175}
+    radius: 119.61791
+    gravitySpeed: 1.4308445
+  - center: {x: 4969.261, y: 760.052}
+    radius: 2851.9553
+    gravitySpeed: 813.3649
+  - center: {x: 4486.79, y: -1533.0542}
+    radius: 1895.938
+    gravitySpeed: 359.4581
+  - center: {x: -4936.614, y: -98.81842}
+    radius: 2006.0579
+    gravitySpeed: 402.42682
+  - center: {x: -2372.7256, y: -4796.393}
+    radius: 2693.3616
+    gravitySpeed: 725.4197
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 8
+  retreatDirection: {x: 1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.9090758
+  - 0.89859146
+  - 0.4312505
+  - 0.29435095
+  - 0.75268817
+  - 0.66584724
+  - 0.54087913
+  victoryTargetIds:
+  - IP050_Ship_001
+  - IP050_Ship_002
+  - IP050_Ship_003
+  - IP050_Ship_004
+  - IP050_Ship_005
+  - IP050_Ship_006
+  - IP050_Ship_007
+  - IP050_Ship_008
+  - IP050_Ship_009
+  - IP050_Ship_010
+  - IP050_Ship_011
+  - IP050_Ship_012
+  protectionTargetIds: []
+  unresolved: []

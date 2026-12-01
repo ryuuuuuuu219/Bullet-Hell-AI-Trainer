@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP073
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP073
+  factionName: 第73遊弋部隊
+  difficulty: 10
+  formation: {fileID: 11400000, guid: b5e6dc196ccd0df4298016550ce986e0, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 3390.4062, y: -2835.8179}
+    radius: 2932.4165
+    gravitySpeed: 859.9067
+  - center: {x: 4687.354, y: -4608.5566}
+    radius: 793.2025
+    gravitySpeed: 62.917023
+  - center: {x: 3160.0776, y: 432.28665}
+    radius: 1323.9075
+    gravitySpeed: 175.2731
+  - center: {x: 2676.5737, y: -4225.5693}
+    radius: 3679.0789
+    gravitySpeed: 1353.5621
+  - center: {x: -4903.006, y: 4152.2856}
+    radius: 115.50702
+    gravitySpeed: 1.3341872
+  - center: {x: 1034.0917, y: -1171.3411}
+    radius: 476.98474
+    gravitySpeed: 22.751444
+  - center: {x: -3536.072, y: -2295.8765}
+    radius: 779.212
+    gravitySpeed: 60.71713
+  - center: {x: -2819.7324, y: -4831.1147}
+    radius: 2695.4482
+    gravitySpeed: 726.5441
+  - center: {x: -2852.872, y: 3427.0996}
+    radius: 261.49167
+    gravitySpeed: 6.837789
+  - center: {x: 3871.8733, y: 138.264}
+    radius: 1073.6212
+    gravitySpeed: 115.26625
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 6
+  retreatDirection: {x: -1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.39571613
+  - 0.8556258
+  - 0.25856394
+  - 0.6390444
+  - 0.29227054
+  - 0.75984466
+  - 0.5865048
+  victoryTargetIds:
+  - IP073_Ship_001
+  - IP073_Ship_002
+  - IP073_Ship_003
+  - IP073_Ship_004
+  - IP073_Ship_005
+  - IP073_Ship_006
+  - IP073_Ship_007
+  - IP073_Ship_008
+  - IP073_Ship_009
+  protectionTargetIds: []
+  unresolved: []

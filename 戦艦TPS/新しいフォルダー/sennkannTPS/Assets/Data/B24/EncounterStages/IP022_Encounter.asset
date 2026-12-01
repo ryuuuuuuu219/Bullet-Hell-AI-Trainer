@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP022
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP022
+  factionName: 第22遊弋部隊
+  difficulty: 7
+  formation: {fileID: 11400000, guid: 5e9ea0169af67bf4abe5dea4c6ac5bdd, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 3062.9966, y: 2529.2092}
+    radius: 1363.3754
+    gravitySpeed: 185.87924
+  - center: {x: -4924.6577, y: -1699.6561}
+    radius: 154.57799
+    gravitySpeed: 2.3894355
+  - center: {x: 2940.754, y: -3250.5376}
+    radius: 1005.08606
+    gravitySpeed: 101.0198
+  - center: {x: -708.1817, y: -2632.8628}
+    radius: 1132.5408
+    gravitySpeed: 128.26486
+  - center: {x: 2039.2595, y: 1905.0632}
+    radius: 962.4091
+    gravitySpeed: 92.62313
+  - center: {x: 38.8314, y: 2342.2097}
+    radius: 608.1089
+    gravitySpeed: 36.97964
+  - center: {x: -3391.2825, y: 4426.143}
+    radius: 927.8577
+    gravitySpeed: 86.091995
+  - center: {x: 4397.648, y: -2370.926}
+    radius: 1116.1107
+    gravitySpeed: 124.57031
+  - center: {x: -2458.7769, y: -3650.695}
+    radius: 2345.6235
+    gravitySpeed: 550.195
+  - center: {x: -3805.865, y: -2363.931}
+    radius: 852.5406
+    gravitySpeed: 72.68255
+  - center: {x: 4158.7983, y: -2813.762}
+    radius: 2534.9167
+    gravitySpeed: 642.5803
+  - center: {x: -4701.405, y: 4064.946}
+    radius: 763.359
+    gravitySpeed: 58.271698
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 7
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.85021263
+  - 0.94778836
+  - 0.18261795
+  - 0.31636387
+  - 0.8914024
+  - 0.73498404
+  - 0.5739813
+  victoryTargetIds:
+  - IP022_Ship_001
+  - IP022_Ship_002
+  - IP022_Ship_003
+  - IP022_Ship_004
+  - IP022_Ship_005
+  - IP022_Ship_006
+  - IP022_Ship_007
+  - IP022_Ship_008
+  - IP022_Ship_009
+  - IP022_Ship_010
+  - IP022_Ship_011
+  protectionTargetIds: []
+  unresolved: []

@@ -1,0 +1,877 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d546857997f97e34f82a27ab7cad8cbd, type: 3}
+  m_Name: MapFleets
+  m_EditorClassIdentifier: Assembly-CSharp::Script.B24MapFleetCatalog
+  sourceSha256: ea54eb8c12bcefeaa37fb7220ebf0dc1c50ae85b43d9da808d0e917788575c93
+  fleets:
+  - shortCode: P1D1
+    fleetId: P1_DefenseFleet_01
+    baseId: P1
+    movementMode: CircularDefense
+    formationId: P1D1_Formation
+    stageId: P1D1
+    defeatDisablesAtBase: P1
+    centerRef: P1(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.02
+    periodDays: 1
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: e8422a50ebdc7d04f80db06d15ff4899, type: 2}
+  - shortCode: P1D2
+    fleetId: P1_DefenseFleet_02
+    baseId: P1
+    movementMode: CircularDefense
+    formationId: P1D2_Formation
+    stageId: P1D2
+    defeatDisablesAtBase: P1
+    centerRef: P1(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.04
+    periodDays: 2
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 910d5faaed4935f439cf80dba9c2c0d1, type: 2}
+  - shortCode: P2D1
+    fleetId: P2_DefenseFleet_01
+    baseId: P2
+    movementMode: CircularDefense
+    formationId: P2D1_Formation
+    stageId: P2D1
+    defeatDisablesAtBase: P2
+    centerRef: P2(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.02
+    periodDays: 1
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 5285181162167a849b330883a5689c6c, type: 2}
+  - shortCode: P2D2
+    fleetId: P2_DefenseFleet_02
+    baseId: P2
+    movementMode: CircularDefense
+    formationId: P2D2_Formation
+    stageId: P2D2
+    defeatDisablesAtBase: P2
+    centerRef: P2(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.04
+    periodDays: 2
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 62636ddba01ca4f43b01c3b36d600749, type: 2}
+  - shortCode: P5L3D1
+    fleetId: P5L3_DefenseFleet_01
+    baseId: P5L3
+    movementMode: CircularDefense
+    formationId: P5L3D1_Formation
+    stageId: P5L3D1
+    defeatDisablesAtBase: P5L3
+    centerRef: P5L3(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.06
+    periodDays: 3
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: f6cb85880d15fd640b68a620ed6dd378, type: 2}
+  - shortCode: P5L3D2
+    fleetId: P5L3_DefenseFleet_02
+    baseId: P5L3
+    movementMode: CircularDefense
+    formationId: P5L3D2_Formation
+    stageId: P5L3D2
+    defeatDisablesAtBase: P5L3
+    centerRef: P5L3(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.09
+    periodDays: 4.5
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: d180d433160b5ad4e9bfe4da186f2146, type: 2}
+  - shortCode: P5L4D1
+    fleetId: P5L4_DefenseFleet_01
+    baseId: P5L4
+    movementMode: CircularDefense
+    formationId: P5L4D1_Formation
+    stageId: P5L4D1
+    defeatDisablesAtBase: P5L4
+    centerRef: P5L4(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.06
+    periodDays: 3
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 1b333e686ec5ea040a14e5fd7f6af2ff, type: 2}
+  - shortCode: P5L4D2
+    fleetId: P5L4_DefenseFleet_02
+    baseId: P5L4
+    movementMode: CircularDefense
+    formationId: P5L4D2_Formation
+    stageId: P5L4D2
+    defeatDisablesAtBase: P5L4
+    centerRef: P5L4(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.09
+    periodDays: 4.5
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 3da726ab8b609984080e25b5acc5868a, type: 2}
+  - shortCode: P5L5D1
+    fleetId: P5L5_DefenseFleet_01
+    baseId: P5L5
+    movementMode: CircularDefense
+    formationId: P5L5D1_Formation
+    stageId: P5L5D1
+    defeatDisablesAtBase: P5L5
+    centerRef: P5L5(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.06
+    periodDays: 3
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: d353ef17fea1db0478392fcfc64b983c, type: 2}
+  - shortCode: P5L5D2
+    fleetId: P5L5_DefenseFleet_02
+    baseId: P5L5
+    movementMode: CircularDefense
+    formationId: P5L5D2_Formation
+    stageId: P5L5D2
+    defeatDisablesAtBase: P5L5
+    centerRef: P5L5(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.09
+    periodDays: 4.5
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 3bd1a1394afa6e449a3bb12b0a832def, type: 2}
+  - shortCode: P6L1D1
+    fleetId: P6L1_DefenseFleet_01
+    baseId: P6L1
+    movementMode: CircularDefense
+    formationId: P6L1D1_Formation
+    stageId: P6L1D1
+    defeatDisablesAtBase: P6L1
+    centerRef: P6L1(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.75
+    periodDays: 37.5
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 11d4d01eb00f8694ebbd8edafb4c7845, type: 2}
+  - shortCode: P6L1D2
+    fleetId: P6L1_DefenseFleet_02
+    baseId: P6L1
+    movementMode: CircularDefense
+    formationId: P6L1D2_Formation
+    stageId: P6L1D2
+    defeatDisablesAtBase: P6L1
+    centerRef: P6L1(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.75
+    periodDays: 37.5
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: bf219e2ad97804347ba05607467a82c9, type: 2}
+  - shortCode: P6D1
+    fleetId: P6_DefenseFleet_01
+    baseId: P6
+    movementMode: CircularDefense
+    formationId: P6D1_Formation
+    stageId: P6D1
+    defeatDisablesAtBase: P6
+    centerRef: P6(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.75
+    periodDays: 37.5
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: fcf2d0681c5dcbf4b987a5509f2cc4ff, type: 2}
+  - shortCode: P6D2
+    fleetId: P6_DefenseFleet_02
+    baseId: P6
+    movementMode: CircularDefense
+    formationId: P6D2_Formation
+    stageId: P6D2
+    defeatDisablesAtBase: P6
+    centerRef: P6(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.75
+    periodDays: 37.5
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 48a7f0947399238488d3ba9393a4392e, type: 2}
+  - shortCode: P6L2D1
+    fleetId: P6L2_DefenseFleet_01
+    baseId: P6L2
+    movementMode: CircularDefense
+    formationId: P6L2D1_Formation
+    stageId: P6L2D1
+    defeatDisablesAtBase: P6L2
+    centerRef: P6L2(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.75
+    periodDays: 37.5
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: b7d51974b38eb5045ad58f5394cdb6b0, type: 2}
+  - shortCode: P6L2D2
+    fleetId: P6L2_DefenseFleet_02
+    baseId: P6L2
+    movementMode: CircularDefense
+    formationId: P6L2D2_Formation
+    stageId: P6L2D2
+    defeatDisablesAtBase: P6L2
+    centerRef: P6L2(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.75
+    periodDays: 37.5
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 248ed515fdb027043986e6ffc1a4e06c, type: 2}
+  - shortCode: P7D1
+    fleetId: P7_DefenseFleet_01
+    baseId: P7
+    movementMode: CircularDefense
+    formationId: P7D1_Formation
+    stageId: P7D1
+    defeatDisablesAtBase: P7
+    centerRef: P7(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.1
+    periodDays: 5
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 626be5b293a91c6478fe852ce6626732, type: 2}
+  - shortCode: P7D2
+    fleetId: P7_DefenseFleet_02
+    baseId: P7
+    movementMode: CircularDefense
+    formationId: P7D2_Formation
+    stageId: P7D2
+    defeatDisablesAtBase: P7
+    centerRef: P7(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.1
+    periodDays: 5
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 8b3821ea9dd601f40917356ed41d377d, type: 2}
+  - shortCode: PXD1
+    fleetId: PX_DefenseFleet_01
+    baseId: PX
+    movementMode: CircularDefense
+    formationId: PXD1_Formation
+    stageId: PXD1
+    defeatDisablesAtBase: PX
+    centerRef: PX(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.08
+    periodDays: 4
+    phaseDegrees: 0
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: 6cf2abc592c87e442b5b348d7388b412, type: 2}
+  - shortCode: PXD2
+    fleetId: PX_DefenseFleet_02
+    baseId: PX
+    movementMode: CircularDefense
+    formationId: PXD2_Formation
+    stageId: PXD2
+    defeatDisablesAtBase: PX
+    centerRef: PX(t)
+    orbitDirection: CCW
+    spawnPositionRef: 
+    orbitRadiusAU: 0.12
+    periodDays: 6
+    phaseDegrees: 180
+    activationDistanceAU: 0
+    speedAUPerDay: 0
+    requireOutsideToInside: 0
+    oncePerSortie: 0
+    waitForReentryWhenInitiallyInside: 0
+    freezeSpawnPosition: 0
+    cancelWithoutIntercept: 0
+    stage: {fileID: 11400000, guid: fe8ba862b7cbfaa41885f8334e2d1883, type: 2}
+  - shortCode: P1A1
+    fleetId: P1_AttackFleet_01
+    baseId: P1
+    movementMode: LinearAttack
+    formationId: P1A1_Formation
+    stageId: P1A1
+    defeatDisablesAtBase: P1
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P1(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.25
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: fe95163f8f9b8cf4798bca68a044e005, type: 2}
+  - shortCode: P1A2
+    fleetId: P1_AttackFleet_02
+    baseId: P1
+    movementMode: LinearAttack
+    formationId: P1A2_Formation
+    stageId: P1A2
+    defeatDisablesAtBase: P1
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P1(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.12
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 762a38a2e91f84142877d95081dab6db, type: 2}
+  - shortCode: P2A1
+    fleetId: P2_AttackFleet_01
+    baseId: P2
+    movementMode: LinearAttack
+    formationId: P2A1_Formation
+    stageId: P2A1
+    defeatDisablesAtBase: P2
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P2(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.25
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: a675780b142568d458c6678b540349fe, type: 2}
+  - shortCode: P2A2
+    fleetId: P2_AttackFleet_02
+    baseId: P2
+    movementMode: LinearAttack
+    formationId: P2A2_Formation
+    stageId: P2A2
+    defeatDisablesAtBase: P2
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P2(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.12
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 23bd202015dd3304e9910003578a8cfa, type: 2}
+  - shortCode: P5L3A1
+    fleetId: P5L3_AttackFleet_01
+    baseId: P5L3
+    movementMode: LinearAttack
+    formationId: P5L3A1_Formation
+    stageId: P5L3A1
+    defeatDisablesAtBase: P5L3
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P5L3(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 7a22d16dbafc07b4f9abe31cf7dc8eba, type: 2}
+  - shortCode: P5L3A2
+    fleetId: P5L3_AttackFleet_02
+    baseId: P5L3
+    movementMode: LinearAttack
+    formationId: P5L3A2_Formation
+    stageId: P5L3A2
+    defeatDisablesAtBase: P5L3
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P5L3(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.6
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 6ac262a3436c69e48a3527c90040489a, type: 2}
+  - shortCode: P5L4A1
+    fleetId: P5L4_AttackFleet_01
+    baseId: P5L4
+    movementMode: LinearAttack
+    formationId: P5L4A1_Formation
+    stageId: P5L4A1
+    defeatDisablesAtBase: P5L4
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P5L4(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 8ca349b166c808b4e86096054a217a63, type: 2}
+  - shortCode: P5L4A2
+    fleetId: P5L4_AttackFleet_02
+    baseId: P5L4
+    movementMode: LinearAttack
+    formationId: P5L4A2_Formation
+    stageId: P5L4A2
+    defeatDisablesAtBase: P5L4
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P5L4(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.6
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 83d4b5cd318b1b14181d6a299bd71125, type: 2}
+  - shortCode: P5L5A1
+    fleetId: P5L5_AttackFleet_01
+    baseId: P5L5
+    movementMode: LinearAttack
+    formationId: P5L5A1_Formation
+    stageId: P5L5A1
+    defeatDisablesAtBase: P5L5
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P5L5(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 78d92d7fa4e8b51469fa203082f5562c, type: 2}
+  - shortCode: P5L5A2
+    fleetId: P5L5_AttackFleet_02
+    baseId: P5L5
+    movementMode: LinearAttack
+    formationId: P5L5A2_Formation
+    stageId: P5L5A2
+    defeatDisablesAtBase: P5L5
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P5L5(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.6
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 74bf83878aa82f14bb3fec1bacf2dc0d, type: 2}
+  - shortCode: P6L1A1
+    fleetId: P6L1_AttackFleet_01
+    baseId: P6L1
+    movementMode: LinearAttack
+    formationId: P6L1A1_Formation
+    stageId: P6L1A1
+    defeatDisablesAtBase: P6L1
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P6L1(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1.2
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 90ba6ae8ddb1c0f4b82ccb2a2b5f411f, type: 2}
+  - shortCode: P6L1A2
+    fleetId: P6L1_AttackFleet_02
+    baseId: P6L1
+    movementMode: LinearAttack
+    formationId: P6L1A2_Formation
+    stageId: P6L1A2
+    defeatDisablesAtBase: P6L1
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P6L1(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.8
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 5a2a8492c3af2994098306fc39b1ecc6, type: 2}
+  - shortCode: P6A1
+    fleetId: P6_AttackFleet_01
+    baseId: P6
+    movementMode: LinearAttack
+    formationId: P6A1_Formation
+    stageId: P6A1
+    defeatDisablesAtBase: P6
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P6(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1.2
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 0896f309f91f0da4185f1c28268fae56, type: 2}
+  - shortCode: P6A2
+    fleetId: P6_AttackFleet_02
+    baseId: P6
+    movementMode: LinearAttack
+    formationId: P6A2_Formation
+    stageId: P6A2
+    defeatDisablesAtBase: P6
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P6(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.8
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 9c4cf10317bd5be4485ce9a414de88de, type: 2}
+  - shortCode: P6L2A1
+    fleetId: P6L2_AttackFleet_01
+    baseId: P6L2
+    movementMode: LinearAttack
+    formationId: P6L2A1_Formation
+    stageId: P6L2A1
+    defeatDisablesAtBase: P6L2
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P6L2(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1.2
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 0c0780e2987d47c4bb9f6c7362c025c7, type: 2}
+  - shortCode: P6L2A2
+    fleetId: P6L2_AttackFleet_02
+    baseId: P6L2
+    movementMode: LinearAttack
+    formationId: P6L2A2_Formation
+    stageId: P6L2A2
+    defeatDisablesAtBase: P6L2
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P6L2(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 0.8
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 9a01bff0757479a4e94e364e52745537, type: 2}
+  - shortCode: P7A1
+    fleetId: P7_AttackFleet_01
+    baseId: P7
+    movementMode: LinearAttack
+    formationId: P7A1_Formation
+    stageId: P7A1
+    defeatDisablesAtBase: P7
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P7(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1.8
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: cd3593f0d2095ca42a0714fb36fea756, type: 2}
+  - shortCode: P7A2
+    fleetId: P7_AttackFleet_02
+    baseId: P7
+    movementMode: LinearAttack
+    formationId: P7A2_Formation
+    stageId: P7A2
+    defeatDisablesAtBase: P7
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P7(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1.5
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: b018a429863762444b3c41dc4e6ea4ea, type: 2}
+  - shortCode: P7A3
+    fleetId: P7_AttackFleet_03
+    baseId: P7
+    movementMode: LinearAttack
+    formationId: P7A3_Formation
+    stageId: P7A3
+    defeatDisablesAtBase: P7
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: P7(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 1c62b2fc0d17460418e54f1fce93e4c8, type: 2}
+  - shortCode: PXA1
+    fleetId: PX_AttackFleet_01
+    baseId: PX
+    movementMode: LinearAttack
+    formationId: PXA1_Formation
+    stageId: PXA1
+    defeatDisablesAtBase: PX
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: PX(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1.8
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: 1d56fe91f14c8f247b15a34e577748cb, type: 2}
+  - shortCode: PXA2
+    fleetId: PX_AttackFleet_02
+    baseId: PX
+    movementMode: LinearAttack
+    formationId: PXA2_Formation
+    stageId: PXA2
+    defeatDisablesAtBase: PX
+    centerRef: 
+    orbitDirection: 
+    spawnPositionRef: PX(t_spawn)
+    orbitRadiusAU: 0
+    periodDays: 0
+    phaseDegrees: 0
+    activationDistanceAU: 1.2
+    speedAUPerDay: 0.3
+    requireOutsideToInside: 1
+    oncePerSortie: 1
+    waitForReentryWhenInitiallyInside: 1
+    freezeSpawnPosition: 1
+    cancelWithoutIntercept: 1
+    stage: {fileID: 11400000, guid: f6b992e8a070b5442b2670b82edc66c4, type: 2}

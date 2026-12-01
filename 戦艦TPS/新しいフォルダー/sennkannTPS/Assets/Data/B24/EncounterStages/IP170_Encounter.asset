@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP170
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP170
+  factionName: 第170遊弋部隊
+  difficulty: 16
+  formation: {fileID: 11400000, guid: 5f3ff207a1afaf44583bce57e21de2f2, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 4213.289, y: -2287.0237}
+    radius: 1975.1116
+    gravitySpeed: 390.10657
+  - center: {x: -3804.3682, y: 973.7357}
+    radius: 2676.662
+    gravitySpeed: 716.452
+  - center: {x: 2289.521, y: 2920.0093}
+    radius: 1144.2705
+    gravitySpeed: 130.9355
+  - center: {x: 188.69211, y: 2601.6794}
+    radius: 1724.51
+    gravitySpeed: 297.39346
+  - center: {x: 4423.054, y: 2627.605}
+    radius: 1565.4288
+    gravitySpeed: 245.05675
+  - center: {x: -2232.441, y: 1199.67}
+    radius: 139.0978
+    gravitySpeed: 1.9348196
+  - center: {x: -4709.5225, y: 3784.6077}
+    radius: 253.65936
+    gravitySpeed: 6.434307
+  - center: {x: 4770.6636, y: -2752.7307}
+    radius: 3848.8425
+    gravitySpeed: 1481.3589
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 5
+  retreatDirection: {x: 0, y: 1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.7573735
+  - 0.21431942
+  - 0.9431347
+  - 0.98450553
+  - 0.9915972
+  - 0.5618753
+  - 0.21090996
+  victoryTargetIds:
+  - IP170_Ship_001
+  - IP170_Ship_002
+  - IP170_Ship_003
+  - IP170_Ship_004
+  - IP170_Ship_005
+  - IP170_Ship_006
+  - IP170_Ship_007
+  - IP170_Ship_008
+  protectionTargetIds: []
+  unresolved: []

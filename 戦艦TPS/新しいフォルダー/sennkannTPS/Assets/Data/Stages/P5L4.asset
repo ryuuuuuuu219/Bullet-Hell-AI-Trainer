@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: P5L4
   m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
   stageId: P5L4
+  factionName: 廃棄戦艦回収体
   difficulty: 3
   formation: {fileID: 11400000, guid: 0279a760207f2c84fb7ef76669a0fa98, type: 2}
   playerPosition: {x: -30000, y: -30000}

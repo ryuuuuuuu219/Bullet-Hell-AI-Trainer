@@ -84,7 +84,7 @@ public static class StageDataSetup
         string stagePath=Folder+"/P4.asset";
         if(AssetDatabase.LoadAssetAtPath<StageData>(stagePath)==null)
         {
-            var stage=ScriptableObject.CreateInstance<StageData>(); stage.stageId="B24-P4"; stage.formation=formation;
+            var stage=ScriptableObject.CreateInstance<StageData>(); stage.stageId="P4"; stage.factionName="宇宙海賊"; stage.formation=formation;
             stage.playerPosition=new Vector2(-10000,0); stage.playerHeading=0;
             stage.planets=new[]{new PlanetStageSettings {center=new Vector2(284553.867f,-284553.954f),radius=363420,gravitySpeed=5}};
             stage.dropweight=new[]{1,.2f,0,0,0,0,0}; stage.victoryTargetIds=new[]{"miner-01"};

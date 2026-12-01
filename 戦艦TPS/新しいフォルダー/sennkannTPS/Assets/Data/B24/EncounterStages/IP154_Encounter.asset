@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP154
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP154
+  factionName: 第154遊弋部隊
+  difficulty: 15
+  formation: {fileID: 11400000, guid: 1cc57a6490a04f44fbb6df91694f6779, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 3928.0188, y: 1524.1227}
+    radius: 2758.4697
+    gravitySpeed: 760.9155
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 6
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.037875634
+  - 0.6899936
+  - 0.6962423
+  - 0.72144926
+  - 0.424301
+  - 0.2805199
+  - 0.28207484
+  victoryTargetIds:
+  - IP154_Ship_001
+  - IP154_Ship_002
+  - IP154_Ship_003
+  - IP154_Ship_004
+  - IP154_Ship_005
+  - IP154_Ship_006
+  - IP154_Ship_007
+  - IP154_Ship_008
+  - IP154_Ship_009
+  protectionTargetIds: []
+  unresolved: []

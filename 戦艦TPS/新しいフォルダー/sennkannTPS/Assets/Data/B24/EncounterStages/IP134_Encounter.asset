@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP134
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP134
+  factionName: 第134遊弋部隊
+  difficulty: 14
+  formation: {fileID: 11400000, guid: 93e4da89754da4d49955f9465bfa5d80, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 37.83081, y: 4377.6133}
+    radius: 1044.5105
+    gravitySpeed: 109.10022
+  - center: {x: 2343.1921, y: 4876.714}
+    radius: 445.04492
+    gravitySpeed: 19.806498
+  - center: {x: 2803.9973, y: 4155.2114}
+    radius: 1655.8232
+    gravitySpeed: 274.17505
+  - center: {x: -3840.2651, y: -1752.785}
+    radius: 159.15453
+    gravitySpeed: 2.5330162
+  - center: {x: -803.9459, y: -702.19745}
+    radius: 231.65002
+    gravitySpeed: 5.3661733
+  - center: {x: 3394.6606, y: -3112.0647}
+    radius: 1618.0396
+    gravitySpeed: 261.8052
+  - center: {x: 3337.7092, y: -2920.76}
+    radius: 1981.1609
+    gravitySpeed: 392.49985
+  - center: {x: -3044.6365, y: -2946.659}
+    radius: 625.5796
+    gravitySpeed: 39.134983
+  - center: {x: 3841.1023, y: -1204.3188}
+    radius: 1880.8876
+    gravitySpeed: 353.7738
+  - center: {x: 4974.3228, y: -1133.1243}
+    radius: 1563.2986
+    gravitySpeed: 244.39024
+  - center: {x: 3958.7244, y: 451.00497}
+    radius: 778.1828
+    gravitySpeed: 60.556847
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 9
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.6322052
+  - 0.13324782
+  - 0.96691614
+  - 0.17772067
+  - 0.72141063
+  - 0.49702993
+  - 0.8624464
+  victoryTargetIds:
+  - IP134_Ship_001
+  - IP134_Ship_002
+  - IP134_Ship_003
+  - IP134_Ship_004
+  - IP134_Ship_005
+  - IP134_Ship_006
+  - IP134_Ship_007
+  - IP134_Ship_008
+  - IP134_Ship_009
+  - IP134_Ship_010
+  - IP134_Ship_011
+  - IP134_Ship_012
+  - IP134_Ship_013
+  - IP134_Ship_014
+  protectionTargetIds: []
+  unresolved: []

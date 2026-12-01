@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: P5L4A2
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: P5L4A2
+  factionName: 第5惑星L4第2迎撃部隊
+  difficulty: 14
+  formation: {fileID: 11400000, guid: 9e60f17d258e1584291ee44d35800e33, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 4495.902, y: -3900.3716}
+    radius: 1106.641
+    gravitySpeed: 122.46543
+  - center: {x: 43.37663, y: -577.83325}
+    radius: 259.62894
+    gravitySpeed: 6.7407184
+  - center: {x: 3472.6255, y: 3536.2014}
+    radius: 746.73553
+    gravitySpeed: 55.761395
+  - center: {x: 4352.7466, y: -2637.2349}
+    radius: 1899.4342
+    gravitySpeed: 360.78503
+  - center: {x: -740.72876, y: -4640.7056}
+    radius: 376.91742
+    gravitySpeed: 14.206675
+  - center: {x: -2562.795, y: 3106.0027}
+    radius: 1811.2814
+    gravitySpeed: 328.07404
+  - center: {x: -4701.4307, y: -1370.8649}
+    radius: 286.4393
+    gravitySpeed: 8.204747
+  - center: {x: -4139.121, y: -1467.6025}
+    radius: 2417.1663
+    gravitySpeed: 584.2693
+  - center: {x: 4325.8286, y: -4361.4526}
+    radius: 3189.9802
+    gravitySpeed: 1017.5974
+  - center: {x: 2772.5327, y: -4245.719}
+    radius: 1840.9694
+    gravitySpeed: 338.9168
+  - center: {x: 974.205, y: -3393.5715}
+    radius: 983.713
+    gravitySpeed: 96.76913
+  - center: {x: -2855.2354, y: -4902.043}
+    radius: 576.75385
+    gravitySpeed: 33.2645
+  - center: {x: 3104.4155, y: 2712.8196}
+    radius: 664.16205
+    gravitySpeed: 44.111122
+  - center: {x: -4553.401, y: 1655.4774}
+    radius: 1289.0654
+    gravitySpeed: 166.16898
+  - center: {x: 2314.848, y: -4997.1274}
+    radius: 1291.1868
+    gravitySpeed: 166.71632
+  - center: {x: 4659.426, y: -4826.695}
+    radius: 1643.3267
+    gravitySpeed: 270.05225
+  - center: {x: 3899.6829, y: 4073.626}
+    radius: 1417.0815
+    gravitySpeed: 200.81201
+  - center: {x: 2839.1975, y: 4837.2524}
+    radius: 2248.4146
+    gravitySpeed: 505.5368
+  - center: {x: -1108.1875, y: -4890.709}
+    radius: 2298.0876
+    gravitySpeed: 528.12067
+  - center: {x: 2953.9688, y: -2229.2566}
+    radius: 1297.6405
+    gravitySpeed: 168.38708
+  - center: {x: 1665.5745, y: 3085.4822}
+    radius: 390.12076
+    gravitySpeed: 15.21942
+  - center: {x: 4614.4033, y: 2434.98}
+    radius: 1528.5819
+    gravitySpeed: 233.65627
+  - center: {x: 3338.3176, y: -1141.1378}
+    radius: 792.0305
+    gravitySpeed: 62.731236
+  - center: {x: -4500.5435, y: 1100.6217}
+    radius: 1028.3
+    gravitySpeed: 105.7401
+  - center: {x: 3871.0967, y: 238.85445}
+    radius: 1372.6534
+    gravitySpeed: 188.41774
+  - center: {x: 3355.743, y: 4885.753}
+    radius: 3507.5608
+    gravitySpeed: 1230.2982
+  - center: {x: 3758.7542, y: -4201.536}
+    radius: 2952.1033
+    gravitySpeed: 871.4914
+  - center: {x: 4747.406, y: 1631.1102}
+    radius: 1676.3953
+    gravitySpeed: 281.03012
+  - center: {x: -3318.5957, y: 4378.718}
+    radius: 2128.2126
+    gravitySpeed: 452.9289
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 17
+  retreatDirection: {x: 0, y: 1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.49266884
+  - 0.73276895
+  - 0.62740445
+  - 0.75575584
+  - 0.9530307
+  - 0.17274898
+  - 0.11887485
+  victoryTargetIds:
+  - P5L4A2_Ship_001
+  - P5L4A2_Ship_002
+  - P5L4A2_Ship_003
+  - P5L4A2_Ship_004
+  - P5L4A2_Ship_005
+  - P5L4A2_Ship_006
+  - P5L4A2_Ship_007
+  - P5L4A2_Ship_008
+  - P5L4A2_Ship_009
+  - P5L4A2_Ship_010
+  - P5L4A2_Ship_011
+  - P5L4A2_Ship_012
+  - P5L4A2_Ship_013
+  - P5L4A2_Ship_014
+  - P5L4A2_Ship_015
+  - P5L4A2_Ship_016
+  - P5L4A2_Ship_017
+  - P5L4A2_Ship_018
+  - P5L4A2_Ship_019
+  - P5L4A2_Ship_020
+  - P5L4A2_Ship_021
+  - P5L4A2_Ship_022
+  - P5L4A2_Ship_023
+  - P5L4A2_Ship_024
+  - P5L4A2_Ship_025
+  - P5L4A2_Ship_026
+  protectionTargetIds: []
+  unresolved: []

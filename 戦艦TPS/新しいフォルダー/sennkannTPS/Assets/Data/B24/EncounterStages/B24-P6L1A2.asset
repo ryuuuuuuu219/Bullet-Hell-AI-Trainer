@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: P6L1A2
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: P6L1A2
+  factionName: 第6惑星L1第2迎撃部隊
+  difficulty: 14
+  formation: {fileID: 11400000, guid: ef5fca1a4d12d654f8ab3157c54f020b, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -1097.9049, y: 3706.0828}
+    radius: 1391.9717
+    gravitySpeed: 193.75851
+  - center: {x: -4885.4927, y: -4454.4155}
+    radius: 727.6998
+    gravitySpeed: 52.954704
+  - center: {x: 708.6125, y: 3628.7754}
+    radius: 420.0268
+    gravitySpeed: 17.64225
+  - center: {x: 1485.8737, y: 4300.1123}
+    radius: 494.93875
+    gravitySpeed: 24.496437
+  - center: {x: 1242.89, y: 3703.5107}
+    radius: 970.44434
+    gravitySpeed: 94.17622
+  - center: {x: -1076.2499, y: 3530.952}
+    radius: 1129.6932
+    gravitySpeed: 127.62068
+  - center: {x: 4720.052, y: 1876.7955}
+    radius: 2397.704
+    gravitySpeed: 574.8985
+  - center: {x: -1636.3661, y: 2806.168}
+    radius: 721.27985
+    gravitySpeed: 52.02446
+  - center: {x: -1580.6155, y: 3798.6587}
+    radius: 140.77005
+    gravitySpeed: 1.9816207
+  - center: {x: 2541.6177, y: 2180.4878}
+    radius: 269.0934
+    gravitySpeed: 7.2411265
+  - center: {x: -2836.5903, y: -1939.3212}
+    radius: 485.26617
+    gravitySpeed: 23.548326
+  - center: {x: 4161.22, y: -1421.1719}
+    radius: 220.14247
+    gravitySpeed: 4.8462706
+  - center: {x: -3428.2551, y: 826.86096}
+    radius: 344.9726
+    gravitySpeed: 11.900609
+  - center: {x: -4364.101, y: 4549.598}
+    radius: 2649.1282
+    gravitySpeed: 701.788
+  - center: {x: -1984.4121, y: -3305.7744}
+    radius: 1461.4668
+    gravitySpeed: 213.58852
+  - center: {x: 4141.4185, y: -3755.7288}
+    radius: 2584.4624
+    gravitySpeed: 667.9446
+  - center: {x: -1159.4569, y: 4681.1}
+    radius: 144.87958
+    gravitySpeed: 2.0990093
+  - center: {x: 1715.671, y: 3281.544}
+    radius: 1774.0316
+    gravitySpeed: 314.7188
+  - center: {x: -4471.1733, y: 3766.5303}
+    radius: 1300.461
+    gravitySpeed: 169.1199
+  - center: {x: 295.35562, y: -3087.2642}
+    radius: 535.92444
+    gravitySpeed: 28.7215
+  - center: {x: 3282.9077, y: -4508.743}
+    radius: 1566.6188
+    gravitySpeed: 245.42944
+  - center: {x: -321.25525, y: 3609.5657}
+    radius: 1055.4801
+    gravitySpeed: 111.403824
+  - center: {x: -4012.1626, y: 4934.805}
+    radius: 3239.6301
+    gravitySpeed: 1049.5204
+  - center: {x: -2037.7563, y: 3005.3245}
+    radius: 1895.1606
+    gravitySpeed: 359.1634
+  - center: {x: -3488.7336, y: 4472.546}
+    radius: 2054.3684
+    gravitySpeed: 422.04297
+  - center: {x: -4884.8745, y: 4266.6963}
+    radius: 2571.495
+    gravitySpeed: 661.2587
+  - center: {x: 4743.659, y: 4050.6775}
+    radius: 2186.3503
+    gravitySpeed: 478.0128
+  - center: {x: -659.39246, y: 2275.3127}
+    radius: 291.84048
+    gravitySpeed: 8.517087
+  - center: {x: -4428.159, y: -340.20377}
+    radius: 1965.5428
+    gravitySpeed: 386.33588
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 5
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.217112
+  - 0.7597278
+  - 0.9291129
+  - 0.27282843
+  - 0.66653657
+  - 0.15678386
+  - 0.87961686
+  victoryTargetIds:
+  - P6L1A2_Ship_001
+  - P6L1A2_Ship_002
+  - P6L1A2_Ship_003
+  - P6L1A2_Ship_004
+  - P6L1A2_Ship_005
+  - P6L1A2_Ship_006
+  - P6L1A2_Ship_007
+  - P6L1A2_Ship_008
+  protectionTargetIds: []
+  unresolved: []

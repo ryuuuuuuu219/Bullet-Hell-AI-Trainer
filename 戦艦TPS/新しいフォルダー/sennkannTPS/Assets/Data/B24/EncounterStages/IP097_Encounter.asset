@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP097
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP097
+  factionName: 第97遊弋部隊
+  difficulty: 11
+  formation: {fileID: 11400000, guid: ecfa95dcbbc393b40a8fe4cc979bc918, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 4577.0386, y: -199.63649}
+    radius: 2037.646
+    gravitySpeed: 415.20013
+  - center: {x: -531.28625, y: -4702.716}
+    radius: 191.74878
+    gravitySpeed: 3.6767595
+  - center: {x: -3344.0154, y: -3550.825}
+    radius: 1931.3811
+    gravitySpeed: 373.0233
+  - center: {x: -2590.5315, y: 4351.7065}
+    radius: 3558.3486
+    gravitySpeed: 1266.1844
+  - center: {x: -4336.7246, y: 3865.8403}
+    radius: 178.53922
+    gravitySpeed: 3.1876252
+  - center: {x: 3462.828, y: -1887.2686}
+    radius: 1008.42883
+    gravitySpeed: 101.69287
+  - center: {x: 969.38403, y: 4878.4976}
+    radius: 1057.5693
+    gravitySpeed: 111.84529
+  - center: {x: -2259.0447, y: -4341.741}
+    radius: 1534.2422
+    gravitySpeed: 235.38991
+  - center: {x: -1156.12, y: 4026.6135}
+    radius: 1964.6688
+    gravitySpeed: 385.99237
+  - center: {x: -4443.518, y: 4838.973}
+    radius: 1895.7144
+    gravitySpeed: 359.3733
+  - center: {x: -115.600945, y: 4824.62}
+    radius: 3812.1062
+    gravitySpeed: 1453.2153
+  - center: {x: -2162.4587, y: -3960.064}
+    radius: 2104.1367
+    gravitySpeed: 442.73914
+  - center: {x: -788.06525, y: -3375.5862}
+    radius: 1193.5361
+    gravitySpeed: 142.45285
+  - center: {x: -3648.6135, y: -1356.9369}
+    radius: 2001.3658
+    gravitySpeed: 400.54654
+  - center: {x: 1693.408, y: -3548.8079}
+    radius: 403.84222
+    gravitySpeed: 16.308855
+  - center: {x: -3841.9358, y: 4600.7764}
+    radius: 247.34863
+    gravitySpeed: 6.1181345
+  - center: {x: -4919.174, y: 4868.896}
+    radius: 4958.5938
+    gravitySpeed: 2458.7651
+  - center: {x: -3915.4343, y: 1350.3413}
+    radius: 290.64462
+    gravitySpeed: 8.44743
+  - center: {x: 1397.5892, y: -3739.9746}
+    radius: 2107.8152
+    gravitySpeed: 444.28848
+  - center: {x: -3929.4578, y: 463.65295}
+    radius: 328.17264
+    gravitySpeed: 10.769728
+  - center: {x: 3315.1165, y: 4237.745}
+    radius: 971.2518
+    gravitySpeed: 94.333
+  - center: {x: -3064.1084, y: 1596.0314}
+    radius: 868.7293
+    gravitySpeed: 75.46906
+  - center: {x: 4140.12, y: 277.43417}
+    radius: 1857.5248
+    gravitySpeed: 345.03983
+  - center: {x: 2668.8872, y: 3201.5955}
+    radius: 1661.0856
+    gravitySpeed: 275.92053
+  - center: {x: -1010.4006, y: 680.2107}
+    radius: 365.15005
+    gravitySpeed: 13.333456
+  - center: {x: -2487.0063, y: -4816.546}
+    radius: 2713.3738
+    gravitySpeed: 736.23975
+  - center: {x: -3379.9314, y: 3899.797}
+    radius: 3652.7654
+    gravitySpeed: 1334.2695
+  - center: {x: -3864.8855, y: 3785.389}
+    radius: 119.23169
+    gravitySpeed: 1.4216195
+  - center: {x: 2360.9941, y: -4775.4883}
+    radius: 975.4027
+    gravitySpeed: 95.141045
+  - center: {x: -3751.9907, y: -3598.516}
+    radius: 3235.1409
+    gravitySpeed: 1046.6136
+  - center: {x: 4952.7075, y: 1786.1069}
+    radius: 677.0141
+    gravitySpeed: 45.83481
+  - center: {x: 1761.4984, y: -99.49828}
+    radius: 861.98834
+    gravitySpeed: 74.30239
+  - center: {x: -2664.4712, y: 1243.5719}
+    radius: 1246.6873
+    gravitySpeed: 155.42291
+  - center: {x: -4754.096, y: -3004.7104}
+    radius: 2609.9373
+    gravitySpeed: 681.17725
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 5
+  retreatDirection: {x: 1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.84440935
+  - 0.6770028
+  - 0.17392443
+  - 0.54317564
+  - 0.866028
+  - 0.55877054
+  - 0.4057612
+  victoryTargetIds:
+  - IP097_Ship_001
+  - IP097_Ship_002
+  - IP097_Ship_003
+  - IP097_Ship_004
+  - IP097_Ship_005
+  - IP097_Ship_006
+  - IP097_Ship_007
+  - IP097_Ship_008
+  protectionTargetIds: []
+  unresolved: []

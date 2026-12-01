@@ -3,7 +3,8 @@
   "generation": "one-time Python random.Random; seed SHA256 B24-encounter-fixed-v1|stageId|domain; float32 fixed values; planet count retained during core rejection",
   "stages": [
     {
-      "stageId": "B24-P1D1",
+      "stageId": "P1D1",
+      "factionName": "第1惑星第1直掩部隊",
       "formationId": "P1D1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -250,7 +251,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P1D2",
+      "stageId": "P1D2",
+      "factionName": "第1惑星第2直掩部隊",
       "formationId": "P1D2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -371,7 +373,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P2D1",
+      "stageId": "P2D1",
+      "factionName": "第2惑星第1直掩部隊",
       "formationId": "P2D1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -582,7 +585,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P2D2",
+      "stageId": "P2D2",
+      "factionName": "第2惑星第2直掩部隊",
       "formationId": "P2D2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -889,7 +893,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L3D1",
+      "stageId": "P5L3D1",
+      "factionName": "第5惑星L3第1直掩部隊",
       "formationId": "P5L3D1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -1038,7 +1043,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L3D2",
+      "stageId": "P5L3D2",
+      "factionName": "第5惑星L3第2直掩部隊",
       "formationId": "P5L3D2_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -1301,7 +1307,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L4D1",
+      "stageId": "P5L4D1",
+      "factionName": "第5惑星L4第1直掩部隊",
       "formationId": "P5L4D1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -1552,7 +1559,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L4D2",
+      "stageId": "P5L4D2",
+      "factionName": "第5惑星L4第2直掩部隊",
       "formationId": "P5L4D2_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -1911,7 +1919,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L5D1",
+      "stageId": "P5L5D1",
+      "factionName": "第5惑星L5第1直掩部隊",
       "formationId": "P5L5D1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -2108,7 +2117,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L5D2",
+      "stageId": "P5L5D2",
+      "factionName": "第5惑星L5第2直掩部隊",
       "formationId": "P5L5D2_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -2443,7 +2453,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6L1D1",
+      "stageId": "P6L1D1",
+      "factionName": "第6惑星L1第1直掩部隊",
       "formationId": "P6L1D1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -2502,7 +2513,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6L1D2",
+      "stageId": "P6L1D2",
+      "factionName": "第6惑星L1第2直掩部隊",
       "formationId": "P6L1D2_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -2687,7 +2699,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6D1",
+      "stageId": "P6D1",
+      "factionName": "第6惑星第1直掩部隊",
       "formationId": "P6D1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -2866,7 +2879,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6D2",
+      "stageId": "P6D2",
+      "factionName": "第6惑星第2直掩部隊",
       "formationId": "P6D2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -3195,7 +3209,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6L2D1",
+      "stageId": "P6L2D1",
+      "factionName": "第6惑星L2第1直掩部隊",
       "formationId": "P6L2D1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -3308,7 +3323,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6L2D2",
+      "stageId": "P6L2D2",
+      "factionName": "第6惑星L2第2直掩部隊",
       "formationId": "P6L2D2_Formation",
       "group": "attackDefense",
       "difficulty": 15,
@@ -3391,7 +3407,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P7D1",
+      "stageId": "P7D1",
+      "factionName": "第7惑星第1直掩部隊",
       "formationId": "P7D1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -3658,7 +3675,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P7D2",
+      "stageId": "P7D2",
+      "factionName": "第7惑星第2直掩部隊",
       "formationId": "P7D2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -3919,7 +3937,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-PXD1",
+      "stageId": "PXD1",
+      "factionName": "第X惑星第1直掩部隊",
       "formationId": "PXD1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -4021,7 +4040,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-PXD2",
+      "stageId": "PXD2",
+      "factionName": "第X惑星第2直掩部隊",
       "formationId": "PXD2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -4225,7 +4245,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P1A1",
+      "stageId": "P1A1",
+      "factionName": "第1惑星第1迎撃部隊",
       "formationId": "P1A1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -4394,7 +4415,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P1A2",
+      "stageId": "P1A2",
+      "factionName": "第1惑星第2迎撃部隊",
       "formationId": "P1A2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -4461,7 +4483,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P2A1",
+      "stageId": "P2A1",
+      "factionName": "第2惑星第1迎撃部隊",
       "formationId": "P2A1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -4780,7 +4803,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P2A2",
+      "stageId": "P2A2",
+      "factionName": "第2惑星第2迎撃部隊",
       "formationId": "P2A2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -4835,7 +4859,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L3A1",
+      "stageId": "P5L3A1",
+      "factionName": "第5惑星L3第1迎撃部隊",
       "formationId": "P5L3A1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -4912,7 +4937,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L3A2",
+      "stageId": "P5L3A2",
+      "factionName": "第5惑星L3第2迎撃部隊",
       "formationId": "P5L3A2_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -5139,7 +5165,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L4A1",
+      "stageId": "P5L4A1",
+      "factionName": "第5惑星L4第1迎撃部隊",
       "formationId": "P5L4A1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -5258,7 +5285,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L4A2",
+      "stageId": "P5L4A2",
+      "factionName": "第5惑星L4第2迎撃部隊",
       "formationId": "P5L4A2_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -5497,7 +5525,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L5A1",
+      "stageId": "P5L5A1",
+      "factionName": "第5惑星L5第1迎撃部隊",
       "formationId": "P5L5A1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -5598,7 +5627,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P5L5A2",
+      "stageId": "P5L5A2",
+      "factionName": "第5惑星L5第2迎撃部隊",
       "formationId": "P5L5A2_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -5837,7 +5867,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6L1A1",
+      "stageId": "P6L1A1",
+      "factionName": "第6惑星L1第1迎撃部隊",
       "formationId": "P6L1A1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -6106,7 +6137,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6L1A2",
+      "stageId": "P6L1A2",
+      "factionName": "第6惑星L1第2迎撃部隊",
       "formationId": "P6L1A2_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -6327,7 +6359,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6A1",
+      "stageId": "P6A1",
+      "factionName": "第6惑星第1迎撃部隊",
       "formationId": "P6A1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -6518,7 +6551,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6A2",
+      "stageId": "P6A2",
+      "factionName": "第6惑星第2迎撃部隊",
       "formationId": "P6A2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -6667,7 +6701,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6L2A1",
+      "stageId": "P6L2A1",
+      "factionName": "第6惑星L2第1迎撃部隊",
       "formationId": "P6L2A1_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -6804,7 +6839,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P6L2A2",
+      "stageId": "P6L2A2",
+      "factionName": "第6惑星L2第2迎撃部隊",
       "formationId": "P6L2A2_Formation",
       "group": "attackDefense",
       "difficulty": 14,
@@ -7001,7 +7037,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P7A1",
+      "stageId": "P7A1",
+      "factionName": "第7惑星第1迎撃部隊",
       "formationId": "P7A1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -7192,7 +7229,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P7A2",
+      "stageId": "P7A2",
+      "factionName": "第7惑星第2迎撃部隊",
       "formationId": "P7A2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -7287,7 +7325,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-P7A3",
+      "stageId": "P7A3",
+      "factionName": "第7惑星第3迎撃部隊",
       "formationId": "P7A3_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -7574,7 +7613,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-PXA1",
+      "stageId": "PXA1",
+      "factionName": "第X惑星第1迎撃部隊",
       "formationId": "PXA1_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -7730,7 +7770,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "B24-PXA2",
+      "stageId": "PXA2",
+      "factionName": "第X惑星第2迎撃部隊",
       "formationId": "PXA2_Formation",
       "group": "attackDefense",
       "difficulty": 5,
@@ -7838,7 +7879,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP000_Encounter",
+      "stageId": "IP000",
+      "factionName": "第0遊弋部隊",
       "formationId": "IP000_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -8109,7 +8151,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP001_Encounter",
+      "stageId": "IP001",
+      "factionName": "第1遊弋部隊",
       "formationId": "IP001_Formation",
       "group": "IP",
       "difficulty": 4,
@@ -8191,7 +8234,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP002_Encounter",
+      "stageId": "IP002",
+      "factionName": "第2遊弋部隊",
       "formationId": "IP002_Formation",
       "group": "IP",
       "difficulty": 3,
@@ -8369,7 +8413,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP003_Encounter",
+      "stageId": "IP003",
+      "factionName": "第3遊弋部隊",
       "formationId": "IP003_Formation",
       "group": "IP",
       "difficulty": 5,
@@ -8507,7 +8552,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP004_Encounter",
+      "stageId": "IP004",
+      "factionName": "第4遊弋部隊",
       "formationId": "IP004_Formation",
       "group": "IP",
       "difficulty": 3,
@@ -8826,7 +8872,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP005_Encounter",
+      "stageId": "IP005",
+      "factionName": "第5遊弋部隊",
       "formationId": "IP005_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -8996,7 +9043,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP006_Encounter",
+      "stageId": "IP006",
+      "factionName": "第6遊弋部隊",
       "formationId": "IP006_Formation",
       "group": "IP",
       "difficulty": 4,
@@ -9052,7 +9100,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP007_Encounter",
+      "stageId": "IP007",
+      "factionName": "第7遊弋部隊",
       "formationId": "IP007_Formation",
       "group": "IP",
       "difficulty": 4,
@@ -9210,7 +9259,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP008_Encounter",
+      "stageId": "IP008",
+      "factionName": "第8遊弋部隊",
       "formationId": "IP008_Formation",
       "group": "IP",
       "difficulty": 3,
@@ -9398,7 +9448,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP009_Encounter",
+      "stageId": "IP009",
+      "factionName": "第9遊弋部隊",
       "formationId": "IP009_Formation",
       "group": "IP",
       "difficulty": 3,
@@ -9450,7 +9501,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP010_Encounter",
+      "stageId": "IP010",
+      "factionName": "第10遊弋部隊",
       "formationId": "IP010_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -9638,7 +9690,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP011_Encounter",
+      "stageId": "IP011",
+      "factionName": "第11遊弋部隊",
       "formationId": "IP011_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -9718,7 +9771,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP012_Encounter",
+      "stageId": "IP012",
+      "factionName": "第12遊弋部隊",
       "formationId": "IP012_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -9832,7 +9886,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP013_Encounter",
+      "stageId": "IP013",
+      "factionName": "第13遊弋部隊",
       "formationId": "IP013_Formation",
       "group": "IP",
       "difficulty": 3,
@@ -9989,7 +10044,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP014_Encounter",
+      "stageId": "IP014",
+      "factionName": "第14遊弋部隊",
       "formationId": "IP014_Formation",
       "group": "IP",
       "difficulty": 3,
@@ -10081,7 +10137,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP015_Encounter",
+      "stageId": "IP015",
+      "factionName": "第15遊弋部隊",
       "formationId": "IP015_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -10325,7 +10382,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP016_Encounter",
+      "stageId": "IP016",
+      "factionName": "第16遊弋部隊",
       "formationId": "IP016_Formation",
       "group": "IP",
       "difficulty": 5,
@@ -10586,7 +10644,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP017_Encounter",
+      "stageId": "IP017",
+      "factionName": "第17遊弋部隊",
       "formationId": "IP017_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -10830,7 +10889,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP018_Encounter",
+      "stageId": "IP018",
+      "factionName": "第18遊弋部隊",
       "formationId": "IP018_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -10951,7 +11011,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP019_Encounter",
+      "stageId": "IP019",
+      "factionName": "第19遊弋部隊",
       "formationId": "IP019_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -11225,7 +11286,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP020_Encounter",
+      "stageId": "IP020",
+      "factionName": "第20遊弋部隊",
       "formationId": "IP020_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -11283,7 +11345,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP021_Encounter",
+      "stageId": "IP021",
+      "factionName": "第21遊弋部隊",
       "formationId": "IP021_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -11374,7 +11437,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP022_Encounter",
+      "stageId": "IP022",
+      "factionName": "第22遊弋部隊",
       "formationId": "IP022_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -11495,7 +11559,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP023_Encounter",
+      "stageId": "IP023",
+      "factionName": "第23遊弋部隊",
       "formationId": "IP023_Formation",
       "group": "IP",
       "difficulty": 3,
@@ -11594,7 +11659,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP024_Encounter",
+      "stageId": "IP024",
+      "factionName": "第24遊弋部隊",
       "formationId": "IP024_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -11825,7 +11891,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP025_Encounter",
+      "stageId": "IP025",
+      "factionName": "第25遊弋部隊",
       "formationId": "IP025_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -12079,7 +12146,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP026_Encounter",
+      "stageId": "IP026",
+      "factionName": "第26遊弋部隊",
       "formationId": "IP026_Formation",
       "group": "IP",
       "difficulty": 4,
@@ -12237,7 +12305,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP027_Encounter",
+      "stageId": "IP027",
+      "factionName": "第27遊弋部隊",
       "formationId": "IP027_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -12320,7 +12389,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP028_Encounter",
+      "stageId": "IP028",
+      "factionName": "第28遊弋部隊",
       "formationId": "IP028_Formation",
       "group": "IP",
       "difficulty": 5,
@@ -12406,7 +12476,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP029_Encounter",
+      "stageId": "IP029",
+      "factionName": "第29遊弋部隊",
       "formationId": "IP029_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -12650,7 +12721,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP030_Encounter",
+      "stageId": "IP030",
+      "factionName": "第30遊弋部隊",
       "formationId": "IP030_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -12973,7 +13045,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP031_Encounter",
+      "stageId": "IP031",
+      "factionName": "第31遊弋部隊",
       "formationId": "IP031_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -13037,7 +13110,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP032_Encounter",
+      "stageId": "IP032",
+      "factionName": "第32遊弋部隊",
       "formationId": "IP032_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -13324,7 +13398,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP033_Encounter",
+      "stageId": "IP033",
+      "factionName": "第33遊弋部隊",
       "formationId": "IP033_Formation",
       "group": "IP",
       "difficulty": 5,
@@ -13472,7 +13547,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP034_Encounter",
+      "stageId": "IP034",
+      "factionName": "第34遊弋部隊",
       "formationId": "IP034_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -13673,7 +13749,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP035_Encounter",
+      "stageId": "IP035",
+      "factionName": "第35遊弋部隊",
       "formationId": "IP035_Formation",
       "group": "IP",
       "difficulty": 5,
@@ -13861,7 +13938,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP036_Encounter",
+      "stageId": "IP036",
+      "factionName": "第36遊弋部隊",
       "formationId": "IP036_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -14057,7 +14135,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP037_Encounter",
+      "stageId": "IP037",
+      "factionName": "第37遊弋部隊",
       "formationId": "IP037_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -14245,7 +14324,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP038_Encounter",
+      "stageId": "IP038",
+      "factionName": "第38遊弋部隊",
       "formationId": "IP038_Formation",
       "group": "IP",
       "difficulty": 5,
@@ -14459,7 +14539,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP039_Encounter",
+      "stageId": "IP039",
+      "factionName": "第39遊弋部隊",
       "formationId": "IP039_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -14697,7 +14778,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP040_Encounter",
+      "stageId": "IP040",
+      "factionName": "第40遊弋部隊",
       "formationId": "IP040_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -14895,7 +14977,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP041_Encounter",
+      "stageId": "IP041",
+      "factionName": "第41遊弋部隊",
       "formationId": "IP041_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -15188,7 +15271,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP042_Encounter",
+      "stageId": "IP042",
+      "factionName": "第42遊弋部隊",
       "formationId": "IP042_Formation",
       "group": "IP",
       "difficulty": 5,
@@ -15384,7 +15468,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP043_Encounter",
+      "stageId": "IP043",
+      "factionName": "第43遊弋部隊",
       "formationId": "IP043_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -15674,7 +15759,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP044_Encounter",
+      "stageId": "IP044",
+      "factionName": "第44遊弋部隊",
       "formationId": "IP044_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -15965,7 +16051,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP045_Encounter",
+      "stageId": "IP045",
+      "factionName": "第45遊弋部隊",
       "formationId": "IP045_Formation",
       "group": "IP",
       "difficulty": 5,
@@ -16262,7 +16349,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP046_Encounter",
+      "stageId": "IP046",
+      "factionName": "第46遊弋部隊",
       "formationId": "IP046_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -16318,7 +16406,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP047_Encounter",
+      "stageId": "IP047",
+      "factionName": "第47遊弋部隊",
       "formationId": "IP047_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -16554,7 +16643,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP048_Encounter",
+      "stageId": "IP048",
+      "factionName": "第48遊弋部隊",
       "formationId": "IP048_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -16706,7 +16796,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP049_Encounter",
+      "stageId": "IP049",
+      "factionName": "第49遊弋部隊",
       "formationId": "IP049_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -16787,7 +16878,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP050_Encounter",
+      "stageId": "IP050",
+      "factionName": "第50遊弋部隊",
       "formationId": "IP050_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -16903,7 +16995,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP051_Encounter",
+      "stageId": "IP051",
+      "factionName": "第51遊弋部隊",
       "formationId": "IP051_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -16963,7 +17056,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP052_Encounter",
+      "stageId": "IP052",
+      "factionName": "第52遊弋部隊",
       "formationId": "IP052_Formation",
       "group": "IP",
       "difficulty": 5,
@@ -17133,7 +17227,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP053_Encounter",
+      "stageId": "IP053",
+      "factionName": "第53遊弋部隊",
       "formationId": "IP053_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -17329,7 +17424,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP054_Encounter",
+      "stageId": "IP054",
+      "factionName": "第54遊弋部隊",
       "formationId": "IP054_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -17410,7 +17506,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP055_Encounter",
+      "stageId": "IP055",
+      "factionName": "第55遊弋部隊",
       "formationId": "IP055_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -17606,7 +17703,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP056_Encounter",
+      "stageId": "IP056",
+      "factionName": "第56遊弋部隊",
       "formationId": "IP056_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -17949,7 +18047,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP057_Encounter",
+      "stageId": "IP057",
+      "factionName": "第57遊弋部隊",
       "formationId": "IP057_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -18226,7 +18325,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP058_Encounter",
+      "stageId": "IP058",
+      "factionName": "第58遊弋部隊",
       "formationId": "IP058_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -18349,7 +18449,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP059_Encounter",
+      "stageId": "IP059",
+      "factionName": "第59遊弋部隊",
       "formationId": "IP059_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -18611,7 +18712,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP060_Encounter",
+      "stageId": "IP060",
+      "factionName": "第60遊弋部隊",
       "formationId": "IP060_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -18726,7 +18828,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP061_Encounter",
+      "stageId": "IP061",
+      "factionName": "第61遊弋部隊",
       "formationId": "IP061_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -19054,7 +19157,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP062_Encounter",
+      "stageId": "IP062",
+      "factionName": "第62遊弋部隊",
       "formationId": "IP062_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -19104,7 +19208,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP063_Encounter",
+      "stageId": "IP063",
+      "factionName": "第63遊弋部隊",
       "formationId": "IP063_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -19356,7 +19461,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP064_Encounter",
+      "stageId": "IP064",
+      "factionName": "第64遊弋部隊",
       "formationId": "IP064_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -19558,7 +19664,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP065_Encounter",
+      "stageId": "IP065",
+      "factionName": "第65遊弋部隊",
       "formationId": "IP065_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -19792,7 +19899,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP066_Encounter",
+      "stageId": "IP066",
+      "factionName": "第66遊弋部隊",
       "formationId": "IP066_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -19958,7 +20066,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP067_Encounter",
+      "stageId": "IP067",
+      "factionName": "第67遊弋部隊",
       "formationId": "IP067_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -20116,7 +20225,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP068_Encounter",
+      "stageId": "IP068",
+      "factionName": "第68遊弋部隊",
       "formationId": "IP068_Formation",
       "group": "IP",
       "difficulty": 6,
@@ -20274,7 +20384,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP069_Encounter",
+      "stageId": "IP069",
+      "factionName": "第69遊弋部隊",
       "formationId": "IP069_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -20484,7 +20595,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP070_Encounter",
+      "stageId": "IP070",
+      "factionName": "第70遊弋部隊",
       "formationId": "IP070_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -20783,7 +20895,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP071_Encounter",
+      "stageId": "IP071",
+      "factionName": "第71遊弋部隊",
       "formationId": "IP071_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -20865,7 +20978,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP072_Encounter",
+      "stageId": "IP072",
+      "factionName": "第72遊弋部隊",
       "formationId": "IP072_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -21065,7 +21179,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP073_Encounter",
+      "stageId": "IP073",
+      "factionName": "第73遊弋部隊",
       "formationId": "IP073_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -21172,7 +21287,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP074_Encounter",
+      "stageId": "IP074",
+      "factionName": "第74遊弋部隊",
       "formationId": "IP074_Formation",
       "group": "IP",
       "difficulty": 7,
@@ -21446,7 +21562,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP075_Encounter",
+      "stageId": "IP075",
+      "factionName": "第75遊弋部隊",
       "formationId": "IP075_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -21651,7 +21768,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP076_Encounter",
+      "stageId": "IP076",
+      "factionName": "第76遊弋部隊",
       "formationId": "IP076_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -21957,7 +22075,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP077_Encounter",
+      "stageId": "IP077",
+      "factionName": "第77遊弋部隊",
       "formationId": "IP077_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -22189,7 +22308,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP078_Encounter",
+      "stageId": "IP078",
+      "factionName": "第78遊弋部隊",
       "formationId": "IP078_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -22276,7 +22396,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP079_Encounter",
+      "stageId": "IP079",
+      "factionName": "第79遊弋部隊",
       "formationId": "IP079_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -22621,7 +22742,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP080_Encounter",
+      "stageId": "IP080",
+      "factionName": "第80遊弋部隊",
       "formationId": "IP080_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -22863,7 +22985,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP081_Encounter",
+      "stageId": "IP081",
+      "factionName": "第81遊弋部隊",
       "formationId": "IP081_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -22958,7 +23081,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP082_Encounter",
+      "stageId": "IP082",
+      "factionName": "第82遊弋部隊",
       "formationId": "IP082_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -23242,7 +23366,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP083_Encounter",
+      "stageId": "IP083",
+      "factionName": "第83遊弋部隊",
       "formationId": "IP083_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -23444,7 +23569,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP084_Encounter",
+      "stageId": "IP084",
+      "factionName": "第84遊弋部隊",
       "formationId": "IP084_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -23711,7 +23837,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP085_Encounter",
+      "stageId": "IP085",
+      "factionName": "第85遊弋部隊",
       "formationId": "IP085_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -23787,7 +23914,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP086_Encounter",
+      "stageId": "IP086",
+      "factionName": "第86遊弋部隊",
       "formationId": "IP086_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -24069,7 +24197,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP087_Encounter",
+      "stageId": "IP087",
+      "factionName": "第87遊弋部隊",
       "formationId": "IP087_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -24180,7 +24309,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP088_Encounter",
+      "stageId": "IP088",
+      "factionName": "第88遊弋部隊",
       "formationId": "IP088_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -24260,7 +24390,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP089_Encounter",
+      "stageId": "IP089",
+      "factionName": "第89遊弋部隊",
       "formationId": "IP089_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -24356,7 +24487,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP090_Encounter",
+      "stageId": "IP090",
+      "factionName": "第90遊弋部隊",
       "formationId": "IP090_Formation",
       "group": "IP",
       "difficulty": 8,
@@ -24549,7 +24681,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP091_Encounter",
+      "stageId": "IP091",
+      "factionName": "第91遊弋部隊",
       "formationId": "IP091_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -24887,7 +25020,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP092_Encounter",
+      "stageId": "IP092",
+      "factionName": "第92遊弋部隊",
       "formationId": "IP092_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -25112,7 +25246,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP093_Encounter",
+      "stageId": "IP093",
+      "factionName": "第93遊弋部隊",
       "formationId": "IP093_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -25318,7 +25453,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP094_Encounter",
+      "stageId": "IP094",
+      "factionName": "第94遊弋部隊",
       "formationId": "IP094_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -25551,7 +25687,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP095_Encounter",
+      "stageId": "IP095",
+      "factionName": "第95遊弋部隊",
       "formationId": "IP095_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -25618,7 +25755,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP096_Encounter",
+      "stageId": "IP096",
+      "factionName": "第96遊弋部隊",
       "formationId": "IP096_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -25717,7 +25855,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP097_Encounter",
+      "stageId": "IP097",
+      "factionName": "第97遊弋部隊",
       "formationId": "IP097_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -25967,7 +26106,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP098_Encounter",
+      "stageId": "IP098",
+      "factionName": "第98遊弋部隊",
       "formationId": "IP098_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -26210,7 +26350,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP099_Encounter",
+      "stageId": "IP099",
+      "factionName": "第99遊弋部隊",
       "formationId": "IP099_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -26549,7 +26690,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP100_Encounter",
+      "stageId": "IP100",
+      "factionName": "第100遊弋部隊",
       "formationId": "IP100_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -26679,7 +26821,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP101_Encounter",
+      "stageId": "IP101",
+      "factionName": "第101遊弋部隊",
       "formationId": "IP101_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -26991,7 +27134,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP102_Encounter",
+      "stageId": "IP102",
+      "factionName": "第102遊弋部隊",
       "formationId": "IP102_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -27174,7 +27318,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP103_Encounter",
+      "stageId": "IP103",
+      "factionName": "第103遊弋部隊",
       "formationId": "IP103_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -27434,7 +27579,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP104_Encounter",
+      "stageId": "IP104",
+      "factionName": "第104遊弋部隊",
       "formationId": "IP104_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -27760,7 +27906,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP105_Encounter",
+      "stageId": "IP105",
+      "factionName": "第105遊弋部隊",
       "formationId": "IP105_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -28030,7 +28177,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP106_Encounter",
+      "stageId": "IP106",
+      "factionName": "第106遊弋部隊",
       "formationId": "IP106_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -28351,7 +28499,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP107_Encounter",
+      "stageId": "IP107",
+      "factionName": "第107遊弋部隊",
       "formationId": "IP107_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -28465,7 +28614,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP108_Encounter",
+      "stageId": "IP108",
+      "factionName": "第108遊弋部隊",
       "formationId": "IP108_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -28538,7 +28688,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP109_Encounter",
+      "stageId": "IP109",
+      "factionName": "第109遊弋部隊",
       "formationId": "IP109_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -28842,7 +28993,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP110_Encounter",
+      "stageId": "IP110",
+      "factionName": "第110遊弋部隊",
       "formationId": "IP110_Formation",
       "group": "IP",
       "difficulty": 9,
@@ -29036,7 +29188,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP111_Encounter",
+      "stageId": "IP111",
+      "factionName": "第111遊弋部隊",
       "formationId": "IP111_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -29280,7 +29433,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP112_Encounter",
+      "stageId": "IP112",
+      "factionName": "第112遊弋部隊",
       "formationId": "IP112_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -29330,7 +29484,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP113_Encounter",
+      "stageId": "IP113",
+      "factionName": "第113遊弋部隊",
       "formationId": "IP113_Formation",
       "group": "IP",
       "difficulty": 15,
@@ -29434,7 +29589,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP114_Encounter",
+      "stageId": "IP114",
+      "factionName": "第114遊弋部隊",
       "formationId": "IP114_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -29736,7 +29892,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP115_Encounter",
+      "stageId": "IP115",
+      "factionName": "第115遊弋部隊",
       "formationId": "IP115_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -29835,7 +29992,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP116_Encounter",
+      "stageId": "IP116",
+      "factionName": "第116遊弋部隊",
       "formationId": "IP116_Formation",
       "group": "IP",
       "difficulty": 15,
@@ -29926,7 +30084,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP117_Encounter",
+      "stageId": "IP117",
+      "factionName": "第117遊弋部隊",
       "formationId": "IP117_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -30226,7 +30385,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP118_Encounter",
+      "stageId": "IP118",
+      "factionName": "第118遊弋部隊",
       "formationId": "IP118_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -30282,7 +30442,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP119_Encounter",
+      "stageId": "IP119",
+      "factionName": "第119遊弋部隊",
       "formationId": "IP119_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -30397,7 +30558,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP120_Encounter",
+      "stageId": "IP120",
+      "factionName": "第120遊弋部隊",
       "formationId": "IP120_Formation",
       "group": "IP",
       "difficulty": 10,
@@ -30533,7 +30695,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP121_Encounter",
+      "stageId": "IP121",
+      "factionName": "第121遊弋部隊",
       "formationId": "IP121_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -30691,7 +30854,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP122_Encounter",
+      "stageId": "IP122",
+      "factionName": "第122遊弋部隊",
       "formationId": "IP122_Formation",
       "group": "IP",
       "difficulty": 15,
@@ -30934,7 +31098,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP123_Encounter",
+      "stageId": "IP123",
+      "factionName": "第123遊弋部隊",
       "formationId": "IP123_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -30988,7 +31153,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP124_Encounter",
+      "stageId": "IP124",
+      "factionName": "第124遊弋部隊",
       "formationId": "IP124_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -31312,7 +31478,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP125_Encounter",
+      "stageId": "IP125",
+      "factionName": "第125遊弋部隊",
       "formationId": "IP125_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -31386,7 +31553,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP126_Encounter",
+      "stageId": "IP126",
+      "factionName": "第126遊弋部隊",
       "formationId": "IP126_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -31702,7 +31870,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP127_Encounter",
+      "stageId": "IP127",
+      "factionName": "第127遊弋部隊",
       "formationId": "IP127_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -32047,7 +32216,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP128_Encounter",
+      "stageId": "IP128",
+      "factionName": "第128遊弋部隊",
       "formationId": "IP128_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -32196,7 +32366,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP129_Encounter",
+      "stageId": "IP129",
+      "factionName": "第129遊弋部隊",
       "formationId": "IP129_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -32349,7 +32520,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP130_Encounter",
+      "stageId": "IP130",
+      "factionName": "第130遊弋部隊",
       "formationId": "IP130_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -32609,7 +32781,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP131_Encounter",
+      "stageId": "IP131",
+      "factionName": "第131遊弋部隊",
       "formationId": "IP131_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -32773,7 +32946,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP132_Encounter",
+      "stageId": "IP132",
+      "factionName": "第132遊弋部隊",
       "formationId": "IP132_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -32951,7 +33125,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP133_Encounter",
+      "stageId": "IP133",
+      "factionName": "第133遊弋部隊",
       "formationId": "IP133_Formation",
       "group": "IP",
       "difficulty": 16,
@@ -33285,7 +33460,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP134_Encounter",
+      "stageId": "IP134",
+      "factionName": "第134遊弋部隊",
       "formationId": "IP134_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -33403,7 +33579,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP135_Encounter",
+      "stageId": "IP135",
+      "factionName": "第135遊弋部隊",
       "formationId": "IP135_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -33661,7 +33838,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP136_Encounter",
+      "stageId": "IP136",
+      "factionName": "第136遊弋部隊",
       "formationId": "IP136_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -33939,7 +34117,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP137_Encounter",
+      "stageId": "IP137",
+      "factionName": "第137遊弋部隊",
       "formationId": "IP137_Formation",
       "group": "IP",
       "difficulty": 16,
@@ -34008,7 +34187,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP138_Encounter",
+      "stageId": "IP138",
+      "factionName": "第138遊弋部隊",
       "formationId": "IP138_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -34236,7 +34416,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP139_Encounter",
+      "stageId": "IP139",
+      "factionName": "第139遊弋部隊",
       "formationId": "IP139_Formation",
       "group": "IP",
       "difficulty": 11,
@@ -34457,7 +34638,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP140_Encounter",
+      "stageId": "IP140",
+      "factionName": "第140遊弋部隊",
       "formationId": "IP140_Formation",
       "group": "IP",
       "difficulty": 17,
@@ -34652,7 +34834,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP141_Encounter",
+      "stageId": "IP141",
+      "factionName": "第141遊弋部隊",
       "formationId": "IP141_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -34990,7 +35173,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP142_Encounter",
+      "stageId": "IP142",
+      "factionName": "第142遊弋部隊",
       "formationId": "IP142_Formation",
       "group": "IP",
       "difficulty": 16,
@@ -35189,7 +35373,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP143_Encounter",
+      "stageId": "IP143",
+      "factionName": "第143遊弋部隊",
       "formationId": "IP143_Formation",
       "group": "IP",
       "difficulty": 17,
@@ -35495,7 +35680,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP144_Encounter",
+      "stageId": "IP144",
+      "factionName": "第144遊弋部隊",
       "formationId": "IP144_Formation",
       "group": "IP",
       "difficulty": 17,
@@ -35838,7 +36024,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP145_Encounter",
+      "stageId": "IP145",
+      "factionName": "第145遊弋部隊",
       "formationId": "IP145_Formation",
       "group": "IP",
       "difficulty": 16,
@@ -36071,7 +36258,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP146_Encounter",
+      "stageId": "IP146",
+      "factionName": "第146遊弋部隊",
       "formationId": "IP146_Formation",
       "group": "IP",
       "difficulty": 16,
@@ -36388,7 +36576,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP147_Encounter",
+      "stageId": "IP147",
+      "factionName": "第147遊弋部隊",
       "formationId": "IP147_Formation",
       "group": "IP",
       "difficulty": 16,
@@ -36489,7 +36678,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP148_Encounter",
+      "stageId": "IP148",
+      "factionName": "第148遊弋部隊",
       "formationId": "IP148_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -36711,7 +36901,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP149_Encounter",
+      "stageId": "IP149",
+      "factionName": "第149遊弋部隊",
       "formationId": "IP149_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -37059,7 +37250,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP150_Encounter",
+      "stageId": "IP150",
+      "factionName": "第150遊弋部隊",
       "formationId": "IP150_Formation",
       "group": "IP",
       "difficulty": 16,
@@ -37180,7 +37372,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP151_Encounter",
+      "stageId": "IP151",
+      "factionName": "第151遊弋部隊",
       "formationId": "IP151_Formation",
       "group": "IP",
       "difficulty": 15,
@@ -37279,7 +37472,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP152_Encounter",
+      "stageId": "IP152",
+      "factionName": "第152遊弋部隊",
       "formationId": "IP152_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -37625,7 +37819,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP153_Encounter",
+      "stageId": "IP153",
+      "factionName": "第153遊弋部隊",
       "formationId": "IP153_Formation",
       "group": "IP",
       "difficulty": 12,
@@ -37952,7 +38147,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP154_Encounter",
+      "stageId": "IP154",
+      "factionName": "第154遊弋部隊",
       "formationId": "IP154_Formation",
       "group": "IP",
       "difficulty": 15,
@@ -38005,7 +38201,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP155_Encounter",
+      "stageId": "IP155",
+      "factionName": "第155遊弋部隊",
       "formationId": "IP155_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -38320,7 +38517,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP156_Encounter",
+      "stageId": "IP156",
+      "factionName": "第156遊弋部隊",
       "formationId": "IP156_Formation",
       "group": "IP",
       "difficulty": 17,
@@ -38588,7 +38786,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP157_Encounter",
+      "stageId": "IP157",
+      "factionName": "第157遊弋部隊",
       "formationId": "IP157_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -38934,7 +39133,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP158_Encounter",
+      "stageId": "IP158",
+      "factionName": "第158遊弋部隊",
       "formationId": "IP158_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -39084,7 +39284,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP159_Encounter",
+      "stageId": "IP159",
+      "factionName": "第159遊弋部隊",
       "formationId": "IP159_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -39187,7 +39388,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP160_Encounter",
+      "stageId": "IP160",
+      "factionName": "第160遊弋部隊",
       "formationId": "IP160_Formation",
       "group": "IP",
       "difficulty": 18,
@@ -39400,7 +39602,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP161_Encounter",
+      "stageId": "IP161",
+      "factionName": "第161遊弋部隊",
       "formationId": "IP161_Formation",
       "group": "IP",
       "difficulty": 14,
@@ -39721,7 +39924,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP162_Encounter",
+      "stageId": "IP162",
+      "factionName": "第162遊弋部隊",
       "formationId": "IP162_Formation",
       "group": "IP",
       "difficulty": 18,
@@ -39905,7 +40109,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP163_Encounter",
+      "stageId": "IP163",
+      "factionName": "第163遊弋部隊",
       "formationId": "IP163_Formation",
       "group": "IP",
       "difficulty": 18,
@@ -40019,7 +40224,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP164_Encounter",
+      "stageId": "IP164",
+      "factionName": "第164遊弋部隊",
       "formationId": "IP164_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -40330,7 +40536,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP165_Encounter",
+      "stageId": "IP165",
+      "factionName": "第165遊弋部隊",
       "formationId": "IP165_Formation",
       "group": "IP",
       "difficulty": 17,
@@ -40412,7 +40619,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP166_Encounter",
+      "stageId": "IP166",
+      "factionName": "第166遊弋部隊",
       "formationId": "IP166_Formation",
       "group": "IP",
       "difficulty": 13,
@@ -40489,7 +40697,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP167_Encounter",
+      "stageId": "IP167",
+      "factionName": "第167遊弋部隊",
       "formationId": "IP167_Formation",
       "group": "IP",
       "difficulty": 17,
@@ -40576,7 +40785,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP168_Encounter",
+      "stageId": "IP168",
+      "factionName": "第168遊弋部隊",
       "formationId": "IP168_Formation",
       "group": "IP",
       "difficulty": 15,
@@ -40706,7 +40916,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP169_Encounter",
+      "stageId": "IP169",
+      "factionName": "第169遊弋部隊",
       "formationId": "IP169_Formation",
       "group": "IP",
       "difficulty": 17,
@@ -40900,7 +41111,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP170_Encounter",
+      "stageId": "IP170",
+      "factionName": "第170遊弋部隊",
       "formationId": "IP170_Formation",
       "group": "IP",
       "difficulty": 16,
@@ -40994,7 +41206,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP171_Encounter",
+      "stageId": "IP171",
+      "factionName": "第171遊弋部隊",
       "formationId": "IP171_Formation",
       "group": "IP",
       "difficulty": 18,
@@ -41190,7 +41403,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP172_Encounter",
+      "stageId": "IP172",
+      "factionName": "第172遊弋部隊",
       "formationId": "IP172_Formation",
       "group": "IP",
       "difficulty": 19,
@@ -41397,7 +41611,8 @@
       "retreatDirectionSpecified": true
     },
     {
-      "stageId": "IP173_Encounter",
+      "stageId": "IP173",
+      "factionName": "第173遊弋部隊",
       "formationId": "IP173_Formation",
       "group": "IP",
       "difficulty": 16,

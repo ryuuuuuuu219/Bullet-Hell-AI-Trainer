@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP112
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP112
+  factionName: 第112遊弋部隊
+  difficulty: 13
+  formation: {fileID: 11400000, guid: 0ed9e72934b2e0f4bbaf7e81160a902e, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -1609.6461, y: -67.96965}
+    radius: 611.7649
+    gravitySpeed: 37.42563
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 4
+  retreatDirection: {x: 1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.48587283
+  - 0.9979119
+  - 0.48270717
+  - 0.82558966
+  - 0.09486919
+  - 0.043802593
+  - 0.68125886
+  victoryTargetIds:
+  - IP112_Ship_001
+  - IP112_Ship_002
+  - IP112_Ship_003
+  - IP112_Ship_004
+  - IP112_Ship_005
+  - IP112_Ship_006
+  protectionTargetIds: []
+  unresolved: []

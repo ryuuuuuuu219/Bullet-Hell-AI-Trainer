@@ -21,8 +21,8 @@
       "seedInt": 1345406001,
       "seedHex": "0x50314431",
       "formationId": "P1D1_Formation",
-      "stageId": "B24-P1D1",
-      "engagementStageRef": "B24-P1D1",
+      "stageId": "P1D1",
+      "engagementStageRef": "P1D1",
       "defeatDisablesAtBase": "P1",
       "composition": [
         {
@@ -218,8 +218,8 @@
       "seedInt": 1345406002,
       "seedHex": "0x50314432",
       "formationId": "P1D2_Formation",
-      "stageId": "B24-P1D2",
-      "engagementStageRef": "B24-P1D2",
+      "stageId": "P1D2",
+      "engagementStageRef": "P1D2",
       "defeatDisablesAtBase": "P1",
       "composition": [
         {
@@ -415,8 +415,8 @@
       "seedInt": 1345471537,
       "seedHex": "0x50324431",
       "formationId": "P2D1_Formation",
-      "stageId": "B24-P2D1",
-      "engagementStageRef": "B24-P2D1",
+      "stageId": "P2D1",
+      "engagementStageRef": "P2D1",
       "defeatDisablesAtBase": "P2",
       "composition": [
         {
@@ -612,8 +612,8 @@
       "seedInt": 1345471538,
       "seedHex": "0x50324432",
       "formationId": "P2D2_Formation",
-      "stageId": "B24-P2D2",
-      "engagementStageRef": "B24-P2D2",
+      "stageId": "P2D2",
+      "engagementStageRef": "P2D2",
       "defeatDisablesAtBase": "P2",
       "composition": [
         {
@@ -809,8 +809,8 @@
       "seedInt": 1278469275,
       "seedHex": "0x50354C334431",
       "formationId": "P5L3D1_Formation",
-      "stageId": "B24-P5L3D1",
-      "engagementStageRef": "B24-P5L3D1",
+      "stageId": "P5L3D1",
+      "engagementStageRef": "P5L3D1",
       "defeatDisablesAtBase": "P5L3",
       "composition": [
         {
@@ -1250,8 +1250,8 @@
       "seedInt": 1278469276,
       "seedHex": "0x50354C334432",
       "formationId": "P5L3D2_Formation",
-      "stageId": "B24-P5L3D2",
-      "engagementStageRef": "B24-P5L3D2",
+      "stageId": "P5L3D2",
+      "engagementStageRef": "P5L3D2",
       "defeatDisablesAtBase": "P5L3",
       "composition": [
         {
@@ -1691,8 +1691,8 @@
       "seedInt": 1278534811,
       "seedHex": "0x50354C344431",
       "formationId": "P5L4D1_Formation",
-      "stageId": "B24-P5L4D1",
-      "engagementStageRef": "B24-P5L4D1",
+      "stageId": "P5L4D1",
+      "engagementStageRef": "P5L4D1",
       "defeatDisablesAtBase": "P5L4",
       "composition": [
         {
@@ -2132,8 +2132,8 @@
       "seedInt": 1278534812,
       "seedHex": "0x50354C344432",
       "formationId": "P5L4D2_Formation",
-      "stageId": "B24-P5L4D2",
-      "engagementStageRef": "B24-P5L4D2",
+      "stageId": "P5L4D2",
+      "engagementStageRef": "P5L4D2",
       "defeatDisablesAtBase": "P5L4",
       "composition": [
         {
@@ -2573,8 +2573,8 @@
       "seedInt": 1278600347,
       "seedHex": "0x50354C354431",
       "formationId": "P5L5D1_Formation",
-      "stageId": "B24-P5L5D1",
-      "engagementStageRef": "B24-P5L5D1",
+      "stageId": "P5L5D1",
+      "engagementStageRef": "P5L5D1",
       "defeatDisablesAtBase": "P5L5",
       "composition": [
         {
@@ -3014,8 +3014,8 @@
       "seedInt": 1278600348,
       "seedHex": "0x50354C354432",
       "formationId": "P5L5D2_Formation",
-      "stageId": "B24-P5L5D2",
-      "engagementStageRef": "B24-P5L5D2",
+      "stageId": "P5L5D2",
+      "engagementStageRef": "P5L5D2",
       "defeatDisablesAtBase": "P5L5",
       "composition": [
         {
@@ -3455,8 +3455,8 @@
       "seedInt": 1278338205,
       "seedHex": "0x50364C314431",
       "formationId": "P6L1D1_Formation",
-      "stageId": "B24-P6L1D1",
-      "engagementStageRef": "B24-P6L1D1",
+      "stageId": "P6L1D1",
+      "engagementStageRef": "P6L1D1",
       "defeatDisablesAtBase": "P6L1",
       "composition": [
         {
@@ -3614,8 +3614,8 @@
       "seedInt": 1278338206,
       "seedHex": "0x50364C314432",
       "formationId": "P6L1D2_Formation",
-      "stageId": "B24-P6L1D2",
-      "engagementStageRef": "B24-P6L1D2",
+      "stageId": "P6L1D2",
+      "engagementStageRef": "P6L1D2",
       "defeatDisablesAtBase": "P6L1",
       "composition": [
         {
@@ -3773,8 +3773,8 @@
       "seedInt": 1345733681,
       "seedHex": "0x50364431",
       "formationId": "P6D1_Formation",
-      "stageId": "B24-P6D1",
-      "engagementStageRef": "B24-P6D1",
+      "stageId": "P6D1",
+      "engagementStageRef": "P6D1",
       "defeatDisablesAtBase": "P6",
       "composition": [
         {
@@ -3932,8 +3932,8 @@
       "seedInt": 1345733682,
       "seedHex": "0x50364432",
       "formationId": "P6D2_Formation",
-      "stageId": "B24-P6D2",
-      "engagementStageRef": "B24-P6D2",
+      "stageId": "P6D2",
+      "engagementStageRef": "P6D2",
       "defeatDisablesAtBase": "P6",
       "composition": [
         {
@@ -4091,8 +4091,8 @@
       "seedInt": 1278403741,
       "seedHex": "0x50364C324431",
       "formationId": "P6L2D1_Formation",
-      "stageId": "B24-P6L2D1",
-      "engagementStageRef": "B24-P6L2D1",
+      "stageId": "P6L2D1",
+      "engagementStageRef": "P6L2D1",
       "defeatDisablesAtBase": "P6L2",
       "composition": [
         {
@@ -4250,8 +4250,8 @@
       "seedInt": 1278403742,
       "seedHex": "0x50364C324432",
       "formationId": "P6L2D2_Formation",
-      "stageId": "B24-P6L2D2",
-      "engagementStageRef": "B24-P6L2D2",
+      "stageId": "P6L2D2",
+      "engagementStageRef": "P6L2D2",
       "defeatDisablesAtBase": "P6L2",
       "composition": [
         {
@@ -4409,8 +4409,8 @@
       "seedInt": 1345799217,
       "seedHex": "0x50374431",
       "formationId": "P7D1_Formation",
-      "stageId": "B24-P7D1",
-      "engagementStageRef": "B24-P7D1",
+      "stageId": "P7D1",
+      "engagementStageRef": "P7D1",
       "defeatDisablesAtBase": "P7",
       "composition": [
         {
@@ -4628,8 +4628,8 @@
       "seedInt": 1345799218,
       "seedHex": "0x50374432",
       "formationId": "P7D2_Formation",
-      "stageId": "B24-P7D2",
-      "engagementStageRef": "B24-P7D2",
+      "stageId": "P7D2",
+      "engagementStageRef": "P7D2",
       "defeatDisablesAtBase": "P7",
       "composition": [
         {
@@ -4847,8 +4847,8 @@
       "seedInt": 1347961905,
       "seedHex": "0x50584431",
       "formationId": "PXD1_Formation",
-      "stageId": "B24-PXD1",
-      "engagementStageRef": "B24-PXD1",
+      "stageId": "PXD1",
+      "engagementStageRef": "PXD1",
       "defeatDisablesAtBase": "PX",
       "composition": [
         {
@@ -5029,8 +5029,8 @@
       "seedInt": 1347961906,
       "seedHex": "0x50584432",
       "formationId": "PXD2_Formation",
-      "stageId": "B24-PXD2",
-      "engagementStageRef": "B24-PXD2",
+      "stageId": "PXD2",
+      "engagementStageRef": "PXD2",
       "defeatDisablesAtBase": "PX",
       "composition": [
         {
@@ -5209,8 +5209,8 @@
       "seedInt": 1345405233,
       "seedHex": "0x50314131",
       "formationId": "P1A1_Formation",
-      "stageId": "B24-P1A1",
-      "engagementStageRef": "B24-P1A1",
+      "stageId": "P1A1",
+      "engagementStageRef": "P1A1",
       "defeatDisablesAtBase": "P1",
       "composition": [
         {
@@ -5404,8 +5404,8 @@
       "seedInt": 1345405234,
       "seedHex": "0x50314132",
       "formationId": "P1A2_Formation",
-      "stageId": "B24-P1A2",
-      "engagementStageRef": "B24-P1A2",
+      "stageId": "P1A2",
+      "engagementStageRef": "P1A2",
       "defeatDisablesAtBase": "P1",
       "composition": [
         {
@@ -5599,8 +5599,8 @@
       "seedInt": 1345470769,
       "seedHex": "0x50324131",
       "formationId": "P2A1_Formation",
-      "stageId": "B24-P2A1",
-      "engagementStageRef": "B24-P2A1",
+      "stageId": "P2A1",
+      "engagementStageRef": "P2A1",
       "defeatDisablesAtBase": "P2",
       "composition": [
         {
@@ -5794,8 +5794,8 @@
       "seedInt": 1345470770,
       "seedHex": "0x50324132",
       "formationId": "P2A2_Formation",
-      "stageId": "B24-P2A2",
-      "engagementStageRef": "B24-P2A2",
+      "stageId": "P2A2",
+      "engagementStageRef": "P2A2",
       "defeatDisablesAtBase": "P2",
       "composition": [
         {
@@ -5989,8 +5989,8 @@
       "seedInt": 1278468507,
       "seedHex": "0x50354C334131",
       "formationId": "P5L3A1_Formation",
-      "stageId": "B24-P5L3A1",
-      "engagementStageRef": "B24-P5L3A1",
+      "stageId": "P5L3A1",
+      "engagementStageRef": "P5L3A1",
       "defeatDisablesAtBase": "P5L3",
       "composition": [
         {
@@ -6428,8 +6428,8 @@
       "seedInt": 1278468508,
       "seedHex": "0x50354C334132",
       "formationId": "P5L3A2_Formation",
-      "stageId": "B24-P5L3A2",
-      "engagementStageRef": "B24-P5L3A2",
+      "stageId": "P5L3A2",
+      "engagementStageRef": "P5L3A2",
       "defeatDisablesAtBase": "P5L3",
       "composition": [
         {
@@ -6867,8 +6867,8 @@
       "seedInt": 1278534043,
       "seedHex": "0x50354C344131",
       "formationId": "P5L4A1_Formation",
-      "stageId": "B24-P5L4A1",
-      "engagementStageRef": "B24-P5L4A1",
+      "stageId": "P5L4A1",
+      "engagementStageRef": "P5L4A1",
       "defeatDisablesAtBase": "P5L4",
       "composition": [
         {
@@ -7306,8 +7306,8 @@
       "seedInt": 1278534044,
       "seedHex": "0x50354C344132",
       "formationId": "P5L4A2_Formation",
-      "stageId": "B24-P5L4A2",
-      "engagementStageRef": "B24-P5L4A2",
+      "stageId": "P5L4A2",
+      "engagementStageRef": "P5L4A2",
       "defeatDisablesAtBase": "P5L4",
       "composition": [
         {
@@ -7745,8 +7745,8 @@
       "seedInt": 1278599579,
       "seedHex": "0x50354C354131",
       "formationId": "P5L5A1_Formation",
-      "stageId": "B24-P5L5A1",
-      "engagementStageRef": "B24-P5L5A1",
+      "stageId": "P5L5A1",
+      "engagementStageRef": "P5L5A1",
       "defeatDisablesAtBase": "P5L5",
       "composition": [
         {
@@ -8184,8 +8184,8 @@
       "seedInt": 1278599580,
       "seedHex": "0x50354C354132",
       "formationId": "P5L5A2_Formation",
-      "stageId": "B24-P5L5A2",
-      "engagementStageRef": "B24-P5L5A2",
+      "stageId": "P5L5A2",
+      "engagementStageRef": "P5L5A2",
       "defeatDisablesAtBase": "P5L5",
       "composition": [
         {
@@ -8623,8 +8623,8 @@
       "seedInt": 1278337437,
       "seedHex": "0x50364C314131",
       "formationId": "P6L1A1_Formation",
-      "stageId": "B24-P6L1A1",
-      "engagementStageRef": "B24-P6L1A1",
+      "stageId": "P6L1A1",
+      "engagementStageRef": "P6L1A1",
       "defeatDisablesAtBase": "P6L1",
       "composition": [
         {
@@ -8780,8 +8780,8 @@
       "seedInt": 1278337438,
       "seedHex": "0x50364C314132",
       "formationId": "P6L1A2_Formation",
-      "stageId": "B24-P6L1A2",
-      "engagementStageRef": "B24-P6L1A2",
+      "stageId": "P6L1A2",
+      "engagementStageRef": "P6L1A2",
       "defeatDisablesAtBase": "P6L1",
       "composition": [
         {
@@ -8937,8 +8937,8 @@
       "seedInt": 1345732913,
       "seedHex": "0x50364131",
       "formationId": "P6A1_Formation",
-      "stageId": "B24-P6A1",
-      "engagementStageRef": "B24-P6A1",
+      "stageId": "P6A1",
+      "engagementStageRef": "P6A1",
       "defeatDisablesAtBase": "P6",
       "composition": [
         {
@@ -9094,8 +9094,8 @@
       "seedInt": 1345732914,
       "seedHex": "0x50364132",
       "formationId": "P6A2_Formation",
-      "stageId": "B24-P6A2",
-      "engagementStageRef": "B24-P6A2",
+      "stageId": "P6A2",
+      "engagementStageRef": "P6A2",
       "defeatDisablesAtBase": "P6",
       "composition": [
         {
@@ -9251,8 +9251,8 @@
       "seedInt": 1278402973,
       "seedHex": "0x50364C324131",
       "formationId": "P6L2A1_Formation",
-      "stageId": "B24-P6L2A1",
-      "engagementStageRef": "B24-P6L2A1",
+      "stageId": "P6L2A1",
+      "engagementStageRef": "P6L2A1",
       "defeatDisablesAtBase": "P6L2",
       "composition": [
         {
@@ -9408,8 +9408,8 @@
       "seedInt": 1278402974,
       "seedHex": "0x50364C324132",
       "formationId": "P6L2A2_Formation",
-      "stageId": "B24-P6L2A2",
-      "engagementStageRef": "B24-P6L2A2",
+      "stageId": "P6L2A2",
+      "engagementStageRef": "P6L2A2",
       "defeatDisablesAtBase": "P6L2",
       "composition": [
         {
@@ -9565,8 +9565,8 @@
       "seedInt": 1345798449,
       "seedHex": "0x50374131",
       "formationId": "P7A1_Formation",
-      "stageId": "B24-P7A1",
-      "engagementStageRef": "B24-P7A1",
+      "stageId": "P7A1",
+      "engagementStageRef": "P7A1",
       "defeatDisablesAtBase": "P7",
       "composition": [
         {
@@ -9722,8 +9722,8 @@
       "seedInt": 1345798450,
       "seedHex": "0x50374132",
       "formationId": "P7A2_Formation",
-      "stageId": "B24-P7A2",
-      "engagementStageRef": "B24-P7A2",
+      "stageId": "P7A2",
+      "engagementStageRef": "P7A2",
       "defeatDisablesAtBase": "P7",
       "composition": [
         {
@@ -9879,8 +9879,8 @@
       "seedInt": 1345798451,
       "seedHex": "0x50374133",
       "formationId": "P7A3_Formation",
-      "stageId": "B24-P7A3",
-      "engagementStageRef": "B24-P7A3",
+      "stageId": "P7A3",
+      "engagementStageRef": "P7A3",
       "defeatDisablesAtBase": "P7",
       "composition": [
         {
@@ -10036,8 +10036,8 @@
       "seedInt": 1347961137,
       "seedHex": "0x50584131",
       "formationId": "PXA1_Formation",
-      "stageId": "B24-PXA1",
-      "engagementStageRef": "B24-PXA1",
+      "stageId": "PXA1",
+      "engagementStageRef": "PXA1",
       "defeatDisablesAtBase": "PX",
       "composition": [
         {
@@ -10216,8 +10216,8 @@
       "seedInt": 1347961138,
       "seedHex": "0x50584132",
       "formationId": "PXA2_Formation",
-      "stageId": "B24-PXA2",
-      "engagementStageRef": "B24-PXA2",
+      "stageId": "PXA2",
+      "engagementStageRef": "PXA2",
       "defeatDisablesAtBase": "PX",
       "composition": [
         {

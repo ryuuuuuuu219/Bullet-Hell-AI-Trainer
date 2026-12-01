@@ -3,7 +3,7 @@
   "stages": [
     {
       "shortCode": "P1D1",
-      "stageId": "B24-P1D1",
+      "stageId": "P1D1",
       "formationId": "P1D1_Formation",
       "baseId": "P1",
       "fleetId": "P1_DefenseFleet_01",
@@ -34,7 +34,7 @@
     },
     {
       "shortCode": "P1D2",
-      "stageId": "B24-P1D2",
+      "stageId": "P1D2",
       "formationId": "P1D2_Formation",
       "baseId": "P1",
       "fleetId": "P1_DefenseFleet_02",
@@ -65,7 +65,7 @@
     },
     {
       "shortCode": "P2D1",
-      "stageId": "B24-P2D1",
+      "stageId": "P2D1",
       "formationId": "P2D1_Formation",
       "baseId": "P2",
       "fleetId": "P2_DefenseFleet_01",
@@ -96,7 +96,7 @@
     },
     {
       "shortCode": "P2D2",
-      "stageId": "B24-P2D2",
+      "stageId": "P2D2",
       "formationId": "P2D2_Formation",
       "baseId": "P2",
       "fleetId": "P2_DefenseFleet_02",
@@ -127,7 +127,7 @@
     },
     {
       "shortCode": "P5L3D1",
-      "stageId": "B24-P5L3D1",
+      "stageId": "P5L3D1",
       "formationId": "P5L3D1_Formation",
       "baseId": "P5L3",
       "fleetId": "P5L3_DefenseFleet_01",
@@ -158,7 +158,7 @@
     },
     {
       "shortCode": "P5L3D2",
-      "stageId": "B24-P5L3D2",
+      "stageId": "P5L3D2",
       "formationId": "P5L3D2_Formation",
       "baseId": "P5L3",
       "fleetId": "P5L3_DefenseFleet_02",
@@ -189,7 +189,7 @@
     },
     {
       "shortCode": "P5L4D1",
-      "stageId": "B24-P5L4D1",
+      "stageId": "P5L4D1",
       "formationId": "P5L4D1_Formation",
       "baseId": "P5L4",
       "fleetId": "P5L4_DefenseFleet_01",
@@ -220,7 +220,7 @@
     },
     {
       "shortCode": "P5L4D2",
-      "stageId": "B24-P5L4D2",
+      "stageId": "P5L4D2",
       "formationId": "P5L4D2_Formation",
       "baseId": "P5L4",
       "fleetId": "P5L4_DefenseFleet_02",
@@ -251,7 +251,7 @@
     },
     {
       "shortCode": "P5L5D1",
-      "stageId": "B24-P5L5D1",
+      "stageId": "P5L5D1",
       "formationId": "P5L5D1_Formation",
       "baseId": "P5L5",
       "fleetId": "P5L5_DefenseFleet_01",
@@ -282,7 +282,7 @@
     },
     {
       "shortCode": "P5L5D2",
-      "stageId": "B24-P5L5D2",
+      "stageId": "P5L5D2",
       "formationId": "P5L5D2_Formation",
       "baseId": "P5L5",
       "fleetId": "P5L5_DefenseFleet_02",
@@ -313,7 +313,7 @@
     },
     {
       "shortCode": "P6L1D1",
-      "stageId": "B24-P6L1D1",
+      "stageId": "P6L1D1",
       "formationId": "P6L1D1_Formation",
       "baseId": "P6L1",
       "fleetId": "P6L1_DefenseFleet_01",
@@ -344,7 +344,7 @@
     },
     {
       "shortCode": "P6L1D2",
-      "stageId": "B24-P6L1D2",
+      "stageId": "P6L1D2",
       "formationId": "P6L1D2_Formation",
       "baseId": "P6L1",
       "fleetId": "P6L1_DefenseFleet_02",
@@ -375,7 +375,7 @@
     },
     {
       "shortCode": "P6D1",
-      "stageId": "B24-P6D1",
+      "stageId": "P6D1",
       "formationId": "P6D1_Formation",
       "baseId": "P6",
       "fleetId": "P6_DefenseFleet_01",
@@ -406,7 +406,7 @@
     },
     {
       "shortCode": "P6D2",
-      "stageId": "B24-P6D2",
+      "stageId": "P6D2",
       "formationId": "P6D2_Formation",
       "baseId": "P6",
       "fleetId": "P6_DefenseFleet_02",
@@ -437,7 +437,7 @@
     },
     {
       "shortCode": "P6L2D1",
-      "stageId": "B24-P6L2D1",
+      "stageId": "P6L2D1",
       "formationId": "P6L2D1_Formation",
       "baseId": "P6L2",
       "fleetId": "P6L2_DefenseFleet_01",
@@ -468,7 +468,7 @@
     },
     {
       "shortCode": "P6L2D2",
-      "stageId": "B24-P6L2D2",
+      "stageId": "P6L2D2",
       "formationId": "P6L2D2_Formation",
       "baseId": "P6L2",
       "fleetId": "P6L2_DefenseFleet_02",
@@ -499,7 +499,7 @@
     },
     {
       "shortCode": "P7D1",
-      "stageId": "B24-P7D1",
+      "stageId": "P7D1",
       "formationId": "P7D1_Formation",
       "baseId": "P7",
       "fleetId": "P7_DefenseFleet_01",
@@ -530,7 +530,7 @@
     },
     {
       "shortCode": "P7D2",
-      "stageId": "B24-P7D2",
+      "stageId": "P7D2",
       "formationId": "P7D2_Formation",
       "baseId": "P7",
       "fleetId": "P7_DefenseFleet_02",
@@ -561,7 +561,7 @@
     },
     {
       "shortCode": "PXD1",
-      "stageId": "B24-PXD1",
+      "stageId": "PXD1",
       "formationId": "PXD1_Formation",
       "baseId": "PX",
       "fleetId": "PX_DefenseFleet_01",
@@ -592,7 +592,7 @@
     },
     {
       "shortCode": "PXD2",
-      "stageId": "B24-PXD2",
+      "stageId": "PXD2",
       "formationId": "PXD2_Formation",
       "baseId": "PX",
       "fleetId": "PX_DefenseFleet_02",
@@ -623,7 +623,7 @@
     },
     {
       "shortCode": "P1A1",
-      "stageId": "B24-P1A1",
+      "stageId": "P1A1",
       "formationId": "P1A1_Formation",
       "baseId": "P1",
       "fleetId": "P1_AttackFleet_01",
@@ -654,7 +654,7 @@
     },
     {
       "shortCode": "P1A2",
-      "stageId": "B24-P1A2",
+      "stageId": "P1A2",
       "formationId": "P1A2_Formation",
       "baseId": "P1",
       "fleetId": "P1_AttackFleet_02",
@@ -685,7 +685,7 @@
     },
     {
       "shortCode": "P2A1",
-      "stageId": "B24-P2A1",
+      "stageId": "P2A1",
       "formationId": "P2A1_Formation",
       "baseId": "P2",
       "fleetId": "P2_AttackFleet_01",
@@ -716,7 +716,7 @@
     },
     {
       "shortCode": "P2A2",
-      "stageId": "B24-P2A2",
+      "stageId": "P2A2",
       "formationId": "P2A2_Formation",
       "baseId": "P2",
       "fleetId": "P2_AttackFleet_02",
@@ -747,7 +747,7 @@
     },
     {
       "shortCode": "P5L3A1",
-      "stageId": "B24-P5L3A1",
+      "stageId": "P5L3A1",
       "formationId": "P5L3A1_Formation",
       "baseId": "P5L3",
       "fleetId": "P5L3_AttackFleet_01",
@@ -778,7 +778,7 @@
     },
     {
       "shortCode": "P5L3A2",
-      "stageId": "B24-P5L3A2",
+      "stageId": "P5L3A2",
       "formationId": "P5L3A2_Formation",
       "baseId": "P5L3",
       "fleetId": "P5L3_AttackFleet_02",
@@ -809,7 +809,7 @@
     },
     {
       "shortCode": "P5L4A1",
-      "stageId": "B24-P5L4A1",
+      "stageId": "P5L4A1",
       "formationId": "P5L4A1_Formation",
       "baseId": "P5L4",
       "fleetId": "P5L4_AttackFleet_01",
@@ -840,7 +840,7 @@
     },
     {
       "shortCode": "P5L4A2",
-      "stageId": "B24-P5L4A2",
+      "stageId": "P5L4A2",
       "formationId": "P5L4A2_Formation",
       "baseId": "P5L4",
       "fleetId": "P5L4_AttackFleet_02",
@@ -871,7 +871,7 @@
     },
     {
       "shortCode": "P5L5A1",
-      "stageId": "B24-P5L5A1",
+      "stageId": "P5L5A1",
       "formationId": "P5L5A1_Formation",
       "baseId": "P5L5",
       "fleetId": "P5L5_AttackFleet_01",
@@ -902,7 +902,7 @@
     },
     {
       "shortCode": "P5L5A2",
-      "stageId": "B24-P5L5A2",
+      "stageId": "P5L5A2",
       "formationId": "P5L5A2_Formation",
       "baseId": "P5L5",
       "fleetId": "P5L5_AttackFleet_02",
@@ -933,7 +933,7 @@
     },
     {
       "shortCode": "P6L1A1",
-      "stageId": "B24-P6L1A1",
+      "stageId": "P6L1A1",
       "formationId": "P6L1A1_Formation",
       "baseId": "P6L1",
       "fleetId": "P6L1_AttackFleet_01",
@@ -964,7 +964,7 @@
     },
     {
       "shortCode": "P6L1A2",
-      "stageId": "B24-P6L1A2",
+      "stageId": "P6L1A2",
       "formationId": "P6L1A2_Formation",
       "baseId": "P6L1",
       "fleetId": "P6L1_AttackFleet_02",
@@ -995,7 +995,7 @@
     },
     {
       "shortCode": "P6A1",
-      "stageId": "B24-P6A1",
+      "stageId": "P6A1",
       "formationId": "P6A1_Formation",
       "baseId": "P6",
       "fleetId": "P6_AttackFleet_01",
@@ -1026,7 +1026,7 @@
     },
     {
       "shortCode": "P6A2",
-      "stageId": "B24-P6A2",
+      "stageId": "P6A2",
       "formationId": "P6A2_Formation",
       "baseId": "P6",
       "fleetId": "P6_AttackFleet_02",
@@ -1057,7 +1057,7 @@
     },
     {
       "shortCode": "P6L2A1",
-      "stageId": "B24-P6L2A1",
+      "stageId": "P6L2A1",
       "formationId": "P6L2A1_Formation",
       "baseId": "P6L2",
       "fleetId": "P6L2_AttackFleet_01",
@@ -1088,7 +1088,7 @@
     },
     {
       "shortCode": "P6L2A2",
-      "stageId": "B24-P6L2A2",
+      "stageId": "P6L2A2",
       "formationId": "P6L2A2_Formation",
       "baseId": "P6L2",
       "fleetId": "P6L2_AttackFleet_02",
@@ -1119,7 +1119,7 @@
     },
     {
       "shortCode": "P7A1",
-      "stageId": "B24-P7A1",
+      "stageId": "P7A1",
       "formationId": "P7A1_Formation",
       "baseId": "P7",
       "fleetId": "P7_AttackFleet_01",
@@ -1150,7 +1150,7 @@
     },
     {
       "shortCode": "P7A2",
-      "stageId": "B24-P7A2",
+      "stageId": "P7A2",
       "formationId": "P7A2_Formation",
       "baseId": "P7",
       "fleetId": "P7_AttackFleet_02",
@@ -1181,7 +1181,7 @@
     },
     {
       "shortCode": "P7A3",
-      "stageId": "B24-P7A3",
+      "stageId": "P7A3",
       "formationId": "P7A3_Formation",
       "baseId": "P7",
       "fleetId": "P7_AttackFleet_03",
@@ -1212,7 +1212,7 @@
     },
     {
       "shortCode": "PXA1",
-      "stageId": "B24-PXA1",
+      "stageId": "PXA1",
       "formationId": "PXA1_Formation",
       "baseId": "PX",
       "fleetId": "PX_AttackFleet_01",
@@ -1243,7 +1243,7 @@
     },
     {
       "shortCode": "PXA2",
-      "stageId": "B24-PXA2",
+      "stageId": "PXA2",
       "formationId": "PXA2_Formation",
       "baseId": "PX",
       "fleetId": "PX_AttackFleet_02",

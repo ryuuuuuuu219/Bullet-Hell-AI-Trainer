@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP065
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP065
+  factionName: 第65遊弋部隊
+  difficulty: 6
+  formation: {fileID: 11400000, guid: 8b3118aa78967094d9d461fb8bc5402e, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: -2321.1892, y: 1206.4481}
+    radius: 807.8741
+    gravitySpeed: 65.26605
+  - center: {x: -4688.73, y: -3879.5786}
+    radius: 4440.621
+    gravitySpeed: 1971.9116
+  - center: {x: 4581.468, y: 3618.879}
+    radius: 3672.961
+    gravitySpeed: 1349.0642
+  - center: {x: -3100.7578, y: -2505.335}
+    radius: 2229.054
+    gravitySpeed: 496.86816
+  - center: {x: 4942.7124, y: -4943.012}
+    radius: 3421.8518
+    gravitySpeed: 1170.907
+  - center: {x: -3737.7393, y: -2720.6062}
+    radius: 465.47855
+    gravitySpeed: 21.667028
+  - center: {x: 3484.0027, y: -2467.5696}
+    radius: 797.9685
+    gravitySpeed: 63.675373
+  - center: {x: 3099.0098, y: 1067.0587}
+    radius: 109.68377
+    gravitySpeed: 1.2030529
+  - center: {x: -3446.3687, y: -4284.45}
+    radius: 1402.3467
+    gravitySpeed: 196.65762
+  - center: {x: -4006.1504, y: 3654.55}
+    radius: 1831.4214
+    gravitySpeed: 335.41043
+  - center: {x: 520.5365, y: 555.3904}
+    radius: 343.52316
+    gravitySpeed: 11.800817
+  - center: {x: 1913.5934, y: -4442.6094}
+    radius: 2494.8755
+    gravitySpeed: 622.44037
+  - center: {x: -4647.4365, y: -2377.987}
+    radius: 1578.0825
+    gravitySpeed: 249.03444
+  - center: {x: 2742.6277, y: -4511.607}
+    radius: 1277.6074
+    gravitySpeed: 163.22807
+  - center: {x: -3708.4133, y: -658.39923}
+    radius: 186.72142
+    gravitySpeed: 3.4864888
+  - center: {x: 3064.1226, y: 3076.391}
+    radius: 1633.6085
+    gravitySpeed: 266.86768
+  - center: {x: -3106.4294, y: 3418.2744}
+    radius: 1680.5104
+    gravitySpeed: 282.4115
+  - center: {x: 4703.739, y: -2638.6572}
+    radius: 290.73602
+    gravitySpeed: 8.452744
+  - center: {x: -4572.048, y: -3579.938}
+    radius: 1591.3154
+    gravitySpeed: 253.22849
+  - center: {x: -3024.5815, y: -2774.0554}
+    radius: 242.60515
+    gravitySpeed: 5.885726
+  - center: {x: 2210.432, y: 4339.0747}
+    radius: 2201.5981
+    gravitySpeed: 484.70343
+  - center: {x: -2418.601, y: 4903.8735}
+    radius: 1238.3625
+    gravitySpeed: 153.35419
+  - center: {x: 2667.1904, y: -1612.6204}
+    radius: 576.83246
+    gravitySpeed: 33.273567
+  - center: {x: 4067.8813, y: 2078.5688}
+    radius: 1500.363
+    gravitySpeed: 225.10892
+  - center: {x: 3194.0513, y: 1419.1049}
+    radius: 107.92853
+    gravitySpeed: 1.1648567
+  - center: {x: 3285.2122, y: 3800.7598}
+    radius: 1438.0365
+    gravitySpeed: 206.79489
+  - center: {x: -4740.063, y: 1828.7166}
+    radius: 1953.4302
+    gravitySpeed: 381.58896
+  - center: {x: -4879.9087, y: 3531.164}
+    radius: 3031.9348
+    gravitySpeed: 919.2629
+  - center: {x: -4377.5483, y: -3988.3135}
+    radius: 4115.881
+    gravitySpeed: 1694.0475
+  - center: {x: -1147.9498, y: -4352.6562}
+    radius: 1800.0403
+    gravitySpeed: 324.0145
+  - center: {x: -1982.35, y: -2637.338}
+    radius: 1014.1842
+    gravitySpeed: 102.85696
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 6
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.36479455
+  - 0.015162041
+  - 0.09148472
+  - 0.09910345
+  - 0.29529557
+  - 0.42897356
+  - 0.83394617
+  victoryTargetIds:
+  - IP065_Ship_001
+  - IP065_Ship_002
+  - IP065_Ship_003
+  - IP065_Ship_004
+  - IP065_Ship_005
+  - IP065_Ship_006
+  - IP065_Ship_007
+  - IP065_Ship_008
+  - IP065_Ship_009
+  - IP065_Ship_010
+  protectionTargetIds: []
+  unresolved: []

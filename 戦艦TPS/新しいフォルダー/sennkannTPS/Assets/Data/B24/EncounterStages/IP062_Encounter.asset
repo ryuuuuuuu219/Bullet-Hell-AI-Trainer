@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP062
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP062
+  factionName: 第62遊弋部隊
+  difficulty: 7
+  formation: {fileID: 11400000, guid: 5606cf4655d45864e8479160ccae8296, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 2042.9412, y: -3579.3123}
+    radius: 825.624
+    gravitySpeed: 68.165504
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 4
+  retreatDirection: {x: 0, y: -1}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.31999537
+  - 0.45629904
+  - 0.0891277
+  - 0.43724588
+  - 0.33748296
+  - 0.43033344
+  - 0.87783
+  victoryTargetIds:
+  - IP062_Ship_001
+  - IP062_Ship_002
+  - IP062_Ship_003
+  - IP062_Ship_004
+  - IP062_Ship_005
+  - IP062_Ship_006
+  protectionTargetIds: []
+  unresolved: []

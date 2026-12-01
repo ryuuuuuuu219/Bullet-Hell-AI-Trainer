@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP031
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP031
+  factionName: 第31遊弋部隊
+  difficulty: 6
+  formation: {fileID: 11400000, guid: 5b4c1caf26e828b4ab869022842c2050, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 4651.0234, y: 4442.04}
+    radius: 3209.4973
+    gravitySpeed: 1030.0873
+  - center: {x: 1265.8896, y: -3132.5283}
+    radius: 1453.2229
+    gravitySpeed: 211.18568
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 9
+  retreatDirection: {x: -1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.4113222
+  - 0.8012108
+  - 0.50056857
+  - 0.16027173
+  - 0.38170928
+  - 0.59261316
+  - 0.36891395
+  victoryTargetIds:
+  - IP031_Ship_001
+  - IP031_Ship_002
+  - IP031_Ship_003
+  - IP031_Ship_004
+  - IP031_Ship_005
+  - IP031_Ship_006
+  - IP031_Ship_007
+  - IP031_Ship_008
+  - IP031_Ship_009
+  - IP031_Ship_010
+  - IP031_Ship_011
+  - IP031_Ship_012
+  - IP031_Ship_013
+  - IP031_Ship_014
+  protectionTargetIds: []
+  unresolved: []

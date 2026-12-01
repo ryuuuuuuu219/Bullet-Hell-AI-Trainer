@@ -7,6 +7,8 @@ namespace Script
     public sealed class EnemyShipData
     {
         public string instanceId;
+        public string originalFormationId, originalInstanceId;
+        public string originalStageId;
         public Vector2 position;
         public float rotationDeg;
         public bool isFlagship;

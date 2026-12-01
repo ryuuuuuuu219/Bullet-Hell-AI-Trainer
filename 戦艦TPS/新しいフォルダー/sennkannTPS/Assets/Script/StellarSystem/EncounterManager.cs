@@ -24,6 +24,9 @@ namespace StellarSystem
 
         public event Action<EnemyFleet, double> EncounterTriggered;
         public bool IsEncounterOpen => encounterOpen;
+        public EnemyFleet EncounteredEnemy => encounteredEnemy;
+        public void CloseEncounterWithoutResume()
+        { encounterOpen=false; encounteredEnemy=null; pendingEnemy=null; pendingDay=double.NaN; }
 
         private void Awake()
         {
@@ -54,6 +57,7 @@ namespace StellarSystem
                 CreateTestEnemy();
                 spawnTestEnemyOnNextSortie = false;
             }
+            GetComponent<CampaignFleetRegistry>()?.PlanAttacks();
             Recalculate(clock.currentTime);
         }
 
@@ -70,6 +74,8 @@ namespace StellarSystem
 
         // 距離と相対速度上界から探索刻みを制限するため、狭い接触範囲を飛び越えにくい。
         // 未確定の場合、到着側の予定停止を維持する。
+        public void RefreshAfterRestore(){CloseEncounterWithoutResume();Recalculate(clock.currentTime);}
+
         private void Recalculate(double fromDay)
         {
             pendingEnemy = null;
@@ -95,6 +101,9 @@ namespace StellarSystem
         private bool TryFindContact(EnemyFleet enemy, double start, double end, out double result)
         {
             result = double.NaN;
+            start=Math.Max(start,enemy.availableFromDay);
+            if(enemy.retreatRoute!=null){enemy.retreatRoute.EnsureThrough(end);end=Math.Min(end,enemy.retreatRoute.ArrivalDay-1e-10);}
+            if(start>end)return false;
             var playerCollider = player.GetComponent<EngageCollider>();
             var enemyCollider = enemy.GetComponent<EngageCollider>();
             if (playerCollider == null || !playerCollider.encounterEnabled || enemyCollider == null) return false;
@@ -171,7 +180,13 @@ namespace StellarSystem
             GUILayout.BeginArea(new Rect(x, 10, 420, 120), GUI.skin.box);
             GUILayout.Label("敵艦隊と接触：" + (encounteredEnemy != null ? encounteredEnemy.fleetName : "不明"));
             GUILayout.Label("接触時刻（日）: " + clock.currentTime.ToString("F6"));
-            if (GUILayout.Button("遭遇戦終了（仮）・航行再開")) CompleteEncounterAndResume();
+            var bridge=GetComponent<EncounterBattleBridge>();
+            if(bridge!=null && bridge.enabled)
+            {
+                if(!string.IsNullOrEmpty(bridge.Error)) GUILayout.Label(bridge.Error);
+                if(GUILayout.Button("道中戦闘を開始・再試行")) bridge.TryBegin();
+            }
+            else if (GUILayout.Button("遭遇戦終了（仮）・航行再開")) CompleteEncounterAndResume();
             GUILayout.EndArea();
         }
 

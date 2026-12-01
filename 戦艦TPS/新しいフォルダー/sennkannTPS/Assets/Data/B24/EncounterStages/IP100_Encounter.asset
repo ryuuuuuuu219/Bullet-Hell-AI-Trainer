@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21cb9b5b2af1a674d814a195f78d5da8, type: 3}
+  m_Name: IP100
+  m_EditorClassIdentifier: Assembly-CSharp::Script.StageData
+  stageId: IP100
+  factionName: 第100遊弋部隊
+  difficulty: 13
+  formation: {fileID: 11400000, guid: 97626f075ffa28d41a85bab33fa20fe7, type: 2}
+  playerPosition: {x: 0, y: 0}
+  playerHeading: 0
+  halfExtent: 2500
+  planets:
+  - center: {x: 4986.4727, y: -3503.5295}
+    radius: 3425.7012
+    gravitySpeed: 1173.5428
+  - center: {x: 4067.269, y: -1779.3401}
+    radius: 1109.9772
+    gravitySpeed: 123.20493
+  - center: {x: -553.83673, y: 3009.5974}
+    radius: 939.3577
+    gravitySpeed: 88.239296
+  - center: {x: 2734.0527, y: -1173.7682}
+    radius: 416.21017
+    gravitySpeed: 17.323092
+  - center: {x: -4691.116, y: 1727.0419}
+    radius: 112.69887
+    gravitySpeed: 1.2701035
+  - center: {x: -3386.4885, y: -1249.9642}
+    radius: 1353.6162
+    gravitySpeed: 183.22769
+  - center: {x: -1283.471, y: 3986.1304}
+    radius: 988.9328
+    gravitySpeed: 97.798805
+  - center: {x: -3996.6318, y: 156.76395}
+    radius: 723.391
+    gravitySpeed: 52.329453
+  - center: {x: -4766.3057, y: 4877.496}
+    radius: 1319.7439
+    gravitySpeed: 174.1724
+  - center: {x: -1265.166, y: 1251.1472}
+    radius: 354.52332
+    gravitySpeed: 12.568678
+  - center: {x: 4946.6377, y: 3267.664}
+    radius: 2745.2253
+    gravitySpeed: 753.6262
+  - center: {x: 4988.8477, y: -3627.655}
+    radius: 1240.449
+    gravitySpeed: 153.87137
+  - center: {x: 3936.77, y: 2006.3784}
+    radius: 2025.8136
+    gravitySpeed: 410.39206
+  retreatHpRatio: 0.75
+  retreatFlagshipCount: 9
+  retreatDirection: {x: -1, y: 0}
+  retreatDirectionSpecified: 1
+  dropweight:
+  - 0.70427614
+  - 0.524686
+  - 0.5467537
+  - 0.43703222
+  - 0.75739884
+  - 0.6892228
+  - 0.599228
+  victoryTargetIds:
+  - IP100_Ship_001
+  - IP100_Ship_002
+  - IP100_Ship_003
+  - IP100_Ship_004
+  - IP100_Ship_005
+  - IP100_Ship_006
+  - IP100_Ship_007
+  - IP100_Ship_008
+  - IP100_Ship_009
+  - IP100_Ship_010
+  - IP100_Ship_011
+  - IP100_Ship_012
+  - IP100_Ship_013
+  - IP100_Ship_014
+  protectionTargetIds: []
+  unresolved: []
