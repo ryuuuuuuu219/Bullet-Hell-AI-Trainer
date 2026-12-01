@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -78,7 +78,8 @@ namespace Script
             catch (Exception ex)
             {
                 error = "主戦闘を開始できません: " + ex.Message;
-                RestoreCaller(); Active = null; callback = null;
+                RestoreCaller(restoreClockState: true);
+                Active = null; callback = null;
                 if (battleScene.IsValid() && battleScene.isLoaded)
                 {
                     returning = true;
@@ -119,7 +120,8 @@ namespace Script
             if(returning || Debrief==null || !Debrief.Ready)return;
             returning=true;callback=null;
             foreach(var root in debriefScene.GetRootGameObjects())root.SetActive(false);
-            RestoreCaller();Active=null;Debrief=null;
+            RestoreCaller(restoreClockState: false); 
+            Active =null;Debrief=null;
             int remaining=2;
             Action finished=()=>{if(--remaining==0)returning=false;};
             var battleUnload=SceneManager.UnloadSceneAsync(battleScene);
@@ -128,15 +130,32 @@ namespace Script
             if(resultUnload!=null)resultUnload.completed+=_=>finished();else finished();
         }
 
-        private static void RestoreCaller()
+
+        private static void RestoreCaller(bool restoreClockState)
         {
-            if (callerScene.IsValid() && callerScene.isLoaded) SceneManager.SetActiveScene(callerScene);
+            if (callerScene.IsValid() && callerScene.isLoaded)
+                SceneManager.SetActiveScene(callerScene);
+
             Time.timeScale = previousTimeScale;
-            for (int i=0; callerRoots != null && i<callerRoots.Length; i++)
-                if (callerRoots[i] != null) callerRoots[i].SetActive(enabledRoots[i]);
-            for (int i=0; clocks != null && i<clocks.Length; i++)
-                if (clocks[i] != null) { if (pausedClocks[i]) clocks[i].Pause(); else clocks[i].Resume(); }
+
+            // 呼出元を有効化する前に時計の状態を確定
+            for (int i = 0; clocks != null && i < clocks.Length; i++)
+            {
+                if (clocks[i] == null) continue;
+
+                if (restoreClockState && !pausedClocks[i])
+                    clocks[i].Resume();
+                else
+                    clocks[i].Pause();
+            }
+
+            for (int i = 0; callerRoots != null && i < callerRoots.Length; i++)
+            {
+                if (callerRoots[i] != null)
+                    callerRoots[i].SetActive(enabledRoots[i]);
+            }
         }
+
     }
 
 }
