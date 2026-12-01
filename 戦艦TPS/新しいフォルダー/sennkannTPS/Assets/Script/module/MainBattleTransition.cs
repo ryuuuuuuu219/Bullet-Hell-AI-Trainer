@@ -9,7 +9,11 @@ namespace Script
     public static class MainBattleTransition
     {
         public static MainBattle Active { get; private set; }
-        public static bool IsBusy => Active != null || returning || Debrief != null;
+        public static bool IsBusy =>
+    Active != null ||
+    returning ||
+    Debrief != null ||
+    debriefCleaningUp;
         public static DebriefScene Debrief {get;private set;}
         private static Scene callerScene, battleScene, debriefScene;
         private static GameObject[] callerRoots;
@@ -18,14 +22,15 @@ namespace Script
         private static bool[] pausedClocks;
         private static float previousTimeScale;
         private static Action<MainBattleResult> callback;
-        private static bool returning;
+        private static bool returning; 
+        private static bool debriefCleaningUp;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetSession()
         {
             Active = null; Debrief=null; returning = false; callback = null;
             callerScene = default; battleScene = default;
-            callerRoots = null; enabledRoots = null; clocks = null; pausedClocks = null;
+            callerRoots = null; enabledRoots = null; clocks = null; pausedClocks = null; debriefCleaningUp = false;
         }
 
         public static bool TryStart(StageData data, ShipBuildData build, Action<MainBattleResult> onReturn, out string error,ShipDamageState damage=null,RetreatShipResult[] enemySurvivors=null)
@@ -91,29 +96,140 @@ namespace Script
             }
         }
 
-        internal static bool TryShowDebrief(MainBattle battle,MainBattleResult result,out string error)
+
+        internal static bool TryShowDebrief(
+            MainBattle battle,
+            MainBattleResult result,
+            out string error)
         {
-            error=null;
-            if(returning || Active!=battle || result==null){error="結果遷移の状態が一致しません。";return false;}
+            error = null;
+
+            if (debriefCleaningUp)
+            {
+                error = "結果シーンの後始末中です。";
+                return false;
+            }
+
+            if (returning ||
+                Debrief != null ||
+                Active != battle ||
+                result == null)
+            {
+                error = "結果遷移の状態が一致しません。";
+                return false;
+            }
+
+            GameObject[] battleRoots = null;
+            bool[] battleRootStates = null;
+
+            debriefScene = default;
+
             try
             {
-                debriefScene=SceneManager.CreateScene("Debriefing");
+                // 戦闘シーンの状態を記録
+                battleRoots = battleScene.GetRootGameObjects();
+
+                battleRootStates = battleRoots
+                    .Select(root => root.activeSelf)
+                    .ToArray();
+
+                // 結果シーンを生成
+                debriefScene =
+                    SceneManager.CreateScene("Debriefing");
+
                 SceneManager.SetActiveScene(debriefScene);
-                var camera=new GameObject("Debrief camera").AddComponent<Camera>();
-                camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.black;
-                Debrief=new GameObject("Debrief result").AddComponent<DebriefScene>();
-                Debrief.Initialize(result,()=>callback?.Invoke(result.Snapshot()),ReturnToCaller);
-                foreach(var root in battleScene.GetRootGameObjects())root.SetActive(false);
+
+                var camera = new GameObject("Debrief camera")
+                    .AddComponent<Camera>();
+
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = Color.black;
+
+                Debrief = new GameObject("Debrief result")
+                    .AddComponent<DebriefScene>();
+
+                // 戦闘シーンを非アクティブ化
+                foreach (var root in battleRoots)
+                    if (root != null)
+                        root.SetActive(false);
+
+                // 結果確定処理を開始
+                Debrief.Initialize(
+                    result,
+                    () => callback?.Invoke(result.Snapshot()),
+                    ReturnToCaller
+                );
+
                 return true;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                error="結果シーンを開けません: "+ex.Message;
-                Debrief=null;SceneManager.SetActiveScene(battleScene);
-                if(debriefScene.IsValid() && debriefScene.isLoaded)SceneManager.UnloadSceneAsync(debriefScene);
+                error =
+                    "結果シーンを開けません: " + ex.Message;
+
+                Debrief = null;
+
+                // 不完全な結果シーンを非アクティブ化
+                if (debriefScene.IsValid() &&
+                    debriefScene.isLoaded)
+                {
+                    foreach (var root in
+                        debriefScene.GetRootGameObjects())
+                    {
+                        if (root != null)
+                            root.SetActive(false);
+                    }
+                }
+
+                // 戦闘シーンを復元
+                if (battleScene.IsValid() &&
+                    battleScene.isLoaded)
+                {
+                    SceneManager.SetActiveScene(battleScene);
+                }
+
+                if (battleRoots != null &&
+                    battleRootStates != null)
+                {
+                    for (int i = 0; i < battleRoots.Length; i++)
+                    {
+                        if (battleRoots[i] != null)
+                        {
+                            battleRoots[i].SetActive(
+                                battleRootStates[i]);
+                        }
+                    }
+                }
+
+                // 不完全な結果シーンをアンロード
+                if (debriefScene.IsValid() &&
+                    debriefScene.isLoaded)
+                {
+                    debriefCleaningUp = true;
+
+                    var cleanup = SceneManager.UnloadSceneAsync(
+                        debriefScene);
+
+                    if (cleanup != null)
+                    {
+                        cleanup.completed += _ =>
+                        {
+                            debriefScene = default;
+                            debriefCleaningUp = false;
+                        };
+                    }
+                    else
+                    {
+                        debriefCleaningUp = false;
+                    }
+                }
+
+                Debug.LogException(ex);
+
                 return false;
             }
         }
+
 
         public static void ReturnToCaller()
         {

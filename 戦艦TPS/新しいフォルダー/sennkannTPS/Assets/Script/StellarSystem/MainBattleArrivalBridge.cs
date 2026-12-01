@@ -68,36 +68,36 @@ namespace StellarSystem
                     build,
                     result =>
                     {
+
                         settlement ??= new DebriefSettlement(
                             // 1. 累積戦果の確定
                             () => registry?.RecordDebrief(result),
 
-                            // 2. 攻略保存・ソーティー終了
-                            () =>
-                            {
-                                registry?.CompleteBaseBattle(
-                                    completedBase, result);
+                            // 2. 恒久攻略状態の保存
+                            () => registry?.CommitBaseProgress(
+                                completedBase, result),
 
-                                if (!string.IsNullOrEmpty(registry?.ProgressError))
-                                    throw new InvalidOperationException(
-                                        registry.ProgressError);
-                            },
+                            // 3. ソーティーのリセット
+                            () => registry?.ResetSortie(),
 
-                            // 3. 自艦損傷の消去
+                            // 4. 攻略表示の更新
+                            () => registry?.RefreshProgressDisplay(),
+
+                            // 5. 自艦損傷の消去
                             () =>
                             {
                                 GetComponent<EncounterBattleBridge>()
                                     ?.ClearDamage();
                             },
 
-                            // 4. 帰還処理
+                            // 6. 帰還処理
                             () =>
                             {
                                 if (result.returnToBase)
                                     fleet.ReturnToHomeBase();
                             },
 
-                            // 5. マップ表示位置の更新
+                            // 7. マップ表示位置の更新
                             () =>
                             {
                                 if (!result.returnToBase) return;
@@ -110,14 +110,15 @@ namespace StellarSystem
                                 map.RestoreViewState(view);
                             },
 
-                            // 6. マップ時刻停止
+                            // 8. マップ時刻停止
                             () => clock.Pause(),
 
-                            // 7. 結果通知の確定
+                            // 9. 結果通知の確定
                             () => LastResult = result.Snapshot()
                         );
 
                         settlement.Apply();
+
                     },
                     out error,
                     GetComponent<EncounterBattleBridge>()?.PlayerDamage,

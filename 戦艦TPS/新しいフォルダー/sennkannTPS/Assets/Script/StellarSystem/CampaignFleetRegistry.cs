@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Script;
@@ -97,19 +97,61 @@ namespace StellarSystem
             if(double.IsNaN(t)||double.IsInfinity(t)||speed<=0||start+t>end)return false;
             day=start+t;point=target+velocity*t;return true;
         }
+
         public void ResetSortie()
         {
-            if(!Ready)return;
-            ResetDebriefSortie();
+            if (!Ready) return;
+
+            // 状態変更前に必要な参照を検証
+            var targets = fleets.Values.Select(fleet =>
+            {
+                if (fleet == null)
+                    throw new InvalidOperationException(
+                        "マップ部隊が存在しません。");
+
+                var collider = fleet.GetComponent<EngageCollider>();
+
+                if (collider == null)
+                    throw new InvalidOperationException(
+                        fleet.fleetName + ": EngageColliderがありません。");
+
+                return new
+                {
+                    Fleet = fleet,
+                    Collider = collider
+                };
+            }).ToArray();
+
+            foreach (var group in retreats)
+            {
+                if (group.fleet != null &&
+                    group.fleet.GetComponent<EngageCollider>() == null)
+                {
+                    throw new InvalidOperationException(
+                        "撤退部隊のEngageColliderがありません。");
+                }
+            }
+
+            // 検証成功後に状態を変更
             ClearRetreats();
             attempts.Clear();
-            foreach(var fleet in fleets.Values)
+
+            foreach (var target in targets)
             {
-                fleet.availableFromDay=0;
-                fleet.GetComponent<EngageCollider>().encounterEnabled=fleet.movementMode!=EnemyMovementMode.LinearAttack;
+                target.Fleet.availableFromDay = 0;
+
+                target.Collider.encounterEnabled =
+                    target.Fleet.movementMode !=
+                        EnemyMovementMode.LinearAttack;
             }
+
             ApplyPermanentDisables();
+
+            // 最後に累積台帳を初期化
+            ResetDebriefSortie();
         }
+
+
         public void PlanAttacks()
         {
             if(!Ready)Initialize();if(!player.IsTraveling)return;

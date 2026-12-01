@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Script;
 using UnityEngine;
@@ -56,5 +56,47 @@ namespace StellarSystem
                 if(IsBaseCleared(id))stage.progress=StageProgress.Cleared;
             }
         }
+
+
+        public void CommitBaseProgress(
+            string baseId,
+            MainBattleResult result)
+        {
+            if (result == null)
+                throw new ArgumentNullException(nameof(result));
+
+            if (result.outcome != BattleOutcome.Victory)
+                return;
+
+            try
+            {
+                var store = ProgressStore
+                    ?? CampaignProgressStore.Default;
+
+                var data = store.MarkCleared(baseId);
+
+                clearedBases.Clear();
+
+                foreach (var id in data.clearedBases)
+                    clearedBases.Add(id);
+
+                pendingClear = null;
+                ProgressError = null;
+            }
+            catch (Exception ex)
+            {
+                ProgressError =
+                    "攻略状態の保存に失敗しました: " + ex.Message;
+
+                clock?.Pause();
+                throw;
+            }
+        }
+
+        public void RefreshProgressDisplay()
+        {
+            UpdateProgressDisplay();
+        }
+
     }
 }
