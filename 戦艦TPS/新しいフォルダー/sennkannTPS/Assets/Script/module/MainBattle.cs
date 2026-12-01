@@ -208,16 +208,44 @@ namespace Script
         void Update()
         {
             Tick(result==null ? Time.deltaTime : Time.unscaledDeltaTime); if(result!=null || mounts==null) return;
-            Vector2? aim=null; var mouse=Mouse.current;
-            if(mouse!=null && mouse.leftButton.isPressed && view!=null)
-            { var p=mouse.position.ReadValue(); if(!new Rect(10,10,400,150).Contains(new Vector2(p.x,Screen.height-p.y)) && !AmmoRect.Contains(new Vector2(p.x,Screen.height-p.y))) aim=(Vector2)view.ScreenToWorldPoint(new Vector3(p.x,p.y,-view.transform.position.z)); }
-            foreach(var mount in mounts) if(mount!=null) mount.TickManualWeapon(Time.deltaTime,aim,bullets.transform);
+
+            Vector2? aim = null;
+            var mouse = Mouse.current;
+
+            if (mouse != null &&
+                mouse.leftButton.isPressed &&
+                view != null)
+            {
+                var p = mouse.position.ReadValue();
+
+                Vector2 guiPosition = new Vector2(
+                    p.x,
+                    Screen.height - p.y
+                );
+
+                bool overUI =
+                    new Rect(10, 10, 400, 150).Contains(guiPosition) ||
+                    AmmoRect.Contains(guiPosition) ||
+                    ZoomRect.Contains(guiPosition);
+
+                if (!overUI)
+                {
+                    aim = (Vector2)view.ScreenToWorldPoint(
+                        new Vector3(
+                            p.x,
+                            p.y,
+                            -view.transform.position.z
+                        )
+                    );
+                }
+            }
+            
+            foreach (var mount in mounts) if(mount!=null) mount.TickManualWeapon(Time.deltaTime,aim,bullets.transform);
         }
         void LateUpdate()
         {
             if(view==null || Player==null) return;
             view.transform.position=new Vector3(Player.transform.position.x,Player.transform.position.y,-10);
-            if(Mouse.current!=null) view.orthographicSize=Mathf.Clamp(view.orthographicSize-Mouse.current.scroll.ReadValue().y*10,encounter ? 250 : 1000,encounter ? 2500 : 30000);
         }
         void OnGUI()
         {
@@ -248,8 +276,46 @@ namespace Script
                 GUILayout.Label("W/S：速度　A/D：旋回　左クリック：射撃\nホイール：ズーム");
             }
             GUILayout.EndArea();
-            if(result==null) DrawAmmo();
+            if (result == null) { DrawAmmo(); DrawZoom(); }
         }
+
+        int MaxZoomSizeID => encounter ? 4 : 8; 
+        float[] ZoomSize => new float[] { 100f, 200f, 400f, 800f, 1600f, 3200f, 6400f, 12800f, 25600f };
+        int CurrentZoomSizeID = 0;
+
+        Rect ZoomRect => new Rect(
+            Screen.width - 230,
+            10,
+            220,
+            50
+        );
+        void DrawZoom()
+        {
+            if (view == null) return;
+
+            GUILayout.BeginArea(ZoomRect, GUI.skin.box);
+            GUILayout.BeginHorizontal();
+
+            if (GUILayout.Button("-", GUILayout.Width(40)))
+            {
+                view.orthographicSize = ZoomSize[Mathf.Clamp(--CurrentZoomSizeID, 0, MaxZoomSizeID)];
+            }
+
+            GUILayout.Label(
+                view.orthographicSize.ToString("F0"),
+                GUILayout.ExpandWidth(true)
+            );
+
+            if (GUILayout.Button("+", GUILayout.Width(40)))
+            {
+                view.orthographicSize = ZoomSize[Mathf.Clamp(++CurrentZoomSizeID, 0, MaxZoomSizeID)];
+            }
+
+            GUILayout.EndHorizontal();
+            GUILayout.EndArea();
+        }
+
+
         void DrawSettlementErrorGUI()
         {
             if (transitionError == null && rewardError == null)
