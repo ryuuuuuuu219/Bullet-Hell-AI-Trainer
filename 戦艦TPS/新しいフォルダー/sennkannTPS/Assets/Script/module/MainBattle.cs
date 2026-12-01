@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -208,8 +208,23 @@ namespace Script
         }
         void OnGUI()
         {
-            if(stage==null) return;
-            if(result!=null) { var color=GUI.color; GUI.color=new Color(0,0,0,FadeProgress); GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture); GUI.color=color; }
+            if (stage == null) return;
+
+            if (result != null)
+            {
+                var color = GUI.color;
+
+                GUI.color = new Color(0, 0, 0, FadeProgress);
+                GUI.DrawTexture(
+                    new Rect(0, 0, Screen.width, Screen.height),
+                    Texture2D.whiteTexture
+                );
+
+                GUI.color = color;
+
+                DrawSettlementErrorGUI();
+                return;
+            }
             GUILayout.BeginArea(new Rect(10,10,400,150),GUI.skin.box);
             GUILayout.Label(stage.stageId+(encounter ? " 道中戦闘 / " : " 主戦闘 / ")+(result?.reason ?? "戦闘中"));
             if(result==null)
@@ -219,11 +234,39 @@ namespace Script
                 GUILayout.Label($"自艦HP {Player.CoreHealth:F0}/{Player.CoreHealthLimit:F0}　残存攻撃対象 {Formation.VictoryTargets.Count(Present)}");
                 GUILayout.Label("W/S：速度　A/D：旋回　左クリック：射撃\nホイール：ズーム");
             }
-            if(transitionError!=null) { GUILayout.Label(transitionError); if(GUILayout.Button("結果シーンを再試行")) ReturnToMap(); }
-            if(rewardError!=null) { GUILayout.Label(rewardError); if(GUILayout.Button("報酬保存を再試行")) Settle(); }
             GUILayout.EndArea();
             if(result==null) DrawAmmo();
         }
+        void DrawSettlementErrorGUI()
+        {
+            if (transitionError == null && rewardError == null)
+                return;
+
+            GUILayout.BeginArea(
+                new Rect(10, 10, 400, 150),
+                GUI.skin.box
+            );
+
+            if (rewardError != null)
+            {
+                GUILayout.Label(rewardError);
+
+                if (GUILayout.Button("報酬保存を再試行"))
+                    Settle();
+            }
+
+            if (transitionError != null)
+            {
+                GUILayout.Label(transitionError);
+
+                if (GUILayout.Button("結果シーンを再試行"))
+                    ReturnToMap();
+            }
+
+            GUILayout.EndArea();
+        }
+
+
         void OnDestroy() { if(material!=null) Destroy(material); if(stage!=null) { Destroy(stage.formation); Destroy(stage); } }
     }
 }

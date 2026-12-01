@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using Script;
 using UnityEngine;
@@ -58,23 +58,73 @@ namespace StellarSystem
                 var registry=GetComponent<CampaignFleetRegistry>();RetreatShipResult[] health=null;
                 if(registry!=null)prepared=registry.PrepareBaseBattle(PendingBaseId,stage,out health);
                 if(!string.IsNullOrEmpty(registry?.ProgressError)){Error=registry.ProgressError;return false;}
-                string completedBase=PendingBaseId;bool progressApplied=false;
-                bool ok=MainBattleTransition.TryStart(prepared!=null?prepared:stage,build,result=>{
-                    registry?.RecordDebrief(result);
-                    LastResult=result.Snapshot();GetComponent<EncounterBattleBridge>()?.ClearDamage();
-                    if(!progressApplied)
+
+                string completedBase = PendingBaseId;
+
+                DebriefSettlement settlement = null;
+
+                bool ok = MainBattleTransition.TryStart(
+                    prepared != null ? prepared : stage,
+                    build,
+                    result =>
                     {
-                        registry?.CompleteBaseBattle(completedBase,result);
-                        if(!string.IsNullOrEmpty(registry?.ProgressError))throw new InvalidOperationException(registry.ProgressError);
-                        progressApplied=true;
-                    }
-                    if(result.returnToBase)
-                    {
-                        fleet.ReturnToHomeBase();var view=map.CaptureViewState();view.planetID=4;view.lagrangeID=2;map.RestoreViewState(view);
-                    }
-                    clock.Pause();
-                },out error,GetComponent<EncounterBattleBridge>()?.PlayerDamage,health);
-                Error=ok?null:error;
+                        settlement ??= new DebriefSettlement(
+                            // 1. 累積戦果の確定
+                            () => registry?.RecordDebrief(result),
+
+                            // 2. 攻略保存・ソーティー終了
+                            () =>
+                            {
+                                registry?.CompleteBaseBattle(
+                                    completedBase, result);
+
+                                if (!string.IsNullOrEmpty(registry?.ProgressError))
+                                    throw new InvalidOperationException(
+                                        registry.ProgressError);
+                            },
+
+                            // 3. 自艦損傷の消去
+                            () =>
+                            {
+                                GetComponent<EncounterBattleBridge>()
+                                    ?.ClearDamage();
+                            },
+
+                            // 4. 帰還処理
+                            () =>
+                            {
+                                if (result.returnToBase)
+                                    fleet.ReturnToHomeBase();
+                            },
+
+                            // 5. マップ表示位置の更新
+                            () =>
+                            {
+                                if (!result.returnToBase) return;
+
+                                var view = map.CaptureViewState();
+
+                                view.planetID = 4;
+                                view.lagrangeID = 2;
+
+                                map.RestoreViewState(view);
+                            },
+
+                            // 6. マップ時刻停止
+                            () => clock.Pause(),
+
+                            // 7. 結果通知の確定
+                            () => LastResult = result.Snapshot()
+                        );
+
+                        settlement.Apply();
+                    },
+                    out error,
+                    GetComponent<EncounterBattleBridge>()?.PlayerDamage,
+                    health
+                );
+
+                Error = ok?null:error;
                 if(ok){PendingBaseId=null;requested=false;}
                 return ok;
             }

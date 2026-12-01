@@ -1,4 +1,4 @@
-using Script;
+﻿using Script;
 using UnityEngine;
 
 namespace StellarSystem
@@ -40,23 +40,85 @@ namespace StellarSystem
             }
             if(enemy==null || enemy.encounterStage==null){Error="この部隊の道中StageDataが未登録です。";return false;}
             if(!ShipBuildStore.TryLoad(out var build,out string error)){Error=error;return false;}
-            clock.Pause();starting=true;
-            bool retreatApplied=false,resetApplied=false;
-            bool ok=MainBattleTransition.TryStartEncounter(enemy.encounterStage,build,damage,result=>{
-                GetComponent<CampaignFleetRegistry>()?.RecordDebrief(result);
-                if(!result.returnToBase && !retreatApplied)
-                {GetComponent<CampaignFleetRegistry>()?.AcceptRetreatResult(enemy,result);retreatApplied=true;}
-                if(result.returnToBase)
+
+            clock.Pause();
+            starting = true;
+
+            DebriefSettlement settlement = null;
+
+            bool ok = MainBattleTransition.TryStartEncounter(
+                enemy.encounterStage,
+                build,
+                damage,
+                result =>
                 {
-                    if(!resetApplied){GetComponent<CampaignFleetRegistry>()?.ResetSortie();resetApplied=true;}
-                    fleet.ReturnToHomeBase();
-                    var map=GetComponent<StellarSystemMap>();var state=map.CaptureViewState();
-                    state.planetID=4;state.lagrangeID=2;map.RestoreViewState(state);
-                }
-                LastResult=result.Snapshot();pending=result.Snapshot();
-                damage=result.fullyRecovered ? null : result.playerDamage?.Snapshot();
-            },out error,GetComponent<CampaignFleetRegistry>()?.SurvivorsFor(enemy));
-            starting=false;Error=ok ? null : error;return ok;
+                    var registry = GetComponent<CampaignFleetRegistry>();
+
+                    settlement ??= new DebriefSettlement(
+                        // 1. 累積戦果の確定
+                        () => registry?.RecordDebrief(result),
+
+                        // 2. 敵部隊状態の更新
+                        () =>
+                        {
+                            if (!result.returnToBase)
+                                registry?.AcceptRetreatResult(enemy, result);
+                        },
+
+                        // 3. ソーティーのリセット
+                        () =>
+                        {
+                            if (result.returnToBase)
+                                registry?.ResetSortie();
+                        },
+
+                        // 4. 帰還処理
+                        () =>
+                        {
+                            if (result.returnToBase)
+                                fleet.ReturnToHomeBase();
+                        },
+
+                        // 5. マップ表示位置の更新
+                        () =>
+                        {
+                            if (!result.returnToBase) return;
+
+                            var map = GetComponent<StellarSystemMap>();
+                            var state = map.CaptureViewState();
+
+                            state.planetID = 4;
+                            state.lagrangeID = 2;
+
+                            map.RestoreViewState(state);
+                        },
+
+                        // 6. 自艦損傷の更新
+                        () =>
+                        {
+                            damage = result.fullyRecovered
+                                ? null
+                                : result.playerDamage?.Snapshot();
+                        },
+
+                        // 7. 結果通知の確定
+                        () =>
+                        {
+                            LastResult = result.Snapshot();
+                            pending = result.Snapshot();
+                        }
+                    );
+
+                    settlement.Apply();
+                },
+                out error,
+                GetComponent<CampaignFleetRegistry>()?.SurvivorsFor(enemy)
+            );
+
+            starting = false;
+            Error = ok ? null : error;
+            return ok;
+
         }
         void Update()
         {
