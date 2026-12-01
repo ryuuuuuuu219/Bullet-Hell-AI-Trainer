@@ -187,3 +187,28 @@ Family ID	系列・区分	名称・展開候補	CatalogId	説明文案
 ## 実装時の注意
 
 現行 `MvpWeaponDefinition` に `Description` を追加し、既存7件に説明文を設定する。将来候補は性能未定のまま稼働中の `MvpWeaponCatalog.Entries` へ追加しない。現行GetはLocalIdを配列添字として扱い、建造UIも7枠固定のため、候補の追加には別途互換設計が必要。説明文は保存形式変更を必要としない。コード適用・実行検証は未実施。
+
+## 照準対象の定義
+既存の WeaponTargetCategory はFlags enumとして定義されています。
+[Flags]
+public enum WeaponTargetCategory
+{
+    None     = 0,
+    Ship     = 1,
+    Aircraft = 2,
+    Missile  = 4
+}
+
+
+CSVでは整数値として保存可能です。
+値	照準可能対象
+0	なし
+1	対艦
+2	対艦載機
+3	対艦・対艦載機
+4	対ミサイル
+5	対艦・対ミサイル
+6	対艦載機・対ミサイル
+7	全対象
+
+これは兵装自体が照準可能な対象を表す項目であり、Family IDによって決まる被照準対象としての分類とは別です。
