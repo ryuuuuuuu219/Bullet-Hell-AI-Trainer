@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -779,21 +779,90 @@ namespace Script
                 if (HasFinished) DrawFrame();
             }
             if (!manualWeaponAllocation) return;
+
+            bool usesInventory = UsesInventory;
+
             for (int i = 0; i < requestedWeaponCounts.Length; i++)
             {
+                int owned = 128;
+
+                if (usesInventory)
+                {
+                    try
+                    {
+                        owned = GetOwnedWeaponCount(i);
+                    }
+                    catch (System.Exception ex)
+                    {
+                        GUILayout.Label(
+                            "所持兵装の読込失敗：" + ex.Message);
+                        return;
+                    }
+                }
+
+                int maxCount = Mathf.Min(owned, 128);
+                int previousCount = requestedWeaponCounts[i];
+
+                requestedWeaponCounts[i] = Mathf.Clamp(
+                    requestedWeaponCounts[i], 0, maxCount);
+
                 GUILayout.BeginHorizontal();
-                GUILayout.Label(weaponKindLabels[i], GUILayout.Width(i >= 4 ? 300 : 110));
-                GUI.enabled = requestedWeaponCounts[i] > 0;
-                bool minus = GUILayout.Button("−", GUILayout.Width(36));
-                GUI.enabled = true;
-                GUILayout.Label(requestedWeaponCounts[i].ToString(), GUILayout.Width(42));
-                bool plus = GUILayout.Button("＋", GUILayout.Width(36));
+
+                // 兵装名
+                GUILayout.Label(
+                    weaponKindLabels[i],
+                    GUILayout.Width(i >= 4 ? 300 : 110));
+
+                // 所持数
+                if (usesInventory)
+                {
+                    GUILayout.Label(
+                        $"所持：{owned}",
+                        GUILayout.Width(80));
+                }
+
+                bool previousEnabled = GUI.enabled;
+
+                // 減少ボタン
+                GUI.enabled = previousEnabled &&
+                    requestedWeaponCounts[i] > 0;
+
+                bool minus = GUILayout.Button(
+                    "−", GUILayout.Width(36));
+
+                GUI.enabled = previousEnabled;
+
+                // 現在の搭載数
+                GUILayout.Label(
+                    requestedWeaponCounts[i].ToString(),
+                    GUILayout.Width(42));
+
+                // 増加ボタン
+                GUI.enabled = previousEnabled &&
+                    requestedWeaponCounts[i] < maxCount;
+
+                bool plus = GUILayout.Button(
+                    "＋", GUILayout.Width(36));
+
+                GUI.enabled = previousEnabled;
+
                 DrawCannonMode(i);
+
                 GUILayout.EndHorizontal();
-                if (!minus && !plus) continue;
-                requestedWeaponCounts[i] = Mathf.Clamp(requestedWeaponCounts[i] + (plus ? 1 : -1), 0, 128);
-                if (HasFinished) DrawFrame();
+
+                requestedWeaponCounts[i] = Mathf.Clamp(
+                    requestedWeaponCounts[i]
+                    + (plus ? 1 : 0)
+                    - (minus ? 1 : 0),
+                    0,
+                    maxCount);
+
+                if (previousCount != requestedWeaponCounts[i])
+                {
+                    if (HasFinished) DrawFrame();
+                }
             }
+
             int available = Mathf.Max(0, DisplayedTileCount - 1);
             GUILayout.Label($"指定砲塔数：{RequestedTurretTotal} ／ 現在の使用可能区画：{available}", labelStyle);
             if (RequestedTurretTotal > available)

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using UnityEngine;
 
@@ -50,5 +50,22 @@ namespace Script
                 }
             }
         }
+
+
+        private int GetOwnedWeaponCount(int weaponID)
+        {
+            if (ownedInventory == null)
+                ownedInventory = InventoryStore.Default.Load();
+
+            var definition = MvpWeaponCatalog.Get(weaponID);
+
+            return ownedInventory.items
+                .Where(item =>
+                    item.kind == OwnedItemKind.Weapon &&
+                    item.family == (int)definition.Family &&
+                    item.catalogId == definition.CatalogId)
+                .Sum(item => item.quantity);
+        }
+
     }
 }
