@@ -151,15 +151,28 @@ namespace Script
             {
                 var flags=Formation.Flagships.Where(Present).Select(g=>g.GetComponent<BattleshipInstance>()).ToArray();
                 enemiesRetreating=flags.Length<=stage.retreatFlagshipCount && flags.Any(s=>s.CoreHealth<=s.CoreHealthLimit*stage.retreatHpRatio);
-                if(enemiesRetreating) foreach(var ship in Formation.Ships.Where(p=>p.Key!="player").Select(p=>p.Value))
-                { ship.GetComponent<ShipSteeringAI>().enabled=false; ship.GetComponent<ShipMovement>().exitAtBoundary=true; }
+                if (enemiesRetreating)
+                    foreach (var ship in Formation.Ships
+                        .Where(p => p.Key != "player"
+                            && p.Value != null
+                            && Present(p.Value.gameObject))
+                        .Select(p => p.Value))
+                    {
+                        ship.GetComponent<ShipSteeringAI>().enabled = false;
+                        ship.GetComponent<ShipMovement>().exitAtBoundary = true;
+                    }
             }
-            if(enemiesRetreating) foreach(var ship in Formation.Ships.Where(p=>p.Key!="player" && Present(p.Value.gameObject)).Select(p=>p.Value))
-            {
-                var motor=ship.GetComponent<ShipMovement>(); motor.SetThrottle(ShipThrottle.AheadFull);
-                float desired=Mathf.Atan2(stage.retreatDirection.y,stage.retreatDirection.x)*Mathf.Rad2Deg;
-                motor.TurnInput=Mathf.Clamp(Mathf.DeltaAngle(ship.transform.eulerAngles.z+90,desired)/Mathf.Max(.001f,motor.EffectiveMaximumTurnSpeed*Mathf.Max(.001f,dt)),-1,1);
-            }
+            if (enemiesRetreating)
+                foreach (var ship in Formation.Ships
+                    .Where(p => p.Key != "player"
+                        && p.Value != null
+                        && Present(p.Value.gameObject))
+                    .Select(p => p.Value))
+                {
+                    var motor=ship.GetComponent<ShipMovement>(); motor.SetThrottle(ShipThrottle.AheadFull);
+                    float desired=Mathf.Atan2(stage.retreatDirection.y,stage.retreatDirection.x)*Mathf.Rad2Deg;
+                    motor.TurnInput=Mathf.Clamp(Mathf.DeltaAngle(ship.transform.eulerAngles.z+90,desired)/Mathf.Max(.001f,motor.EffectiveMaximumTurnSpeed*Mathf.Max(.001f,dt)),-1,1);
+                }
             RetreatSeconds=RetreatHeld ? RetreatSeconds+dt : 0;
             if(RetreatSeconds>=10) Complete(BattleOutcome.Retreat,"プレイヤー撤退");
         }
