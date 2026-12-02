@@ -1,0 +1,79 @@
+架空言語・語根生成規則
+① 日英交互合成
+
+長い単語を基底語とし、短い単語を偶数文字目に挿入する。短い単語を使い切った場合、基底語の残りを連結する。
+
+② 子音連続の解消
+
+子音が連続する場合、その連続部分にある偶数文字目の子音を、アルファベット順で直後の母音まで切り上げる。
+
+例：g → i、d → e、k → o
+
+③ 母音・子音別シーザー変換
+
+母音と子音をそれぞれ独立した循環配列として、3文字先にシフトする。
+
+工程	処理
+1. 原語取得	日本語のローマ字表記と英単語を取得
+2. 基底語選択	文字数の長い方を採用。同数ならランダム
+3. 交互合成	短い方の文字を偶数文字目に挿入。余剰文字は末尾に連結
+4. 子音連続解消	連続する子音のうち、偶数文字目をアルファベット順で次の母音まで切り上げる
+5. 母音連続処理	そのまま維持
+6. 音韻変換	母音・子音それぞれの循環配列内で+3シフト
+
+基礎語彙の生成
+原義	日本語	英語	生成語
+神	kami	god	Naoequa
+眼	me	eye	Uecuu
+涙	namida	tear	Riouqoaiho
+礎	ishizue	foundation	Jaewiarahooixuaer
+光	hikari	light	Leaanaoavia
+端	hashi	edge	Luouwalua
+海	umi	sea	Wiuqoa
+子	ko	child	Geleaeh
+環	wa	ring	Voaora
+歪	yugami	distortion	Hoaiwaxoeevaxaer
+星	hoshi	star	Lieiwolia
+天	sora	sky	Wieevoo
+地	tsuchi	earth	Xuwoiigilaa
+主	shu	main	Qiolair
+副	fuku	sub	Jiiinui
+基	ki	base	Feoawu
+白	shiro	white	Wolaaavieu
+青	ao	blue	Fopeiu
+黄	kiiro	yellow	Ceuapapieez
+階梯	kaitei	ladder	Neooauxuuuav
+域	iki	region	Vauekaaer
+簒奪	ubau	usurp	Iiwuiovis
+倅	segare	son	Wiuekeovu
+窩	kubomi	socket	Niiefueequax
+
+人力でカタカナ化
+
+ナオエクア
+ウエクゥ
+リオウコアイホ
+ジャエウィアラホーイクスアエア
+レアナオアヴィア
+ルオウワルア
+ウィウコア
+ゲレアエ
+ヴォアオラ
+ホアイワックスオエーヴァックスアエア
+リエイウォリア
+ウィエーヴォー
+クスウォイーギラー
+キオライア
+ジーヌイ
+フェオアウ
+ウォラービュー
+フォペイウ
+ケウアパピエーズ
+ネオーアウックスーアブ
+ヴァウエカーエア
+イーウイオヴィス
+ウィオエケオブ
+ニーエフエークアックス
+
+ここまでやって本題から逸れていることに気が付いた
+やめます
