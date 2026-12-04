@@ -262,4 +262,4 @@ var build = new ShipBuildData
 
 ## 11. 工程14b資産化（2026-12-01）
 
-PX.asset、PX_Formation.asset、PXFastGunboat.assetを登録。候補のstageId=PX／formationId=PX_Formation／instanceId=PX_Ship_001を実装用に採用した。三角コア270°・seed233、兵装・装甲・設備・TOr/C1・難易度6を入力し、生成・低HP時撤退なし・撃破勝利をPlay Mode検証済み。砲方式は本書のとおり既存Powder既定値を使用。上記残作業一覧は資産化前の記録で、現在の残件はマップ追従・攻略保存・通し受入。詳細は[実装記録](../../../企画・開発/資料管理/実装記録：工程14b_PX.md)。
+PX.asset、PX_Formation.asset、PXFastGunboat.assetを登録。候補のstageId=PX／formationId=PX_Formation／instanceId=PX_Ship_001を実装用に採用した。三角コア270°・seed233、兵装・装甲・設備・TOr/C1・難易度6を入力し、生成・低HP時撤退なし・撃破勝利をPlay Mode検証済み。砲方式は本書のとおり既存Powder既定値を使用。上記残作業一覧は資産化前の記録で、現在の残件はマップ追従・攻略保存・通し受入。詳細は[[実装記録：工程14b_PX.md|実装記録]]。
