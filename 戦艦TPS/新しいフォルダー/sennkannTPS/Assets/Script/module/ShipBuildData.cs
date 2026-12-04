@@ -15,7 +15,7 @@ namespace Script
 
     // Local build slots use the existing runtime weapon order, not reward catalogue IDs.
     [Serializable]
-    public sealed class ShipBuildData
+    public sealed partial class ShipBuildData
     {
         public int version = 1;
         public int seed;
@@ -95,6 +95,7 @@ namespace Script
                 error = "設備の追加性能が定義範囲外です。";
             else if (requireCountMatch && referenceSections != weaponCounts.Sum() + armor.Sum(a => a.count))
                 error = "目安区画数＝砲塔区画数＋装甲区画数にしてください（コアの+1は不要）。";
+            if(error==null && !ValidateWeaponSlots(out error))return false;
             return error == null;
         }
 

@@ -27,6 +27,7 @@ namespace Script
         private Vector2? fixedAimPoint;
         private WeaponTarget guidanceTarget;
         private bool tracksTarget, targetLost;
+        private WeaponTarget missileMarker;
 
         public enum Affect
         {
@@ -86,6 +87,13 @@ namespace Script
                 ? lineOfSight.normalized : projectile.direction;
             projectile.CreateDisplay(sourceMaterial, ColorFor(weapon.Kind), weapon.Kind != BattleshipWeaponKind.MachineGun);
             projectile.EnsureFlight();
+            if(weapon.Kind==BattleshipWeaponKind.AntiShipMissile)
+            {
+                projectile.missileMarker=obj.AddComponent<WeaponTarget>();
+                projectile.missileMarker.category=WeaponTargetCategory.Missile;
+                projectile.missileMarker.friend=source.Owner.TryGetComponent(out IFF iff) && iff.IsFriend;
+                projectile.missileMarker.velocity=projectile.direction*projectile.speed;
+            }
             if (weapon.Definition != null && weapon.Definition.IsBeam)
                 projectile.flight.FuseDistance = weapon.Definition.Range;
             if (projectile.ProjectileAffect == Affect.HE)
@@ -160,6 +168,7 @@ namespace Script
             flight.Advance(dt, speed, decay,drift);
             power = flight.Power; penetration = flight.Penetration; direction = flight.Direction;
             transform.position = new Vector3(flight.Position.x, flight.Position.y, transform.position.z);
+            if(missileMarker!=null)missileMarker.velocity=direction*speed;
             if (flight.Stopped) Destroy(gameObject);
         }
 

@@ -60,6 +60,9 @@ namespace Script
                 radarCorrection = radar, heatGainReduction = heatReduction, emGainReduction = emReduction, heatCapOffset = heatCap, emCapOffset = emCap };
             data.cannonModes = (CannonMode[])cannonModes.Clone();
             for (int i = 0; i < requestedWeaponCounts.Length; i++) { data.weaponIDs[i] = i; data.weaponCounts[i] = requestedWeaponCounts[i]; }
+            if(!EnsureWeaponSlots()){error=slotMigrationError;return false;}
+            try{data.SetWeaponSlots(constructionSlots);}
+            catch(System.ArgumentException ex){error=ex.Message;return false;}
             for (int i = 0; i < 3; i++) data.armor[i] = new ShipArmorSettings {
                 count = requestedArmorCounts[i], hpSettingID = armorHPSettings[i], defenseThicknessSettingID = armorDefenseSettings[i] };
             if (UsesInventory && !TryApplyOwnedEquipment(data,out error)) return false;
@@ -68,6 +71,7 @@ namespace Script
 
         private void ApplySavedBuild(ShipBuildData data)
         {
+            data.TryGetWeaponSlots(out constructionSlots,out slotMigrationError);
             selectedEquipment=data.equipmentInstanceIds == null ? System.Array.Empty<string>() : (string[])data.equipmentInstanceIds.Clone();
             selectedTactic=data.tacticInstanceId;
             tacticSelection=null; tacticLoadError=null;

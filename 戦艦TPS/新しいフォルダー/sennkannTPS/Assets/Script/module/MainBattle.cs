@@ -228,7 +228,8 @@ namespace Script
                 bool overUI =
                     new Rect(10, 10, 400, 150).Contains(guiPosition) ||
                     AmmoRect.Contains(guiPosition) ||
-                    ZoomRect.Contains(guiPosition);
+                    ZoomRect.Contains(guiPosition) ||
+                    Player.GetComponent<ShipFireControl>().PanelRect.Contains(guiPosition);
 
                 if (!overUI)
                 {
@@ -242,7 +243,7 @@ namespace Script
                 }
             }
             
-            foreach (var mount in mounts) if(mount!=null) mount.TickManualWeapon(Time.deltaTime,aim,bullets.transform);
+            Player.GetComponent<ShipFireControl>().Tick(Time.deltaTime,aim,bullets.transform);
         }
         void LateUpdate()
         {
@@ -278,7 +279,7 @@ namespace Script
                 GUILayout.Label("W/S：速度　A/D：旋回　左クリック：射撃\nホイール：ズーム");
             }
             GUILayout.EndArea();
-            if (result == null) { DrawAmmo(); DrawZoom(); }
+            if (result == null) { DrawAmmo(); DrawZoom(); Player.GetComponent<ShipFireControl>().DrawPanel(); }
         }
 
         int MaxZoomSizeID => encounter ? 4 : 8; 

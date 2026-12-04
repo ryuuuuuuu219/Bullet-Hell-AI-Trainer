@@ -73,12 +73,18 @@ namespace Script
             var roles = Enumerable.Repeat(BattleshipSectionRole.Armor, armorCount)
                 .Concat(Enumerable.Repeat(BattleshipSectionRole.Turret, turretCount)).ToList();
             Shuffle(roles, random);
-            var weapons = new List<int>();
-            for (int i = 0; i < 7; i++)
-                for (int j = 0; j < data.weaponCounts[i] && weapons.Count < turretCount; j++) weapons.Add(data.weaponIDs[i]);
+            var weapons = new List<(int id,int slot)>();
+            var slots=data.weaponSlots!=null && data.weaponSlots.Length>0 ? data.weaponSlots : null;
+            if(playerControlled && !data.TryGetWeaponSlots(out slots,out error))throw new ArgumentException(error);
+            if(slots!=null)
+            {
+                for(int i=0;i<slots.Length;i++)for(int j=0;j<slots[i].count && weapons.Count<turretCount;j++)weapons.Add((slots[i].weaponId,i));
+            }
+            else for(int i=0;i<7;i++)
+                for(int j=0;j<data.weaponCounts[i] && weapons.Count<turretCount;j++)weapons.Add((data.weaponIDs[i],0));
             Shuffle(weapons, random);
             // Count mounted turret sections, merging duplicate build slots of the same kind.
-            var mountedCounts = weapons.GroupBy(id => id).ToDictionary(group => group.Key, group => group.Count());
+            var mountedCounts = weapons.GroupBy(item => item.id).ToDictionary(group => group.Key, group => group.Count());
             var armorKinds = new List<int>();
             for (int i = 0; i < 3; i++)
                 for (int j = 0; j < data.armor[i].count && armorKinds.Count < armorCount; j++) armorKinds.Add(i);
@@ -95,7 +101,9 @@ namespace Script
                 BattleshipWeaponRuntime weapon = null;
                 if (role == BattleshipSectionRole.Turret)
                 {
-                    int weaponId = weapons[weaponIndex++];
+                    var assignment=weapons[weaponIndex++];
+                    int weaponId=assignment.id;
+                    section.FireControlSlot=assignment.slot;
                     weapon = MvpWeaponCatalog.CreateRuntime(weaponId, data.seed + i, mountedCounts[weaponId]);
                     weapon.Spread *= 1-data.spreadReduction;
                     weapon.Interval = Math.Max(.1f,weapon.Interval*(1-data.reloadReduction));
@@ -131,6 +139,7 @@ namespace Script
             ship.GetComponent<ShipMovement>().enabled = !stationary;
             root.AddComponent<WeaponTarget>();
             root.AddComponent<ShipFiringAI>().enabled = !stationary && !playerControlled;
+            if(playerControlled)root.AddComponent<ShipFireControl>().Initialize(slots);
             return ship;
         }
 

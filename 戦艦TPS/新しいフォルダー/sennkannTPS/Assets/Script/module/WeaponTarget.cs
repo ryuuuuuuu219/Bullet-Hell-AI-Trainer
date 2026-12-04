@@ -18,7 +18,8 @@ namespace Script
             set => evasion = float.IsNaN(value) || float.IsInfinity(value) ? 0 : Mathf.Clamp(value, 0, .99999f);
         }
         public BattleshipInstance Ship { get; private set; }
-        public bool Alive => isActiveAndEnabled && (Ship == null || Ship.IsAlive);
+        public bool Alive => isActiveAndEnabled && (Ship == null || Ship.IsAlive) &&
+            (!TryGetComponent<ProjectileContact>(out var contact) || contact.Flight==null || !contact.Flight.Stopped);
         public Vector2 Position => Ship != null ? Ship.CorePosition : (Vector2)transform.position;
         public Vector2 Velocity => Ship != null ? Ship.TranslationVelocity : velocity;
         public bool IsFriend => Ship != null && Ship.TryGetComponent(out IFF iff) ? iff.IsFriend : friend;

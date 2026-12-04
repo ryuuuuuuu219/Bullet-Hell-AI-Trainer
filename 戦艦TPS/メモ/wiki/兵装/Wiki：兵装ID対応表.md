@@ -52,7 +52,7 @@ public enum WeaponCatalogFamily
 - OwnedItem.kind：Weapon=0、Equipment=1、Tactics=2。兵装の所持品では kind=Weapon と family、catalogId を使用し、quantity で数量を管理する。
 - ShipBuildData.weaponIDs[i]：配列のi番目に指定したLocalId。weaponCounts[i]：対応する搭載数。配列添字そのものは兵装IDではない。
 - cannonModes：現行の砲方式配列はLocalIdに対応し、0・1・3で装薬砲/レールガンを選ぶ現行建造UI。2はPowder固定。CannonModeはPowder=0、Railgun=1。4以降はGetCannonModeでPowderを返す。兵装IDや弾種IDとは別。
-- スロットID：工程19cで定義する予定の操作グループ。現行の兵装カタログには含まれない。本メモでは具体的なデータ形式を確定しない。
+- スロットID：工程19cで実装した操作単位（0〜4、表示1〜5）。各スロットは兵装1種類と数量を持つ。兵装カタログのIDとは別。`ShipWeaponSlot.weaponId`は今回、既存LocalIdで接続し、複合IDへの移行は別工程。
 
 ## 具体例
 
@@ -65,7 +65,7 @@ var definition = MvpWeaponCatalog.Get(1);
 // definition.CatalogId == 8
 ```
 
-工程19bの所持数参照はFamilyとCatalogIdの組み合わせを使う。工程19cで同じ兵装を複数の操作グループに割り当てる場合は、所持数制限を全グループ合計へ適用する必要がある（設計上の注意であり、スロット仕様の確定ではない）。
+工程19bの所持数参照はFamilyとCatalogIdの組み合わせを使う。工程19cでは同じ兵装を複数スロットに選択可能。所持数制限は全スロット合計へ適用する（2026-12-04実装）。
 
 ## 根拠・更新方法
 

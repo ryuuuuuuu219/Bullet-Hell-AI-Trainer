@@ -780,6 +780,8 @@ namespace Script
             }
             if (!manualWeaponAllocation) return;
 
+            if(EnsureWeaponSlots()){DrawWeaponSlots();return;}
+            GUILayout.Label(slotMigrationError);
             bool usesInventory = UsesInventory;
 
             for (int i = 0; i < requestedWeaponCounts.Length; i++)

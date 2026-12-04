@@ -110,17 +110,18 @@ namespace Script
             Elapsed += Time.deltaTime;
             if (!AutomaticPlayer && PlayerShip != null)
             {
+                var control=PlayerShip.GetComponent<ShipFireControl>();control.PanelTop=385;
                 var mouse = Mouse.current;
                 Vector2? aim = null;
                 if (mouse != null && view != null && mouse.leftButton.isPressed)
                 {
                     Vector2 screen = mouse.position.ReadValue();
-                    if (!HudRect.Contains(new Vector2(screen.x, Screen.height - screen.y)) &&
+                    if (!control.PanelRect.Contains(new Vector2(screen.x,Screen.height-screen.y)) && !HudRect.Contains(new Vector2(screen.x, Screen.height - screen.y)) &&
                         !AmmoRect.Contains(new Vector2(screen.x, Screen.height - screen.y)) &&
                         !(SessionControlled && new Rect(10,275,420,100).Contains(new Vector2(screen.x, Screen.height - screen.y))))
                         aim = (Vector2)view.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -view.transform.position.z));
                 }
-                foreach (var mount in mounts) if (mount != null) mount.TickManualWeapon(Time.deltaTime, aim, bullets.transform);
+                control.Tick(Time.deltaTime,aim,bullets.transform);
             }
         }
 
@@ -176,6 +177,7 @@ namespace Script
             GUILayout.EndArea();
             LabelShip(PlayerShip, "自艦"); LabelShip(EnemyShip, "敵艦");
             if (!editing) DrawAmmo();
+            if(!AutomaticPlayer && Result==DuelResult.Running && PlayerShip!=null){var control=PlayerShip.GetComponent<ShipFireControl>();control.PanelTop=385;control.DrawPanel();}
         }
 
         private void LabelShip(BattleshipInstance ship, string label)

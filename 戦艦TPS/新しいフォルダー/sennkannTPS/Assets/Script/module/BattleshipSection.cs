@@ -37,6 +37,8 @@ namespace Script
         private readonly List<BattleshipSection> neighbors = new List<BattleshipSection>();
         private BattleshipInstance owner;
         private BattleshipWeaponRuntime weapon;
+        public int FireControlSlot {get;internal set;}
+        public void ClearWeaponLock(){LockedWeaponTarget=null;ManualMissileTarget=null;}
         public WeaponTarget LockedWeaponTarget { get; private set; }
         public WeaponTarget ManualMissileTarget { get; set; }
         public Vector2 FiringPosition => GetComponent<Renderer>() != null ? (Vector2)GetComponent<Renderer>().bounds.center : (Vector2)transform.position;
@@ -246,13 +248,13 @@ namespace Script
             HitResolved?.Invoke(position, CurrentHealth, before - CurrentHealth, MaximumHealth);
         }
 
-        internal void TickAutomaticWeapon(float seconds, ShipFiringAI firing)
+        internal void TickAutomaticWeapon(float seconds, ShipFiringAI firing, WeaponTargetCategory? categoryOverride=null, bool preferNearest=false)
         {
             if (!IsAttached || CurrentHealth <= 0 || weapon?.Definition == null || owner == null || !owner.IsAlive) return;
             int id = weapon.Definition.LocalId;
-            var categories = firing.weaponCategories != null && id < firing.weaponCategories.Length
-                ? firing.weaponCategories[id] : weapon.Definition.IsCollisionBody ? weapon.TargetCategories : WeaponTargetCategory.None;
-            LockedWeaponTarget = firing.FindTarget(FiringPosition, weapon.Definition.Range, categories, LockedWeaponTarget, weapon.Definition.IsCollisionBody);
+            var categories = categoryOverride ?? (firing.weaponCategories != null && id < firing.weaponCategories.Length
+                ? firing.weaponCategories[id] : weapon.Definition.IsCollisionBody ? weapon.TargetCategories : WeaponTargetCategory.None);
+            LockedWeaponTarget = firing.FindTarget(FiringPosition, weapon.Definition.Range, categories, preferNearest ? null : LockedWeaponTarget, weapon.Definition.IsCollisionBody);
             if (weapon.Interval <= 0 || float.IsNaN(weapon.Interval) || float.IsInfinity(weapon.Interval)) return;
             weapon.Timer += ReloadSeconds(seconds);
             if (LockedWeaponTarget == null)

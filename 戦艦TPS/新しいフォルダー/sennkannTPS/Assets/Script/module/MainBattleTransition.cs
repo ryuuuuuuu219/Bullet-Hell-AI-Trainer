@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -157,7 +157,11 @@ namespace Script
                 Debrief.Initialize(
                     result,
                     () => callback?.Invoke(result.Snapshot()),
-                    ReturnToCaller
+                    ReturnToCaller,
+                    () => callerRoots.Where(root=>root!=null)
+                        .SelectMany(root=>root.GetComponentsInChildren<StellarSystem.CampaignFleetRegistry>(true))
+                        .Select(registry=>registry.LastDebrief)
+                        .FirstOrDefault(saved=>saved?.battle?.battleId==result.battleId)
                 );
 
                 return true;
