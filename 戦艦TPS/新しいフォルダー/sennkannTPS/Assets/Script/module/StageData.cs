@@ -19,7 +19,17 @@ namespace Script
         public static Vector2 GravityAt(PlanetStageSettings[] planets, Vector2 position)
         {
             Vector2 sum=Vector2.zero;
-            foreach(var planet in planets) sum+=(planet.center-position).normalized*planet.gravitySpeed;
+            foreach(var planet in planets)
+            {
+                // gravitySpeed is the surface velocity contribution (U/s), not acceleration.
+                // Double intermediates retain nonzero directions close to the center and
+                // avoid overflow for large battle coordinates. Only exact coincidence is zero.
+                double dx=(double)planet.center.x-position.x, dy=(double)planet.center.y-position.y;
+                double r=Math.Sqrt(dx*dx+dy*dy);
+                if(r==0 || planet.gravitySpeed==0) continue;
+                double strength=(double)planet.gravitySpeed*planet.radius/Math.Max(r,planet.radius);
+                sum+=new Vector2((float)(dx/r*strength),(float)(dy/r*strength));
+            }
             return sum;
         }
     }

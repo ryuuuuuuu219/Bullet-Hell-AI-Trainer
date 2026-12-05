@@ -18,6 +18,7 @@ namespace Script
         private float explosionRadius;
         private ProjectileFlight flight;
         private ProjectileEffectSettings effects;
+        private PlanetStageSettings[] planets = Array.Empty<PlanetStageSettings>();
         private float beamElapsed, beamAccumulator;
         public double Penetration => penetration;
         private BattleshipInstance target;
@@ -36,6 +37,7 @@ namespace Script
                 throw new ArgumentOutOfRangeException(nameof(power), "威力と貫通力には正の有限値が必要です。");
             target = targetShip;
             sourceOwner = source;
+            planets = ProjectileFlight.PlanetSnapshot(source);
             penetration = penetrationValue;
             affect = projectileAffect;
             // Keep the legacy argument for callers, but use the same rule as normal firing.
@@ -135,7 +137,7 @@ namespace Script
         private ProjectileFlight NewFlight(double power, double p) => new ProjectileFlight {
             Position = InitialPosition, Direction = InitialVelocity.normalized, Power = power, Penetration = p,
             Affect = affect, Settings = effects, Radius = collisionRadius, BlastRadius = explosionRadius,
-            OnlyTarget = target, Owner = sourceOwner,
+            OnlyTarget = target, Owner = sourceOwner, Planets = planets,
             Material = GetComponent<LineRenderer>().sharedMaterial, Report = report
         };
 

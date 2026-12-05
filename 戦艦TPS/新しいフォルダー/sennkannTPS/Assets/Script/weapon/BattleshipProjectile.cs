@@ -124,7 +124,8 @@ namespace Script
                             + collider.bounds.extents.magnitude + 1);
             var instant = new ProjectileFlight { Position = source.FiringPosition, Direction = direction,
                 Power = weapon.Power, Penetration = weapon.Penetration, Affect = Affect.AP,
-                Settings = weapon.Effects.Snapshot(), Owner = source.Owner, CollisionBody = true, Radius = 0 };
+                Settings = weapon.Effects.Snapshot(), Owner = source.Owner, CollisionBody = true, Radius = 0,
+                Planets = ProjectileFlight.PlanetSnapshot(source.Owner) };
             instant.Sweep(distance);
         }
 
@@ -153,6 +154,7 @@ namespace Script
                     Position = transform.position, Direction = direction, Power = power, Penetration = penetration,
                     Affect = ProjectileAffect, Settings = effects ?? new ProjectileEffectSettings(), Radius = radius,
                     BlastRadius = (float)explosionRadius, Owner = owner,
+                    Planets = ProjectileFlight.PlanetSnapshot(owner),
                     Material = GetComponent<LineRenderer>()?.sharedMaterial
                 };
                 gameObject.AddComponent<ProjectileContact>().Initialize(flight);
@@ -440,6 +442,43 @@ namespace Script
     // Shared by combat and the protection test. Every changed heading starts a new sweep.
     internal sealed class ProjectileFlight
     {
+        // Surface collision applies to all weapons, independently of gravity eligibility.
+        internal PlanetStageSettings[] Planets = System.Array.Empty<PlanetStageSettings>();
+        internal static PlanetStageSettings[] PlanetSnapshot(BattleshipInstance owner)
+            => owner != null && owner.TryGetComponent(out ShipMovement movement)
+                ? (PlanetStageSettings[])movement.planets.Clone() : System.Array.Empty<PlanetStageSettings>();
+
+        internal bool PlanetHit(float distance, out float nearest, out Vector2 contact)
+        {
+            nearest=distance; contact=Position; bool found=false;
+            double a=(double)Direction.x*Direction.x+(double)Direction.y*Direction.y;
+            double bodyRadius=CollisionBody || Affect==BattleshipProjectile.Affect.Photon || Affect==BattleshipProjectile.Affect.Neutron ? 0 : Radius;
+            foreach(var planet in Planets)
+            {
+                double x=(double)Position.x-planet.center.x, y=(double)Position.y-planet.center.y;
+                double r=planet.radius+bodyRadius, c=x*x+y*y-r*r;
+                double t=0;
+                if(c>0)
+                {
+                    if(a==0) continue;
+                    double b=x*Direction.x+y*Direction.y;
+                    if(b>=0) continue;
+                    double discriminant=b*b-a*c;
+                    if(discriminant<0) continue;
+                    // Stable near root, including large planetary radii.
+                    t=c/(-b+System.Math.Sqrt(discriminant));
+                    if(t>nearest) continue;
+                }
+                nearest=(float)t; found=true;
+                Vector2 centerAtHit=Position+Direction*nearest;
+                double hx=(double)centerAtHit.x-planet.center.x, hy=(double)centerAtHit.y-planet.center.y;
+                double length=System.Math.Sqrt(hx*hx+hy*hy);
+                contact=length>=planet.radius && length>0
+                    ? new Vector2((float)(planet.center.x+hx/length*planet.radius),(float)(planet.center.y+hy/length*planet.radius))
+                    : centerAtHit;
+            }
+            return found;
+        }
         internal Vector2 Position, Direction;
         internal double Power, Penetration;
         internal bool CollisionBody;
@@ -511,6 +550,10 @@ namespace Script
             distance = (float)System.Math.Min(distance, FuseDistance - TravelledDistance);
             Direction.Normalize();
             Path.Clear(); Path.Add(Position);
+            if(PlanetHit(0,out _,out Vector2 initialContact))
+            {
+                Position=initialContact; Path.Add(Position); Finish(Power); return;
+            }
             Physics2D.SyncTransforms();
             int crossings = 0;
             while (distance > .000001f && !Stopped && Direction.sqrMagnitude > .000001f)
@@ -578,10 +621,17 @@ namespace Script
                             ProjectileEffects.CircleBoundary(Position, Direction, ship.CorePosition, ship.BarrierRadius, nearest,
                                 out float d, out Vector2 n, out bool inward))
                         { nearest = d; barrier = ship; entering = inward; normal = n; }
+                bool planetHit=PlanetHit(nearest,out float planetDistance,out Vector2 planetContact);
+                if(planetHit) nearest=planetDistance;
                 Position += Direction * nearest;
                 TravelledDistance += nearest;
                 distance -= nearest;
                 Path.Add(Position);
+                if(planetHit)
+                {
+                    Position=planetContact; Path.Add(Position);
+                    Report?.Invoke("惑星表面接触"); Finish(Power); break;
+                }
                 if (barrier != null)
                 {
                     Direction = ProjectileEffects.Refract(Direction, normal, entering ? 1f / barrier.barrierRefraction : barrier.barrierRefraction).normalized;

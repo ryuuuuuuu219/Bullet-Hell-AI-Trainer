@@ -63,14 +63,14 @@ public static class MainBattleChecks
             Check(Mathf.Abs(stage.planets[0].center.magnitude-stage.planets[0].radius-(oldCenter.magnitude-30000))<.1f,"P4 radius migration preserves origin surface distance");
             Check(Vector2.Distance(stage.planets[0].center.normalized,oldCenter.normalized)<.000001f,"P4 radius migration preserves direction");
             var pair=new[]{new PlanetStageSettings {center=new Vector2(100,0),radius=1,gravitySpeed=3},new PlanetStageSettings {center=new Vector2(0,100),radius=1,gravitySpeed=4}};
-            Check(PlanetStageSettings.GravityAt(pair,Vector2.zero)==new Vector2(3,4),"two planets sum vectors");
+            Check(PlanetStageSettings.GravityAt(pair,Vector2.zero)==new Vector2(.03f,.04f),"two planets sum vectors");
             m.planets=pair; m.transform.position=Vector3.zero; m.Tick(1);
-            Check(Vector2.Distance(m.transform.position,new Vector2(3,4))<.001f,"ship applies summed gravity");
+            Check(Vector2.Distance(m.transform.position,new Vector2(.03f,.04f))<.001f,"ship applies summed gravity");
             pair[1].center=new Vector2(-100,0); pair[1].gravitySpeed=3;
             Check(PlanetStageSettings.GravityAt(pair,Vector2.zero)==Vector2.zero,"opposite gravity cancels");
             m.planets=stage.planets; m.transform.position=stage.playerPosition;
  var pos=(Vector2)m.transform.position; m.Tick(1);
-            Check(Vector2.Distance(m.transform.position,pos+(stage.planets[0].center-pos).normalized*5)<.01,"ship gravity 5 U/s");
+            Check(Vector2.Distance(m.transform.position,pos+(stage.planets[0].center-pos).normalized*(5*stage.planets[0].radius/Vector2.Distance(stage.planets[0].center,pos)))<.01,"ship surface gravity 5 U/s with distance attenuation");
             m.planets=Array.Empty<PlanetStageSettings>(); m.transform.position=new Vector3(29999,0); m.SetThrottle(ShipThrottle.AheadFull); m.Tick(1);
             Check(m.transform.position.x==30000 && m.Velocity.x>0,"boundary clamps without velocity reset");
             m.transform.position=new Vector3(29000,-29000); m.planets=new[]{new PlanetStageSettings {center=new Vector2(31000,-29000),radius=1500}}; m.Tick(10);
@@ -158,34 +158,42 @@ public static class MainBattleChecks
     }
     static void AmmoAndGravityScope(StageData stage)
     {
-        var b=Create(stage,null,new ShipBuildData {referenceSections=8,weaponCounts=new[]{1,1,1,1,1,1,0}});
-        try
+        int shells=0,missiles=0,beams=0;
+        // Current construction permits at most five weapon types per ship.
+        foreach(var counts in new[]{new[]{1,1,1,1,0,0,0},new[]{0,0,0,0,1,1,0}})
         {
-            Check(b.MissileAmmo==BattleshipProjectile.Affect.HE,"initial missile ammo HE");
-            b.SelectAmmo(0,BattleshipProjectile.Affect.APCR); b.SelectAmmo(1,BattleshipProjectile.Affect.Electron); b.SelectAmmo(2,BattleshipProjectile.Affect.HESH);
-            int shells=0,missiles=0,beams=0;
-            foreach(var mount in b.Player.GetComponentsInChildren<BattleshipSection>())
+            var b=Create(stage,null,new ShipBuildData {referenceSections=counts.Sum()+2,weaponCounts=counts});
+            try
             {
-                var weapon=typeof(BattleshipSection).GetProperty("ConstructionWeapon",Hidden).GetValue(mount); if(weapon==null) continue;
-                var t=weapon.GetType(); string kind=t.GetField("Kind").GetValue(weapon).ToString();
-                var affect=(BattleshipProjectile.Affect)t.GetField("Affect").GetValue(weapon);
-                bool beam=kind=="Beam" || kind=="PulseBeam",missile=kind=="AntiShipMissile";
-                Check(affect==(beam ? BattleshipProjectile.Affect.Electron : missile ? BattleshipProjectile.Affect.HESH : BattleshipProjectile.Affect.APCR),"ammo applied by category");
-                var root=new GameObject("Test shot"); root.transform.SetParent(b.transform);
-                b.Player.GetComponent<ShipMovement>().planets=new[]{new PlanetStageSettings {center=new Vector2(100,0),radius=1,gravitySpeed=2},new PlanetStageSettings {center=new Vector2(0,100),radius=1,gravitySpeed=3}};
-                typeof(BattleshipProjectile).GetMethod("Fire",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{mount,weapon,Vector2.up,null,root.transform});
-                var shot=root.GetComponentInChildren<BattleshipProjectile>();
-                var fields=(PlanetStageSettings[])typeof(BattleshipProjectile).GetField("planets",Hidden).GetValue(shot);
-                float gravity=fields.Sum(p=>p.gravitySpeed);
-                Check(gravity==(beam || missile ? 0 : 5) && fields.Length==(beam || missile ? 0 : 2),"only real shell weapons get all planetary gravity");
-                b.Player.GetComponent<ShipMovement>().planets[0].gravitySpeed=99;
-                Check(fields.Length==0 || fields[0].gravitySpeed==2,"projectile planet snapshot is independent");
-                if(beam) beams++; else if(missile) missiles++; else shells++;
+                Check(b.MissileAmmo==BattleshipProjectile.Affect.HE,"initial missile ammo HE");
+                b.SelectAmmo(0,BattleshipProjectile.Affect.APCR); b.SelectAmmo(1,BattleshipProjectile.Affect.Electron); b.SelectAmmo(2,BattleshipProjectile.Affect.HESH);
+                foreach(var mount in b.Player.GetComponentsInChildren<BattleshipSection>())
+                {
+                    var weapon=typeof(BattleshipSection).GetProperty("ConstructionWeapon",Hidden).GetValue(mount); if(weapon==null) continue;
+                    var t=weapon.GetType(); string kind=t.GetField("Kind").GetValue(weapon).ToString();
+                    var affect=(BattleshipProjectile.Affect)t.GetField("Affect").GetValue(weapon);
+                    bool beam=kind=="Beam" || kind=="PulseBeam",missile=kind=="AntiShipMissile";
+                    Check(affect==(beam ? BattleshipProjectile.Affect.Electron : missile ? BattleshipProjectile.Affect.HESH : BattleshipProjectile.Affect.APCR),"ammo applied by category");
+                    var root=new GameObject("Test shot"); root.transform.SetParent(b.transform);
+                    b.Player.GetComponent<ShipMovement>().planets=new[]{new PlanetStageSettings {center=new Vector2(100,0),radius=1,gravitySpeed=2},new PlanetStageSettings {center=new Vector2(0,100),radius=1,gravitySpeed=3}};
+                    typeof(BattleshipProjectile).GetMethod("Fire",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{mount,weapon,Vector2.up,null,root.transform});
+                    var shot=root.GetComponentInChildren<BattleshipProjectile>();
+                    var fields=(PlanetStageSettings[])typeof(BattleshipProjectile).GetField("planets",Hidden).GetValue(shot);
+                    float gravity=fields.Sum(p=>p.gravitySpeed);
+                    Check(gravity==(beam || missile ? 0 : 5) && fields.Length==(beam || missile ? 0 : 2),"only real shell weapons get all planetary gravity");
+                    var flight=typeof(BattleshipProjectile).GetField("flight",Hidden).GetValue(shot);
+                    var surfaces=(PlanetStageSettings[])flight.GetType().GetField("Planets",Hidden).GetValue(flight);
+                    Check(surfaces.Length==2,"all weapon families receive planet surface collision settings");
+                    b.Player.GetComponent<ShipMovement>().planets[0].gravitySpeed=99;
+                    Check(fields.Length==0 || fields[0].gravitySpeed==2,"projectile planet snapshot is independent");
+                    Check(surfaces[0].gravitySpeed==2,"surface collision snapshot is independent");
+                    if(beam) beams++; else if(missile) missiles++; else shells++;
+                }
             }
-            Check(shells==3 && missiles==1 && beams==2,"all weapon families tested");
-            Debug.Log("PHASE16_AMMO_GRAVITY_SCOPE_PASS: all six weapon families, missile HE default, immediate selection, missile/beam excluded from gravity");
+            finally { UnityEngine.Object.DestroyImmediate(b.gameObject); }
         }
-        finally { UnityEngine.Object.DestroyImmediate(b.gameObject); }
+        Check(shells==3 && missiles==1 && beams==2,"all weapon families tested");
+        Debug.Log("PHASE16_AMMO_GRAVITY_SCOPE_PASS: all six weapon families, missile HE default, immediate selection, missile/beam excluded from gravity");
     }
     static void Tick()
     {
