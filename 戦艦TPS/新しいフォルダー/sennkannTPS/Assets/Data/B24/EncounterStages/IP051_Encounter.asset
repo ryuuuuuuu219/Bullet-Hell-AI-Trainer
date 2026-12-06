@@ -18,14 +18,14 @@ MonoBehaviour:
   formation: {fileID: 11400000, guid: 974c3b9f73fe0d7438d8e084f7225ead, type: 2}
   playerPosition: {x: 0, y: 0}
   playerHeading: 0
-  halfExtent: 2500
+  halfExtent: 30000
   planets:
-  - center: {x: -4442.195, y: 3951.339}
-    radius: 2018.3297
-    gravitySpeed: 407.36548
-  - center: {x: -3779.4985, y: -2732.9944}
-    radius: 718.0954
-    gravitySpeed: 51.5661
+  - center: {x: -53306.3359, y: 47416.0703}
+    radius: 201.83297
+    gravitySpeed: 20.368274
+  - center: {x: -45353.9844, y: -32795.9336}
+    radius: 71.80954
+    gravitySpeed: 2.578305
   retreatHpRatio: 0.75
   retreatFlagshipCount: 6
   retreatDirection: {x: -1, y: 0}

@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 1500000015000000150000001500000015000000150000001500000015000000
   ships:
   - instanceId: P6L2D2_Ship_001
-    position: {x: 1497.0984, y: 1191.3544}
+    position: {x: 17965.1797, y: 14296.252}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D2_Ship_002
-    position: {x: -749.2002, y: 731.44434}
+    position: {x: -8990.40234, y: 8777.33203}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D2_Ship_003
-    position: {x: 1731.1094, y: -1101.4855}
+    position: {x: 20773.3125, y: -13217.8262}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D2_Ship_004
-    position: {x: -2037.3297, y: 246.51608}
+    position: {x: -24447.957, y: 2958.19287}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D2_Ship_005
-    position: {x: 94.50383, y: 503.033}
+    position: {x: 1134.0459, y: 6036.396}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D2_Ship_006
-    position: {x: 659.98834, y: 1699.6716}
+    position: {x: 7919.86035, y: 20396.0586}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D2_Ship_007
-    position: {x: -2092.498, y: -1014.1683}
+    position: {x: -25109.9766, y: -12170.0195}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D2_Ship_008
-    position: {x: 976.11816, y: -251.10617}
+    position: {x: 11713.418, y: -3013.27393}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1

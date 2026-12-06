@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 0c0000000e0000000900000008000000080000000d0000000e0000000e000000
   ships:
   - instanceId: IP170_Ship_001
-    position: {x: -205.03445, y: -1471.1713}
+    position: {x: -2460.41357, y: -17654.0547}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP170_Ship_002
-    position: {x: -998.8785, y: 1296.7872}
+    position: {x: -11986.542, y: 15561.4473}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP170_Ship_003
-    position: {x: -1674.1168, y: -1730.3132}
+    position: {x: -20089.4023, y: -20763.7578}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP170_Ship_004
-    position: {x: 1548.442, y: 1225.0265}
+    position: {x: 18581.3047, y: 14700.3184}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP170_Ship_005
-    position: {x: -467.37338, y: 633.32153}
+    position: {x: -5608.48047, y: 7599.8584}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP170_Ship_006
-    position: {x: -440.3324, y: 153.74037}
+    position: {x: -5283.98877, y: 1844.88452}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP170_Ship_007
-    position: {x: 173.08653, y: -1933.7151}
+    position: {x: 2077.03833, y: -23204.582}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP170_Ship_008
-    position: {x: -396.9562, y: -2463.008}
+    position: {x: -4763.47461, y: -29556.0977}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1

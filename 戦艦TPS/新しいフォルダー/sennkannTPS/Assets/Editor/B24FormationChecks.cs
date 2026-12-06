@@ -39,7 +39,7 @@ public static class B24FormationChecks
     static StageData Fixture(EnemyFormationData formation)
     {
         var s=ScriptableObject.CreateInstance<StageData>();s.stageId="TEST ONLY";s.formation=formation;
-        s.halfExtent=2500;s.playerPosition=Vector2.zero;s.playerHeading=0;
+        s.halfExtent=30000;s.playerPosition=Vector2.zero;s.playerHeading=0;
         // Test-only outcome/reward fields; these are not committed as encounter stage decisions.
         s.dropweight=new float[]{1,0,0,0,0,0,0};s.victoryTargetIds=formation.ships.Select(x=>x.instanceId).ToArray();return s;
     }
@@ -62,7 +62,7 @@ public static class B24FormationChecks
                 for(int i=0;i<raw.ships.Length;i++)
                 {
                     var actual=formation.ships[i];var expected=raw.ships[i];
-                    Check(actual.instanceId==expected.instanceId && actual.position.Equals(new Vector2((float)(expected.position[0]/12d),(float)(expected.position[1]/12d))) &&
+                    Check(actual.instanceId==expected.instanceId && actual.position.Equals(new Vector2((float)(expected.position[0]/12d)*12f,(float)(expected.position[1]/12d)*12f)) &&
                         actual.rotationDeg==expected.rotationDeg && formation.shipTypes[i].ToString()==expected.shipType,"raw geometry and identity preserved");
                 }
                 var stage=Fixture(formation);stage.Validate();
@@ -87,7 +87,7 @@ public static class B24FormationChecks
             }
             Check(ships==572,"572 ships generated");
             CorePlacementChecks(catalog.fleets[0].formation,material);
-            Debug.Log("B24_41_FLEETS_572_SHIPS_PASS: source coordinates /12, headings, retreat records, presets, runtime core transforms, AI");
+            Debug.Log("B24_41_FLEETS_572_SHIPS_PASS: source coordinates /12 rounded to float then expanded x12, headings, retreat records, presets, runtime core transforms, AI");
         }
         finally{UnityEngine.Object.DestroyImmediate(material);}
     }
@@ -110,8 +110,8 @@ public static class B24FormationChecks
             // The second core is on the surface even though its hull crosses into the planet.
             formation.ships[1].position=new Vector2(2,1);Reject(stage.Validate,"absolute core inside planet");
             formation.ships[1].position=new Vector2(2,0);stage.planets=Array.Empty<PlanetStageSettings>();
-            formation.ships[1].position=new Vector2(2490,0);stage.Validate(); // Core at square edge, hull may extend outside.
-            formation.ships[1].position=new Vector2(2490.1f,0);Reject(stage.Validate,"core beyond square");
+            formation.ships[1].position=new Vector2(29990,0);stage.Validate(); // Core at square edge, hull may extend outside.
+            formation.ships[1].position=new Vector2(29990.1f,0);Reject(stage.Validate,"core beyond square");
             var p7=AssetDatabase.LoadAssetAtPath<StageData>(StageDataSetup.Folder+"/P7.asset");MainBattle.ValidateStage(p7);
             Debug.Log("CORE_ONLY_PLACEMENT_PASS: hull overlap allowed; duplicate cores/planet interior/bounds rejected; P7 unchanged");
         }

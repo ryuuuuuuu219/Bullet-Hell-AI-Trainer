@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 1500000015000000150000001500000015000000150000001500000015000000
   ships:
   - instanceId: P6L2D1_Ship_001
-    position: {x: -1597.2422, y: -1376.4373}
+    position: {x: -19166.9062, y: -16517.2461}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D1_Ship_002
-    position: {x: 1952.5454, y: -1042.8711}
+    position: {x: 23430.5449, y: -12514.4531}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D1_Ship_003
-    position: {x: 293.0941, y: 2140.325}
+    position: {x: 3517.12891, y: 25683.8984}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D1_Ship_004
-    position: {x: -1918.2252, y: -688.60455}
+    position: {x: -23018.7031, y: -8263.25488}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D1_Ship_005
-    position: {x: -1349.4515, y: -2096.6707}
+    position: {x: -16193.418, y: -25160.0469}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D1_Ship_006
-    position: {x: -1063.8773, y: 468.8635}
+    position: {x: -12766.5273, y: 5626.36182}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D1_Ship_007
-    position: {x: 977.98016, y: 325.472}
+    position: {x: 11735.7617, y: 3905.66382}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P6L2D1_Ship_008
-    position: {x: -858.92566, y: -79.64983}
+    position: {x: -10307.1074, y: -955.797974}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1

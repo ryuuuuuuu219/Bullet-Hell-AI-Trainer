@@ -43,8 +43,8 @@ public static class ConvoyStageChecks
         {
             MainBattle.ValidateStage(stage);
             Check(stage.formation.ships.Length==21 && stage.victoryTargetIds.Length==8,"21 ships and 8 objectives");
-            Check(stage.planets.Single().center.x-stage.planets[0].radius==42000,"origin surface distance");
-            Check(stage.planets[0].gravitySpeed==6 && stage.difficulty==1,"gravity and difficulty");
+            Check(stage.planets.Single().center.x==(stage.stageId=="P1" ? 1650300 : 1644380) && stage.planets[0].radius==(stage.stageId=="P1" ? 160830 : 160238),"scaled radius preserves center");
+            Check(stage.planets[0].gravitySpeed==.3f && stage.difficulty==1,"gravity and difficulty");
             Check(stage.playerPosition==new Vector2(-22500,22500) && stage.playerHeading==0,"player spawn");
             Check(stage.formation.origin==new Vector2(20500,-20500),"formation origin");
             Check(stage.dropweight.SequenceEqual(new float[]{0,0,0,0,1,0,0}),"tactics weights");

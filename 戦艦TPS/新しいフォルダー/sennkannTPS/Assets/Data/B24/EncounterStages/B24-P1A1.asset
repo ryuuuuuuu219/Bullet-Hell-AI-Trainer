@@ -18,68 +18,68 @@ MonoBehaviour:
   formation: {fileID: 11400000, guid: 33984f1fa886b0b44b3e5484f435479d, type: 2}
   playerPosition: {x: 0, y: 0}
   playerHeading: 0
-  halfExtent: 2500
+  halfExtent: 30000
   planets:
-  - center: {x: 4642.6274, y: 4211.447}
-    radius: 1790.655
-    gravitySpeed: 320.64453
-  - center: {x: -792.5086, y: 1995.6683}
-    radius: 353.3476
-    gravitySpeed: 12.485453
-  - center: {x: 2800.2312, y: 3393.4917}
-    radius: 2291.2883
-    gravitySpeed: 525.00024
-  - center: {x: -4135.8936, y: -3022.3975}
-    radius: 2372.2603
-    gravitySpeed: 562.76184
-  - center: {x: 3345.2358, y: -4982.5317}
-    radius: 3548.0625
-    gravitySpeed: 1258.8748
-  - center: {x: 4485.733, y: -3833.4294}
-    radius: 4469.7183
-    gravitySpeed: 1997.8381
-  - center: {x: 3953.9722, y: -2569.8794}
-    radius: 918.4599
-    gravitySpeed: 84.35686
-  - center: {x: -3006.4043, y: 2779.2734}
-    radius: 1235.8438
-    gravitySpeed: 152.73097
-  - center: {x: 3846.2612, y: -1748.1976}
-    radius: 1335.0464
-    gravitySpeed: 178.23488
-  - center: {x: -2870.942, y: 3998.855}
-    radius: 1649.161
-    gravitySpeed: 271.9732
-  - center: {x: 1155.2975, y: -218.60165}
-    radius: 409.98734
-    gravitySpeed: 16.808962
-  - center: {x: 4240.234, y: -3973.2834}
-    radius: 1289.3552
-    gravitySpeed: 166.24368
-  - center: {x: -4166.4766, y: 1537.858}
-    radius: 2303.205
-    gravitySpeed: 530.47534
-  - center: {x: 3894.008, y: -3889.4412}
-    radius: 2585.9216
-    gravitySpeed: 668.6991
-  - center: {x: 1877.4152, y: -3951.0852}
-    radius: 1067.0079
-    gravitySpeed: 113.85059
-  - center: {x: -3714.1047, y: 2999.8486}
-    radius: 3150.0994
-    gravitySpeed: 992.3126
-  - center: {x: 3091.6035, y: -3686.8093}
-    radius: 342.5501
-    gravitySpeed: 11.734057
-  - center: {x: 2593.557, y: 4820.163}
-    radius: 2766.0278
-    gravitySpeed: 765.091
-  - center: {x: 3895.8555, y: -2337.723}
-    radius: 1185.3679
-    gravitySpeed: 140.5097
-  - center: {x: 4976.0996, y: 3081.5037}
-    radius: 1007.2377
-    gravitySpeed: 101.452774
+  - center: {x: 55711.5312, y: 50537.3594}
+    radius: 179.0655
+    gravitySpeed: 16.0322265
+  - center: {x: -9510.10352, y: 23948.0195}
+    radius: 35.33476
+    gravitySpeed: 0.62427265
+  - center: {x: 33602.7734, y: 40721.8984}
+    radius: 229.12883
+    gravitySpeed: 26.250012
+  - center: {x: -49630.7227, y: -36268.7695}
+    radius: 237.22603
+    gravitySpeed: 28.138092
+  - center: {x: 40142.8281, y: -59790.3828}
+    radius: 354.80625
+    gravitySpeed: 62.94374
+  - center: {x: 53828.7969, y: -46001.1523}
+    radius: 446.97183
+    gravitySpeed: 99.891905
+  - center: {x: 47447.6641, y: -30838.5527}
+    radius: 91.84599
+    gravitySpeed: 4.217843
+  - center: {x: -36076.8516, y: 33351.2812}
+    radius: 123.58438
+    gravitySpeed: 7.6365485
+  - center: {x: 46155.1328, y: -20978.3711}
+    radius: 133.50464
+    gravitySpeed: 8.911744
+  - center: {x: -34451.3047, y: 47986.2578}
+    radius: 164.9161
+    gravitySpeed: 13.59866
+  - center: {x: 13863.5703, y: -2623.21973}
+    radius: 40.998734
+    gravitySpeed: 0.8404481
+  - center: {x: 50882.8047, y: -47679.4023}
+    radius: 128.93552
+    gravitySpeed: 8.312184
+  - center: {x: -49997.7188, y: 18454.2969}
+    radius: 230.3205
+    gravitySpeed: 26.523767
+  - center: {x: 46728.0977, y: -46673.293}
+    radius: 258.59216
+    gravitySpeed: 33.434955
+  - center: {x: 22528.9824, y: -47413.0234}
+    radius: 106.70079
+    gravitySpeed: 5.6925295
+  - center: {x: -44569.2578, y: 35998.1836}
+    radius: 315.00994
+    gravitySpeed: 49.61563
+  - center: {x: 37099.2422, y: -44241.7109}
+    radius: 34.25501
+    gravitySpeed: 0.58670285
+  - center: {x: 31122.6836, y: 57841.957}
+    radius: 276.60278
+    gravitySpeed: 38.25455
+  - center: {x: 46750.2656, y: -28052.6758}
+    radius: 118.53679
+    gravitySpeed: 7.025485
+  - center: {x: 59713.1953, y: 36978.043}
+    radius: 100.72377
+    gravitySpeed: 5.0726387
   retreatHpRatio: 0.75
   retreatFlagshipCount: 6
   retreatDirection: {x: 0, y: 1}

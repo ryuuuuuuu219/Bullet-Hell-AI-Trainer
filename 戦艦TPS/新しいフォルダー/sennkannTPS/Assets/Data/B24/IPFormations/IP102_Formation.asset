@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 05000000080000000500000007000000070000000700000008000000050000000500000005000000060000000500000006000000
   ships:
   - instanceId: IP102_Ship_001
-    position: {x: 1065.7977, y: -661.186}
+    position: {x: 12789.5723, y: -7934.23145}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_002
-    position: {x: 337.8341, y: 45.45416}
+    position: {x: 4054.00928, y: 545.44989}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_003
-    position: {x: -1213.3959, y: 504.0059}
+    position: {x: -14560.75, y: 6048.0708}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_004
-    position: {x: -1905.4794, y: -1258.6222}
+    position: {x: -22865.752, y: -15103.4668}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_005
-    position: {x: 908.3368, y: 1827.0607}
+    position: {x: 10900.041, y: 21924.7285}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_006
-    position: {x: 689.9151, y: 2293.581}
+    position: {x: 8278.98145, y: 27522.9727}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_007
-    position: {x: -1324.5472, y: 9.829895}
+    position: {x: -15894.5664, y: 117.95874}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_008
-    position: {x: -1139.6335, y: 1790.4913}
+    position: {x: -13675.6025, y: 21485.8965}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -121,7 +121,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_009
-    position: {x: 530.4831, y: 1540.6558}
+    position: {x: 6365.79688, y: 18487.8691}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -134,7 +134,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_010
-    position: {x: -624.5702, y: 747.44}
+    position: {x: -7494.84229, y: 8969.28027}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -147,7 +147,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_011
-    position: {x: 671.63324, y: 1281.2041}
+    position: {x: 8059.59863, y: 15374.4492}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -160,7 +160,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_012
-    position: {x: -1670.9841, y: 1766.9727}
+    position: {x: -20051.8086, y: 21203.6719}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -173,7 +173,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP102_Ship_013
-    position: {x: 47.77706, y: -478.53296}
+    position: {x: 573.324707, y: -5742.39551}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1

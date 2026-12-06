@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 0500000005000000050000000500000005000000050000000600000006000000060000000600000006000000060000000700000007000000070000000700000007000000070000000b0000000b0000000b0000000b0000000b0000000b0000000b0000000b000000
   ships:
   - instanceId: P5L5D1_Ship_001
-    position: {x: -185.823, y: -828.164}
+    position: {x: -2229.87598, y: -9937.96777}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_002
-    position: {x: 1168.4552, y: 288.1849}
+    position: {x: 14021.4629, y: 3458.21875}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_003
-    position: {x: -2087.6443, y: -827.459}
+    position: {x: -25051.7305, y: -9929.50781}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_004
-    position: {x: -1290.5645, y: -1682.8254}
+    position: {x: -15486.7734, y: -20193.9062}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_005
-    position: {x: 531.3645, y: -2175.122}
+    position: {x: 6376.37402, y: -26101.4648}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_006
-    position: {x: -141.05008, y: -137.28091}
+    position: {x: -1692.60095, y: -1647.37097}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_007
-    position: {x: 565.7246, y: -2321.8474}
+    position: {x: 6788.69531, y: -27862.168}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_008
-    position: {x: -1810.999, y: 1252.2236}
+    position: {x: -21731.9883, y: 15026.6836}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -121,7 +121,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_009
-    position: {x: 260.75342, y: 1376.0015}
+    position: {x: 3129.04102, y: 16512.0176}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -134,7 +134,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_010
-    position: {x: 410.2669, y: 130.04916}
+    position: {x: 4923.20312, y: 1560.58997}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -147,7 +147,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_011
-    position: {x: 742.1232, y: 742.70764}
+    position: {x: 8905.47852, y: 8912.49219}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -160,7 +160,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_012
-    position: {x: -248.03616, y: -684.3685}
+    position: {x: -2976.43408, y: -8212.42188}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -173,7 +173,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_013
-    position: {x: -1475.7413, y: 1020.16675}
+    position: {x: -17708.8965, y: 12242.001}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -186,7 +186,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_014
-    position: {x: 708.4092, y: 1714.8372}
+    position: {x: 8500.91016, y: 20578.0469}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -199,7 +199,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_015
-    position: {x: -170.23816, y: 1849.0559}
+    position: {x: -2042.85791, y: 22188.6719}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1
@@ -212,7 +212,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_016
-    position: {x: -2023.0105, y: 876.49585}
+    position: {x: -24276.125, y: 10517.9502}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -225,7 +225,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_017
-    position: {x: -644.40265, y: -2043.9072}
+    position: {x: -7732.83203, y: -24526.8867}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -238,7 +238,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_018
-    position: {x: -1945.1165, y: -636.8889}
+    position: {x: -23341.3984, y: -7642.66699}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -251,7 +251,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_019
-    position: {x: 1352.1472, y: 660.32416}
+    position: {x: 16225.7666, y: 7923.88965}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -264,7 +264,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_020
-    position: {x: 1617.5966, y: 1291.0006}
+    position: {x: 19411.1582, y: 15492.0078}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -277,7 +277,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_021
-    position: {x: -614.4863, y: 189.85875}
+    position: {x: -7373.83594, y: 2278.30493}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -290,7 +290,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_022
-    position: {x: 557.8914, y: 1700.9904}
+    position: {x: 6694.69727, y: 20411.8848}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -303,7 +303,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_023
-    position: {x: -1723.5748, y: 538.1444}
+    position: {x: -20682.8984, y: 6457.73291}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -316,7 +316,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_024
-    position: {x: -1839.0542, y: 224.62442}
+    position: {x: -22068.6504, y: 2695.49316}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -329,7 +329,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_025
-    position: {x: -2243.352, y: 304.49292}
+    position: {x: -26920.2246, y: 3653.91504}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -342,7 +342,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P5L5D1_Ship_026
-    position: {x: 1975.6768, y: -1146.6427}
+    position: {x: 23708.1211, y: -13759.7129}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1

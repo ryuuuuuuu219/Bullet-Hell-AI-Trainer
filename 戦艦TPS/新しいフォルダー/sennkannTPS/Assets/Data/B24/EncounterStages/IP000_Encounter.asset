@@ -18,119 +18,119 @@ MonoBehaviour:
   formation: {fileID: 11400000, guid: ebc7d61e855147c4cb0036a0fcae005c, type: 2}
   playerPosition: {x: 0, y: 0}
   playerHeading: 0
-  halfExtent: 2500
+  halfExtent: 30000
   planets:
-  - center: {x: 3452.8079, y: -2647.724}
-    radius: 256.37732
-    gravitySpeed: 6.572933
-  - center: {x: -2257.952, y: -4059.018}
-    radius: 2250.0444
-    gravitySpeed: 506.27
-  - center: {x: 3137.7166, y: -2941.6392}
-    radius: 2829.5037
-    gravitySpeed: 800.6091
-  - center: {x: 2271.1616, y: -1290.5414}
-    radius: 551.3957
-    gravitySpeed: 30.40372
-  - center: {x: 1041.3088, y: 4285.0225}
-    radius: 1104.955
-    gravitySpeed: 122.092545
-  - center: {x: -1247.7186, y: 4656.2476}
-    radius: 402.5487
-    gravitySpeed: 16.204546
-  - center: {x: -3134.0588, y: -2409.1475}
-    radius: 1909.2601
-    gravitySpeed: 364.52744
-  - center: {x: -4922.0356, y: 3863.4905}
-    radius: 1765.0759
-    gravitySpeed: 311.54932
-  - center: {x: -1683.8237, y: -605.77167}
-    radius: 565.5553
-    gravitySpeed: 31.98528
-  - center: {x: -2583.354, y: 4841.858}
-    radius: 737.6602
-    gravitySpeed: 54.41426
-  - center: {x: 4447.927, y: -2160.2441}
-    radius: 2444.8528
-    gravitySpeed: 597.7305
-  - center: {x: 3932.5706, y: 1949.8121}
-    radius: 2643.8008
-    gravitySpeed: 698.96826
-  - center: {x: 2885.0342, y: -3875.6816}
-    radius: 2986.2832
-    gravitySpeed: 891.78876
-  - center: {x: -4158.706, y: -2802.97}
-    radius: 2870.277
-    gravitySpeed: 823.84906
-  - center: {x: 3016.1904, y: 4981.858}
-    radius: 4067.107
-    gravitySpeed: 1654.1359
-  - center: {x: 4361.6484, y: 132.40521}
-    radius: 542.11084
-    gravitySpeed: 29.388416
-  - center: {x: 1247.3812, y: 4194.1777}
-    radius: 2781.1125
-    gravitySpeed: 773.4587
-  - center: {x: -2183.535, y: -3541.077}
-    radius: 1629.6967
-    gravitySpeed: 265.59113
-  - center: {x: 3161.984, y: -1291.2306}
-    radius: 2157.876
-    gravitySpeed: 465.64288
-  - center: {x: -3541.7083, y: -1533.769}
-    radius: 1641.3474
-    gravitySpeed: 269.40213
-  - center: {x: -3669.903, y: -3210.0908}
-    radius: 2546.3777
-    gravitySpeed: 648.40393
-  - center: {x: -3923.6626, y: 4660.4844}
-    radius: 3349.2358
-    gravitySpeed: 1121.738
-  - center: {x: 4701.563, y: 3730.1482}
-    radius: 1214.5149
-    gravitySpeed: 147.50464
-  - center: {x: 2108.5044, y: -3946.7644}
-    radius: 2457.1458
-    gravitySpeed: 603.75653
-  - center: {x: 1646.5304, y: -3437.5264}
-    radius: 2061.1482
-    gravitySpeed: 424.8332
-  - center: {x: 3310.949, y: -99.06929}
-    radius: 1467.4803
-    gravitySpeed: 215.34985
-  - center: {x: 3559.7737, y: 3135.1428}
-    radius: 2533.3232
-    gravitySpeed: 641.77264
-  - center: {x: 3642.7288, y: -4324.296}
-    radius: 1008.14734
-    gravitySpeed: 101.63611
-  - center: {x: 2440.8577, y: 3808.8542}
-    radius: 1652.2772
-    gravitySpeed: 273.002
-  - center: {x: 1134.3253, y: 4638.442}
-    radius: 267.6502
-    gravitySpeed: 7.1636634
-  - center: {x: -683.8832, y: 4222.103}
-    radius: 1544.1288
-    gravitySpeed: 238.43336
-  - center: {x: 2195.1619, y: 4749.4946}
-    radius: 3361.0542
-    gravitySpeed: 1129.6686
-  - center: {x: 4191.0645, y: 1735.1958}
-    radius: 1862.5883
-    gravitySpeed: 346.9235
-  - center: {x: 3755.3176, y: 2134.9307}
-    radius: 2503.2415
-    gravitySpeed: 626.62177
-  - center: {x: 244.48798, y: 3714.3909}
-    radius: 170.97177
-    gravitySpeed: 2.9231346
-  - center: {x: 4542.767, y: -2498.1858}
-    radius: 841.8778
-    gravitySpeed: 70.875824
-  - center: {x: -4624.3745, y: -2151.1218}
-    radius: 486.613
-    gravitySpeed: 23.679222
+  - center: {x: 41433.6953, y: -31772.6895}
+    radius: 25.637732
+    gravitySpeed: 0.32864665
+  - center: {x: -27095.4219, y: -48708.2188}
+    radius: 225.00444
+    gravitySpeed: 25.3135
+  - center: {x: 37652.5977, y: -35299.6719}
+    radius: 282.95037
+    gravitySpeed: 40.030455
+  - center: {x: 27253.9395, y: -15486.4961}
+    radius: 55.13957
+    gravitySpeed: 1.520186
+  - center: {x: 12495.7061, y: 51420.2695}
+    radius: 110.4955
+    gravitySpeed: 6.10462725
+  - center: {x: -14972.623, y: 55874.9688}
+    radius: 40.25487
+    gravitySpeed: 0.8102273
+  - center: {x: -37608.707, y: -28909.7695}
+    radius: 190.92601
+    gravitySpeed: 18.226372
+  - center: {x: -59064.4297, y: 46361.8867}
+    radius: 176.50759
+    gravitySpeed: 15.577466
+  - center: {x: -20205.8848, y: -7269.25977}
+    radius: 56.55553
+    gravitySpeed: 1.599264
+  - center: {x: -31000.248, y: 58102.2969}
+    radius: 73.76602
+    gravitySpeed: 2.720713
+  - center: {x: 53375.1211, y: -25922.9297}
+    radius: 244.48528
+    gravitySpeed: 29.886525
+  - center: {x: 47190.8477, y: 23397.7461}
+    radius: 264.38008
+    gravitySpeed: 34.948413
+  - center: {x: 34620.4102, y: -46508.1797}
+    radius: 298.62832
+    gravitySpeed: 44.589438
+  - center: {x: -49904.4727, y: -33635.6406}
+    radius: 287.0277
+    gravitySpeed: 41.192453
+  - center: {x: 36194.2852, y: 59782.2969}
+    radius: 406.7107
+    gravitySpeed: 82.706795
+  - center: {x: 52339.7812, y: 1588.86255}
+    radius: 54.211084
+    gravitySpeed: 1.4694208
+  - center: {x: 14968.5742, y: 50330.1328}
+    radius: 278.11125
+    gravitySpeed: 38.672935
+  - center: {x: -26202.418, y: -42492.9219}
+    radius: 162.96967
+    gravitySpeed: 13.2795565
+  - center: {x: 37943.8047, y: -15494.7676}
+    radius: 215.7876
+    gravitySpeed: 23.282144
+  - center: {x: -42500.5, y: -18405.2285}
+    radius: 164.13474
+    gravitySpeed: 13.4701065
+  - center: {x: -44038.8359, y: -38521.0898}
+    radius: 254.63777
+    gravitySpeed: 32.4201965
+  - center: {x: -47083.9531, y: 55925.8125}
+    radius: 334.92358
+    gravitySpeed: 56.0869
+  - center: {x: 56418.7578, y: 44761.7773}
+    radius: 121.45149
+    gravitySpeed: 7.375232
+  - center: {x: 25302.0527, y: -47361.1719}
+    radius: 245.71458
+    gravitySpeed: 30.1878265
+  - center: {x: 19758.3652, y: -41250.3164}
+    radius: 206.11482
+    gravitySpeed: 21.24166
+  - center: {x: 39731.3867, y: -1188.83154}
+    radius: 146.74803
+    gravitySpeed: 10.7674925
+  - center: {x: 42717.2852, y: 37621.7148}
+    radius: 253.33232
+    gravitySpeed: 32.088632
+  - center: {x: 43712.7461, y: -51891.5508}
+    radius: 100.814734
+    gravitySpeed: 5.0818055
+  - center: {x: 29290.293, y: 45706.25}
+    radius: 165.22772
+    gravitySpeed: 13.6501
+  - center: {x: 13611.9043, y: 55661.3047}
+    radius: 26.76502
+    gravitySpeed: 0.35818317
+  - center: {x: -8206.59766, y: 50665.2344}
+    radius: 154.41288
+    gravitySpeed: 11.921668
+  - center: {x: 26341.9414, y: 56993.9375}
+    radius: 336.10542
+    gravitySpeed: 56.48343
+  - center: {x: 50292.7734, y: 20822.3496}
+    radius: 186.25883
+    gravitySpeed: 17.346175
+  - center: {x: 45063.8125, y: 25619.168}
+    radius: 250.32415
+    gravitySpeed: 31.3310885
+  - center: {x: 2933.85571, y: 44572.6914}
+    radius: 17.097177
+    gravitySpeed: 0.14615673
+  - center: {x: 54513.2031, y: -29978.2305}
+    radius: 84.18778
+    gravitySpeed: 3.5437912
+  - center: {x: -55492.4922, y: -25813.4609}
+    radius: 48.6613
+    gravitySpeed: 1.1839611
   retreatHpRatio: 0.75
   retreatFlagshipCount: 7
   retreatDirection: {x: 0, y: 1}

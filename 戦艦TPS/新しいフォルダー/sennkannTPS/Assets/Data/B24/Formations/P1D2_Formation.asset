@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 08000000080000000800000009000000090000000900000004000000040000000400000004000000
   ships:
   - instanceId: P1D2_Ship_001
-    position: {x: -1967.7344, y: 1264.7769}
+    position: {x: -23612.8125, y: 15177.3223}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P1D2_Ship_002
-    position: {x: 1594.6498, y: -1364.3405}
+    position: {x: 19135.7969, y: -16372.0859}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P1D2_Ship_003
-    position: {x: -439.37393, y: -1609.3815}
+    position: {x: -5272.4873, y: -19312.5781}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P1D2_Ship_004
-    position: {x: -416.39276, y: 224.96991}
+    position: {x: -4996.71289, y: 2699.63892}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P1D2_Ship_005
-    position: {x: -1045.9365, y: -1787.2837}
+    position: {x: -12551.2383, y: -21447.4043}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P1D2_Ship_006
-    position: {x: -803.4213, y: -2356.117}
+    position: {x: -9641.05566, y: -28273.4023}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P1D2_Ship_007
-    position: {x: -760.1077, y: -882.9633}
+    position: {x: -9121.29297, y: -10595.5596}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P1D2_Ship_008
-    position: {x: -1180.1376, y: 363.4085}
+    position: {x: -14161.6504, y: 4360.90234}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -121,7 +121,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P1D2_Ship_009
-    position: {x: 1888.5602, y: 845.70526}
+    position: {x: 22662.7227, y: 10148.4629}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -134,7 +134,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P1D2_Ship_010
-    position: {x: -1488.2932, y: -2005.8013}
+    position: {x: -17859.5195, y: -24069.6152}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1

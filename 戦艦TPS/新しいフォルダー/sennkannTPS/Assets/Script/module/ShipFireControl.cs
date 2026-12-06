@@ -12,10 +12,13 @@ namespace Script
         ShipWeaponSlot[] slots;
         BattleshipSection[] mounts;
         ShipFiringAI firing;
+        readonly DropdownHitRegions dropdownHits = new DropdownHitRegions();
+        public bool IsPointerOverDropdown(Vector2 position) => dropdownHits.Contains(position);
         int menu=-1;
         Vector2 scroll;
         public float PanelTop=170;
-        public Rect PanelRect=>new Rect(10,PanelTop,Mathf.Min(400,Screen.width-20),Mathf.Max(80,Mathf.Min(340,Screen.height-PanelTop-10)));
+        public Rect? PanelOverride { get; set; }
+        public Rect PanelRect=>PanelOverride ?? new Rect(10,PanelTop,Mathf.Min(400,Screen.width-20),Mathf.Max(80,Mathf.Min(340,Screen.height-PanelTop-10)));
         public void Initialize(ShipWeaponSlot[] value)
         {
             slots=Array.ConvertAll(value,s=>s.Copy());
@@ -50,18 +53,19 @@ namespace Script
         public void DrawPanel()
         {
             if(slots==null)return;
+            dropdownHits.Begin();
             GUILayout.BeginArea(PanelRect,GUI.skin.box);scroll=GUILayout.BeginScrollView(scroll);
-            GUILayout.Label("スロット別火器管制");
+            GUILayout.Label("照準設定");
             for(int i=0;i<slots.Length;i++)
             {
                 var slot=slots[i];
                 GUILayout.Label($"{i+1}: "+(slot.weaponId<0?"未装備":MvpWeaponCatalog.Get(slot.weaponId).Name)+$" ×{slot.count}");
                 bool before=GUI.enabled;GUI.enabled=before && slot.count>0;
-                if(GUILayout.Button(Labels[(int)modes[i]]+" ▼"))menu=menu==i?-1:i;
-                if(menu==i)for(int j=0;j<Labels.Length;j++)if(GUILayout.Button(Labels[j])){SetMode(i,(FireControlMode)j);menu=-1;}
+                if(dropdownHits.Button(Labels[(int)modes[i]]+" ▼"))menu=menu==i?-1:i;
+                if(menu==i)for(int j=0;j<Labels.Length;j++)if(dropdownHits.Button(Labels[j])){SetMode(i,(FireControlMode)j);menu=-1;}
                 GUI.enabled=before;
             }
-            GUILayout.EndScrollView();GUILayout.EndArea();
+            GUILayout.EndScrollView();dropdownHits.EndScrollView();GUILayout.EndArea();
         }
     }
 }

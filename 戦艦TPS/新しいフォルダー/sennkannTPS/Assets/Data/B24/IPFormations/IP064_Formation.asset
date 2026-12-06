@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 0300000004000000030000000400000003000000030000000500000003000000
   ships:
   - instanceId: IP064_Ship_001
-    position: {x: 385.34415, y: 2291.8848}
+    position: {x: 4624.12988, y: 27502.6172}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP064_Ship_002
-    position: {x: -626.86194, y: -206.13805}
+    position: {x: -7522.34326, y: -2473.65649}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP064_Ship_003
-    position: {x: 405.5244, y: 1379.0828}
+    position: {x: 4866.29297, y: 16548.9922}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP064_Ship_004
-    position: {x: 1263.626, y: 851.76105}
+    position: {x: 15163.5117, y: 10221.1328}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP064_Ship_005
-    position: {x: -1447.7183, y: 223.22452}
+    position: {x: -17372.6191, y: 2678.69434}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP064_Ship_006
-    position: {x: 1777.9255, y: -1314.5645}
+    position: {x: 21335.1055, y: -15774.7734}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP064_Ship_007
-    position: {x: 990.96967, y: -1546.0984}
+    position: {x: 11891.6357, y: -18553.1797}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP064_Ship_008
-    position: {x: 598.3114, y: -2148.1504}
+    position: {x: 7179.73682, y: -25777.8047}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1

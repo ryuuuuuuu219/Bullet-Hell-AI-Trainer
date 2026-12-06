@@ -76,7 +76,7 @@ public static class EncounterBattleChecks
                 clock.StopAt(0);Set(fleet,"traveling",true);Set(fleet,"departurePosition",new Position2D(0,0));Set(fleet,"arrivalPosition",new Position2D(20,0));Set(fleet,"departureDay",0d);Set(fleet,"arrivalDay",100d);
                 Contact("IP000",2,false);
                 var b=MainBattleTransition.Active;
-                Check(b.Player.CorePosition==Vector2.zero && b.Player.GetComponent<ShipMovement>().halfExtent==2500,"encounter placement");
+                Check(b.Player.CorePosition==Vector2.zero && b.Player.GetComponent<ShipMovement>().halfExtent==30000,"encounter placement");
                 var core=b.Player.GetComponentsInChildren<BattleshipSection>().Single(s=>s.Role==BattleshipSectionRole.Core);
                 Call(b.Player,"ReceiveSingleSectionHit",core,10d);
                 var turret=b.Player.GetComponentsInChildren<BattleshipSection>().First(s=>s.Role==BattleshipSectionRole.Turret);

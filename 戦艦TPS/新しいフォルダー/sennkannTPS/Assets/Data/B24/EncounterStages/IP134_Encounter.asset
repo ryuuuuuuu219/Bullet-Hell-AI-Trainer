@@ -18,41 +18,41 @@ MonoBehaviour:
   formation: {fileID: 11400000, guid: 93e4da89754da4d49955f9465bfa5d80, type: 2}
   playerPosition: {x: 0, y: 0}
   playerHeading: 0
-  halfExtent: 2500
+  halfExtent: 30000
   planets:
-  - center: {x: 37.83081, y: 4377.6133}
-    radius: 1044.5105
-    gravitySpeed: 109.10022
-  - center: {x: 2343.1921, y: 4876.714}
-    radius: 445.04492
-    gravitySpeed: 19.806498
-  - center: {x: 2803.9973, y: 4155.2114}
-    radius: 1655.8232
-    gravitySpeed: 274.17505
-  - center: {x: -3840.2651, y: -1752.785}
-    radius: 159.15453
-    gravitySpeed: 2.5330162
-  - center: {x: -803.9459, y: -702.19745}
-    radius: 231.65002
-    gravitySpeed: 5.3661733
-  - center: {x: 3394.6606, y: -3112.0647}
-    radius: 1618.0396
-    gravitySpeed: 261.8052
-  - center: {x: 3337.7092, y: -2920.76}
-    radius: 1981.1609
-    gravitySpeed: 392.49985
-  - center: {x: -3044.6365, y: -2946.659}
-    radius: 625.5796
-    gravitySpeed: 39.134983
-  - center: {x: 3841.1023, y: -1204.3188}
-    radius: 1880.8876
-    gravitySpeed: 353.7738
-  - center: {x: 4974.3228, y: -1133.1243}
-    radius: 1563.2986
-    gravitySpeed: 244.39024
-  - center: {x: 3958.7244, y: 451.00497}
-    radius: 778.1828
-    gravitySpeed: 60.556847
+  - center: {x: 453.969727, y: 52531.3594}
+    radius: 104.45105
+    gravitySpeed: 5.455011
+  - center: {x: 28118.3047, y: 58520.5664}
+    radius: 44.504492
+    gravitySpeed: 0.9903249
+  - center: {x: 33647.9688, y: 49862.5391}
+    radius: 165.58232
+    gravitySpeed: 13.7087525
+  - center: {x: -46083.1797, y: -21033.4199}
+    radius: 15.915453
+    gravitySpeed: 0.12665081
+  - center: {x: -9647.35156, y: -8426.36914}
+    radius: 23.165002
+    gravitySpeed: 0.268308665
+  - center: {x: 40735.9297, y: -37344.7773}
+    radius: 161.80396
+    gravitySpeed: 13.09026
+  - center: {x: 40052.5117, y: -35049.1211}
+    radius: 198.11609
+    gravitySpeed: 19.6249925
+  - center: {x: -36535.6367, y: -35359.9062}
+    radius: 62.55796
+    gravitySpeed: 1.95674915
+  - center: {x: 46093.2266, y: -14451.8262}
+    radius: 188.08876
+    gravitySpeed: 17.68869
+  - center: {x: 59691.875, y: -13597.4912}
+    radius: 156.32986
+    gravitySpeed: 12.219512
+  - center: {x: 47504.6914, y: 5412.05957}
+    radius: 77.81828
+    gravitySpeed: 3.02784235
   retreatHpRatio: 0.75
   retreatFlagshipCount: 9
   retreatDirection: {x: 0, y: -1}

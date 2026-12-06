@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 0100000001000000010000000100000001000000010000000100000001000000
   ships:
   - instanceId: IP001_Ship_001
-    position: {x: 836.4876, y: 139.83554}
+    position: {x: 10037.8516, y: 1678.02649}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP001_Ship_002
-    position: {x: -251.19583, y: -1134.5607}
+    position: {x: -3014.3501, y: -13614.7285}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP001_Ship_003
-    position: {x: -331.88452, y: -1270.3585}
+    position: {x: -3982.61426, y: -15244.3027}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP001_Ship_004
-    position: {x: -1285.6539, y: 763.73047}
+    position: {x: -15427.8477, y: 9164.76562}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP001_Ship_005
-    position: {x: 282.51093, y: -564.35144}
+    position: {x: 3390.1311, y: -6772.21729}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP001_Ship_006
-    position: {x: 520.08484, y: -2256.6873}
+    position: {x: 6241.01807, y: -27080.2461}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP001_Ship_007
-    position: {x: -1268.0454, y: -104.52502}
+    position: {x: -15216.5449, y: -1254.30017}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP001_Ship_008
-    position: {x: -618.0616, y: -1560.0073}
+    position: {x: -7416.73926, y: -18720.0879}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1

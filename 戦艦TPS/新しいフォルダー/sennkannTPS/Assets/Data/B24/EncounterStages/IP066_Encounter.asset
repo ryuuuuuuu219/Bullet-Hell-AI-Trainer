@@ -18,68 +18,68 @@ MonoBehaviour:
   formation: {fileID: 11400000, guid: 3b446f8297e20b64b8be04675244627f, type: 2}
   playerPosition: {x: 0, y: 0}
   playerHeading: 0
-  halfExtent: 2500
+  halfExtent: 30000
   planets:
-  - center: {x: -1009.5023, y: -4056.0728}
-    radius: 328.6782
-    gravitySpeed: 10.802936
-  - center: {x: -3714.2402, y: -2113.2869}
-    radius: 982.85425
-    gravitySpeed: 96.60025
-  - center: {x: -2869.9084, y: -1714.3517}
-    radius: 1095.5829
-    gravitySpeed: 120.03019
-  - center: {x: -3155.9543, y: 3698.627}
-    radius: 2335.2805
-    gravitySpeed: 545.3535
-  - center: {x: -2953.7686, y: 653.08563}
-    radius: 2938.2917
-    gravitySpeed: 863.35583
-  - center: {x: 2365.8662, y: 2551.4229}
-    radius: 664.2009
-    gravitySpeed: 44.116287
-  - center: {x: 4693.948, y: 1903.1848}
-    radius: 1591.3219
-    gravitySpeed: 253.23055
-  - center: {x: 3862.0608, y: -91.8548}
-    radius: 1257.2998
-    gravitySpeed: 158.08028
-  - center: {x: -1487.9335, y: -503.38388}
-    radius: 1267.1211
-    gravitySpeed: 160.55959
-  - center: {x: 2828.9387, y: -3729.1064}
-    radius: 132.05537
-    gravitySpeed: 1.7438622
-  - center: {x: -4649.093, y: -2230.624}
-    radius: 1769.1145
-    gravitySpeed: 312.97662
-  - center: {x: -3592.206, y: -4799.264}
-    radius: 3026.9248
-    gravitySpeed: 916.22736
-  - center: {x: 1593.6106, y: -3683.226}
-    radius: 555.9855
-    gravitySpeed: 30.911985
-  - center: {x: 3788.31, y: -159.54997}
-    radius: 1701.6692
-    gravitySpeed: 289.5678
-  - center: {x: 4417.5303, y: -466.5706}
-    radius: 775.6207
-    gravitySpeed: 60.158752
-  - center: {x: 4975.7974, y: -3207.4214}
-    radius: 1443.7208
-    gravitySpeed: 208.43298
-  - center: {x: 1129.9712, y: 4624.8867}
-    radius: 498.79895
-    gravitySpeed: 24.88004
-  - center: {x: -2748.538, y: -4665.1523}
-    radius: 142.53142
-    gravitySpeed: 2.0315206
-  - center: {x: 1492.754, y: 4725.982}
-    radius: 258.7489
-    gravitySpeed: 6.6950994
-  - center: {x: 2625.5315, y: -1360.5127}
-    radius: 777.6854
-    gravitySpeed: 60.47946
+  - center: {x: -12114.0273, y: -48672.875}
+    radius: 32.86782
+    gravitySpeed: 0.5401468
+  - center: {x: -44570.8828, y: -25359.4414}
+    radius: 98.285425
+    gravitySpeed: 4.8300125
+  - center: {x: -34438.9023, y: -20572.2207}
+    radius: 109.55829
+    gravitySpeed: 6.0015095
+  - center: {x: -37871.4531, y: 44383.5234}
+    radius: 233.52805
+    gravitySpeed: 27.267675
+  - center: {x: -35445.2227, y: 7837.02734}
+    radius: 293.82917
+    gravitySpeed: 43.1677915
+  - center: {x: 28390.3945, y: 30617.0742}
+    radius: 66.42009
+    gravitySpeed: 2.20581435
+  - center: {x: 56327.3789, y: 22838.2188}
+    radius: 159.13219
+    gravitySpeed: 12.6615275
+  - center: {x: 46344.7305, y: -1102.25757}
+    radius: 125.72998
+    gravitySpeed: 7.904014
+  - center: {x: -17855.2012, y: -6040.60645}
+    radius: 126.71211
+    gravitySpeed: 8.0279795
+  - center: {x: 33947.2656, y: -44749.2773}
+    radius: 13.205537
+    gravitySpeed: 0.08719311
+  - center: {x: -55789.1133, y: -26767.4883}
+    radius: 176.91145
+    gravitySpeed: 15.648831
+  - center: {x: -43106.4727, y: -57591.1719}
+    radius: 302.69248
+    gravitySpeed: 45.811368
+  - center: {x: 19123.3281, y: -44198.7109}
+    radius: 55.59855
+    gravitySpeed: 1.54559925
+  - center: {x: 45459.7188, y: -1914.59961}
+    radius: 170.16692
+    gravitySpeed: 14.47839
+  - center: {x: 53010.3633, y: -5598.84717}
+    radius: 77.56207
+    gravitySpeed: 3.0079376
+  - center: {x: 59709.5703, y: -38489.0547}
+    radius: 144.37208
+    gravitySpeed: 10.421649
+  - center: {x: 13559.6543, y: 55498.6406}
+    radius: 49.879895
+    gravitySpeed: 1.244002
+  - center: {x: -32982.457, y: -55981.8281}
+    radius: 14.253142
+    gravitySpeed: 0.10157603
+  - center: {x: 17913.0488, y: 56711.7812}
+    radius: 25.87489
+    gravitySpeed: 0.33475497
+  - center: {x: 31506.3789, y: -16326.1523}
+    radius: 77.76854
+    gravitySpeed: 3.023973
   retreatHpRatio: 0.75
   retreatFlagshipCount: 5
   retreatDirection: {x: 0, y: 1}

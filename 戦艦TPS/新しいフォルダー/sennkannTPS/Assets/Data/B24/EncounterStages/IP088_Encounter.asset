@@ -18,23 +18,23 @@ MonoBehaviour:
   formation: {fileID: 11400000, guid: 29a47e86009314140a3c791861e10718, type: 2}
   playerPosition: {x: 0, y: 0}
   playerHeading: 0
-  halfExtent: 2500
+  halfExtent: 30000
   planets:
-  - center: {x: -4507.3247, y: 132.13724}
-    radius: 324.5817
-    gravitySpeed: 10.535328
-  - center: {x: -1960.8613, y: 4601.066}
-    radius: 3332.8357
-    gravitySpeed: 1110.7794
-  - center: {x: 3140.8457, y: 4428.466}
-    radius: 2388.1543
-    gravitySpeed: 570.3281
-  - center: {x: -4810.3896, y: -245.43474}
-    radius: 2616.708
-    gravitySpeed: 684.71606
-  - center: {x: 1680.6029, y: -3088.816}
-    radius: 1472.9741
-    gravitySpeed: 216.96527
+  - center: {x: -54087.8984, y: 1585.64685}
+    radius: 32.45817
+    gravitySpeed: 0.5267664
+  - center: {x: -23530.3359, y: 55212.7891}
+    radius: 333.28357
+    gravitySpeed: 55.53897
+  - center: {x: 37690.1484, y: 53141.5898}
+    radius: 238.81543
+    gravitySpeed: 28.516405
+  - center: {x: -57724.6758, y: -2945.2168}
+    radius: 261.6708
+    gravitySpeed: 34.235803
+  - center: {x: 20167.2344, y: -37065.7891}
+    radius: 147.29741
+    gravitySpeed: 10.8482635
   retreatHpRatio: 0.75
   retreatFlagshipCount: 8
   retreatDirection: {x: -1, y: 0}

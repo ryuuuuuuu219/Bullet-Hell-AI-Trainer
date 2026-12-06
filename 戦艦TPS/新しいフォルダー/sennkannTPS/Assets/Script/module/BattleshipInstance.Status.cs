@@ -9,6 +9,26 @@ namespace Script
         private bool fireActive;
         private double fireElapsed;
         public bool FireActive => fireActive;
+        public event Action<string> StatusOccurred;
+        public double HeatCapacity => 150 + (constructionData?.heatCapOffset ?? 0);
+        public double EmCapacity => 150 + (constructionData?.emCapOffset ?? 0);
+        public double FireRecoverySeconds => fireActive ? heatAccumulation / 5 : 0;
+        // Existing fire only: no further impacts or random ignition explosions.
+        public double ExpectedFireDamage
+        {
+            get
+            {
+                if (!fireActive) return 0;
+                double damage = 0;
+                for (double t = 2 - fireElapsed; t < FireRecoverySeconds; t += 2)
+                {
+                    double heat = heatAccumulation - 5 * t;
+                    if (heat <= .0000001) break;
+                    damage += coreHealthLimit * (heat / 100) * .02;
+                }
+                return damage;
+            }
+        }
         internal Func<float> IgnitionRoll = () => UnityEngine.Random.value;
 
         private void RollIgnitions(BattleshipSection core)
@@ -29,6 +49,7 @@ namespace Script
 
         internal void ApplyIgnition(Vector2 center, double power)
         {
+            StatusOccurred?.Invoke("引火発生");
             foreach (var section in sections.ToArray())
             {
                 if (section == null || !section.IsAttached || section.CurrentHealth <= 0) continue;
@@ -42,8 +63,8 @@ namespace Script
         internal void TickStatus(double seconds)
         {
             if (!IsAlive || seconds <= 0 || double.IsNaN(seconds) || double.IsInfinity(seconds)) return;
-            if (heatAccumulation > 100 && !fireActive) { fireActive=true; fireElapsed=0; }
-            if (emAccumulation > 100) empActive=true;
+            if (heatAccumulation > 100 && !fireActive) { fireActive=true; fireElapsed=0; StatusOccurred?.Invoke("火災発生"); }
+            if (emAccumulation > 100 && !empActive) { empActive=true; StatusOccurred?.Invoke("電磁障害発生"); }
             while (seconds > .0000001 && IsAlive)
             {
                 double step = fireActive ? Math.Min(seconds, Math.Min(2-fireElapsed, heatAccumulation/5)) : seconds;

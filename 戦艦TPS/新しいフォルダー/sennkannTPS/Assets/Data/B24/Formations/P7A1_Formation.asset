@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 1200000012000000120000001200000012000000120000001200000012000000
   ships:
   - instanceId: P7A1_Ship_001
-    position: {x: -375, y: 125}
+    position: {x: -4500, y: 1500}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P7A1_Ship_002
-    position: {x: -125, y: 125}
+    position: {x: -1500, y: 1500}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P7A1_Ship_003
-    position: {x: 125, y: 125}
+    position: {x: 1500, y: 1500}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P7A1_Ship_004
-    position: {x: 375, y: 125}
+    position: {x: 4500, y: 1500}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P7A1_Ship_005
-    position: {x: -375, y: -125}
+    position: {x: -4500, y: -1500}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P7A1_Ship_006
-    position: {x: -125, y: -125}
+    position: {x: -1500, y: -1500}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P7A1_Ship_007
-    position: {x: 125, y: -125}
+    position: {x: 1500, y: -1500}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: P7A1_Ship_008
-    position: {x: 375, y: -125}
+    position: {x: 4500, y: -1500}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1

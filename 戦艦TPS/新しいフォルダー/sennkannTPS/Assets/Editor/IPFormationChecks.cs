@@ -39,7 +39,7 @@ public static class IPFormationChecks
     static StageData Fixture(EnemyFormationData formation)
     {
         var s=ScriptableObject.CreateInstance<StageData>();s.stageId="TEST ONLY";s.formation=formation;
-        s.halfExtent=2500;s.playerPosition=Vector2.zero;s.playerHeading=0;
+        s.halfExtent=30000;s.playerPosition=Vector2.zero;s.playerHeading=0;
         // Test-only outcome/reward fields; these are not committed as encounter stage decisions.
         s.dropweight=new float[]{1,0,0,0,0,0,0};s.victoryTargetIds=formation.ships.Select(x=>x.instanceId).ToArray();return s;
     }
@@ -64,7 +64,7 @@ public static class IPFormationChecks
                 for(int i=0;i<raw.ships.Length;i++)
                 {
                     var actual=formation.ships[i];var expected=raw.ships[i];
-                    Check(actual.instanceId==expected.instanceId && actual.position.Equals(new Vector2((float)expected.position[0],(float)expected.position[1])) &&
+                    Check(actual.instanceId==expected.instanceId && actual.position.Equals(new Vector2((float)expected.position[0]*12f,(float)expected.position[1]*12f)) &&
                         actual.rotationDeg==expected.rotationDeg && formation.shipTypes[i].ToString()==expected.shipType,"raw geometry and identity preserved");
                 }
                 var stage=Fixture(formation);stage.Validate();

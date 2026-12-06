@@ -10,6 +10,7 @@ namespace Script
         public BattleshipProjectile.Affect BeamAmmo { get; private set; } = BattleshipProjectile.Affect.Photon;
         static readonly string[] ShellNames={"AP","APC","APCR","HE","HEAT","HESH"};
         static readonly string[] BeamNames={"F.Beam","Plasma","E.Beam","N.Beam"};
+        readonly DropdownHitRegions ammoDropdownHits = new DropdownHitRegions();
         int ammoMenu=-1;
         Vector2 ammoScroll;
         Rect AmmoRect=>new Rect(Screen.width*.8f,Screen.height*.6f,Screen.width*.2f,Screen.height*.4f);
@@ -33,19 +34,21 @@ namespace Script
         }
         void DrawAmmo()
         {
+            using var appearance = new HudPanelScope(AmmoRect, true);
+            ammoDropdownHits.Begin();
             GUILayout.BeginArea(AmmoRect,GUI.skin.box);
             ammoScroll=GUILayout.BeginScrollView(ammoScroll);
             Dropdown(0,"実弾砲："+ShellAmmo,ShellNames);
             Dropdown(1,"ビーム："+BeamNames[(int)BeamAmmo-6],BeamNames);
             Dropdown(2,"ミサイル："+MissileAmmo,ShellNames);
             GUILayout.Label("変更は次の発射から適用");
-            GUILayout.EndScrollView(); GUILayout.EndArea();
+            GUILayout.EndScrollView(); ammoDropdownHits.EndScrollView(); GUILayout.EndArea();
         }
         void Dropdown(int category,string title,string[] names)
         {
-            if(GUILayout.Button(title+" ▼")) ammoMenu=ammoMenu==category ? -1 : category;
+            if(ammoDropdownHits.Button(title+" ▼")) ammoMenu=ammoMenu==category ? -1 : category;
             if(ammoMenu!=category) return;
-            for(int i=0;i<names.Length;i++) if(GUILayout.Button(names[i]))
+            for(int i=0;i<names.Length;i++) if(ammoDropdownHits.Button(names[i]))
             { SelectAmmo(category,(BattleshipProjectile.Affect)(i+(category==1 ? 6 : 0))); ammoMenu=-1; }
         }
     }

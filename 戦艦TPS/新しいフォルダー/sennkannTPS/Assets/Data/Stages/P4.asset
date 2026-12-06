@@ -20,8 +20,8 @@ MonoBehaviour:
   halfExtent: 30000
   planets:
   - center: {x: 284553.867, y: -284553.954}
-    radius: 363420
-    gravitySpeed: 5
+    radius: 36342
+    gravitySpeed: 0.25
   retreatHpRatio: 0
   retreatFlagshipCount: 0
   retreatDirection: {x: 0, y: 0}

@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 0a0000000a0000000a0000000b0000000b0000000b0000000c0000000c0000000c000000
   ships:
   - instanceId: PXA1_Ship_001
-    position: {x: 2404.7551, y: -378.42892}
+    position: {x: 28857.0625, y: -4541.14697}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXA1_Ship_002
-    position: {x: 1481.6449, y: -1324.0931}
+    position: {x: 17779.7383, y: -15889.1172}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXA1_Ship_003
-    position: {x: 2062.0344, y: 1186.4487}
+    position: {x: 24744.4141, y: 14237.3848}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXA1_Ship_004
-    position: {x: -999.9181, y: -1633.1768}
+    position: {x: -11999.0176, y: -19598.1211}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXA1_Ship_005
-    position: {x: -1073.6611, y: 1597.8641}
+    position: {x: -12883.9336, y: 19174.3691}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXA1_Ship_006
-    position: {x: -570.6781, y: -1396.4757}
+    position: {x: -6848.13721, y: -16757.709}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXA1_Ship_007
-    position: {x: 332.7945, y: -1089.4712}
+    position: {x: 3993.53394, y: -13073.6543}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXA1_Ship_008
-    position: {x: 1103.8374, y: -627.3835}
+    position: {x: 13246.0488, y: -7528.60156}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -121,7 +121,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXA1_Ship_009
-    position: {x: -824.0281, y: 367.803}
+    position: {x: -9888.33691, y: 4413.63623}
     rotationDeg: 90
     isFlagship: 1
     steeringSpecified: 1

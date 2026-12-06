@@ -57,11 +57,11 @@ public static class IPFormationImporter
                         source.presetOrder[s.presetIndex]!=s.shipType || s.position?.Length!=2 ||
                         s.position.Any(v=>double.IsNaN(v)||double.IsInfinity(v)) || s.rotationDeg<0 || s.rotationDeg>=360 || s.rotationDeg%45!=0)
                         throw new ArgumentException("Invalid IP ship: "+s.instanceId);
-                    // IP raw data already uses 2500 U radius. Do NOT apply the attack/defense divisor.
-                    return new EnemyShipData {instanceId=s.instanceId,position=new Vector2((float)s.position[0],(float)s.position[1]),
+                    // Preserve the original float coordinates, then expand battle placement by 12.
+                    return new EnemyShipData {instanceId=s.instanceId,position=new Vector2((float)s.position[0]*12f,(float)s.position[1]*12f),
                         rotationDeg=s.rotationDeg,isFlagship=true,steeringSpecified=true,major=AIType.C1,fallback=AIType.C1,
                         attackTargetId="player",fallbackTargetId="player"};}).ToArray();
-                if(f.ships.Any(s=>s.position.Equals(Vector2.zero)||s.position.sqrMagnitude>2500f*2500f)||
+                if(f.ships.Any(s=>s.position.Equals(Vector2.zero)||s.position.sqrMagnitude>30000f*30000f)||
                     f.ships.Select(s=>s.position).Distinct().Count()!=raw.shipCount || f.ships.Select(s=>s.instanceId).Distinct().Count()!=raw.shipCount)
                     throw new ArgumentException(raw.code+": invalid/duplicate core positions or IDs");
                 entries.Add(new IPFleetEntry {id=raw.id,code=raw.code,proposedStageId=raw.stageIdCandidate,formation=f,

@@ -52,7 +52,7 @@ public static class P7StageSetup
         {
             stage=ScriptableObject.CreateInstance<StageData>();stage.stageId="P7";stage.factionName="小惑星弾管制システム";stage.formation=formation;
             stage.playerPosition=new Vector2(0,-25000);stage.playerHeading=90;stage.difficulty=5;
-            stage.planets=new[]{new PlanetStageSettings {center=new Vector2(0,2028000),radius=2000000,gravitySpeed=10}};
+            stage.planets=new[]{new PlanetStageSettings {center=new Vector2(0,2028000),radius=200000,gravitySpeed=.5f}};
             stage.victoryTargetIds=new[]{"P7_Ship_001"};stage.dropweight=new float[]{.5f,1,0,0,0,0,0};
             MainBattle.ValidateStage(stage);AssetDatabase.CreateAsset(stage,stagePath);
         }

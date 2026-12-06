@@ -60,7 +60,7 @@ public static class MainBattleChecks
             foreach(var ship in b.Formation.Ships.Values) Check(ship.GetComponent<ShipMovement>().Velocity==Vector2.zero,"spawn zero velocity");
             var m=b.Player.GetComponent<ShipMovement>();
             var oldCenter=new Vector2(Mathf.Cos(315*Mathf.Deg2Rad),Mathf.Sin(315*Mathf.Deg2Rad))*(30000+30000*1.3f);
-            Check(Mathf.Abs(stage.planets[0].center.magnitude-stage.planets[0].radius-(oldCenter.magnitude-30000))<.1f,"P4 radius migration preserves origin surface distance");
+            Check(stage.planets[0].radius==36342 && stage.planets[0].center==new Vector2(284553.867f,-284553.954f),"scaled P4 radius preserves center");
             Check(Vector2.Distance(stage.planets[0].center.normalized,oldCenter.normalized)<.000001f,"P4 radius migration preserves direction");
             var pair=new[]{new PlanetStageSettings {center=new Vector2(100,0),radius=1,gravitySpeed=3},new PlanetStageSettings {center=new Vector2(0,100),radius=1,gravitySpeed=4}};
             Check(PlanetStageSettings.GravityAt(pair,Vector2.zero)==new Vector2(.03f,.04f),"two planets sum vectors");
@@ -70,7 +70,7 @@ public static class MainBattleChecks
             Check(PlanetStageSettings.GravityAt(pair,Vector2.zero)==Vector2.zero,"opposite gravity cancels");
             m.planets=stage.planets; m.transform.position=stage.playerPosition;
  var pos=(Vector2)m.transform.position; m.Tick(1);
-            Check(Vector2.Distance(m.transform.position,pos+(stage.planets[0].center-pos).normalized*(5*stage.planets[0].radius/Vector2.Distance(stage.planets[0].center,pos)))<.01,"ship surface gravity 5 U/s with distance attenuation");
+            Check(Vector2.Distance(m.transform.position,pos+(stage.planets[0].center-pos).normalized*(.25f*stage.planets[0].radius/Vector2.Distance(stage.planets[0].center,pos)))<.01,"ship surface gravity 0.25 U/s with distance attenuation");
             m.planets=Array.Empty<PlanetStageSettings>(); m.transform.position=new Vector3(29999,0); m.SetThrottle(ShipThrottle.AheadFull); m.Tick(1);
             Check(m.transform.position.x==30000 && m.Velocity.x>0,"boundary clamps without velocity reset");
             m.transform.position=new Vector3(29000,-29000); m.planets=new[]{new PlanetStageSettings {center=new Vector2(31000,-29000),radius=1500}}; m.Tick(10);

@@ -62,8 +62,8 @@ namespace Script
         public static void ValidateEncounterStage(StageData value)
         {
             value.Validate();
-            if(value.halfExtent!=2500 || !value.playerPosition.Equals(Vector2.zero) || value.playerHeading!=0)
-                throw new ArgumentException("道中戦闘は5,000 U領域・原点・右向き開始です。");
+            if(value.halfExtent!=30000 || !value.playerPosition.Equals(Vector2.zero) || value.playerHeading!=0)
+                throw new ArgumentException("道中戦闘は60,000 U領域・原点・右向き開始です。");
         }
         public void Initialize(StageData source,ShipBuildData build,InventoryStore inventory=null,RewardRandom draws=null,
             bool isEncounter=false,ShipDamageState playerDamage=null,RetreatShipResult[] enemySurvivors=null)
@@ -80,6 +80,7 @@ namespace Script
             bullets=new GameObject("Main battle projectiles"); bullets.transform.SetParent(round.transform);
             Player=ShipBuilder.Build(build,material,stage.playerPosition,stage.playerHeading,true,true); Player.transform.SetParent(round.transform);
             Player.RestoreDamage(playerDamage);
+            Player.StatusOccurred += RecordStatus;
             Formation=StageFormationRuntime.Spawn(stage,Player,material); Formation.Root.transform.SetParent(round.transform);
             if(enemySurvivors!=null)RetreatFormationRuntime.ApplyHealth(Formation,RetreatFormationRuntime.MapHealth(stage,enemySurvivors));
             for(int i=0;i<stage.formation.ships.Length;i++) enemyBuilds.Add(stage.formation.ships[i].instanceId,
@@ -211,6 +212,7 @@ namespace Script
         {
             Tick(result==null ? Time.deltaTime : Time.unscaledDeltaTime); if(result!=null || mounts==null) return;
 
+            Player.GetComponent<ShipFireControl>().PanelOverride = AimRect;
             Vector2? aim = null;
             var mouse = Mouse.current;
 
@@ -225,11 +227,8 @@ namespace Script
                     Screen.height - p.y
                 );
 
-                bool overUI =
-                    new Rect(10, 10, 400, 150).Contains(guiPosition) ||
-                    AmmoRect.Contains(guiPosition) ||
-                    ZoomRect.Contains(guiPosition) ||
-                    Player.GetComponent<ShipFireControl>().PanelRect.Contains(guiPosition);
+                bool overUI = ammoDropdownHits.Contains(guiPosition) ||
+                    Player.GetComponent<ShipFireControl>().IsPointerOverDropdown(guiPosition);
 
                 if (!overUI)
                 {
@@ -269,17 +268,11 @@ namespace Script
                 DrawSettlementErrorGUI();
                 return;
             }
-            GUILayout.BeginArea(new Rect(10,10,400,150),GUI.skin.box);
-            GUILayout.Label(stage.stageId+(encounter ? " 道中戦闘 / " : " 主戦闘 / ")+(result?.reason ?? "戦闘中"));
-            if(result==null)
-            {
-                RetreatHeld=GUILayout.RepeatButton("撤退（長押し10秒）");
-                var rect=GUILayoutUtility.GetRect(360,12); GUI.Box(rect,""); GUI.DrawTexture(new Rect(rect.x,rect.y,rect.width*Mathf.Clamp01(RetreatSeconds/10),rect.height),Texture2D.whiteTexture);
-                GUILayout.Label($"自艦HP {Player.CoreHealth:F0}/{Player.CoreHealthLimit:F0}　残存攻撃対象 {Formation.VictoryTargets.Count(Present)}");
-                GUILayout.Label("W/S：速度　A/D：旋回　左クリック：射撃\nホイール：ズーム");
-            }
-            GUILayout.EndArea();
-            if (result == null) { DrawAmmo(); DrawZoom(); Player.GetComponent<ShipFireControl>().DrawPanel(); }
+            DrawBattleHud();
+            DrawAmmo(); DrawZoom();
+            var control = Player.GetComponent<ShipFireControl>();
+            control.PanelOverride = AimRect;
+            using (new HudPanelScope(AimRect, true)) control.DrawPanel();
         }
 
         int MaxZoomSizeID => encounter ? 4 : 8; 
@@ -307,6 +300,7 @@ namespace Script
         {
             if (view == null) return;
 
+            using var appearance = new HudPanelScope(ZoomRect);
             GUILayout.BeginArea(ZoomRect, GUI.skin.box);
             GUILayout.BeginHorizontal();
 

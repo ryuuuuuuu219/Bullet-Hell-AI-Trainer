@@ -56,10 +56,11 @@ public static class B24FormationImporter
                         s.rotationDeg<0 || s.rotationDeg>=360 || s.rotationDeg%45!=0 || !s.isFlagship || !s.steeringSpecified ||
                         s.major!="C1" || s.fallback!="C1" || s.attackTargetId!="player" || s.fallbackTargetId!="player")
                         throw new ArgumentException("Invalid source ship: "+s.instanceId);
-                    return new EnemyShipData {instanceId=s.instanceId,position=new Vector2((float)(s.position[0]/12d),(float)(s.position[1]/12d)),
+                    // Preserve prior float rounding before the 12x battle-coordinate expansion.
+                    return new EnemyShipData {instanceId=s.instanceId,position=new Vector2((float)(s.position[0]/12d)*12f,(float)(s.position[1]/12d)*12f),
                         rotationDeg=s.rotationDeg,isFlagship=true,steeringSpecified=true,major=AIType.C1,fallback=AIType.C1,
                         attackTargetId=s.attackTargetId,fallbackTargetId=s.fallbackTargetId};}).ToArray();
-                if(formation.ships.Any(s=>s.position.Equals(Vector2.zero) || s.position.sqrMagnitude>2500f*2500f) ||
+                if(formation.ships.Any(s=>s.position.Equals(Vector2.zero) || s.position.sqrMagnitude>30000f*30000f) ||
                     formation.ships.Select(s=>s.position).Distinct().Count()!=raw.shipCount || formation.ships.Select(s=>s.instanceId).Distinct().Count()!=raw.shipCount)
                     throw new ArgumentException(raw.shortCode+": invalid/duplicate core positions or IDs");
                 entries.Add(new B24EncounterFleetEntry {shortCode=raw.shortCode,fleetId=raw.fleetId,baseId=raw.baseId,proposedStageId=raw.stageId,

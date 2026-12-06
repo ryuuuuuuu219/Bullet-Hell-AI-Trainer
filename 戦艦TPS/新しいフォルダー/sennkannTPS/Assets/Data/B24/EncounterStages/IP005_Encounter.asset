@@ -18,68 +18,68 @@ MonoBehaviour:
   formation: {fileID: 11400000, guid: bd68d2bb4d5825e4bb0de0a2b54c06c8, type: 2}
   playerPosition: {x: 0, y: 0}
   playerHeading: 0
-  halfExtent: 2500
+  halfExtent: 30000
   planets:
-  - center: {x: -4929.3687, y: -392.23773}
-    radius: 3369.7305
-    gravitySpeed: 1135.5083
-  - center: {x: -4970.5483, y: 3735.6814}
-    radius: 1350.4456
-    gravitySpeed: 182.37032
-  - center: {x: 217.18733, y: 4643.3726}
-    radius: 1438.327
-    gravitySpeed: 206.87846
-  - center: {x: -4617.576, y: 3316.6313}
-    radius: 2256.3894
-    gravitySpeed: 509.1293
-  - center: {x: 4695.91, y: -4407.106}
-    radius: 3981.5994
-    gravitySpeed: 1585.3134
-  - center: {x: 1126.3484, y: 4919.7983}
-    radius: 2578.55
-    gravitySpeed: 664.892
-  - center: {x: 2692.3494, y: 269.29572}
-    radius: 231.29733
-    gravitySpeed: 5.3498454
-  - center: {x: -2847.6775, y: -3269.198}
-    radius: 2496.6558
-    gravitySpeed: 623.329
-  - center: {x: 4641.9434, y: -2946.412}
-    radius: 147.10481
-    gravitySpeed: 2.1639826
-  - center: {x: 4397.356, y: -2553.8618}
-    radius: 3350.3884
-    gravitySpeed: 1122.5103
-  - center: {x: 3140.4211, y: 1208.0857}
-    radius: 803.4658
-    gravitySpeed: 64.55573
-  - center: {x: 4363.73, y: -2653.4475}
-    radius: 1113.8899
-    gravitySpeed: 124.075066
-  - center: {x: -3336.9783, y: 3739.0032}
-    radius: 2417.5012
-    gravitySpeed: 584.4312
-  - center: {x: -3767.2087, y: -3944.531}
-    radius: 397.03995
-    gravitySpeed: 15.764072
-  - center: {x: 4035.3337, y: 4630.4355}
-    radius: 3240.348
-    gravitySpeed: 1049.9855
-  - center: {x: -1400.8898, y: -4328.0864}
-    radius: 1841.5883
-    gravitySpeed: 339.14474
-  - center: {x: -4457.3306, y: -2219.1719}
-    radius: 2977.7078
-    gravitySpeed: 886.6744
-  - center: {x: -43.011066, y: 4796.5293}
-    radius: 615.53595
-    gravitySpeed: 37.88845
-  - center: {x: -3940.034, y: -4888.571}
-    radius: 3593.9763
-    gravitySpeed: 1291.6666
-  - center: {x: -2895.1284, y: -621.2854}
-    radius: 119.28061
-    gravitySpeed: 1.4227864
+  - center: {x: -59152.4219, y: -4706.85254}
+    radius: 336.97305
+    gravitySpeed: 56.775415
+  - center: {x: -59646.5781, y: 44828.1758}
+    radius: 135.04456
+    gravitySpeed: 9.118516
+  - center: {x: 2606.24805, y: 55720.4688}
+    radius: 143.8327
+    gravitySpeed: 10.343923
+  - center: {x: -55410.9141, y: 39799.5781}
+    radius: 225.63894
+    gravitySpeed: 25.456465
+  - center: {x: 56350.9219, y: -52885.2734}
+    radius: 398.15994
+    gravitySpeed: 79.26567
+  - center: {x: 13516.1807, y: 59037.5781}
+    radius: 257.855
+    gravitySpeed: 33.2446
+  - center: {x: 32308.1914, y: 3231.54858}
+    radius: 23.129733
+    gravitySpeed: 0.26749227
+  - center: {x: -34172.1289, y: -39230.375}
+    radius: 249.66558
+    gravitySpeed: 31.16645
+  - center: {x: 55703.3203, y: -35356.9453}
+    radius: 14.710481
+    gravitySpeed: 0.10819913
+  - center: {x: 52768.2734, y: -30646.3418}
+    radius: 335.03884
+    gravitySpeed: 56.125515
+  - center: {x: 37685.0547, y: 14497.0283}
+    radius: 80.34658
+    gravitySpeed: 3.2277865
+  - center: {x: 52364.7578, y: -31841.3711}
+    radius: 111.38899
+    gravitySpeed: 6.2037533
+  - center: {x: -40043.7383, y: 44868.0391}
+    radius: 241.75012
+    gravitySpeed: 29.22156
+  - center: {x: -45206.5039, y: -47334.3711}
+    radius: 39.703995
+    gravitySpeed: 0.7882036
+  - center: {x: 48424.0039, y: 55565.2266}
+    radius: 324.0348
+    gravitySpeed: 52.499275
+  - center: {x: -16810.6777, y: -51937.0391}
+    radius: 184.15883
+    gravitySpeed: 16.957237
+  - center: {x: -53487.9688, y: -26630.0625}
+    radius: 297.77078
+    gravitySpeed: 44.33372
+  - center: {x: -516.132812, y: 57558.3516}
+    radius: 61.553595
+    gravitySpeed: 1.8944225
+  - center: {x: -47280.4062, y: -58662.8516}
+    radius: 359.39763
+    gravitySpeed: 64.58333
+  - center: {x: -34741.5391, y: -7455.4248}
+    radius: 11.928061
+    gravitySpeed: 0.07113932
   retreatHpRatio: 0.75
   retreatFlagshipCount: 8
   retreatDirection: {x: -1, y: 0}

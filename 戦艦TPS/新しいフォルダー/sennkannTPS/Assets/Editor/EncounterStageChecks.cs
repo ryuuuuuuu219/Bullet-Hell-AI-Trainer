@@ -78,7 +78,7 @@ public static class EncounterStageChecks
                         Check(((Vector2)core.transform.position).Equals(stage.formation.origin+input.position),"core transform");
                         Check(!stage.planets.Any(x=>x.Contains(core.transform.position)),"core outside planets");
                         Check(Mathf.Abs(Mathf.DeltaAngle(ship.transform.eulerAngles.z+90,input.rotationDeg))<.01f,"heading");
-                        Check(ship.GetComponent<ShipMovement>().halfExtent==2500,"battle bounds");
+                        Check(ship.GetComponent<ShipMovement>().halfExtent==30000,"battle bounds");
                         var ai=ship.GetComponent<ShipSteeringAI>();
                         var settings=(ShipSteeringSettings)typeof(ShipSteeringAI).GetField("settings",Hidden).GetValue(ai);
                         Check(settings.major==AIType.C1 && settings.fallback==AIType.C1 && settings.attackTarget==player.transform,"AI references");

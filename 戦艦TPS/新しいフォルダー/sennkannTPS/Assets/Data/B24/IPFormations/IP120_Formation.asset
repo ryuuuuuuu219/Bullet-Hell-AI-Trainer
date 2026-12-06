@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 0a00000006000000060000000900000006000000070000000a00000008000000
   ships:
   - instanceId: IP120_Ship_001
-    position: {x: 2193.3225, y: 1087.6493}
+    position: {x: 26319.8711, y: 13051.791}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP120_Ship_002
-    position: {x: -567.7762, y: -2228.21}
+    position: {x: -6813.31445, y: -26738.5195}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP120_Ship_003
-    position: {x: -216.47948, y: -1397.1305}
+    position: {x: -2597.75366, y: -16765.5664}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP120_Ship_004
-    position: {x: -2033.0491, y: -551.6715}
+    position: {x: -24396.5898, y: -6620.05811}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP120_Ship_005
-    position: {x: -919.77673, y: -1110.5784}
+    position: {x: -11037.3203, y: -13326.9404}
     rotationDeg: 315
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP120_Ship_006
-    position: {x: -1505.1476, y: 1445.5804}
+    position: {x: -18061.7715, y: 17346.9648}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP120_Ship_007
-    position: {x: 304.9921, y: 1491.6097}
+    position: {x: 3659.90527, y: 17899.3164}
     rotationDeg: 135
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: IP120_Ship_008
-    position: {x: 2200.5593, y: -108.148094}
+    position: {x: 26406.7109, y: -1297.7771}
     rotationDeg: 0
     isFlagship: 1
     steeringSpecified: 1

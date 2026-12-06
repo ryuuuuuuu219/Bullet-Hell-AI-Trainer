@@ -49,11 +49,11 @@ public static class EncounterStageImporter
             s.retreatHpRatio=e.retreatHpRatio;s.retreatFlagshipCount=e.retreatFlagshipCount;
             s.retreatDirection=new Vector2(e.retreatDirection[0],e.retreatDirection[1]);s.retreatDirectionSpecified=e.retreatDirectionSpecified;
             s.Validate();
-            if(s.halfExtent!=2500 || !s.playerPosition.Equals(Vector2.zero) || s.playerHeading!=0 || s.protectionTargetIds.Length!=0 ||
+            if(s.halfExtent!=30000 || !s.playerPosition.Equals(Vector2.zero) || s.playerHeading!=0 || s.protectionTargetIds.Length!=0 ||
                 !s.victoryTargetIds.SequenceEqual(formation.ships.Select(x=>x.instanceId)) ||
                 s.retreatHpRatio!=.75f || s.retreatFlagshipCount!=2*formation.ships.Length/3 || !s.retreatDirectionSpecified ||
-                s.planets.Any(p=>p.center.x<=-5000 || p.center.x>=5000 || p.center.y<=-5000 || p.center.y>=5000 ||
-                    p.radius<100 || p.radius>5000 || p.gravitySpeed!=(float)((double)p.radius*p.radius/10000)))
+                s.planets.Any(p=>p.center.x<=-60000 || p.center.x>=60000 || p.center.y<=-60000 || p.center.y>=60000 ||
+                    p.radius<10 || p.radius>500 || !Mathf.Approximately(p.gravitySpeed,(float)((double)p.radius*p.radius/2000))))
                 throw new ArgumentException(e.stageId+": fixed generation rule mismatch");
             return s;
         }

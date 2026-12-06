@@ -47,7 +47,7 @@ public static class StageDataChecks
         Check(legacyBuild.Validate(out _) && !JsonUtility.ToJson(legacyBuild).Contains("shipClass"),"removed class ignored in legacy JSON and absent in new JSON");
         var stage=AssetDatabase.LoadAssetAtPath<StageData>(StageDataSetup.Folder+"/P4.asset"); stage.Validate();
         Check(stage.formation.shipTypes.Length==12 && stage.formation.shipTypes.Count(t=>t==ShipType.CorvetteA)==5 && stage.formation.shipTypes.Count(t=>t==ShipType.CorvetteB)==6,"P4 1+5+6 composition");
-        Check(stage.playerPosition==new Vector2(-10000,0) && stage.planets.Length==1 && stage.planets[0].radius==363420 && stage.planets[0].center==new Vector2(284553.867f,-284553.954f) && stage.planets[0].gravitySpeed==5,"P4 stage data");
+        Check(stage.playerPosition==new Vector2(-10000,0) && stage.planets.Length==1 && stage.planets[0].radius==36342 && stage.planets[0].center==new Vector2(284553.867f,-284553.954f) && stage.planets[0].gravitySpeed==.25f,"P4 stage data");
         Reject(stage,s=>s.formation.shipTypes=new[]{ShipType.CorvetteA},"array mismatch");
         Reject(stage,s=>s.formation.shipTypes[0]=(ShipType)999,"unknown type");
         Reject(stage,s=>s.formation.ships[0].instanceId="player","reserved ID");

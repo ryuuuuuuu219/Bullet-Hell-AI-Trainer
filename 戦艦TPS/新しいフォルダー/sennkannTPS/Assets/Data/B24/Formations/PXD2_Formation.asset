@@ -17,7 +17,7 @@ MonoBehaviour:
   shipTypes: 0a0000000a0000000a0000000b0000000b0000000b0000000c0000000c0000000c000000
   ships:
   - instanceId: PXD2_Ship_001
-    position: {x: -357.58258, y: -228.7535}
+    position: {x: -4290.99121, y: -2745.04199}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -30,7 +30,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXD2_Ship_002
-    position: {x: -360.79718, y: -2207.5916}
+    position: {x: -4329.56641, y: -26491.0977}
     rotationDeg: 180
     isFlagship: 1
     steeringSpecified: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXD2_Ship_003
-    position: {x: -1706.9459, y: -251.746}
+    position: {x: -20483.3516, y: -3020.95215}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXD2_Ship_004
-    position: {x: 617.6714, y: 2199.7524}
+    position: {x: 7412.05664, y: 26397.0293}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXD2_Ship_005
-    position: {x: 1938.7557, y: 1384.9642}
+    position: {x: 23265.0684, y: 16619.5703}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -82,7 +82,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXD2_Ship_006
-    position: {x: -403.16357, y: 1288.3746}
+    position: {x: -4837.96289, y: 15460.4961}
     rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXD2_Ship_007
-    position: {x: -63.86425, y: 581.39044}
+    position: {x: -766.370972, y: 6976.68555}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXD2_Ship_008
-    position: {x: 1294.6973, y: -331.99768}
+    position: {x: 15536.3672, y: -3983.97217}
     rotationDeg: 45
     isFlagship: 1
     steeringSpecified: 1
@@ -121,7 +121,7 @@ MonoBehaviour:
     orbitCenterSpecified: 0
     orbitRadius: 0
   - instanceId: PXD2_Ship_009
-    position: {x: -751.892, y: 1586.0393}
+    position: {x: -9022.7041, y: 19032.4727}
     rotationDeg: 270
     isFlagship: 1
     steeringSpecified: 1

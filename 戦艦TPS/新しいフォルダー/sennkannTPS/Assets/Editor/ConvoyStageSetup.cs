@@ -57,7 +57,7 @@ public static class ConvoyStageSetup
             stage=ScriptableObject.CreateInstance<StageData>(); stage.stageId="P"+n; stage.factionName="停泊中水素輸送船団";
             stage.formation=formation; stage.difficulty=1;
             stage.playerPosition=new Vector2(-22500,22500); stage.playerHeading=0;
-            stage.planets=new[]{new PlanetStageSettings {center=new Vector2(n==1 ? 1650300 : 1644380,0),radius=n==1 ? 1608300 : 1602380,gravitySpeed=6}};
+            stage.planets=new[]{new PlanetStageSettings {center=new Vector2(n==1 ? 1650300 : 1644380,0),radius=n==1 ? 160830 : 160238,gravitySpeed=.3f}};
             stage.dropweight=new float[]{0,0,0,0,1,0,0};
             stage.victoryTargetIds=Enumerable.Range(1,8).Select(ShipId).ToArray();
             MainBattle.ValidateStage(stage); AssetDatabase.CreateAsset(stage,stagePath);
