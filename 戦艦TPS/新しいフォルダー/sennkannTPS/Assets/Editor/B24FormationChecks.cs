@@ -85,9 +85,9 @@ public static class B24FormationChecks
                 }
                 finally{if(spawned!=null)UnityEngine.Object.DestroyImmediate(spawned.Root);UnityEngine.Object.DestroyImmediate(player.gameObject);UnityEngine.Object.DestroyImmediate(stage);}
             }
-            Check(ships==572,"572 ships generated");
+            Check(ships==418,"418 ships generated");
             CorePlacementChecks(catalog.fleets[0].formation,material);
-            Debug.Log("B24_41_FLEETS_572_SHIPS_PASS: source coordinates /12 rounded to float then expanded x12, headings, retreat records, presets, runtime core transforms, AI");
+            Debug.Log("B24_41_FLEETS_418_SHIPS_PASS: source coordinates /12 rounded to float then expanded x12, headings, retreat records, presets, runtime core transforms, AI");
         }
         finally{UnityEngine.Object.DestroyImmediate(material);}
     }

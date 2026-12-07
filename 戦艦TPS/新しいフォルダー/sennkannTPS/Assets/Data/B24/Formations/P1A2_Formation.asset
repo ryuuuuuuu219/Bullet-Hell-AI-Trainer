@@ -14,76 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Script.EnemyFormationData
   formationId: P1A2_Formation
   origin: {x: 0, y: 0}
-  shipTypes: 08000000080000000800000009000000090000000900000004000000040000000400000004000000
+  shipTypes: 0900000004000000
   ships:
-  - instanceId: P1A2_Ship_001
-    position: {x: -28484.9141, y: 4785.13184}
-    rotationDeg: 135
-    isFlagship: 1
-    steeringSpecified: 1
-    major: 0
-    fallback: 0
-    attackTargetId: player
-    escortTargetId: 
-    fallbackTargetId: player
-    orbitCenterPosition: {x: 0, y: 0}
-    orbitCenterSpecified: 0
-    orbitRadius: 0
-  - instanceId: P1A2_Ship_002
-    position: {x: 15723.1318, y: 10136.1182}
-    rotationDeg: 315
-    isFlagship: 1
-    steeringSpecified: 1
-    major: 0
-    fallback: 0
-    attackTargetId: player
-    escortTargetId: 
-    fallbackTargetId: player
-    orbitCenterPosition: {x: 0, y: 0}
-    orbitCenterSpecified: 0
-    orbitRadius: 0
-  - instanceId: P1A2_Ship_003
-    position: {x: -19546.8262, y: 10076.2441}
-    rotationDeg: 0
-    isFlagship: 1
-    steeringSpecified: 1
-    major: 0
-    fallback: 0
-    attackTargetId: player
-    escortTargetId: 
-    fallbackTargetId: player
-    orbitCenterPosition: {x: 0, y: 0}
-    orbitCenterSpecified: 0
-    orbitRadius: 0
   - instanceId: P1A2_Ship_004
     position: {x: -13294.0938, y: 8802.45312}
     rotationDeg: 0
-    isFlagship: 1
-    steeringSpecified: 1
-    major: 0
-    fallback: 0
-    attackTargetId: player
-    escortTargetId: 
-    fallbackTargetId: player
-    orbitCenterPosition: {x: 0, y: 0}
-    orbitCenterSpecified: 0
-    orbitRadius: 0
-  - instanceId: P1A2_Ship_005
-    position: {x: 3174.72217, y: -11969.4912}
-    rotationDeg: 270
-    isFlagship: 1
-    steeringSpecified: 1
-    major: 0
-    fallback: 0
-    attackTargetId: player
-    escortTargetId: 
-    fallbackTargetId: player
-    orbitCenterPosition: {x: 0, y: 0}
-    orbitCenterSpecified: 0
-    orbitRadius: 0
-  - instanceId: P1A2_Ship_006
-    position: {x: 24290.377, y: -3485.65918}
-    rotationDeg: 225
     isFlagship: 1
     steeringSpecified: 1
     major: 0
@@ -107,47 +42,7 @@ MonoBehaviour:
     orbitCenterPosition: {x: 0, y: 0}
     orbitCenterSpecified: 0
     orbitRadius: 0
-  - instanceId: P1A2_Ship_008
-    position: {x: 651.414001, y: 9411.18945}
-    rotationDeg: 0
-    isFlagship: 1
-    steeringSpecified: 1
-    major: 0
-    fallback: 0
-    attackTargetId: player
-    escortTargetId: 
-    fallbackTargetId: player
-    orbitCenterPosition: {x: 0, y: 0}
-    orbitCenterSpecified: 0
-    orbitRadius: 0
-  - instanceId: P1A2_Ship_009
-    position: {x: 18406.0762, y: -5955.81006}
-    rotationDeg: 0
-    isFlagship: 1
-    steeringSpecified: 1
-    major: 0
-    fallback: 0
-    attackTargetId: player
-    escortTargetId: 
-    fallbackTargetId: player
-    orbitCenterPosition: {x: 0, y: 0}
-    orbitCenterSpecified: 0
-    orbitRadius: 0
-  - instanceId: P1A2_Ship_010
-    position: {x: -24034.291, y: -1539.10889}
-    rotationDeg: 315
-    isFlagship: 1
-    steeringSpecified: 1
-    major: 0
-    fallback: 0
-    attackTargetId: player
-    escortTargetId: 
-    fallbackTargetId: player
-    orbitCenterPosition: {x: 0, y: 0}
-    orbitCenterSpecified: 0
-    orbitRadius: 0
   presets:
-  - {fileID: 11400000, guid: 2f8401c227f5b61408b6af4aa7fe57e5, type: 2}
   - {fileID: 11400000, guid: db9644362a50b344ba3919195f0c889f, type: 2}
   - {fileID: 11400000, guid: 5fd2de31b9eb6474387b80e2b4c5196e, type: 2}
   unresolved: []

@@ -4389,15 +4389,7 @@
       ],
       "victoryTargetIds": [
         "P1A1_Ship_001",
-        "P1A1_Ship_002",
-        "P1A1_Ship_003",
-        "P1A1_Ship_004",
-        "P1A1_Ship_005",
-        "P1A1_Ship_006",
-        "P1A1_Ship_007",
-        "P1A1_Ship_008",
-        "P1A1_Ship_009",
-        "P1A1_Ship_010"
+        "P1A1_Ship_007"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -4407,7 +4399,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 6,
+      "retreatFlagshipCount": 1,
       "retreatDirection": [
         0,
         1
@@ -4456,16 +4448,8 @@
         0.7009623050689697
       ],
       "victoryTargetIds": [
-        "P1A2_Ship_001",
-        "P1A2_Ship_002",
-        "P1A2_Ship_003",
         "P1A2_Ship_004",
-        "P1A2_Ship_005",
-        "P1A2_Ship_006",
-        "P1A2_Ship_007",
-        "P1A2_Ship_008",
-        "P1A2_Ship_009",
-        "P1A2_Ship_010"
+        "P1A2_Ship_007"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -4475,7 +4459,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 6,
+      "retreatFlagshipCount": 1,
       "retreatDirection": [
         0,
         -1
@@ -4777,15 +4761,9 @@
       ],
       "victoryTargetIds": [
         "P2A1_Ship_001",
-        "P2A1_Ship_002",
-        "P2A1_Ship_003",
         "P2A1_Ship_004",
-        "P2A1_Ship_005",
-        "P2A1_Ship_006",
         "P2A1_Ship_007",
-        "P2A1_Ship_008",
-        "P2A1_Ship_009",
-        "P2A1_Ship_010"
+        "P2A1_Ship_008"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -4795,7 +4773,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 6,
+      "retreatFlagshipCount": 2,
       "retreatDirection": [
         -1,
         0
@@ -4833,15 +4811,9 @@
       ],
       "victoryTargetIds": [
         "P2A2_Ship_001",
-        "P2A2_Ship_002",
-        "P2A2_Ship_003",
         "P2A2_Ship_004",
-        "P2A2_Ship_005",
-        "P2A2_Ship_006",
         "P2A2_Ship_007",
-        "P2A2_Ship_008",
-        "P2A2_Ship_009",
-        "P2A2_Ship_010"
+        "P2A2_Ship_008"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -4851,7 +4823,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 6,
+      "retreatFlagshipCount": 2,
       "retreatDirection": [
         -1,
         0
@@ -4895,31 +4867,10 @@
       ],
       "victoryTargetIds": [
         "P5L3A1_Ship_001",
-        "P5L3A1_Ship_002",
-        "P5L3A1_Ship_003",
-        "P5L3A1_Ship_004",
-        "P5L3A1_Ship_005",
-        "P5L3A1_Ship_006",
         "P5L3A1_Ship_007",
-        "P5L3A1_Ship_008",
-        "P5L3A1_Ship_009",
-        "P5L3A1_Ship_010",
-        "P5L3A1_Ship_011",
-        "P5L3A1_Ship_012",
         "P5L3A1_Ship_013",
-        "P5L3A1_Ship_014",
-        "P5L3A1_Ship_015",
-        "P5L3A1_Ship_016",
-        "P5L3A1_Ship_017",
-        "P5L3A1_Ship_018",
         "P5L3A1_Ship_019",
-        "P5L3A1_Ship_020",
-        "P5L3A1_Ship_021",
-        "P5L3A1_Ship_022",
-        "P5L3A1_Ship_023",
-        "P5L3A1_Ship_024",
-        "P5L3A1_Ship_025",
-        "P5L3A1_Ship_026"
+        "P5L3A1_Ship_020"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -4929,7 +4880,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 17,
+      "retreatFlagshipCount": 3,
       "retreatDirection": [
         0,
         -1
@@ -5123,31 +5074,10 @@
       ],
       "victoryTargetIds": [
         "P5L3A2_Ship_001",
-        "P5L3A2_Ship_002",
-        "P5L3A2_Ship_003",
-        "P5L3A2_Ship_004",
-        "P5L3A2_Ship_005",
-        "P5L3A2_Ship_006",
         "P5L3A2_Ship_007",
-        "P5L3A2_Ship_008",
-        "P5L3A2_Ship_009",
-        "P5L3A2_Ship_010",
-        "P5L3A2_Ship_011",
-        "P5L3A2_Ship_012",
         "P5L3A2_Ship_013",
-        "P5L3A2_Ship_014",
-        "P5L3A2_Ship_015",
-        "P5L3A2_Ship_016",
-        "P5L3A2_Ship_017",
-        "P5L3A2_Ship_018",
         "P5L3A2_Ship_019",
-        "P5L3A2_Ship_020",
-        "P5L3A2_Ship_021",
-        "P5L3A2_Ship_022",
-        "P5L3A2_Ship_023",
-        "P5L3A2_Ship_024",
-        "P5L3A2_Ship_025",
-        "P5L3A2_Ship_026"
+        "P5L3A2_Ship_020"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -5157,7 +5087,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 17,
+      "retreatFlagshipCount": 3,
       "retreatDirection": [
         0,
         1
@@ -5243,31 +5173,10 @@
       ],
       "victoryTargetIds": [
         "P5L4A1_Ship_001",
-        "P5L4A1_Ship_002",
-        "P5L4A1_Ship_003",
-        "P5L4A1_Ship_004",
-        "P5L4A1_Ship_005",
-        "P5L4A1_Ship_006",
         "P5L4A1_Ship_007",
-        "P5L4A1_Ship_008",
-        "P5L4A1_Ship_009",
-        "P5L4A1_Ship_010",
-        "P5L4A1_Ship_011",
-        "P5L4A1_Ship_012",
         "P5L4A1_Ship_013",
-        "P5L4A1_Ship_014",
-        "P5L4A1_Ship_015",
-        "P5L4A1_Ship_016",
-        "P5L4A1_Ship_017",
-        "P5L4A1_Ship_018",
         "P5L4A1_Ship_019",
-        "P5L4A1_Ship_020",
-        "P5L4A1_Ship_021",
-        "P5L4A1_Ship_022",
-        "P5L4A1_Ship_023",
-        "P5L4A1_Ship_024",
-        "P5L4A1_Ship_025",
-        "P5L4A1_Ship_026"
+        "P5L4A1_Ship_020"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -5277,7 +5186,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 17,
+      "retreatFlagshipCount": 3,
       "retreatDirection": [
         -1,
         0
@@ -5483,31 +5392,10 @@
       ],
       "victoryTargetIds": [
         "P5L4A2_Ship_001",
-        "P5L4A2_Ship_002",
-        "P5L4A2_Ship_003",
-        "P5L4A2_Ship_004",
-        "P5L4A2_Ship_005",
-        "P5L4A2_Ship_006",
         "P5L4A2_Ship_007",
-        "P5L4A2_Ship_008",
-        "P5L4A2_Ship_009",
-        "P5L4A2_Ship_010",
-        "P5L4A2_Ship_011",
-        "P5L4A2_Ship_012",
         "P5L4A2_Ship_013",
-        "P5L4A2_Ship_014",
-        "P5L4A2_Ship_015",
-        "P5L4A2_Ship_016",
-        "P5L4A2_Ship_017",
-        "P5L4A2_Ship_018",
         "P5L4A2_Ship_019",
-        "P5L4A2_Ship_020",
-        "P5L4A2_Ship_021",
-        "P5L4A2_Ship_022",
-        "P5L4A2_Ship_023",
-        "P5L4A2_Ship_024",
-        "P5L4A2_Ship_025",
-        "P5L4A2_Ship_026"
+        "P5L4A2_Ship_020"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -5517,7 +5405,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 17,
+      "retreatFlagshipCount": 3,
       "retreatDirection": [
         0,
         1
@@ -5585,31 +5473,10 @@
       ],
       "victoryTargetIds": [
         "P5L5A1_Ship_001",
-        "P5L5A1_Ship_002",
-        "P5L5A1_Ship_003",
-        "P5L5A1_Ship_004",
-        "P5L5A1_Ship_005",
-        "P5L5A1_Ship_006",
         "P5L5A1_Ship_007",
-        "P5L5A1_Ship_008",
-        "P5L5A1_Ship_009",
-        "P5L5A1_Ship_010",
-        "P5L5A1_Ship_011",
-        "P5L5A1_Ship_012",
         "P5L5A1_Ship_013",
-        "P5L5A1_Ship_014",
-        "P5L5A1_Ship_015",
-        "P5L5A1_Ship_016",
-        "P5L5A1_Ship_017",
-        "P5L5A1_Ship_018",
         "P5L5A1_Ship_019",
-        "P5L5A1_Ship_020",
-        "P5L5A1_Ship_021",
-        "P5L5A1_Ship_022",
-        "P5L5A1_Ship_023",
-        "P5L5A1_Ship_024",
-        "P5L5A1_Ship_025",
-        "P5L5A1_Ship_026"
+        "P5L5A1_Ship_020"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -5619,7 +5486,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 17,
+      "retreatFlagshipCount": 3,
       "retreatDirection": [
         -1,
         0
@@ -5825,31 +5692,10 @@
       ],
       "victoryTargetIds": [
         "P5L5A2_Ship_001",
-        "P5L5A2_Ship_002",
-        "P5L5A2_Ship_003",
-        "P5L5A2_Ship_004",
-        "P5L5A2_Ship_005",
-        "P5L5A2_Ship_006",
         "P5L5A2_Ship_007",
-        "P5L5A2_Ship_008",
-        "P5L5A2_Ship_009",
-        "P5L5A2_Ship_010",
-        "P5L5A2_Ship_011",
-        "P5L5A2_Ship_012",
         "P5L5A2_Ship_013",
-        "P5L5A2_Ship_014",
-        "P5L5A2_Ship_015",
-        "P5L5A2_Ship_016",
-        "P5L5A2_Ship_017",
-        "P5L5A2_Ship_018",
         "P5L5A2_Ship_019",
-        "P5L5A2_Ship_020",
-        "P5L5A2_Ship_021",
-        "P5L5A2_Ship_022",
-        "P5L5A2_Ship_023",
-        "P5L5A2_Ship_024",
-        "P5L5A2_Ship_025",
-        "P5L5A2_Ship_026"
+        "P5L5A2_Ship_020"
       ],
       "protectionTargetIds": [],
       "unresolved": [],
@@ -5859,7 +5705,7 @@
         "normalizationMax": 88194136818738
       },
       "retreatHpRatio": 0.75,
-      "retreatFlagshipCount": 17,
+      "retreatFlagshipCount": 3,
       "retreatDirection": [
         -1,
         0

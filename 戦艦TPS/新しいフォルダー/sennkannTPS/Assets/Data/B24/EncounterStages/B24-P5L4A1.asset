@@ -48,7 +48,7 @@ MonoBehaviour:
     radius: 42.278485
     gravitySpeed: 0.8937351
   retreatHpRatio: 0.75
-  retreatFlagshipCount: 17
+  retreatFlagshipCount: 3
   retreatDirection: {x: -1, y: 0}
   retreatDirectionSpecified: 1
   dropweight:
@@ -61,30 +61,9 @@ MonoBehaviour:
   - 0.24873614
   victoryTargetIds:
   - P5L4A1_Ship_001
-  - P5L4A1_Ship_002
-  - P5L4A1_Ship_003
-  - P5L4A1_Ship_004
-  - P5L4A1_Ship_005
-  - P5L4A1_Ship_006
   - P5L4A1_Ship_007
-  - P5L4A1_Ship_008
-  - P5L4A1_Ship_009
-  - P5L4A1_Ship_010
-  - P5L4A1_Ship_011
-  - P5L4A1_Ship_012
   - P5L4A1_Ship_013
-  - P5L4A1_Ship_014
-  - P5L4A1_Ship_015
-  - P5L4A1_Ship_016
-  - P5L4A1_Ship_017
-  - P5L4A1_Ship_018
   - P5L4A1_Ship_019
   - P5L4A1_Ship_020
-  - P5L4A1_Ship_021
-  - P5L4A1_Ship_022
-  - P5L4A1_Ship_023
-  - P5L4A1_Ship_024
-  - P5L4A1_Ship_025
-  - P5L4A1_Ship_026
   protectionTargetIds: []
   unresolved: []

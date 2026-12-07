@@ -201,7 +201,7 @@ MonoBehaviour:
     proposedStageId: P1A1
     formation: {fileID: 11400000, guid: 33984f1fa886b0b44b3e5484f435479d, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 6
+    retreatFlagshipCount: 1
     retreatDirection: {x: 0, y: 1}
     retreatDirectionSpecified: 1
   - shortCode: P1A2
@@ -210,7 +210,7 @@ MonoBehaviour:
     proposedStageId: P1A2
     formation: {fileID: 11400000, guid: 9781329e3893f4b4898cd495724810f3, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 6
+    retreatFlagshipCount: 1
     retreatDirection: {x: 0, y: -1}
     retreatDirectionSpecified: 1
   - shortCode: P2A1
@@ -219,7 +219,7 @@ MonoBehaviour:
     proposedStageId: P2A1
     formation: {fileID: 11400000, guid: c1ea91297dba6a14ea467c985dcfd6ac, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 6
+    retreatFlagshipCount: 2
     retreatDirection: {x: -1, y: 0}
     retreatDirectionSpecified: 1
   - shortCode: P2A2
@@ -228,7 +228,7 @@ MonoBehaviour:
     proposedStageId: P2A2
     formation: {fileID: 11400000, guid: 219accc99ab705c49884959b32e2f739, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 6
+    retreatFlagshipCount: 2
     retreatDirection: {x: -1, y: 0}
     retreatDirectionSpecified: 1
   - shortCode: P5L3A1
@@ -237,7 +237,7 @@ MonoBehaviour:
     proposedStageId: P5L3A1
     formation: {fileID: 11400000, guid: 4b6c0f637dd22274f8d7054639c504ac, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 17
+    retreatFlagshipCount: 3
     retreatDirection: {x: 0, y: -1}
     retreatDirectionSpecified: 1
   - shortCode: P5L3A2
@@ -246,7 +246,7 @@ MonoBehaviour:
     proposedStageId: P5L3A2
     formation: {fileID: 11400000, guid: a7bd1c0af50bff644b25a1ad49526ec5, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 17
+    retreatFlagshipCount: 3
     retreatDirection: {x: 0, y: 1}
     retreatDirectionSpecified: 1
   - shortCode: P5L4A1
@@ -255,7 +255,7 @@ MonoBehaviour:
     proposedStageId: P5L4A1
     formation: {fileID: 11400000, guid: 0f824c11b9eeffa4bbd282172bcbbe95, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 17
+    retreatFlagshipCount: 3
     retreatDirection: {x: -1, y: 0}
     retreatDirectionSpecified: 1
   - shortCode: P5L4A2
@@ -264,7 +264,7 @@ MonoBehaviour:
     proposedStageId: P5L4A2
     formation: {fileID: 11400000, guid: 9e60f17d258e1584291ee44d35800e33, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 17
+    retreatFlagshipCount: 3
     retreatDirection: {x: 0, y: 1}
     retreatDirectionSpecified: 1
   - shortCode: P5L5A1
@@ -273,7 +273,7 @@ MonoBehaviour:
     proposedStageId: P5L5A1
     formation: {fileID: 11400000, guid: 6f447cd0da63cd14daab7998109a6b2d, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 17
+    retreatFlagshipCount: 3
     retreatDirection: {x: -1, y: 0}
     retreatDirectionSpecified: 1
   - shortCode: P5L5A2
@@ -282,7 +282,7 @@ MonoBehaviour:
     proposedStageId: P5L5A2
     formation: {fileID: 11400000, guid: f38c355a6f45dbe4ebf242b68e2ad221, type: 2}
     retreatHpRatio: 0.75
-    retreatFlagshipCount: 17
+    retreatFlagshipCount: 3
     retreatDirection: {x: -1, y: 0}
     retreatDirectionSpecified: 1
   - shortCode: P6L1A1

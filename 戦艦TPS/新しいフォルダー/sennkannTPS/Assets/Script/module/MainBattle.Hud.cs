@@ -9,7 +9,46 @@ namespace Script
         Rect StatusRect => new Rect(10, 10, Mathf.Min(380, Screen.width * .32f), Screen.height * .6f - 20);
         Rect RetreatRect => new Rect(Screen.width * .5f - 110, 10, 220, 65);
         Rect LogRect => new Rect(10, Screen.height * .6f, Screen.width * .4f - 20, Screen.height * .4f - 10);
-        Rect AimRect => new Rect(AmmoRect.x, 70, AmmoRect.width, Mathf.Max(1, AmmoRect.y - 80));
+        Rect AimRect => new Rect(AmmoRect.x, TimeScaleRect.yMax + 10, AmmoRect.width, Mathf.Max(1, AmmoRect.y - TimeScaleRect.yMax - 20));
+        Rect TimeScaleRect => new Rect(ZoomRect.x, ZoomRect.yMax + 10, ZoomRect.width, 50);
+        static readonly int[] BattleTimeScales = { 1, 2, 4, 8 };
+        int timeScaleIndex;
+        bool ownsTimeScale;
+        public int BattleTimeScale => BattleTimeScales[timeScaleIndex];
+
+        void ChangeBattleTimeScale(int direction)
+        {
+            if (result != null) return;
+            timeScaleIndex = Mathf.Clamp(timeScaleIndex + System.Math.Sign(direction), 0, BattleTimeScales.Length - 1);
+            Time.timeScale = BattleTimeScale;
+            ownsTimeScale = true;
+        }
+
+        void ResetBattleTimeScale()
+        {
+            if (!ownsTimeScale) return;
+            Time.timeScale = 1;
+            timeScaleIndex = 0;
+            ownsTimeScale = false;
+        }
+
+        void DrawTimeScale()
+        {
+            using var appearance = new HudPanelScope(TimeScaleRect);
+            GUILayout.BeginArea(TimeScaleRect, GUI.skin.box);
+            GUILayout.BeginHorizontal();
+            bool enabled = GUI.enabled;
+            GUI.enabled = enabled && timeScaleIndex > 0;
+            if (GUILayout.Button("−", GUILayout.Width(40))) ChangeBattleTimeScale(-1);
+            GUI.enabled = enabled;
+            GUILayout.Label($"時間 ×{BattleTimeScale}", GUILayout.ExpandWidth(true));
+            GUI.enabled = enabled && timeScaleIndex < BattleTimeScales.Length - 1;
+            if (GUILayout.Button("＋", GUILayout.Width(40))) ChangeBattleTimeScale(1);
+            GUI.enabled = enabled;
+            GUILayout.EndHorizontal();
+            GUILayout.EndArea();
+        }
+
         readonly Queue<string> statusLog = new Queue<string>();
         Vector2 statusScroll, logScroll;
 

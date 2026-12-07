@@ -24,15 +24,38 @@ public static class B24FormationImporter
         public string instanceId,shipType,major,fallback,attackTargetId,fallbackTargetId;
         public double[] position;public float rotationDeg;public bool isFlagship,steeringSpecified;
     }
-    public static Source ReadSource()=>JsonUtility.FromJson<Source>(File.ReadAllText(JsonPath));
+    public static Source ReadSource()
+    {
+        var source=JsonUtility.FromJson<Source>(File.ReadAllText(JsonPath));
+        // Preserve the ZIP source; apply the 2026-12-07 attack-fleet reductions by stable ship IDs.
+        foreach(var fleet in source.fleets)
+        {
+            int[] keep=null;
+            switch(fleet.shortCode)
+            {
+                case "P1A1": keep=new[]{1,7}; break;
+                case "P1A2": keep=new[]{4,7}; break;
+                case "P2A1": case "P2A2": keep=new[]{1,4,7,8}; break;
+                case "P5L3A1": case "P5L3A2": case "P5L4A1": case "P5L4A2":
+                case "P5L5A1": case "P5L5A2": keep=new[]{1,7,13,19,20}; break;
+            }
+            if(keep==null) continue;
+            var ids=keep.Select(i=>fleet.shortCode+"_Ship_"+i.ToString("000")).ToArray();
+            fleet.ships=fleet.ships.Where(s=>ids.Contains(s.instanceId)).ToArray();
+            if(fleet.ships.Length!=keep.Length) throw new ArgumentException(fleet.shortCode+": reduction source IDs missing");
+            fleet.shipCount=fleet.ships.Length;
+            fleet.retreatFlagshipCount=2*fleet.shipCount/3;
+        }
+        return source;
+    }
     public static string SourceHash()
     {using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(File.ReadAllBytes(JsonPath))).Replace("-","").ToLowerInvariant();}
     [MenuItem("戦艦TPS/工程14/B24 ZIP生データから41編成を取り込み")]
     public static void Import()
     {
         var source=ReadSource();
-        if(source?.schema!="B24-fleet-definition-v1" || source.fleets?.Length!=41 || source.fleets.Sum(f=>f.ships.Length)!=572)
-            throw new ArgumentException("Expected 41 fleets and 572 ships from B24 ZIP");
+        if(source?.schema!="B24-fleet-definition-v1" || source.fleets?.Length!=41 || source.fleets.Sum(f=>f.ships.Length)!=418)
+            throw new ArgumentException("Expected 41 fleets and 418 ships from B24 ZIP");
         var presets=AssetDatabase.FindAssets("t:ShipPresetData",new[]{StageDataSetup.Folder})
             .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<ShipPresetData>).GroupBy(p=>p.shipType).ToDictionary(g=>g.Key,g=>g.ToArray());
         var entries=new List<B24EncounterFleetEntry>();
@@ -94,7 +117,7 @@ public static class B24FormationImporter
             }
             if(existingCatalog==null)AssetDatabase.CreateAsset(catalog,CatalogPath);
             else UnityEngine.Object.DestroyImmediate(catalog);
-            AssetDatabase.SaveAssets();Debug.Log($"B24_IMPORT_PASS: {created} created, 41 formations, 572 ships; stored headings/retreat preserved; source positions / 12 once");
+            AssetDatabase.SaveAssets();Debug.Log($"B24_IMPORT_PASS: {created} created, 41 formations, 418 ships; stored headings/retreat preserved; source positions /12 rounded then x12; attack reductions applied");
         }
         finally {foreach(var p in prepared)if(p!=null && !AssetDatabase.Contains(p))UnityEngine.Object.DestroyImmediate(p);}
     }

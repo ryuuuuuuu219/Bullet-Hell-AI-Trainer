@@ -92,7 +92,7 @@ public static class EncounterStageChecks
                     UnityEngine.Object.DestroyImmediate(player.gameObject);
                 }
             }
-            Check(ships==2338 && planets==5165,"complete counts");
+            Check(ships==2184 && planets==5165,"complete counts");
             var sample=AssetDatabase.LoadAssetAtPath<StageData>(EncounterStageImporter.AssetPath(source.stages[0].stageId));
             var invalid=UnityEngine.Object.Instantiate(sample);
             try
@@ -103,7 +103,7 @@ public static class EncounterStageChecks
                 Reject(invalid.Validate,"player inside planet");
             }
             finally{UnityEngine.Object.DestroyImmediate(invalid);}
-            Debug.Log("ENCOUNTER_215_STAGES_2338_SHIPS_5165_PLANETS_PASS");
+            Debug.Log("ENCOUNTER_215_STAGES_2184_SHIPS_5165_PLANETS_PASS");
         }
         finally{UnityEngine.Object.DestroyImmediate(material);}
     }

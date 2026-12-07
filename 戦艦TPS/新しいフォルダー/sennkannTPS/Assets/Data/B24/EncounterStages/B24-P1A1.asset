@@ -81,7 +81,7 @@ MonoBehaviour:
     radius: 100.72377
     gravitySpeed: 5.0726387
   retreatHpRatio: 0.75
-  retreatFlagshipCount: 6
+  retreatFlagshipCount: 1
   retreatDirection: {x: 0, y: 1}
   retreatDirectionSpecified: 1
   dropweight:
@@ -94,14 +94,6 @@ MonoBehaviour:
   - 0.8421539
   victoryTargetIds:
   - P1A1_Ship_001
-  - P1A1_Ship_002
-  - P1A1_Ship_003
-  - P1A1_Ship_004
-  - P1A1_Ship_005
-  - P1A1_Ship_006
   - P1A1_Ship_007
-  - P1A1_Ship_008
-  - P1A1_Ship_009
-  - P1A1_Ship_010
   protectionTargetIds: []
   unresolved: []

@@ -46,6 +46,15 @@ public static class BattleHudChecks
                 foreach (var component in battle.GetComponentsInChildren<MonoBehaviour>()) if (component is BattleshipInstance instance)
                     typeof(BattleshipInstance).GetField("stationaryTestTarget", Hidden).SetValue(instance, true);
                 else if (component != battle) component.enabled = false;
+                Near(battle.BattleTimeScale, 1, "initial speed");
+                foreach (int speed in new[] { 2, 4, 8, 8 })
+                { Call(battle, "ChangeBattleTimeScale", 1); Near(Time.timeScale, speed, "speed up without wrap"); }
+                foreach (int speed in new[] { 4, 2, 1, 1 })
+                { Call(battle, "ChangeBattleTimeScale", -1); Near(Time.timeScale, speed, "slow down without wrap"); }
+                Call(battle, "ChangeBattleTimeScale", 1);
+                Call(battle, "ResetBattleTimeScale");
+                Near(Time.timeScale, 1, "restore normal speed");
+                Debug.Log("BATTLE_HUD_TIMESCALE_PASS");
                 var ship = battle.Player;
                 var messages = new List<string>(); ship.StatusOccurred += messages.Add;
                 typeof(BattleshipInstance).GetField("IgnitionRoll", Hidden).SetValue(ship, (Func<float>)(() => 1));

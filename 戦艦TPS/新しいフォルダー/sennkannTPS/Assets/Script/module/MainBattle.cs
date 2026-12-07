@@ -181,6 +181,7 @@ namespace Script
         }
         void Complete(BattleOutcome outcome,string reason)
         {
+            ResetBattleTimeScale();
             var records=CaptureEnemyRecords();
             result=new MainBattleResult {battleId=battleId,stageId=stage.stageId,factionName=stage.factionName,isEncounter=encounter,enemyRecords=records,outcome=outcome,reason=reason,
                 returnToBase=outcome==BattleOutcome.Defeat || outcome==BattleOutcome.Retreat,retreatingShips=retreating.ToArray(),
@@ -269,7 +270,7 @@ namespace Script
                 return;
             }
             DrawBattleHud();
-            DrawAmmo(); DrawZoom();
+            DrawAmmo(); DrawZoom(); DrawTimeScale();
             var control = Player.GetComponent<ShipFireControl>();
             control.PanelOverride = AimRect;
             using (new HudPanelScope(AimRect, true)) control.DrawPanel();
@@ -350,6 +351,6 @@ namespace Script
         }
 
 
-        void OnDestroy() { if(material!=null) Destroy(material); if(stage!=null) { Destroy(stage.formation); Destroy(stage); } }
+        void OnDestroy() { ResetBattleTimeScale(); if(material!=null) Destroy(material); if(stage!=null) { Destroy(stage.formation); Destroy(stage); } }
     }
 }
