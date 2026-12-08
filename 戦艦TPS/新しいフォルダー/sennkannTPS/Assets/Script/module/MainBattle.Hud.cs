@@ -112,6 +112,9 @@ namespace Script
                         GUILayout.Label("撃沈の見込みあり！撤退を推奨！");
                     GUILayout.Label("見込み：追加被弾・引火を除く");
                 }
+                GUILayout.Label($"火災状況 {Player.FireSituation:F1}");
+                GUILayout.Label(Player.MagazineIgnited ? "弾薬庫引火：発動済み" : $"弾薬庫引火まで {System.Math.Max(0,Player.MagazineThreshold-Player.FireSituation):F1}");
+                GUILayout.Label(Player.ImprovisedIgnited ? "即席弾引火：発動済み" : double.IsInfinity(Player.ImprovisedThreshold) ? "即席弾引火：対象なし" : $"即席弾引火まで {System.Math.Max(0,Player.ImprovisedThreshold-Player.FireSituation):F1}");
                 GUILayout.Space(6);
                 GUILayout.Label($"EM蓄積値 {Player.EmAccumulation:F1}/{Player.EmCapacity:F0}");
                 DrawGauge(Player.EmAccumulation, Player.EmCapacity, Color.cyan);

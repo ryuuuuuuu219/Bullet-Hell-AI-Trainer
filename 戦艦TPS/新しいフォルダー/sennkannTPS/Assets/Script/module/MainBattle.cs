@@ -187,6 +187,7 @@ namespace Script
                 returnToBase=outcome==BattleOutcome.Defeat || outcome==BattleOutcome.Retreat,retreatingShips=retreating.ToArray(),
                 fullyRecovered=!encounter || outcome!=BattleOutcome.Victory,
                 playerDamage=encounter && outcome==BattleOutcome.Victory ? Player.CaptureDamage() : null};
+            foreach(var ship in round.GetComponentsInChildren<BattleshipInstance>()) ship.ResetBattleStatus();
             foreach(var component in round.GetComponentsInChildren<MonoBehaviour>()) component.enabled=false;
             bullets.SetActive(false); Settle();
         }

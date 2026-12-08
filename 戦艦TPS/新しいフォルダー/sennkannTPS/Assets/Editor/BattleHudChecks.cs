@@ -57,7 +57,6 @@ public static class BattleHudChecks
                 Debug.Log("BATTLE_HUD_TIMESCALE_PASS");
                 var ship = battle.Player;
                 var messages = new List<string>(); ship.StatusOccurred += messages.Add;
-                typeof(BattleshipInstance).GetField("IgnitionRoll", Hidden).SetValue(ship, (Func<float>)(() => 1));
                 Call(ship, "AccumulateImpact", 150d, 150d);
                 Check(messages.Count == 2, "one event each on activation");
                 Near(ship.FireRecoverySeconds, 30, "extinguish time");

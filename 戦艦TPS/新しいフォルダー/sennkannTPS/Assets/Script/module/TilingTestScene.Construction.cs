@@ -9,6 +9,7 @@ namespace Script
         private int coreHPSettingID;
         private readonly int[] armorHPSettings = new int[3];
         private readonly int[] armorDefenseSettings = new int[3];
+        private readonly int[] armorLevels = {1,1,1};
         private string speedText = "250", turnText = "25", generatorSpeedText = "1", generatorTurnText = "1";
         private string radarText = "1", heatReductionText = "0", emReductionText = "0", heatCapText = "0", emCapText = "0";
         private BattleshipInstance movementTrial;
@@ -64,7 +65,7 @@ namespace Script
             try{data.SetWeaponSlots(constructionSlots);}
             catch(System.ArgumentException ex){error=ex.Message;return false;}
             for (int i = 0; i < 3; i++) data.armor[i] = new ShipArmorSettings {
-                count = requestedArmorCounts[i], hpSettingID = armorHPSettings[i], defenseThicknessSettingID = armorDefenseSettings[i] };
+                count = requestedArmorCounts[i], hpSettingID = armorHPSettings[i], defenseThicknessSettingID = armorDefenseSettings[i], armorLevel = armorLevels[i] };
             if (UsesInventory && !TryApplyOwnedEquipment(data,out error)) return false;
             return data.TryCreateConstructionSnapshot(out data, out error, requireCountMatch);
         }
@@ -91,6 +92,7 @@ namespace Script
                 requestedArmorCounts[i] = data.armor[i].count;
                 armorHPSettings[i] = data.armor[i].hpSettingID;
                 armorDefenseSettings[i] = data.armor[i].defenseThicknessSettingID;
+                armorLevels[i] = ArmorV3.NormalizeLevel(data.armor[i].armorLevel);
             }
             speedText = data.baseSpeed.ToString("0.0000", CultureInfo.InvariantCulture);
             turnText = data.baseTurnSpeed.ToString("0.0000", CultureInfo.InvariantCulture);
@@ -117,9 +119,9 @@ namespace Script
             int hp = GUILayout.SelectionGrid(armorHPSettings[index], new[] { "0:10", "1:50", "2:100", "3:150", "4:200" }, 5);
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
-            GUILayout.Label("防御設定", GUILayout.Width(65));
+            GUILayout.Label("重量設定", GUILayout.Width(65));
             int defense = GUILayout.SelectionGrid(armorDefenseSettings[index], new[] { "0", "1", "2", "3", "4" }, 5);
-            GUILayout.Label($"迎撃 {ShipBuildData.Interception[defense]:0.00} / 厚 {ShipBuildData.Thickness[defense]}");
+            GUILayout.Label($"Lv{armorLevels[index]} / {ArmorV3.Coefficient((ArmorMode)index,armorLevels[index]):0.##}（重量設定は速力補正用）");
             GUILayout.EndHorizontal();
             if (hp != armorHPSettings[index] || defense != armorDefenseSettings[index]) {
                 armorHPSettings[index] = hp; armorDefenseSettings[index] = defense;

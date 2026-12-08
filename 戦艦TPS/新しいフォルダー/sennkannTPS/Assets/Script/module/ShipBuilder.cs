@@ -116,6 +116,7 @@ namespace Script
                     int kind = armorKinds[armorIndex++];
                     var preset = data.armor[kind];
                     section.Mode = (ArmorMode)kind;
+                    section.ArmorLevel = preset.armorLevel;
                     section.SetConstructionHealth(ShipBuildData.ArmorHP[preset.hpSettingID]);
                     section.ArmorThickness = ShipBuildData.Thickness[preset.defenseThicknessSettingID];
                     section.ArmorInterception = ShipBuildData.Interception[preset.defenseThicknessSettingID];

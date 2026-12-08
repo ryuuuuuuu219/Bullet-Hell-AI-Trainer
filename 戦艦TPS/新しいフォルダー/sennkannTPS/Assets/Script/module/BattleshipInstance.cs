@@ -37,7 +37,7 @@ namespace Script
             heatAccumulation = Math.Min(150 + (constructionData?.heatCapOffset ?? 0), heatAccumulation);
             emAccumulation = Math.Min(150 + (constructionData?.emCapOffset ?? 0), emAccumulation);
             if (emAccumulation > 100 && !empActive) { empActive = true; StatusOccurred?.Invoke("電磁障害発生"); }
-            if (heatAccumulation > 100 && !fireActive) { fireActive = true; fireElapsed = 0; StatusOccurred?.Invoke("火災発生"); }
+            if (heatAccumulation >= 100 && !fireActive) { fireActive = true; fireElapsed = 0; StatusOccurred?.Invoke("火災発生"); }
         }
 
         [SerializeField] private int requestedSections;

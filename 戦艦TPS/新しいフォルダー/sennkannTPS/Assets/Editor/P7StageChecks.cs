@@ -153,7 +153,7 @@ public static class P7StageChecks
             var core=target.GetComponentsInChildren<BattleshipSection>().Single(p=>p.Role==BattleshipSectionRole.Core);
             Vector2 start=core.WorldCenter-Vector2.right*500;
             Set(flight,"Position",start);Set(flight,"Direction",Vector2.right);Set(flight,"Power",2000d);Set(flight,"Penetration",double.PositiveInfinity);
-            Set(flight,"Owner",source);Set(flight,"OnlyTarget",target);Set(flight,"CollisionBody",true);Set(flight,"Settings",effects);Set(flight,"Affect",BattleshipProjectile.Affect.AP);
+            flight.GetType().GetProperty("Owner",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(flight,source);Set(flight,"OnlyTarget",target);Set(flight,"CollisionBody",true);Set(flight,"Settings",effects);Set(flight,"Affect",BattleshipProjectile.Affect.AP);
             Set(flight,"Report",(Action<string>)(message=>Debug.Log("P7_SWEEP: "+message)));
             var sweep=flightType.GetMethod("Sweep",Hidden);double hp=core.CurrentHealth;
             sweep.Invoke(flight,new object[]{1000f});Check(core.CurrentHealth==hp-2000,"infinite penetration applies finite damage: "+hp+" -> "+core.CurrentHealth+" P="+Field(flight,"Penetration"));

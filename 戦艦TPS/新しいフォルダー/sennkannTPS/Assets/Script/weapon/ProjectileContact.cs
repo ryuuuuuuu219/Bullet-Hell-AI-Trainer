@@ -25,19 +25,20 @@ namespace Script
         {
             if (!isActiveAndEnabled || Flight == null || Flight == other || Flight.Stopped || other.Stopped ||
                 ProjectileEffects.IsEnergy(Flight.Affect) || ProjectileEffects.IsEnergy(other.Affect)) return false;
-            if (Flight.Owner == null || other.Owner == null || Flight.Owner == other.Owner) return false;
-            return Flight.Owner.TryGetComponent(out IFF a) && other.Owner.TryGetComponent(out IFF b) && a.IsFriend != b.IsFriend;
+            return Flight.SourceFriend.HasValue && other.SourceFriend.HasValue &&
+                Flight.SourceFriend.Value != other.SourceFriend.Value;
         }
 
         internal void Resolve(ProjectileFlight other)
         {
             if (!CanContact(other)) return;
+            Flight.CaptureLaunchPower();other.CaptureLaunchPower();
             double a = Flight.Power, b = other.Power;
             Flight.Power = a - b;
             other.Power = b - a;
             // Both subtractions precede either blast; use each bullet's pre-interception power.
-            if (Flight.Stopped) Flight.Finish(a);
-            if (other.Stopped) other.Finish(b);
+            if (Flight.Power <= 0) Flight.Finish(a);
+            if (other.Power <= 0) other.Finish(b);
         }
     }
 }

@@ -83,7 +83,7 @@ public static class PenetrationV2Checks
         }
         Vector2 impact=target.transform.TransformPoint(new Vector2(100,0));
         typeof(ExplosionEffect).GetMethod("Detonate",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,
-            new object[] {impact,300d,20d,3d,source,null,target,BattleshipProjectile.Affect.HE,null});
+            new object[] {impact,300d,20d,3d,source,null,target,BattleshipProjectile.Affect.HE,null,null});
         Near(parts[1].CurrentHealth,80,"full blast at contact section");
         Near(parts[2].CurrentHealth,80,"full blast at adjacent section");
         parts[1].GetComponent<PolygonCollider2D>().SetPath(0,new[] {new Vector2(100,0),new Vector2(200,0),new Vector2(100,100)});
@@ -148,7 +148,7 @@ public static class PenetrationV2Checks
             // Defended target receives blast even with zero remaining penetration.
             Call(armor,"Recover",100d); armor.ArmorThickness=100000;
             var blast = typeof(ExplosionEffect).GetMethod("Detonate",BindingFlags.Static|BindingFlags.NonPublic);
-            blast.Invoke(null,new object[] {(Vector2)armor.transform.position+Vector2.left*10,20d,50d,0d,source,null,enemy,BattleshipProjectile.Affect.HE,null});
+            blast.Invoke(null,new object[] {(Vector2)armor.transform.position+Vector2.left*10,20d,50d,0d,source,null,enemy,BattleshipProjectile.Affect.HE,null,null});
             Near(armor.CurrentHealth,50,"HE full power and armor bypass");
             Call(armor,"Recover",100d);
             before=Explosions();

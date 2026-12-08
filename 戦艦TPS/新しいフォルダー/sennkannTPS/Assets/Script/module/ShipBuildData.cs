@@ -10,7 +10,8 @@ namespace Script
     {
         public int count;
         public int hpSettingID;
-        public int defenseThicknessSettingID;
+        public int defenseThicknessSettingID; // Retained for legacy mobility calculation.
+        public int armorLevel = 1; // Missing/zero in older saves means level 1.
     }
 
     // Local build slots use the existing runtime weapon order, not reward catalogue IDs.
@@ -75,7 +76,7 @@ namespace Script
             else if (weaponIDs.Where((id, i) => (id != -1 && !MvpWeaponCatalog.Contains(id)) || (id == -1 && weaponCounts[i] != 0)).Any() ||
                 weaponCounts.Any(n => n < 0 || n > 128) ||
                 armor.Any(a => a.count < 0 || a.count > 60 || a.hpSettingID < 0 || a.hpSettingID > 4 ||
-                    a.defenseThicknessSettingID < 0 || a.defenseThicknessSettingID > 4) || armor.Sum(a => a.count) > 60)
+                    a.defenseThicknessSettingID < 0 || a.defenseThicknessSettingID > 4 || a.armorLevel < 0 || a.armorLevel > 2) || armor.Sum(a => a.count) > 60)
                 error = "兵装または装甲の設定が範囲外です（総装甲数0～60）。";
             else if (cannonModes != null && (cannonModes.Length != 4 ||
                 cannonModes.Any(mode => !Enum.IsDefined(typeof(CannonMode), mode)) || cannonModes[2] != CannonMode.Powder))

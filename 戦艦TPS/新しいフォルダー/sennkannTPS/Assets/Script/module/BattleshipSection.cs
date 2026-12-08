@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Script
 {
     public enum BattleshipSectionRole { Core, Armor, Turret }
-    public enum ArmorMode { [InspectorName("ベーシック")] Basic, ERA, [InspectorName("対電磁処理装甲")] AntiEM }
+    public enum ArmorMode { [InspectorName("減算装甲")] Basic, [InspectorName("乗算装甲")] ERA, [InspectorName("指数装甲")] AntiEM }
     internal enum BattleshipWeaponKind { SmallGun, HeavyGun, AntiShipMissile, MachineGun, Beam, PulseBeam, CollisionBody }
 
     internal sealed class BattleshipWeaponRuntime
@@ -81,6 +81,8 @@ namespace Script
         public float EraVectorMagnitude { get => Mathf.Max(0f, eraVectorMagnitude); set => eraVectorMagnitude = Mathf.Max(0f, value); }
         [SerializeField, InspectorName("装甲モード")] private ArmorMode armorMode = ArmorMode.Basic;
         public ArmorMode Mode { get => armorMode; set => armorMode = value; }
+        [SerializeField] private int armorLevel = 1;
+        public int ArmorLevel { get => ArmorV3.NormalizeLevel(armorLevel); set => armorLevel = ArmorV3.NormalizeLevel(value); }
         internal event Action<Vector2, double, double, double> HitResolved;
 
         public int SectionId { get; private set; }
@@ -179,64 +181,36 @@ namespace Script
             Vector2 incomingDirection, Vector2 surfaceNormal, out Vector2 outgoingDirection,
             BattleshipProjectile.Affect affect, bool firstContact, ProjectileEffectSettings settings, bool collisionBody)
         {
-            // Change this output to apply deflection/reflection after impact.
-            // Zero stops movement; a non-zero vector supplies the new heading (speed is preserved).
-            outgoingDirection = incomingDirection;
-            if (!IsAttached || owner == null || power <= 0) return power;
-            bool physical = !ProjectileEffects.IsEnergy(affect);
-            if (physical && Role == BattleshipSectionRole.Armor && armorMode == ArmorMode.ERA)
-                outgoingDirection += surfaceNormal.normalized * EraVectorMagnitude;
-            if (affect == BattleshipProjectile.Affect.APC)
-                outgoingDirection = ProjectileEffects.Refract(outgoingDirection, surfaceNormal, .8f);
-            // Angle is measured from the face normal: 0 degrees is perpendicular impact.
-            float cosine = outgoingDirection.sqrMagnitude > .000001f && surfaceNormal.sqrMagnitude > .000001f
-                ? Mathf.Clamp01(Mathf.Abs(Vector2.Dot(outgoingDirection.normalized, surfaceNormal.normalized)))
-                : 1f; // Legacy/non-geometric hits use perpendicular impact.
-            LastImpactAngle = Mathf.Acos(cosine) * Mathf.Rad2Deg;
-            LastEffectiveArmor = Armor <= 0 ? 0 : cosine <= .000001f ? double.PositiveInfinity : Armor / cosine;
-            if (!physical && Role == BattleshipSectionRole.Armor && armorMode == ArmorMode.AntiEM)
-                LastEffectiveArmor *= 1.5;
-            double before = CurrentHealth;
-            // Version 2 applies HP damage even when armor stops the projectile.
-            double gateArmor = affect == BattleshipProjectile.Affect.HESH ? Armor : LastEffectiveArmor;
-            bool bonus = affect == BattleshipProjectile.Affect.APCR && firstContact;
-            double workingPenetration = penetration * (bonus ? 2d : 1d);
-            // Only the collision-body path may retain infinite penetration. Tangential infinite armor stops it.
-            double afterPenetration = collisionBody && double.IsPositiveInfinity(workingPenetration)
-                ? (double.IsNaN(gateArmor) || double.IsInfinity(gateArmor) ? 0 : double.PositiveInfinity)
-                : ProjectilePenetration.AfterArmor(power, workingPenetration, gateArmor);
-            double damage = power;
-            bool singleSection = affect == BattleshipProjectile.Affect.HEAT || affect == BattleshipProjectile.Affect.HESH;
-            if (singleSection && (afterPenetration <= 0 ||
-                (affect == BattleshipProjectile.Affect.HEAT && LastImpactAngle >= 50f)))
+            outgoingDirection=incomingDirection;
+            if(!IsAttached || owner==null)return power;
+            if(double.IsNaN(power)||double.IsInfinity(power)){outgoingDirection=Vector2.zero;return 0;}
+            double before=CurrentHealth;
+            float cosine=incomingDirection.sqrMagnitude>.000001f&&surfaceNormal.sqrMagnitude>.000001f
+                ?Mathf.Clamp01(Mathf.Abs(Vector2.Dot(incomingDirection.normalized,surfaceNormal.normalized))):1;
+            LastImpactAngle=Mathf.Acos(cosine)*Mathf.Rad2Deg;
+            LastEffectiveArmor=0; // Compatibility diagnostic; thickness no longer participates.
+            // The <=1 gate is BEFORE armor, not after it. Negative residual power cannot heal.
+            if(power<=1)
             {
-                penetration = 0;
-                outgoingDirection = Vector2.zero;
-                HitResolved?.Invoke(position, CurrentHealth, 0d, MaximumHealth);
-                return power;
+                owner.ReceiveSingleSectionHit(this,1);
+                outgoingDirection=Vector2.zero;
+                UpdateOpacity();HitResolved?.Invoke(position,CurrentHealth,before-CurrentHealth,MaximumHealth);
+                return 0;
             }
-            if (affect == BattleshipProjectile.Affect.HEAT)
-                damage = armorMode == ArmorMode.ERA && Role == BattleshipSectionRole.Armor ? 50d : 100d;
-            if (affect == BattleshipProjectile.Affect.HESH) damage = Armor;
-            if (affect == BattleshipProjectile.Affect.Electron) damage = 0;
-            if (singleSection) owner.ReceiveSingleSectionHit(this, damage);
-            else owner.ReceiveHitWithArmor(this, damage, 0d);
-            if (settings != null)
+            double remaining=Role==BattleshipSectionRole.Armor
+                ?ArmorV3.Apply(power,Mode,ArmorLevel,affect,firstContact,LastImpactAngle):power;
+            // Keep the existing no-direct-HP electron behavior; its EM multiplier is now two.
+            double damage=affect==BattleshipProjectile.Affect.Electron?0:Math.Max(0,remaining);
+            owner.ReceiveSingleSectionHit(this,damage);
+            if(settings!=null)
             {
-                float multiplier = Role == BattleshipSectionRole.Core ? settings.coreAttributeMultiplier : 1;
-                owner.AccumulateImpact(settings.heat * multiplier,
-                    (affect == BattleshipProjectile.Affect.Electron ? settings.electronEm : settings.em) * multiplier);
+                float multiplier=Role==BattleshipSectionRole.Core?settings.coreAttributeMultiplier:1;
+                owner.AccumulateImpact(settings.heat*multiplier,
+                    (affect==BattleshipProjectile.Affect.Electron?settings.electronEm*2:settings.em)*multiplier);
             }
-            UpdateOpacity();
-            HitResolved?.Invoke(position, CurrentHealth, before - CurrentHealth, MaximumHealth);
-            penetration = afterPenetration / (bonus ? 2d : 1d);
-            if (penetration <= 0d || singleSection || affect == BattleshipProjectile.Affect.Electron)
-            {
-                penetration = 0d;
-                outgoingDirection = Vector2.zero;
-                return power;
-            }
-            return power;
+            if(affect==BattleshipProjectile.Affect.Electron)outgoingDirection=Vector2.zero;
+            UpdateOpacity();HitResolved?.Invoke(position,CurrentHealth,before-CurrentHealth,MaximumHealth);
+            return remaining;
         }
 
         internal void HitBlast(double power, Vector2 position)

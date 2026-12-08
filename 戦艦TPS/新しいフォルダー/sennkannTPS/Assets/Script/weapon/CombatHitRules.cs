@@ -27,11 +27,13 @@ namespace Script
         }
 
         internal static bool Eligible(BattleshipInstance target, BattleshipInstance owner,
-            BattleshipInstance onlyTarget)
+            BattleshipInstance onlyTarget, bool? sourceFriend = null)
         {
             if (target == null || !target.IsAlive) return false;
             if (onlyTarget != null) return target == onlyTarget; // Explicit protection-test target.
             if (target == owner) return false;
+            if (sourceFriend.HasValue)
+                return target.TryGetComponent(out IFF snapshotTargetIff) && sourceFriend.Value != snapshotTargetIff.IsFriend;
             if (owner != null)
                 return owner.TryGetComponent(out IFF sourceIff) && target.TryGetComponent(out IFF targetIff) &&
                     sourceIff.IsFriend != targetIff.IsFriend;

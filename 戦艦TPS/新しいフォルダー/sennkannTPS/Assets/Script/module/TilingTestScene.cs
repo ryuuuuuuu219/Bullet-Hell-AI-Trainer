@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -875,7 +875,7 @@ namespace Script
         // Construction armor quantities are independent from the protection test's global preset.
         private bool manualArmorAllocation = true;
         private readonly int[] requestedArmorCounts = new int[3]; // Basic, ERA, AntiEM
-        private static readonly string[] armorBuildLabels = { "Basic", "ERA", "AEM（対電磁）" };
+        private static readonly string[] armorBuildLabels = { "減算装甲", "乗算装甲", "指数装甲" };
         private int RequestedArmorTotal => requestedArmorCounts.Sum();
 
         private void DrawArmorConstruction()
@@ -917,9 +917,9 @@ namespace Script
             for (int presetIndex = 0; presetIndex < 3; presetIndex++) { GUILayout.Label(armorBuildLabels[presetIndex]); DrawArmorPresets(presetIndex); }
             GUILayout.Label($"指定数：{RequestedArmorTotal} ／ 実際の装甲区画：{armorCount}", labelStyle);
             if (RequestedArmorTotal > armorCount)
-                GUILayout.Label("注意：指定数が装甲区画数を超えています。Basic → ERA → AEMの順で上限まで割り当てます。", labelStyle);
+                GUILayout.Label("注意：指定数が装甲区画数を超えています。減算 → 乗算 → 指数の順で上限まで割り当てます。", labelStyle);
             if (RequestedArmorTotal < armorCount)
-                GUILayout.Label("未指定の装甲区画はBasicで補完します。", labelStyle);
+                GUILayout.Label("未指定の装甲区画は減算装甲で補完します。", labelStyle);
             GUILayout.Label("装甲種の割当位置はシードで固定します。", labelStyle);
         }
 

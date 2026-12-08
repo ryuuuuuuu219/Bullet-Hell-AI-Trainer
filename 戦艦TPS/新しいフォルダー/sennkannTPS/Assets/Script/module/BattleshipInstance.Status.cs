@@ -29,22 +29,43 @@ namespace Script
                 return damage;
             }
         }
-        internal Func<float> IgnitionRoll = () => UnityEngine.Random.value;
-
+        private double fireSituation;
+        private bool improvisedIgnited, magazineIgnited;
+        public double FireSituation => fireSituation;
+        public bool ImprovisedIgnited => improvisedIgnited;
+        public bool MagazineIgnited => magazineIgnited;
+        internal Func<int,int> IgnitionIndex = count => UnityEngine.Random.Range(0,count);
+        private BattleshipSection[] PowderMounts() => sections.Where(s => s != null && s.IsAttached && s.CurrentHealth > 0 &&
+            s.Role == BattleshipSectionRole.Turret && s.CannonMode == CannonMode.Powder && s.ConstructionWeapon != null &&
+            (s.ConstructionWeapon.Kind == BattleshipWeaponKind.SmallGun || s.ConstructionWeapon.Kind == BattleshipWeaponKind.HeavyGun ||
+             s.ConstructionWeapon.Kind == BattleshipWeaponKind.MachineGun)).ToArray();
+        public double MagazineThreshold => Math.Max(200,1000-200*PowderMounts().Length);
+        public double ImprovisedThreshold
+        {
+            get
+            {
+                int mounts=PowderMounts().Length;
+                int count=sections.Count(s=>s!=null&&s.IsAttached&&s.CurrentHealth>0);
+                return mounts==0?double.PositiveInfinity:1000*(1-(double)mounts/Math.Max(1,count));
+            }
+        }
+        internal void ResetBattleStatus()
+        {
+            heatAccumulation=0;fireActive=false;fireElapsed=0;fireSituation=0;
+            improvisedIgnited=magazineIgnited=false;
+        }
         private void RollIgnitions(BattleshipSection core)
         {
-            // Snapshot before explosions destroy mounts: each eligible mount gets one independent roll.
-            var mounts = sections.Where(s => s != null && s.IsAttached && s.CurrentHealth > 0 &&
-                s.Role == BattleshipSectionRole.Turret && s.CannonMode == CannonMode.Powder &&
-                s.ConstructionWeapon != null &&
-                (s.ConstructionWeapon.Kind == BattleshipWeaponKind.SmallGun ||
-                 s.ConstructionWeapon.Kind == BattleshipWeaponKind.HeavyGun ||
-                 s.ConstructionWeapon.Kind == BattleshipWeaponKind.MachineGun)).ToArray();
-            var centers = mounts.Where(s => IgnitionRoll() < .02f).Select(s => s.WorldCenter).ToArray();
-            bool magazine = mounts.Length > 0 && IgnitionRoll() < mounts.Length * .005f;
-            Vector2 coreCenter = core.WorldCenter;
-            foreach (var center in centers) ApplyIgnition(center, coreHealthLimit * .25);
-            if (magazine) ApplyIgnition(coreCenter, coreHealthLimit * .75);
+            // Capture both thresholds and the random center before either explosion destroys sections.
+            var mounts=PowderMounts();
+            bool improvised=!improvisedIgnited && mounts.Length>0 && fireSituation>=ImprovisedThreshold;
+            bool magazine=!magazineIgnited && fireSituation>=MagazineThreshold;
+            Vector2 center=improvised?mounts[IgnitionIndex(mounts.Length)].WorldCenter:Vector2.zero;
+            Vector2 coreCenter=core.WorldCenter;
+            if(improvised)improvisedIgnited=true;
+            if(magazine)magazineIgnited=true;
+            if(improvised)ApplyIgnition(center,coreHealthLimit*.25);
+            if(magazine)ApplyIgnition(coreCenter,coreHealthLimit*.75);
         }
 
         internal void ApplyIgnition(Vector2 center, double power)
@@ -63,7 +84,7 @@ namespace Script
         internal void TickStatus(double seconds)
         {
             if (!IsAlive || seconds <= 0 || double.IsNaN(seconds) || double.IsInfinity(seconds)) return;
-            if (heatAccumulation > 100 && !fireActive) { fireActive=true; fireElapsed=0; StatusOccurred?.Invoke("火災発生"); }
+            if (heatAccumulation >= 100 && !fireActive) { fireActive=true; fireElapsed=0; StatusOccurred?.Invoke("火災発生"); }
             if (emAccumulation > 100 && !empActive) { empActive=true; StatusOccurred?.Invoke("電磁障害発生"); }
             while (seconds > .0000001 && IsAlive)
             {
@@ -80,6 +101,7 @@ namespace Script
                 var core=sections.FirstOrDefault(s=>s!=null && s.IsAttached && s.Role==BattleshipSectionRole.Core);
                 if (core != null)
                 {
+                    fireSituation+=heatAccumulation/10;
                     ReceiveSingleSectionHit(core,coreHealthLimit*(heatAccumulation/100)*.02);
                     if (IsAlive) RollIgnitions(core);
                 }

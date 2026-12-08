@@ -32,9 +32,8 @@ namespace Script
             BattleshipProjectile.Affect projectileAffect = BattleshipProjectile.Affect.AP, float blastRadius = 1f, ProjectileEffectSettings effectSettings = null,
             BattleshipInstance source = null)
         {
-            if (!ProjectilePenetration.IsValid(penetrationValue) ||
-                double.IsNaN(power) || double.IsInfinity(power) || power <= 0)
-                throw new ArgumentOutOfRangeException(nameof(power), "威力と貫通力には正の有限値が必要です。");
+            if (double.IsNaN(power) || double.IsInfinity(power) || power <= 0)
+                throw new ArgumentOutOfRangeException(nameof(power), "威力には正の有限値が必要です。");
             target = targetShip;
             sourceOwner = source;
             planets = ProjectileFlight.PlanetSnapshot(source);

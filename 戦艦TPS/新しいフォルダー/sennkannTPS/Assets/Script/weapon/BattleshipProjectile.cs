@@ -66,7 +66,7 @@ namespace Script
             projectile.owner = source.Owner;
             projectile.WeaponDefinition = weapon.Definition;
             projectile.penetration = weapon.Penetration;
-            projectile.fixedAimPoint = aimPoint;
+            projectile.fixedAimPoint = aimPoint ?? source.Owner.CurrentTargetPosition;
             projectile.guidanceTarget = missileTarget;
             projectile.tracksTarget = missileTarget != null;
             projectile.kind = weapon.Kind;
@@ -131,15 +131,8 @@ namespace Script
 
         private void Update()
         {
-            if (!ProjectilePenetration.IsValid(penetration))
-            {
-                Debug.LogError("弾の貫通力は0より大きい有限値が必要です。弾を停止・除去します。", this);
-                Destroy(gameObject);
-                return;
-            }
             float dt = Time.deltaTime;
             if (dt <= 0) return;
-            if (owner == null || !owner.IsAlive) { Destroy(gameObject); return; }
             if (flight != null && flight.Stopped) { Destroy(gameObject); return; }
             if (kind == BattleshipWeaponKind.AntiShipMissile) Guide(dt);
 
@@ -242,7 +235,7 @@ namespace Script
         internal static void Detonate(Vector2 position, double radius, double power, double penetration,
             BattleshipInstance owner, Material material,
             BattleshipInstance onlyTarget = null, BattleshipProjectile.Affect affect = BattleshipProjectile.Affect.HE,
-            ProjectileEffectSettings settings = null)
+            ProjectileEffectSettings settings = null, bool? sourceFriend = null)
         {
             if (double.IsNaN(radius) || double.IsInfinity(radius) || radius <= 0 || radius > float.MaxValue ||
                 double.IsNaN(power) || double.IsInfinity(power) || power < 0) return;
@@ -264,7 +257,7 @@ namespace Script
                 var section = collider.GetComponentInParent<BattleshipSection>();
                 if (section != null)
                 {
-                    if (!section.IsAttached || !CombatHitRules.Eligible(section.Owner, owner, onlyTarget)) continue;
+                    if (!section.IsAttached || !CombatHitRules.Eligible(section.Owner, owner, onlyTarget, sourceFriend)) continue;
                     var polygon = section.GetComponent<PolygonCollider2D>();
                     if (polygon == null || !polygon.enabled ||
                         (polygon.ClosestPoint(position) - position).sqrMagnitude > radius * radius || !sections.Add(section)) continue;
@@ -484,7 +477,19 @@ namespace Script
         internal bool CollisionBody;
         internal BattleshipProjectile.Affect Affect;
         internal ProjectileEffectSettings Settings;
-        internal BattleshipInstance Owner, OnlyTarget;
+        private BattleshipInstance owner;
+        internal bool? SourceFriend { get; private set; }
+        // Capture allegiance at launch; the firing ship can be destroyed before impact.
+        internal BattleshipInstance Owner
+        {
+            get => owner;
+            set
+            {
+                owner = value;
+                SourceFriend = value != null && value.TryGetComponent(out IFF iff) ? iff.IsFriend : (bool?)null;
+            }
+        }
+        internal BattleshipInstance OnlyTarget;
         internal float Radius, BlastRadius;
         internal Material Material;
         internal System.Action<string> Report;
@@ -492,6 +497,9 @@ namespace Script
         internal double FuseDistance = double.PositiveInfinity;
         internal double TravelledDistance;
         private bool finished;
+        private bool awaitingMinimumImpact;
+        private double launchBlastPower=double.NaN;
+        internal void CaptureLaunchPower(){if(double.IsNaN(launchBlastPower))launchBlastPower=System.Math.Max(0,Power);}
         internal readonly List<Vector3> Path = new List<Vector3>();
         private readonly HashSet<BattleshipSection> damaged = new HashSet<BattleshipSection>();
         private readonly HashSet<BattleshipInstance> evadedShips = new HashSet<BattleshipInstance>();
@@ -499,22 +507,24 @@ namespace Script
         private readonly HashSet<Player> hitPlayers = new HashSet<Player>();
         private bool firstContact = true;
         private float plasmaTimer = Random.Range(.1f, .5f);
-        internal bool Stopped => finished || Power <= 0 || Penetration <= 0;
+        internal bool Stopped => finished;
         internal void Finish(double blastPower)
         {
             if (finished) return;
+            CaptureLaunchPower();
             finished = true;
             Contact?.StopContact();
-            if (ProjectileEffects.Explodes(Affect))
-                ExplosionEffect.Detonate(Position, BlastRadius, System.Math.Max(0, blastPower), Penetration,
-                    Owner, Material, OnlyTarget, Affect, Settings);
+            if (BlastRadius > 0)
+                ExplosionEffect.Detonate(Position, BlastRadius, launchBlastPower, Penetration,
+                    Owner, Material, OnlyTarget, Affect, Settings, SourceFriend);
             Power = 0;
         }
         private bool Eligible(BattleshipInstance ship)
-            => !evadedShips.Contains(ship) && CombatHitRules.Eligible(ship, Owner, OnlyTarget);
+            => !evadedShips.Contains(ship) && CombatHitRules.Eligible(ship, Owner, OnlyTarget, SourceFriend);
 
         internal void Advance(float seconds, float speed, double decay = 0, Vector2 drift = default)
         {
+            CaptureLaunchPower();
             if (Stopped) { Finish(Power); return; }
             int slices = 0;
             while (seconds > .000001f && !Stopped && slices++ < 10000)
@@ -528,8 +538,8 @@ namespace Script
                     Sweep(velocity.magnitude*step);
                     Direction=(Direction*velocity.magnitude-drift).normalized;
                 }
-                Power = System.Math.Max(0, Power - decay * step);
-                if (Stopped) Finish(Power);
+                if(decay > 0 && !awaitingMinimumImpact) Power = System.Math.Max(0, Power - decay * step);
+                if (decay > 0 && !awaitingMinimumImpact && Power <= 0) Finish(Power);
                 seconds -= step;
                 if (Affect == BattleshipProjectile.Affect.Plasma)
                 {
@@ -545,6 +555,7 @@ namespace Script
 
         internal void Sweep(float distance)
         {
+            CaptureLaunchPower();
             if (Stopped) { Finish(Power); return; }
             if (TravelledDistance >= FuseDistance) { Finish(Power); return; }
             distance = (float)System.Math.Min(distance, FuseDistance - TravelledDistance);
@@ -558,7 +569,7 @@ namespace Script
             int crossings = 0;
             while (distance > .000001f && !Stopped && Direction.sqrMagnitude > .000001f)
             {
-                if (++crossings > 512) { Report?.Invoke("境界処理上限に達したため弾を停止しました"); Power = 0; break; }
+                if (++crossings > 512) { Report?.Invoke("境界処理上限に達したため弾を停止しました"); Finish(Power); break; }
                 float nearest = distance;
                 Vector2 normal = Vector2.zero, point = Position + Direction * distance;
                 BattleshipSection section = null;
@@ -645,7 +656,7 @@ namespace Script
                 }
                 else if (section != null || player != null)
                 {
-                    if (Affect == BattleshipProjectile.Affect.HE || Affect == BattleshipProjectile.Affect.Plasma)
+                    if (Power > 1 && (Affect == BattleshipProjectile.Affect.HE || Affect == BattleshipProjectile.Affect.Plasma))
                     {
                         Position = point;
                         Report?.Invoke($"{Affect}着弾 / 半径 {BlastRadius:0.##}"); Finish(Power); break;
@@ -675,16 +686,18 @@ namespace Script
                             Power = section.HitEffectCore(Power, ref Penetration, point, Direction, normal, out Vector2 next,
                                 Affect, firstContact, Settings, CollisionBody);
                             firstContact = false;
-                            if (Stopped) Finish(beforePower);
+                            awaitingMinimumImpact=Power<=1 && next.sqrMagnitude>.000001f;
+                            if (next.sqrMagnitude <= .000001f) Finish(beforePower);
                             if (!Stopped) Direction = next.normalized;
-                            Report?.Invoke($"{Affect} 区画{section.SectionId + 1} / HP {beforeHP:0.##} → {section.CurrentHealth:0.##} / 威力 {beforePower:0.##} → {Power:0.##} / 貫通力 {beforeP:0.##} → {Penetration:0.##} / 入射角 {section.LastImpactAngle:0.##}° / 実効装甲厚 {section.LastEffectiveArmor:0.##} / {(Stopped ? "停止" : "通過")}");
+                            Report?.Invoke($"{Affect} 区画{section.SectionId + 1} / HP {beforeHP:0.##} → {section.CurrentHealth:0.##} / 威力 {beforePower:0.##} → {Power:0.##} / 入射角 {section.LastImpactAngle:0.##}° / {(Stopped ? "停止" : "通過")}");
                         }
                     }
                     else if (hitPlayers.Add(player))
                     {
-                        Power = player.Hit(Power, Penetration); firstContact = false;
+                        Power = player.Hit(Power, 1); firstContact = false;
+                        if(Power<=0)Finish(Power);
                     }
-                    if (Affect == BattleshipProjectile.Affect.Photon) { Power = 0; break; }
+                    if (Affect == BattleshipProjectile.Affect.Photon) { Finish(Power); break; }
                 }
                 else break;
                 if (Stopped) break;
