@@ -19,6 +19,16 @@ namespace Script
     public sealed partial class ShipBuildData
     {
         public int version = 1;
+        public int ammoVersion = 1;
+        public BattleshipProjectile.Affect shellAmmo = BattleshipProjectile.Affect.AP;
+        public BattleshipProjectile.Affect missileAmmo = BattleshipProjectile.Affect.HE;
+        public BattleshipProjectile.Affect beamAmmo = BattleshipProjectile.Affect.Photon;
+        public void SetAmmo(BattleshipProjectile.Affect shell, BattleshipProjectile.Affect missile, BattleshipProjectile.Affect beam)
+        {
+            if ((int)shell < 0 || (int)shell > 5 || (int)missile < 0 || (int)missile > 5 || (int)beam < 6 || (int)beam > 9)
+                throw new ArgumentException("弾種の分類が不正です。");
+            ammoVersion=1; shellAmmo=shell; missileAmmo=missile; beamAmmo=beam;
+        }
         public int seed;
         public int referenceSections = 12;
         public int maximumAttempts = 160;
@@ -58,7 +68,12 @@ namespace Script
         public static readonly float[] Thickness = { 25, 50, 100, 200, 300 };
         public static readonly double[] Interception = { .10, .12, .15, .20, .25 };
         public double TurretHP => turretHPOverride > 0 ? turretHPOverride : CoreHP[coreHPSettingID] * .2;
-        public ShipBuildData Snapshot() => JsonUtility.FromJson<ShipBuildData>(JsonUtility.ToJson(this));
+        public ShipBuildData Snapshot()
+        {
+            var copy=JsonUtility.FromJson<ShipBuildData>(JsonUtility.ToJson(this));
+            if(copy.ammoVersion==0)copy.SetAmmo(BattleshipProjectile.Affect.AP,BattleshipProjectile.Affect.HE,BattleshipProjectile.Affect.Photon);
+            return copy;
+        }
 
         public bool Validate(out string error, bool requireCountMatch = true)
         {
@@ -96,6 +111,9 @@ namespace Script
                 error = "設備の追加性能が定義範囲外です。";
             else if (requireCountMatch && referenceSections != weaponCounts.Sum() + armor.Sum(a => a.count))
                 error = "目安区画数＝砲塔区画数＋装甲区画数にしてください（コアの+1は不要）。";
+            if(error==null && (ammoVersion<0 || ammoVersion>1 || (ammoVersion==1 &&
+                ((int)shellAmmo<0 || (int)shellAmmo>5 || (int)missileAmmo<0 || (int)missileAmmo>5 || (int)beamAmmo<6 || (int)beamAmmo>9))))
+                error="初期弾種の分類・版が不正です。";
             if(error==null && !ValidateWeaponSlots(out error))return false;
             return error == null;
         }
@@ -172,7 +190,7 @@ namespace Script
                         if (error == null) error = "設備データがありません。";
                         return false;
                     }
-                    data = envelope.design;
+                    data = envelope.design.Snapshot();
                     return true;
                 }
                 var legacy = JsonUtility.FromJson<ShipBuildData>(PlayerPrefs.GetString(LegacyKey));

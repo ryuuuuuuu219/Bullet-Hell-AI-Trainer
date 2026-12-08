@@ -34,7 +34,9 @@ namespace Script
         public bool RetreatHeld { get; set; }
         public float FadeSeconds=1;
         public bool AutoReturn=true;
-        public bool RewardsSettled=>rewards!=null && rewards.Finished;
+        public bool RewardsSettled=>ammoSaved && rewards!=null && rewards.Finished;
+        ShipBuildData ammoSaveBuild;
+        bool ammoSaved;
         StageData stage;
         bool encounter;
         MainBattleResult result;
@@ -71,6 +73,8 @@ namespace Script
             if(isEncounter) ValidateEncounterStage(source); else ValidateStage(source);
             encounter=isEncounter;
             store=inventory ?? InventoryStore.Default; var owned=store.Load();
+            ammoSaveBuild=build.Snapshot(); ammoSaved=false;
+            ShellAmmo=ammoSaveBuild.shellAmmo; MissileAmmo=ammoSaveBuild.missileAmmo; BeamAmmo=ammoSaveBuild.beamAmmo;
             build=build.Snapshot(); InventoryStore.ApplyEquipment(build,owned); InventoryStore.ValidateWeapons(build,owned); InventoryStore.ValidateTactic(build,owned);
             stage=Instantiate(source); stage.formation=Instantiate(source.formation);
             random=draws ?? new RewardRandom(new System.Random());
@@ -182,6 +186,7 @@ namespace Script
         void Complete(BattleOutcome outcome,string reason)
         {
             ResetBattleTimeScale();
+            ammoSaveBuild.SetAmmo(ShellAmmo,MissileAmmo,BeamAmmo);
             var records=CaptureEnemyRecords();
             result=new MainBattleResult {battleId=battleId,stageId=stage.stageId,factionName=stage.factionName,isEncounter=encounter,enemyRecords=records,outcome=outcome,reason=reason,
                 returnToBase=outcome==BattleOutcome.Defeat || outcome==BattleOutcome.Retreat,retreatingShips=retreating.ToArray(),
@@ -193,9 +198,14 @@ namespace Script
         }
         bool Settle()
         {
-            if(rewards.Finished) return true;
             try
             {
+                if(!ammoSaved)
+                {
+                    if(!ShipBuildStore.TrySave(ammoSaveBuild,out string error)) { rewardError="弾種保存に失敗しました："+error; return false; }
+                    ammoSaved=true;
+                }
+                if(rewards.Finished) { rewardError=null; return true; }
                 var reason=result.outcome==BattleOutcome.Victory ? RewardBattleEnd.Victory : result.outcome==BattleOutcome.Retreat ? RewardBattleEnd.Retreat :
                     result.reason=="沈没" ? RewardBattleEnd.Sunk : result.reason=="護衛対象全滅" ? RewardBattleEnd.EscortLost : RewardBattleEnd.Neutralized;
                 bool ok=rewards.Finish(reason,true,false,()=>new BattleRewardRules {dropweight=stage.dropweight}.RollTactics(random),(id,items)=> {
@@ -336,7 +346,7 @@ namespace Script
             {
                 GUILayout.Label(rewardError);
 
-                if (GUILayout.Button("報酬保存を再試行"))
+                if (GUILayout.Button("保存を再試行"))
                     Settle();
             }
 

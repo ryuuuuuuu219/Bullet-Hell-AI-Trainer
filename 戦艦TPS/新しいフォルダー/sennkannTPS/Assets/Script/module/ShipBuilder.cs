@@ -105,6 +105,8 @@ namespace Script
                     int weaponId=assignment.id;
                     section.FireControlSlot=assignment.slot;
                     weapon = MvpWeaponCatalog.CreateRuntime(weaponId, data.seed + i, mountedCounts[weaponId]);
+                    if(weapon.Definition.IsBeam) MvpWeaponCatalog.ApplyBeamAmmo(weapon,data.beamAmmo);
+                    else weapon.Affect=weapon.Definition.IsMissile ? data.missileAmmo : data.shellAmmo;
                     weapon.Spread *= 1-data.spreadReduction;
                     weapon.Interval = Math.Max(.1f,weapon.Interval*(1-data.reloadReduction));
                     weapon.Timer = weapon.Interval;

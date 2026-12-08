@@ -16,6 +16,7 @@ namespace Script
         Rect AmmoRect=>new Rect(Screen.width*.8f,Screen.height*.6f,Screen.width*.2f,Screen.height*.4f);
         public void SelectAmmo(int category,BattleshipProjectile.Affect value)
         {
+            if(result!=null)return;
             int index=(int)value;
             if(category<0 || category>2 || (category==1 ? index<6 || index>9 : index<0 || index>5))
                 throw new ArgumentOutOfRangeException(nameof(value));
