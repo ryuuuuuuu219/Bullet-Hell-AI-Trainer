@@ -60,7 +60,7 @@ namespace Script
             {
                 obj.AddComponent<ProtectionTestProjectile>().Initialize(sourceMaterial,
                     source.FiringPosition, direction.normalized, 1f, weapon.Effects.beamDuration, null,
-                    weapon.Power, weapon.Penetration, null, weapon.Affect, (float)weapon.ExplosionRadius, weapon.Effects, source.Owner, weapon.EffectGroup);
+                    weapon.Power, weapon.Penetration, null, weapon.Affect, (float)weapon.ExplosionRadius, weapon.Effects, source.Owner, weapon.EffectGroup, weapon.Definition?.Range ?? float.PositiveInfinity);
                 return;
             }
             var projectile = obj.AddComponent<BattleshipProjectile>();
@@ -96,15 +96,15 @@ namespace Script
                 projectile.missileMarker.friend=source.Owner.TryGetComponent(out IFF iff) && iff.IsFriend;
                 projectile.missileMarker.velocity=projectile.direction*projectile.speed;
             }
-            if (weapon.Definition != null && weapon.Definition.IsBeam)
+            if (weapon.Definition != null)
                 projectile.flight.FuseDistance = weapon.Definition.Range;
             if (projectile.ProjectileAffect == Affect.HE)
-                projectile.flight.FuseDistance = Vector2.Distance(source.FiringPosition,
-                    aimPoint ?? source.Owner.CurrentTargetPosition);
+                projectile.flight.FuseDistance = System.Math.Min(projectile.flight.FuseDistance, Vector2.Distance(source.FiringPosition,
+                    aimPoint ?? source.Owner.CurrentTargetPosition));
         }
 
         // Infinite speed is a synchronous sweep over the finite, currently loaded combat geometry.
-        // Range gates activation, as for other AP weapons; it does not truncate penetration at 50 U.
+        // Range also bounds the synchronous flight and resolves its terminal explosion.
         private static void FireCollisionBody(BattleshipSection source, BattleshipWeaponRuntime weapon,
             Vector2 direction, WeaponTarget target)
         {
@@ -127,7 +127,7 @@ namespace Script
             var instant = new ProjectileFlight { Position = source.FiringPosition, Direction = direction,
                 Power = weapon.Power, Penetration = weapon.Penetration, Affect = Affect.AP, EffectGroup = weapon.EffectGroup,
                 Settings = weapon.Effects.Snapshot(), Owner = source.Owner, CollisionBody = true, Radius = 0, BlastRadius = (float)weapon.ExplosionRadius,
-                Planets = ProjectileFlight.PlanetSnapshot(source.Owner) };
+                Planets = ProjectileFlight.PlanetSnapshot(source.Owner), FuseDistance = weapon.Definition.Range };
             instant.Sweep(distance);
         }
 

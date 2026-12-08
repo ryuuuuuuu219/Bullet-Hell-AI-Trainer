@@ -16,6 +16,7 @@ namespace Script
         private double penetration;
         private BattleshipProjectile.Affect affect;
         private float explosionRadius;
+        private double flightRange;
         private enum_effect effectGroup;
         private ProjectileFlight flight;
         private ProjectileEffectSettings effects;
@@ -31,7 +32,7 @@ namespace Script
             float radius, float lifetime, BattleshipInstance targetShip,
             double power, double penetrationValue, Action<string> hitReport = null,
             BattleshipProjectile.Affect projectileAffect = BattleshipProjectile.Affect.AP, float blastRadius = 1f, ProjectileEffectSettings effectSettings = null,
-            BattleshipInstance source = null, enum_effect? selectionGroup = null)
+            BattleshipInstance source = null, enum_effect? selectionGroup = null, float travelRange = float.PositiveInfinity)
         {
             if (double.IsNaN(power) || double.IsInfinity(power) || power <= 0)
                 throw new ArgumentOutOfRangeException(nameof(power), "威力には正の有限値が必要です。");
@@ -46,6 +47,9 @@ namespace Script
             if(float.IsNaN(blastRadius)||float.IsInfinity(blastRadius)||blastRadius<0)throw new ArgumentOutOfRangeException(nameof(blastRadius));
             explosionRadius = blastRadius;
             effects = (effectSettings ?? new ProjectileEffectSettings()).Snapshot();
+            if (float.IsNaN(travelRange) || travelRange < 0) throw new ArgumentOutOfRangeException(nameof(travelRange));
+            flightRange = (affect == BattleshipProjectile.Affect.Photon || affect == BattleshipProjectile.Affect.Neutron)
+                ? Math.Min(travelRange, effects.beamRange) : travelRange;
             RemainingPower = power;
             collisionRadius = radius;
             report = hitReport;
@@ -139,7 +143,7 @@ namespace Script
 
         private ProjectileFlight NewFlight(double power, double p) => new ProjectileFlight {
             Position = InitialPosition, Direction = InitialVelocity.normalized, Power = power, Penetration = p,
-            Affect = affect, EffectGroup = effectGroup, Settings = effects, Radius = collisionRadius, BlastRadius = explosionRadius,
+            FuseDistance = flightRange, Affect = affect, EffectGroup = effectGroup, Settings = effects, Radius = collisionRadius, BlastRadius = explosionRadius,
             OnlyTarget = target, Owner = sourceOwner, Planets = planets,
             Material = GetComponent<LineRenderer>().sharedMaterial, Report = report
         };

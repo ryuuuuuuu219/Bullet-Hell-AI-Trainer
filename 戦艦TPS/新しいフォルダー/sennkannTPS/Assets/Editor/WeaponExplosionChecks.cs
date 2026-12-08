@@ -36,9 +36,21 @@ public static class WeaponExplosionChecks
         {
             bool allowed=r>0 && (group==enum_effect.other || (group==enum_effect.ballistic && (ammo==BattleshipProjectile.Affect.HE || ammo==BattleshipProjectile.Affect.HEAT || ammo==BattleshipProjectile.Affect.HESH)) || (group==enum_effect.Beam && ammo==BattleshipProjectile.Affect.Plasma));
             var probe=new GameObject("Ammo matrix").AddComponent<ProtectionTestProjectile>();
-            probe.Initialize(null,new Vector2(100000,0),Vector2.right,1,10,null,77,0,null,ammo,r,selectionGroup:group);
+            probe.Initialize(null,new Vector2(100000,0),Vector2.right,1,10,null,77,0,null,BattleshipProjectile.Affect.AP,r,selectionGroup:group);
             var f=typeof(ProtectionTestProjectile).GetField("flight",H).GetValue(probe);
-            int before=Count(); f.GetType().GetMethod("Finish",H).Invoke(f,new object[]{77d});
+            f.GetType().GetField("Affect",H).SetValue(f,ammo);
+            int before=Count();
+            f.GetType().GetField("FuseDistance",H).SetValue(f,10d);
+            // Use a clear region to isolate the travel-distance boundary.
+            f.GetType().GetField("Position",H).SetValue(f,new Vector2(100000,0));
+            f.GetType().GetField("TravelledDistance",H).SetValue(f,0d);
+            f.GetType().GetMethod("Sweep",H).Invoke(f,new object[]{9f});
+            Check(Count()==before && !(bool)f.GetType().GetProperty("Stopped",H).GetValue(f),"before range boundary");
+            f.GetType().GetField("Direction",H).SetValue(f,Vector2.up);
+            f.GetType().GetMethod("Sweep",H).Invoke(f,new object[]{50f});
+            Check((bool)f.GetType().GetProperty("Stopped",H).GetValue(f),"stops at range");
+            Check(Math.Abs((double)f.GetType().GetField("TravelledDistance",H).GetValue(f)-10)<.001,"no range overshoot");
+            Check(Vector2.Distance((Vector2)f.GetType().GetField("Position",H).GetValue(f),new Vector2(100009,1))<.01,"curved travel length, not displacement");
             Check(Count()==before+(allowed?1:0),"AoE matrix "+group+"/"+ammo+"/"+r);
             f.GetType().GetMethod("Finish",H).Invoke(f,new object[]{77d});
             Check(Count()==before+(allowed?1:0),"matrix duplicate guard");
@@ -70,6 +82,8 @@ public static class WeaponExplosionChecks
             typeof(BattleshipProjectile).GetMethod("Fire",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{turret,runtime,Vector2.right,(Vector2?)new Vector2(-90000,0),null});
             var bullet=UnityEngine.Object.FindObjectsByType<BattleshipProjectile>(FindObjectsSortMode.None).Single(v=>v.WeaponDefinition.LocalId==id);
             Check((double)typeof(BattleshipProjectile).GetField("explosionRadius",H).GetValue(bullet)==expected[id],"firing path radius "+id);
+            var rangeFlight=typeof(BattleshipProjectile).GetField("flight",H).GetValue(bullet);
+            Check((double)rangeFlight.GetType().GetField("FuseDistance",H).GetValue(rangeFlight)== (id==2 ? Math.Min(MvpWeaponCatalog.Get(id).Range,Vector2.Distance(turret.FiringPosition,new Vector2(-90000,0))) : MvpWeaponCatalog.Get(id).Range),"weapon range/fuse reaches flight "+id);
             var expectedGroup=id<3?enum_effect.ballistic:(id==3?enum_effect.other:enum_effect.Beam);
             Check(bullet.EffectGroup==expectedGroup,"firing group "+id);
             runtime.GetType().GetField("EffectGroup").SetValue(runtime,enum_effect.other);
@@ -82,6 +96,7 @@ public static class WeaponExplosionChecks
         UnityEngine.Object.DestroyImmediate(source.gameObject);UnityEngine.Object.DestroyImmediate(material);
         var parsed=WeaponExplosionCatalog.Parse("LegacyLocalId,Description,ExplosionRadius\n0,\"comma, quote \"\" ok\",123\n,unimplemented,NA\n");
         Check(parsed[0]==123&&parsed.Count==1,"quoted CSV and NA unimplemented rows");
+        Check(WeaponExplosionCatalog.Parse(" LegacyLocalId , ExplosionRadius \n 0 , 123 \n")[0]==123,"aligned CSV whitespace");
         bool rejected=false;try{WeaponExplosionCatalog.Parse("LegacyLocalId,ExplosionRadius\n0,NA\n");}catch(FormatException){rejected=true;}
         Check(rejected,"implemented NA radius rejects");
         foreach(float radius in new[]{0f,123f})

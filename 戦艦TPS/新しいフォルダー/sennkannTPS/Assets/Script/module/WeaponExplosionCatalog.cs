@@ -24,7 +24,7 @@ namespace Script
         }
         public static Dictionary<int,double> Parse(string csv)
         {
-            var rows=Rows(csv.TrimStart('\ufeff'));var header=rows[0];
+            var rows=Rows(csv.TrimStart('\ufeff'));var header=rows[0].ConvertAll(value=>value.Trim());
             int id=header.IndexOf("LegacyLocalId"),radius=header.IndexOf("ExplosionRadius");
             if(id<0||radius<0)throw new FormatException("Missing explosion radius headers");
             var result=new Dictionary<int,double>();
@@ -33,7 +33,7 @@ namespace Script
                 var row=rows[i];if(row.Count==1&&string.IsNullOrWhiteSpace(row[0]))continue;
                 if(row.Count!=header.Count)throw new FormatException("CSV column count at row "+(i+1));
                 if(string.IsNullOrWhiteSpace(row[id]))continue; // Unimplemented weapons, including NA rows.
-                if(!int.TryParse(row[id],NumberStyles.None,CultureInfo.InvariantCulture,out int key)||key<0 ||
+                if(!int.TryParse(row[id].Trim(),NumberStyles.None,CultureInfo.InvariantCulture,out int key)||key<0 ||
                     !double.TryParse(row[radius],NumberStyles.Float,CultureInfo.InvariantCulture,out double value) ||
                     double.IsNaN(value)||double.IsInfinity(value)||value<0||value>float.MaxValue||result.ContainsKey(key))
                     throw new FormatException("Invalid/duplicate explosion radius at row "+(i+1));
