@@ -4,6 +4,23 @@ using System.Collections.Generic;
 namespace Script
 {
     public enum WeaponCatalogFamily { ProjectileCannon, Autocannon, AntiShipMissile, Beam, PulseBeam, CollisionBody }
+    public enum enum_effect { other = 0, ballistic = 1, Beam = 2 }
+
+    public static class AmmoExplosionRules
+    {
+        public static bool Allows(enum_effect group, BattleshipProjectile.Affect ammo, double radius)
+        {
+            if (!(radius > 0)) return false;
+            switch (group)
+            {
+                case enum_effect.ballistic:
+                    return ammo == BattleshipProjectile.Affect.HE || ammo == BattleshipProjectile.Affect.HEAT || ammo == BattleshipProjectile.Affect.HESH;
+                case enum_effect.Beam: return ammo == BattleshipProjectile.Affect.Plasma;
+                case enum_effect.other: return true;
+                default: return false;
+            }
+        }
+    }
     [Flags]
     public enum WeaponTargetCategory { None = 0, Ship = 1, Aircraft = 2, Missile = 4 }
 
@@ -14,6 +31,8 @@ namespace Script
         public int LocalId { get; }
         // Catalogue IDs are unique within a family; LocalId remains the legacy build-slot key.
         public WeaponCatalogFamily Family { get; }
+        public enum_effect EffectGroup => Family == WeaponCatalogFamily.ProjectileCannon || Family == WeaponCatalogFamily.AntiShipMissile
+            ? enum_effect.ballistic : (Family == WeaponCatalogFamily.Beam || Family == WeaponCatalogFamily.PulseBeam ? enum_effect.Beam : enum_effect.other);
         public int CatalogId { get; }
         public string Name { get; }
         public float Power { get; }
@@ -41,7 +60,7 @@ namespace Script
         public float NavigationConstant => IsMissile ? 2.8f : 0;
         public float? DistanceLifetime => IsMissile ? 10000f : (float?)null;
         // Potential blast radius; the projectile affect determines whether it explodes.
-        public double ExplosionRadius => Power * 1.5d;
+        public double ExplosionRadius => WeaponExplosionCatalog.Get(LocalId);
 
         internal MvpWeaponDefinition(int id, string name, float power, double penetration,
             float speed, float range, float reload, float heat, float em, float coreMultiplier, float shipSpeedCorrectionPercent,
@@ -82,7 +101,7 @@ namespace Script
         {
             var data = Get(localId);
             var runtime = new BattleshipWeaponRuntime {
-                Definition = data, Kind = (BattleshipWeaponKind)localId, Grade = 1,
+                Definition = data, EffectGroup = data.EffectGroup, Kind = (BattleshipWeaponKind)localId, Grade = 1,
                 Power = data.Power, Penetration = data.Penetration, Speed = data.Speed,
                 Interval = data.ReloadSeconds, Timer = data.ReloadSeconds,
                 GuidanceTurnSpeed = data.MissileTurnSpeed, NavigationConstant = data.NavigationConstant,
@@ -105,7 +124,7 @@ namespace Script
                 throw new ArgumentOutOfRangeException(nameof(affect));
             var data = weapon.Definition;
             weapon.Affect = affect; weapon.Speed = data.SpeedFor(affect);
-            weapon.ExplosionRadius = ProjectileEffects.ExplosionRadius(data.Power, affect);
+            weapon.ExplosionRadius = data.ExplosionRadius;
             weapon.Effects.photonDps = data.Power;
             weapon.Effects.beamDuration = data.LocalId == 5 ? .5f : 1f;
             weapon.Effects.beamRange = data.Range;

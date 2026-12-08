@@ -137,7 +137,7 @@ namespace Script
                 { MvpWeaponCatalog.ApplyBeamAmmo(weapon, BeamAmmo); continue; }
                 bool missile = weapon.Kind == BattleshipWeaponKind.AntiShipMissile;
                 weapon.Affect = missile ? MissileAmmo : ShellAmmo;
-                weapon.ExplosionRadius = ProjectileEffects.ExplosionRadius(weapon.Power, weapon.Affect);
+                weapon.ExplosionRadius = weapon.Definition?.ExplosionRadius ?? weapon.ExplosionRadius;
             }
         }
 

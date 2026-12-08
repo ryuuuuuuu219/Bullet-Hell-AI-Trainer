@@ -8,6 +8,7 @@ namespace Script
     {
         [SerializeField] private double penetration = 1.0;
         [SerializeField] private double explosionRadius = 1.0;
+        public enum_effect EffectGroup { get; private set; } = enum_effect.other;
         public double Penetration => penetration;
         public MvpWeaponDefinition WeaponDefinition { get; private set; }
 
@@ -59,11 +60,12 @@ namespace Script
             {
                 obj.AddComponent<ProtectionTestProjectile>().Initialize(sourceMaterial,
                     source.FiringPosition, direction.normalized, 1f, weapon.Effects.beamDuration, null,
-                    weapon.Power, weapon.Penetration, null, weapon.Affect, (float)weapon.ExplosionRadius, weapon.Effects, source.Owner);
+                    weapon.Power, weapon.Penetration, null, weapon.Affect, (float)weapon.ExplosionRadius, weapon.Effects, source.Owner, weapon.EffectGroup);
                 return;
             }
             var projectile = obj.AddComponent<BattleshipProjectile>();
             projectile.owner = source.Owner;
+            projectile.EffectGroup = weapon.EffectGroup;
             projectile.WeaponDefinition = weapon.Definition;
             projectile.penetration = weapon.Penetration;
             projectile.fixedAimPoint = aimPoint ?? source.Owner.CurrentTargetPosition;
@@ -75,7 +77,7 @@ namespace Script
             projectile.direction = direction.sqrMagnitude > 0 ? direction.normalized : Vector2.up;
             projectile.power = weapon.Power;
             projectile.ProjectileAffect = weapon.Affect;
-            projectile.explosionRadius = ProjectileEffects.ExplosionRadius(weapon.Power, weapon.Affect);
+            projectile.explosionRadius = weapon.ExplosionRadius;
             projectile.effects = weapon.Effects.Snapshot();
             projectile.speed = weapon.Speed;
             projectile.decay = weapon.Decay;
@@ -123,8 +125,8 @@ namespace Script
                         distance = Mathf.Max(distance, Vector2.Distance(source.FiringPosition, collider.bounds.center)
                             + collider.bounds.extents.magnitude + 1);
             var instant = new ProjectileFlight { Position = source.FiringPosition, Direction = direction,
-                Power = weapon.Power, Penetration = weapon.Penetration, Affect = Affect.AP,
-                Settings = weapon.Effects.Snapshot(), Owner = source.Owner, CollisionBody = true, Radius = 0,
+                Power = weapon.Power, Penetration = weapon.Penetration, Affect = Affect.AP, EffectGroup = weapon.EffectGroup,
+                Settings = weapon.Effects.Snapshot(), Owner = source.Owner, CollisionBody = true, Radius = 0, BlastRadius = (float)weapon.ExplosionRadius,
                 Planets = ProjectileFlight.PlanetSnapshot(source.Owner) };
             instant.Sweep(distance);
         }
@@ -145,7 +147,7 @@ namespace Script
             {
                 flight = new ProjectileFlight {
                     Position = transform.position, Direction = direction, Power = power, Penetration = penetration,
-                    Affect = ProjectileAffect, Settings = effects ?? new ProjectileEffectSettings(), Radius = radius,
+                    Affect = ProjectileAffect, EffectGroup = EffectGroup, Settings = effects ?? new ProjectileEffectSettings(), Radius = radius,
                     BlastRadius = (float)explosionRadius, Owner = owner,
                     Planets = ProjectileFlight.PlanetSnapshot(owner),
                     Material = GetComponent<LineRenderer>()?.sharedMaterial
@@ -490,6 +492,8 @@ namespace Script
             }
         }
         internal BattleshipInstance OnlyTarget;
+        internal enum_effect EffectGroup = enum_effect.other;
+        internal bool CanExplode => AmmoExplosionRules.Allows(EffectGroup, Affect, BlastRadius);
         internal float Radius, BlastRadius;
         internal Material Material;
         internal System.Action<string> Report;
@@ -514,7 +518,7 @@ namespace Script
             CaptureLaunchPower();
             finished = true;
             Contact?.StopContact();
-            if (BlastRadius > 0)
+            if (CanExplode)
                 ExplosionEffect.Detonate(Position, BlastRadius, launchBlastPower, Penetration,
                     Owner, Material, OnlyTarget, Affect, Settings, SourceFriend);
             Power = 0;
@@ -656,7 +660,7 @@ namespace Script
                 }
                 else if (section != null || player != null)
                 {
-                    if (Power > 1 && (Affect == BattleshipProjectile.Affect.HE || Affect == BattleshipProjectile.Affect.Plasma))
+                    if (CanExplode && Power > 1 && (Affect == BattleshipProjectile.Affect.HE || Affect == BattleshipProjectile.Affect.Plasma))
                     {
                         Position = point;
                         Report?.Invoke($"{Affect}着弾 / 半径 {BlastRadius:0.##}"); Finish(Power); break;

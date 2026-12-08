@@ -11,6 +11,7 @@ namespace Script
     internal sealed class BattleshipWeaponRuntime
     {
         public MvpWeaponDefinition Definition;
+        public enum_effect EffectGroup = enum_effect.other;
         public WeaponTargetCategory TargetCategories;
         public double Penetration = 1;
         public BattleshipWeaponKind Kind;

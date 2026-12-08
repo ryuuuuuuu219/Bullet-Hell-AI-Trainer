@@ -29,7 +29,7 @@ namespace Script
                 var weapon=mount.ConstructionWeapon; if(weapon==null) continue;
                 if(weapon.Definition!=null && weapon.Definition.IsBeam) { MvpWeaponCatalog.ApplyBeamAmmo(weapon,BeamAmmo); continue; }
                 weapon.Affect=weapon.Kind==BattleshipWeaponKind.AntiShipMissile ? MissileAmmo : ShellAmmo;
-                weapon.ExplosionRadius=ProjectileEffects.ExplosionRadius(weapon.Power,weapon.Affect);
+                weapon.ExplosionRadius=weapon.Definition?.ExplosionRadius ?? weapon.ExplosionRadius;
             }
         }
         void DrawAmmo()

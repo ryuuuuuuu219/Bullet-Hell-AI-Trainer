@@ -80,8 +80,14 @@ F.Beamの威力欄は秒間ダメージを表す。通常200 DPS・照射1秒、
 
 ### 爆発半径の例外（追加指定）
 
-機関砲・CIWS・ビーム砲（パルス型を含む）・火炎放射器は、Power×10の一般則より優先してExplosionRadiusを0 Uとする。火炎放射器はCSV上の火炎放射器・酸化剤配合火炎放射器・FAE-BRAVE火炎放射器を対象とする。ナパーム弾放射器は今回の指定対象に含めず既存値を維持する。CSV・仕様のみ反映し、実行時コードは未変更。
+ビーム砲・パルスビーム砲はCSVのPower×4 UをExplosionRadiusとする。機関砲・CIWS・火炎放射器は、Power×10の一般則より優先してExplosionRadiusを0 Uとする。火炎放射器はCSV上の火炎放射器・酸化剤配合火炎放射器・FAE-BRAVE火炎放射器を対象とする。ナパーム弾放射器は今回の指定対象に含めず既存値を維持する。原典CSVと実行時用Resources CSVへ反映。
 
 ### CSVの貫通力列廃止
 
 [[WeaponCatalog.csv]]のPenetration列を廃止し、その位置へExplosionRadius列を移動する。既存の爆発半径値（0 Uの例外を含む）をそのまま引き継ぎ、末尾の重複列は残さない。貫通力の数値を爆発半径として流用しない。実行時コード・保存データの移行は未実施。
+
+## 爆発半径の実行時接続
+
+ExplosionRadiusのみ実行時へ接続した。CSVのLegacyLocalIdと既存7兵装を対応付ける。他の性能・系列IDの移行は行わない。半径は順にLocalId 0＝100、1＝9500、2＝10000、3＝0、4＝6000、5＝160、6＝500 U。現行コードのPowerとの差があってもCSVの半径をそのまま採用し、実行時Power×10で再計算しない。
+
+Resources/WeaponCatalog.csvを同梱し、Editor起動時・ビルド前、およびメニュー「AYBS/Sync weapon explosion radii」で原典CSVと同期する。実行時は同梱TextAssetを読み込むため外部メモのパスに依存しない。未実装行はLegacyLocalIdが空のまま保持し、NAを0へ補完しない。詳細は[[実装記録：爆発半径CSV接続.md]]。

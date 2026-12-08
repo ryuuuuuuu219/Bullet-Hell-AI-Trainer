@@ -16,6 +16,7 @@ namespace Script
         private double penetration;
         private BattleshipProjectile.Affect affect;
         private float explosionRadius;
+        private enum_effect effectGroup;
         private ProjectileFlight flight;
         private ProjectileEffectSettings effects;
         private PlanetStageSettings[] planets = Array.Empty<PlanetStageSettings>();
@@ -30,7 +31,7 @@ namespace Script
             float radius, float lifetime, BattleshipInstance targetShip,
             double power, double penetrationValue, Action<string> hitReport = null,
             BattleshipProjectile.Affect projectileAffect = BattleshipProjectile.Affect.AP, float blastRadius = 1f, ProjectileEffectSettings effectSettings = null,
-            BattleshipInstance source = null)
+            BattleshipInstance source = null, enum_effect? selectionGroup = null)
         {
             if (double.IsNaN(power) || double.IsInfinity(power) || power <= 0)
                 throw new ArgumentOutOfRangeException(nameof(power), "威力には正の有限値が必要です。");
@@ -39,8 +40,11 @@ namespace Script
             planets = ProjectileFlight.PlanetSnapshot(source);
             penetration = penetrationValue;
             affect = projectileAffect;
+            // Standalone ammo tests infer a selection group; combat always supplies the weapon group.
+            effectGroup = selectionGroup ?? (ProjectileEffects.IsEnergy(affect) ? enum_effect.Beam : enum_effect.ballistic);
             // Keep the legacy argument for callers, but use the same rule as normal firing.
-            explosionRadius = (float)ProjectileEffects.ExplosionRadius(power, projectileAffect);
+            if(float.IsNaN(blastRadius)||float.IsInfinity(blastRadius)||blastRadius<0)throw new ArgumentOutOfRangeException(nameof(blastRadius));
+            explosionRadius = blastRadius;
             effects = (effectSettings ?? new ProjectileEffectSettings()).Snapshot();
             RemainingPower = power;
             collisionRadius = radius;
@@ -135,7 +139,7 @@ namespace Script
 
         private ProjectileFlight NewFlight(double power, double p) => new ProjectileFlight {
             Position = InitialPosition, Direction = InitialVelocity.normalized, Power = power, Penetration = p,
-            Affect = affect, Settings = effects, Radius = collisionRadius, BlastRadius = explosionRadius,
+            Affect = affect, EffectGroup = effectGroup, Settings = effects, Radius = collisionRadius, BlastRadius = explosionRadius,
             OnlyTarget = target, Owner = sourceOwner, Planets = planets,
             Material = GetComponent<LineRenderer>().sharedMaterial, Report = report
         };
