@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>A*企業連邦の構成企業</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#edf0f3; --surface:#ffffff; --surface-2:#e3e8ee; --ink:#131a22; --muted:#5b6776; --line:#ccd4de;
+    --accent:#1c4f7c; --accent-ink:#ffffff; --gold:#9a6b14; --gold-bg:#fdf3d7;
+    --teal:#0f6b5c; --rose:#8a2f4a; --violet:#4b3f8a; --slate:#475569;
+    --chip:#e8edf2; --shadow:0 10px 28px rgba(19,26,34,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1118; --surface:#151d29; --surface-2:#1c2838; --ink:#e9eef4; --muted:#9fabb9; --line:#2b394d;
+      --accent:#7ab8e6; --accent-ink:#0c1118; --gold:#e5b84a; --gold-bg:#2b2410;
+      --teal:#5ec9b3; --rose:#e08aa3; --violet:#a99ae8; --slate:#a8b6c6;
+      --chip:#1e2a3a; --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.75;font-size:16px}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* HERO */
+  .hero{padding:44px 0 28px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:28px;align-items:start}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+  .hero h1{font-family:"Shippori Mincho B1",serif;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.2;margin:0 0 14px;letter-spacing:.01em}
+  .hero h1 span{display:block;font-size:.42em;font-family:"IBM Plex Mono",monospace;letter-spacing:.18em;color:var(--accent);font-weight:600;margin-bottom:10px}
+  .lead{font-size:1.05rem;color:var(--muted);max-width:62ch;margin:0}
+  .lead strong{color:var(--ink)}
+  .factbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .factbox h2{font-size:.85rem;letter-spacing:.12em;margin:0 0 12px;color:var(--accent)}
+  .factbox dl{margin:0;display:grid;gap:10px}
+  .factbox dt{font-size:.78rem;color:var(--muted);font-weight:700}
+  .factbox dd{margin:2px 0 0;font-weight:700;line-height:1.5}
+  .factbox dd small{display:block;font-weight:400;color:var(--muted)}
+  /* NAV */
+  .toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .toc-inner{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}
+  .toc a{flex:0 1 auto;text-decoration:none;color:var(--ink);font-size:.88rem;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:40px;display:inline-flex;align-items:center}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+  section{padding:38px 0 6px}
+  .sec-head{margin-bottom:18px}
+  .sec-head h2{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.5rem,3.4vw,2rem);margin:0 0 6px;line-height:1.3}
+  .sec-head p{margin:0;color:var(--muted);max-width:70ch}
+  .num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:.85rem;letter-spacing:.14em;display:block;margin-bottom:4px}
+  /* SYSTEM */
+  .sys-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.sys-grid{grid-template-columns:1fr}}
+  .sys{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .sys h3{margin:0 0 8px;font-size:1rem}
+  .sys p{margin:0;color:var(--muted);font-size:.94rem}
+  .quote{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+  .quote blockquote{margin:0;font-family:"Shippori Mincho B1",serif;font-size:1.15rem;line-height:1.7}
+  .quote p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+  /* TIMELINE */
+  .scale{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-top:6px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  @media(max-width:820px){.scale{grid-template-columns:1fr}}
+  .scale div{padding:14px 14px 16px;border-right:1px solid var(--line)}
+  .scale div:last-child{border-right:none}
+  @media(max-width:820px){.scale div{border-right:none;border-bottom:1px solid var(--line)} .scale div:last-child{border-bottom:none}}
+  .scale b{font-family:"IBM Plex Mono",monospace;font-size:1.15rem;display:block;color:var(--accent)}
+  .scale span{font-size:.82rem;color:var(--muted);display:block;line-height:1.55;margin-top:4px}
+  .scale span strong{color:var(--ink);display:block;font-size:.88rem}
+  /* FILTER */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+  .filters button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;min-height:42px}
+  .filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .count{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+  /* CARDS */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:820px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+  .card[hidden]{display:none}
+  .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .card h3{margin:0;font-size:1.35rem;line-height:1.35}
+  .card h3 small{display:block;font-size:.78rem;color:var(--muted);font-weight:500;margin-top:3px;letter-spacing:.04em}
+  .badge{flex:0 0 auto;font-size:.75rem;font-weight:800;letter-spacing:.04em;padding:6px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);white-space:nowrap}
+  .badge.multi{color:var(--violet)} .badge.star{color:var(--accent)} .badge.nomad{color:var(--teal)} .badge.pmc{color:var(--rose)} .badge.planet{color:var(--gold)}
+  .card .tagline{margin:0;font-weight:700;line-height:1.6}
+  .spec{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+  .spec div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .spec dt{font-size:.78rem;font-weight:800;color:var(--muted);padding-top:2px}
+  .spec dd{margin:0;font-size:.93rem}
+  .note{font-size:.9rem;color:var(--muted);margin:0}
+  .note strong{color:var(--ink)}
+  .role{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:.9rem}
+  .role b{display:block;font-size:.75rem;letter-spacing:.1em;color:var(--accent);margin-bottom:3px}
+  .card.fbu{border-style:dashed;box-shadow:none;background:transparent}
+  /* RELATIONS */
+  .rels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.rels{grid-template-columns:1fr}}
+  .rel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .rel .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+  .rel .arrow{color:var(--accent);font-family:"IBM Plex Mono",monospace}
+  .rel p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+  /* B24 */
+  .b24{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+  @media(max-width:820px){.b24{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .panel h3{margin:0 0 12px;font-size:1.05rem}
+  .panel ul{margin:0;padding-left:1.2em}
+  .panel li{margin-bottom:8px}
+  .panel li::marker{color:var(--accent)}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  @media(max-width:520px){.duo{grid-template-columns:1fr}}
+  .duo div{background:var(--surface-2);border-radius:12px;padding:14px}
+  .duo b{display:block;font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+  .duo span{font-weight:800;font-size:1.05rem}
+  /* MARKS */
+  .corp-mark{display:flex;align-items:center;gap:14px;background:var(--surface-2);border-radius:12px;padding:12px 14px}
+  .corp-mark svg{flex:0 0 auto;width:64px;height:64px;display:block}
+  .corp-mark .mk-cap b{display:block;font-size:.72rem;letter-spacing:.12em;color:var(--accent);margin-bottom:2px}
+  .corp-mark .mk-cap span{font-size:.88rem;line-height:1.55;display:block}
+  .fedbox{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center}
+  @media(max-width:820px){.fedbox{grid-template-columns:1fr;justify-items:center;text-align:left}}
+  .fedbox svg{width:210px;height:210px;display:block}
+  .fedbox h3{margin:0 0 8px;font-size:1.2rem}
+  .fedbox p{margin:0 0 10px;color:var(--muted);font-size:.94rem;max-width:62ch}
+  .fedbox p:last-child{margin-bottom:0}
+  .fedbox p strong{color:var(--ink)}
+  .marks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+  @media(max-width:820px){.marks-grid{grid-template-columns:repeat(2,1fr)}}
+  .mark-tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 14px 14px;text-align:center}
+  .mark-tile svg{width:84px;height:84px;display:block;margin:0 auto 10px}
+  .mark-tile b{display:block;font-size:.92rem;line-height:1.4}
+  .mark-tile span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.5}
+  .todo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .todo ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .todo li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+  .todo li::before{content:"未";flex:0 0 auto;font-size:.72rem;font-weight:800;background:var(--gold-bg);color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin-top:3px}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.85rem}
+  footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1><span>A* CORPORATE FEDERATION — MEMBER REGISTRY</span>A*企業連邦の<br>構成企業</h1>
+        <p class="lead">すべての居住惑星は企業に統治され、その企業が連邦評議会に編入されている——けれど連邦に実効的な強制力はほぼない。<strong>統治主権は各企業に委任された、高度に分権化された体制</strong>のもとで、星系を治める企業、船団として漂う企業、惑星の統治を委ねられた企業が並び立つ。このページは、その構成企業そのものの設定を集めたもの。</p>
+      </div>
+      <aside class="factbox" aria-label="連邦の要点">
+        <h2>連邦の要点</h2>
+        <dl>
+          <div><dt>共通の政治機構</dt><dd>連邦評議会<small>形式上は連邦国家に近いが、実態は企業連合に近い</small></dd></div>
+          <div><dt>統治主権</dt><dd>各企業に委任<small>招集を無視しても経済制裁・侵攻などの不利益はほぼなく、実質的に脱退できる</small></dd></div>
+          <div><dt>前組織</dt><dd>企業連合<small>企業連邦の前組織であり、両者はイコールではない</small></dd></div>
+          <div><dt>主産業の転換</dt><dd>宇宙戦争の事業化<small>星系大戦を娯楽ととらえた星系統治級企業が創出戦争を事業化した（2.3）</small></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </header>
+</div>
+
+<nav class="toc" aria-label="目次">
+  <div class="wrap"><div class="toc-inner">
+    <a href="#system">連邦の体制</a><a href="#scale">時代の節目</a><a href="#companies">構成企業</a><a href="#jump">長距離跳躍艦（戦略跳躍艦）</a><a href="#relations">企業間の関係</a><a href="#b24">B-24での役割</a><a href="#mark">企業マーク</a><a href="#todo">未決定事項</a>
+  </div></div>
+</nav>
+
+<main class="wrap">
+
+  <section id="system">
+    <div class="sec-head"><span class="num">01 — SYSTEM</span><h2>連邦の体制</h2><p>中央の強制力が弱いからこそ、各企業の個性と責任の所在がそのまま体制になる。</p></div>
+    <div class="sys-grid">
+      <article class="sys"><h3>分権と自治</h3><p>各企業が広範な統治権限を持ち、遠大な星間距離によって自治が事実上保障されている。連邦法の側面では、情報伝達に時間がかかるため企業の良識しだいであり、星系をまたいで制裁する余裕は他企業にはない。</p></article>
+      <article class="sys"><h3>「どこまで命令できるのか」</h3><p>企業が惑星の住民にどこまで命令できるのかは、企業の裁量に委ねられる。一例として、ブラックラベルは一定期間の兵役・工業機関での労役義務を制定している。</p></article>
+      <article class="sys"><h3>裁く者の不在</h3><p>統治主権が各企業に委任されている以上、企業間で戦争が起きる理由はない——はずだった。それでも「起きたら誰が裁くのか」という問いは残り、その断罪者を育てることが B-24 収穫の副次目的になっている。</p></article>
+    </div>
+    <div class="quote">
+      <blockquote>「企業間で戦争が起きたら誰が裁くのか」</blockquote>
+      <p>この問いに希望を見出しているのは、星系大戦でオルド・スパティーに保護された母星住民の勢力など。彼らは B-24 レジスタンスに、断罪者としての希望を見ている。</p>
+    </div>
+  </section>
+
+  <section id="scale">
+    <div class="sec-head"><span class="num">02 — KARDASHEV MILESTONES</span><h2>時代の節目</h2><p>企業の勢力図は、カルダシェフスケールの節目ごとに組み替わってきた。</p></div>
+    <div class="scale" role="list">
+      <div role="listitem"><b>0.8</b><span><strong>企業統治の成立</strong>核戦争で秩序が崩壊し、企業がシェルター統治の実績と大戦責任を交渉材料に国家統治の枠組みを解体した。</span></div>
+      <div role="listitem"><b>1.5</b><span><strong>ダイソンスウォーム構築</strong>恒星エネルギーの大規模利用が始まる。</span></div>
+      <div role="listitem"><b>1.8</b><span><strong>星間空間の壁</strong>亜光速では他星系への到達に時間がかかりすぎる問題が立ちはだかる。</span></div>
+      <div role="listitem"><b>2.2</b><span><strong>オルドのタイムワープアウト</strong>オルド・スパティーが遠未来の並行世界から星系ごと空間転移してきた。</span></div>
+      <div role="listitem"><b>2.3</b><span><strong>創出戦争のノウハウ蓄積</strong>星系大戦を娯楽ととらえ、創出戦争が事業として文明に組み込まれた。</span></div>
+      <div role="listitem"><b>2.38</b><span><strong>B-24干渉前</strong>B-24恒星系への本格干渉に先立つ段階。</span></div>
+      <div role="listitem"><b>2.48</b><span><strong>レジスタンス発起</strong>1.2×10<sup>12</sup> 年の出来事。連邦のスケールは 2.48 に達していた。</span></div>
+    </div>
+  </section>
+
+  <section id="companies">
+    <div class="sec-head"><span class="num">03 — MEMBER CORPORATIONS</span><h2>構成企業</h2><p>級で絞り込める。級は「複数星系統治級／星系統治級／遊牧船団級／遊牧戦艦級／惑星統治委任」の5区分。エンジェルハイローはルクス・アウレリウスの旧称であり、別企業としては数えない。</p></div>
+    <div class="filters" role="group" aria-label="級で絞り込む">
+      <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+      <button type="button" data-filter="multi" aria-pressed="false">複数星系統治級</button>
+      <button type="button" data-filter="star" aria-pressed="false">星系統治級</button>
+      <button type="button" data-filter="nomad" aria-pressed="false">遊牧船団級</button>
+      <button type="button" data-filter="pmc" aria-pressed="false">遊牧戦艦級</button>
+      <button type="button" data-filter="planet" aria-pressed="false">惑星統治委任</button>
+      <button type="button" data-filter="other" aria-pressed="false">位置づけ未定</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+
+    <div class="cards" id="cards">
+      <!-- ORDO -->
+      <article class="card" data-grade="multi">
+        <div class="card-top"><h3>オルド・スパティー<small>別称：ストラクションオーダー</small></h3><span class="badge multi">複数星系統治級</span></div>
+        <p class="tagline">遠未来から星系ごとやってきた、連邦最大級の企業。恒星間航行と空間操作を握り、長距離跳躍艦（別称：戦略跳躍艦）による切り取り転移を管制する。</p>
+        <div class="corp-mark">
+          <svg viewBox="0 0 100 100" role="img" aria-label="オルド・スパティーのマーク：テッセラクト"><g fill="none" stroke="#4b3f8a" stroke-width="3"><rect x="16" y="16" width="68" height="68"/><rect x="35" y="35" width="30" height="30"/><path d="M16 16 L35 35 M84 16 L65 35 M16 84 L35 65 M84 84 L65 65"/></g></svg>
+          <div class="mk-cap"><b>マーク</b><span>テッセラクト——四次元立方体。空間操作を扱う企業にふさわしい図形。</span></div>
+        </div>
+        <dl class="spec">
+          <div><dt>主産業</dt><dd>恒星間航行と空間操作</dd></div>
+          <div><dt>技術分野</dt><dd>恒星間航行艦技術＋時空間操作技術。生体を含む対象のデータ転送・再構築による移動技術を持つ</dd></div>
+          <div><dt>長距離跳躍艦</dt><dd>別称は<strong>戦略跳躍艦</strong>。広範囲の空間を切り取って転移させ、内側の大規模艦隊をまとめて超光速移動させる。管制はオルドが握り、他企業は付近を航行して空間転移についていく権利を購入する形で利用する（技術そのものの移転ではない）</dd></div>
+          <div><dt>切り取り境界</dt><dd>境界は固定ではなくオルドが調整できる。境界をまたいだ物体は切断される——内側は転移し、外側は残る</dd></div>
+          <div><dt>命名元</dt><dd>ラテン語で「空間の秩序」。ストラクションオーダーは別称であり、正式名と入れ替えない</dd></div>
+          <div><dt>保有・管理</dt><dd>複数の環状に配座した星系、スイングバイによる恒星間粒子加速器。主星系の主星は人工調整カーブラックホール。黒色矮星・マイクロブラックホールも保有（真空崩壊直前の宇宙から持ち込んだ）</dd></div>
+        </dl>
+        <p class="note"><strong>来歴 — タイムワープアウト（2.2）。</strong>真空崩壊のエネルギーで過去につながるワームホールを開き、遠未来の並行世界から転移してきた。「まだ小さい宇宙で事業を拡大しよう」との判断による。その空間操作技術は他企業にとって星間空間の壁（1.8）を破る手段となり、系外進出が進んだ。オルドを除く企業は恒星間航行技術を有していない。</p>
+        <p class="note"><strong>移動の二層構造。</strong>大規模な艦隊と物量は長距離跳躍艦（戦略跳躍艦）の切り取り転移で空間ごと運ぶ。それ以下の規模や個人の移動は、情報通信とデータ転送・再構築によって行われる。</p>
+        <div class="role"><b>B-24 / 星系大戦での位置</b>創出戦争はオルドを除く企業群の合同事業で、オルドは参加していない。共通敵にならなかったのは、タイムワープアウトが創出戦争の定着のはるか過去だったため。星系大戦では母星住民を保護した。</div>
+      </article>
+
+      <!-- Q -->
+      <article class="card" data-grade="nomad">
+        <div class="card-top"><h3>Qドライバー</h3><span class="badge nomad">遊牧船団級</span></div>
+        <p class="tagline">星間移送の船団企業。運ぶ技術が、そのまま長距離の実弾兵器になる。</p>
+        <div class="corp-mark">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Qドライバーのマーク：こちらを向く二連装マスドライバーの砲塔。全体でQの形"><g fill="none" stroke="#0f6b5c" stroke-width="3"><circle cx="46" cy="44" r="33"/><path d="M22 30 A33 33 0 0 1 70 30" stroke-width="5"/><circle cx="46" cy="44" r="19"/></g><circle cx="39" cy="44" r="6.5" fill="#0f6b5c"/><circle cx="53" cy="44" r="6.5" fill="#0f6b5c"/><path d="M42 51 L86 95 M56 51 L100 95" stroke="#0f6b5c" stroke-width="6"/></svg>
+          <div class="mk-cap"><b>マーク</b><span>こちらを向く二連装マスドライバー。半球状の砲塔を見下ろす構図で、砲身は画面右下に見切れ、全体として「Q」の形になる。</span></div>
+        </div>
+        <dl class="spec">
+          <div><dt>主産業</dt><dd>元はマスドライバーによる星間移送・ダイソンスウォーム建設</dd></div>
+          <div><dt>技術分野</dt><dd>長距離攻撃、高精度の実弾兵器</dd></div>
+          <div><dt>命名元</dt><dd>マスドライバー＋Q（Q自体に特に意味なし）</dd></div>
+        </dl>
+        <div class="role"><b>B-24での役割 — 2026-12-10 決定</b>眼窩星（P1副眼窩星・P2主眼窩星）のホットジュピター人工製造の担当企業。約10地球質量の金属核の運搬・投入は、マスドライバーによる星間移送と整合する。</div>
+      </article>
+
+      <!-- WA -->
+      <article class="card" data-grade="star">
+        <div class="card-top"><h3>ワ</h3><span class="badge star">星系統治級</span></div>
+        <p class="tagline">通信と無人機械の企業。光速情報伝達技術の購入が、星系大戦の火種にもなった。</p>
+        <div class="corp-mark">
+          <svg viewBox="0 0 100 100" role="img" aria-label="ワのマーク：金環日食"><circle cx="50" cy="50" r="37" fill="none" stroke="#e5b84a" stroke-width="1.5" opacity=".45"/><circle cx="50" cy="50" r="29" fill="#14100a"/><circle cx="50" cy="50" r="29" fill="none" stroke="#e5b84a" stroke-width="6"/></svg>
+          <div class="mk-cap"><b>マーク</b><span>金環日食——黒い円盤の縁に金の環が残る。</span></div>
+        </div>
+        <dl class="spec">
+          <div><dt>主産業</dt><dd>元は通信インフラ・無人機械生産</dd></div>
+          <div><dt>技術分野</dt><dd>艦載機・端末砲台</dd></div>
+          <div><dt>命名元</dt><dd>日本語の「和」。通信→連携→和、という連想から</dd></div>
+          <div><dt>主星</dt><dd>青色矮星</dd></div>
+          <div><dt>技術購入</dt><dd>オルド・スパティーから光速情報伝達技術を購入した</dd></div>
+        </dl>
+        <div class="role"><b>B-24での役割</b>B-24恒星系の監視役。統治はインテグラルプローブが担う。</div>
+      </article>
+
+      <!-- WA AIR -->
+      <article class="card" data-grade="pmc">
+        <div class="card-top"><h3>ワ空軍</h3><span class="badge pmc">遊牧戦艦級 ・ PMC</span></div>
+        <p class="tagline">ワの星系を周回しながら、星系大戦の軍需に対して独立した民間軍事会社。</p>
+        <div class="corp-mark">
+          <svg viewBox="0 0 100 100" role="img" aria-label="ワ空軍のマーク：ワの金環日食の左上にA/CFの文字"><circle cx="54" cy="56" r="27" fill="#14100a"/><circle cx="54" cy="56" r="27" fill="none" stroke="#e5b84a" stroke-width="6"/><text x="4" y="30" font-family="'IBM Plex Mono',monospace" font-size="19" font-weight="700" fill="#8a2f4a">A/CF</text></svg>
+          <div class="mk-cap"><b>マーク</b><span>ワの金環日食の左上に「A/CF」の文字を上書きしたもの。</span></div>
+        </div>
+        <dl class="spec">
+          <div><dt>位置</dt><dd>ワの統治星系の周回軌道をとっている</dd></div>
+          <div><dt>経緯</dt><dd>星系大戦の軍需に対して独立した PMC</dd></div>
+          <div><dt>技術分野</dt><dd>熟達した艦載機がスレーブドローンを指揮する戦術</dd></div>
+        </dl>
+        <p class="note">ワと名を共有するが、独立した企業として扱う。ワ本体の艦載機・端末砲台技術とは、ドローン指揮の戦術で一線を画す。</p>
+      </article>
+
+      <!-- INTEGRAL -->
+      <article class="card" data-grade="star">
+        <div class="card-top"><h3>インテグラルプローブ</h3><span class="badge star">星系統治級</span></div>
+        <p class="tagline">打ち上げ施設から星系統治へ。B-24恒星系の統治を担う企業。</p>
+        <div class="corp-mark">
+          <svg viewBox="0 0 100 100" role="img" aria-label="インテグラルプローブのマーク：積分記号∰"><text x="50" y="72" text-anchor="middle" font-family="'Shippori Mincho B1',serif" font-size="62" fill="#1c4f7c">∰</text></svg>
+          <div class="mk-cap"><b>マーク</b><span>積分記号「∰」そのもの。社名の由来をそのまま図形にした。</span></div>
+        </div>
+        <dl class="spec">
+          <div><dt>主産業</dt><dd>元はロケット打ち上げ施設</dd></div>
+          <div><dt>技術分野</dt><dd>ミサイル技術</dd></div>
+          <div><dt>命名元</dt><dd>積分記号＋プローブ（センサー先端部）。ミサイルの誘導演算の示唆</dd></div>
+          <div><dt>関係</dt><dd>ブラックラベルがここから分離独立した</dd></div>
+        </dl>
+        <div class="role"><b>B-24での役割</b>B-24恒星系の統治役。ワが監視し、他企業は技術供与と恒星系構築に協力する体制の中心。</div>
+      </article>
+
+      <!-- BLACK LABEL -->
+      <article class="card" data-grade="planet">
+        <div class="card-top"><h3>ブラックラベル</h3><span class="badge planet">惑星統治委任</span></div>
+        <p class="tagline">インテグラルプローブから分かれた、隠密と惑星統治の企業。</p>
+        <div class="corp-mark">
+          <svg viewBox="0 0 100 100" role="img" aria-label="ブラックラベルのマーク：黒背景に灰色の破線の円"><rect x="5" y="5" width="90" height="90" rx="14" fill="#0a0a0a"/><circle cx="50" cy="50" r="30" fill="none" stroke="#9aa0a6" stroke-width="3.5" stroke-dasharray="8 6"/></svg>
+          <div class="mk-cap"><b>マーク</b><span>黒背景に、灰色の円を破線で描く。黒塗りのラベルそのもの。</span></div>
+        </div>
+        <dl class="spec">
+          <div><dt>経緯</dt><dd>インテグラルプローブから分離独立</dd></div>
+          <div><dt>技術分野</dt><dd>ステルス・魚雷技術</dd></div>
+          <div><dt>命名元</dt><dd>黒（潜水艦）＋ラベル（情報を表示するために付けられる札）。情報を黒塗りにする隠密の意</dd></div>
+        </dl>
+        <p class="note"><strong>統治の例。</strong>一定期間の兵役・工業機関での労役義務を制定している。「企業が惑星の住民にどこまで命令できるのか」を考える際の具体例として置かれている。</p>
+      </article>
+
+      <!-- LUX -->
+      <article class="card" data-grade="star">
+        <div class="card-top"><h3>ルクス・アウレリウス<small>旧称：エンジェルハイロー</small></h3><span class="badge star">星系統治級</span></div>
+        <p class="tagline">帆で光を受ける企業。その光の技術は、光学兵器にもつながる。</p>
+        <div class="corp-mark">
+          <svg viewBox="0 0 100 100" role="img" aria-label="ルクス・アウレリウスのマーク：金のインゴットの左下に右上からの光の帯"><polygon points="32,36 64,36 74,52 24,52" fill="#f0c94a"/><polygon points="24,52 74,52 66,70 32,70" fill="#c99612"/><polygon points="32,36 24,52 32,70 40,52" fill="#a87c0d"/><polygon points="66,16 84,16 34,84 16,84" fill="#ffedb0" opacity=".55"/></svg>
+          <div class="mk-cap"><b>マーク</b><span>金のインゴットをかたどった立体。その左下を、右上から差す日差しのような光の帯で上書きする。</span></div>
+        </div>
+        <dl class="spec">
+          <div><dt>主産業</dt><dd>ソーラーセイル生産</dd></div>
+          <div><dt>技術分野</dt><dd>光学兵器技術</dd></div>
+          <div><dt>命名元</dt><dd>ソーラーセイル由来</dd></div>
+          <div><dt>旧称</dt><dd>エンジェルハイローはルクス・アウレリウスの旧称（作中でもメタ的にも）。別企業ではないため、独立したカードは作らない</dd></div>
+        </dl>
+      </article>
+
+      <!-- FBU -->
+      <article class="card fbu" data-grade="other">
+        <div class="card-top"><h3>FBU（連邦放送連合）</h3><span class="badge">位置づけ未定</span></div>
+        <p class="tagline">A*マスメディアとして名が挙がる組織。ただし、統治企業と同列には置かない。</p>
+        <dl class="spec">
+          <div><dt>位置づけ</dt><dd>A*マスメディア（2026-12-06 の技術分野リストに初出）</dd></div>
+          <div><dt>現状</dt><dd>原設定の構成企業一覧に対応する記載がない。級・主産業・連邦内での正式な位置づけは未決定／未記入のまま残す</dd></div>
+        </dl>
+        <p class="note">B-24管理体制の見返りにある「創出戦争のリアルタイム配信権限」との関係も、未確認として置く。断定しない。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="jump">
+    <div class="sec-head"><span class="num">03-B — LONG-RANGE JUMP SHIP / STRATEGIC JUMP SHIP</span><h2>長距離跳躍艦（別称：戦略跳躍艦）— 切り取り転移</h2><p>オルド・スパティーの長距離跳躍艦が担う恒星間移動の仕組み（2026-12-11 決定）。艦そのものが跳ぶのではなく、空間ごと運ぶ。跳躍艦の別称は役割で呼び分ける——<strong>長距離跳躍艦＝戦略跳躍艦</strong>、<strong>短距離跳躍艦＝戦術跳躍艦</strong>（2026-12-11 決定）。</p></div>
+    <div class="sys-grid">
+      <article class="sys"><h3>切り取って、ごと転移させる</h3><p>長距離跳躍艦（戦略跳躍艦）は広範囲の空間を切り取って転移させる。その内側にいる大規模な艦隊は、まとめて超光速で移動する。迎撃や交戦が起こりうるのは航行の途中ではなく、切り取り前の集合宙域と、出現先の宙域に寄る。</p></article>
+      <article class="sys"><h3>管制はオルド、利用は権利の購入</h3><p>転移の管制はオルド・スパティーが握る。他の企業は恒星間航行技術そのものを取得するのではなく、跳躍艦の付近を航行して空間転移についていく権利を購入する。輸出は技術移転ではなく、オルド管制の転移サービスである。</p></article>
+      <article class="sys"><h3>人は情報で、艦隊は空間で</h3><p>情報通信とデータ転送・再構築による移動は、それ以下の規模や個人の移動に用いられる。艦隊と物量は本物がそのまま空間ごと運ばれるため、再構築の同一性の問いとは切り離される——この二層構造が移動手段の使い分けになる。</p></article>
+    </div>
+    <div class="b24" style="margin-top:14px">
+      <div class="panel">
+        <h3>境界 — 切断面</h3>
+        <ul>
+          <li><strong>またげば切断される。</strong>切り取り境界をまたいだ物体は切断され、内側は転移し、外側は残る。ドッキング・接舷・牽引ケーブルなど、境界をまたぐ接続はすべて転移の瞬間に断たれる。</li>
+          <li><strong>境界はオルドが調整できる。</strong>跳躍艦の形状で固定されたものではなく、管制側が決める運用パラメータである。艦隊の構成に合わせた拡大・縮小、漂流物を外に残す選別、遅れた味方艦を拾うための拡張などが原理的に可能になる。</li>
+          <li><strong>通常は、直前に余裕をもって広げられる。</strong>境界は転移の直前に、余裕をもって広げられる場合が多い。艦隊は境界ぎりぎりに置かれるのではなく、安全マージンを内側に取った形で運ばれるのが通常の運用である。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>切断リスクの扱い — 説明と受容</h3>
+        <p style="margin:0 0 10px">余裕をもって広げられるとはいえ、リスクはゼロにはならない。</p>
+        <ul>
+          <li>当たり所が悪ければ、境界に触れた乗員が切断される可能性は残る。</li>
+          <li>このリスクは、オルド・スパティーから事前に説明されている。</li>
+          <li>顧客側もそれを<strong>軍人のリスク</strong>として受け入れている。保証された安全圏があるから乗るのではなく、切断の可能性を承知のうえで随伴権利を買う契約である。</li>
+        </ul>
+        <p style="color:var(--muted);font-size:.92rem;margin:12px 0 0">だからこそ、転移直前の陣形維持と完全収容が戦術になる。敵の仕事は艦を壊すことだけでなく、転移の瞬間に相手の一部を境界の外へはみ出させることにも寄りうる。逆に、接舷してきた敵や係留を跳躍で切り離す、緊急脱出としての使い方も生まれる。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="relations">
+    <div class="sec-head"><span class="num">04 — RELATIONS</span><h2>企業間の関係</h2><p>確定しているつながりだけを並べる。技術の売買、分離独立、周回と独立——関係の形は企業ごとに違う。</p></div>
+    <div class="rels">
+      <article class="rel"><div class="flow"><span>オルド・スパティー</span><span class="arrow">— 販売 →</span><span>ワ</span></div><p>光速情報伝達技術の販売。この技術と、データ転送・再構築による移動が招くスワンプマン／クローン問題は、星系大戦に先立つ倫理的対立の種になった。</p></article>
+      <article class="rel"><div class="flow"><span>インテグラルプローブ</span><span class="arrow">— 分離 →</span><span>ブラックラベル</span></div><p>ブラックラベルはインテグラルプローブから分離独立した。親会社のミサイル技術に対し、ステルス・魚雷へ特化している。</p></article>
+      <article class="rel"><div class="flow"><span>ワ</span><span class="arrow">― 周回 ―</span><span>ワ空軍</span></div><p>ワ空軍はワの統治星系の周回軌道をとるが、星系大戦の軍需に対して独立した PMC であり、ワの直属の軍ではない。</p></article>
+      <article class="rel"><div class="flow"><span>オルド・スパティー</span><span class="arrow">― 技術 ―</span><span>他企業群</span></div><p>オルドの空間操作技術が星間空間の壁を破る手段となり、系外星系への進出が進んだ。他企業はオルドを除き恒星間航行技術を持たない。</p></article>
+      <article class="rel"><div class="flow"><span>オルド・スパティー</span><span class="arrow">— 随伴権利 →</span><span>他企業群</span></div><p>長距離跳躍艦（戦略跳躍艦）の転移についていく権利の販売。管制はオルドが握り、境界もオルドが調整する。他企業は技術を取得せず、転移サービスを買う側に留まる。境界の切断リスクは事前に説明され、顧客側は軍人のリスクとして受け入れている。</p></article>
+      <article class="rel"><div class="flow"><span>各企業の穏健派</span><span class="arrow">― 連合 ―</span><span>連合部隊</span></div><p>星系大戦の武力衝突部分の主勢力は、各企業の穏健派による連合部隊だった。連邦としてではなく、穏健派同士の連合として動いた点がこの体制らしい。</p></article>
+      <article class="rel"><div class="flow"><span>オルドを除く企業群</span><span class="arrow">― 合同事業 ―</span><span>創出戦争</span></div><p>創出戦争はオルドを除く企業群の合同事業。勝敗をどちらに望むかは企業ごとに異なる（個別の内訳は未記載）。</p></article>
+    </div>
+  </section>
+
+  <section id="b24">
+    <div class="sec-head"><span class="num">05 — B-24</span><h2>B-24恒星系における役割</h2><p>構成企業の分担が最も具体的に見える現場が B-24。統治・監視・構築協力の三層で管理される。</p></div>
+    <div class="b24">
+      <div class="panel">
+        <h3>管理体制</h3>
+        <div class="duo">
+          <div><b>統治</b><span>インテグラルプローブ</span></div>
+          <div><b>監視</b><span>ワ</span></div>
+        </div>
+        <ul>
+          <li>他企業は技術供与および恒星系構築に協力する。</li>
+          <li>Qドライバーは眼窩星（P1・P2両方）のホットジュピター人工製造を担当する。</li>
+          <li>創出戦争そのものは、オルドを除く企業群の合同事業である。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>協力への見返り</h3>
+        <ul>
+          <li><strong>配信権限</strong> — 創出戦争のリアルタイム配信権限（傍受・商用を含む）。</li>
+          <li><strong>採掘権</strong> — 第1惑星・第2惑星（眼窩星）からの採掘権。</li>
+        </ul>
+        <p style="color:var(--muted);font-size:.92rem;margin:12px 0 0">重金属核の投入によるホットジュピター形成と水素・ヘリウム採掘の技術は、創出戦争のノウハウ蓄積（2.3）の時期に洗練されたものが B-24 で使われている。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mark">
+    <div class="sec-head"><span class="num">06 — MARKS</span><h2>企業マーク</h2><p>各社のマークと連邦マークは 2026-12-10 に決定。各社カードにも同じマークを載せてある。</p></div>
+    <div class="fedbox">
+      <svg viewBox="0 0 100 100" role="img" aria-label="企業連邦のマーク：白色の降着円盤をまとうブラックホールを中心に、傾きと大きさの異なる軌道に6つの企業を指す円がばらついて配されたもの"><g fill="none" stroke="#5b6776" stroke-width="1.1"><ellipse cx="50" cy="50" rx="45" ry="15" opacity=".75" transform="rotate(-24 50 50)"/><ellipse cx="50" cy="50" rx="38" ry="23" opacity=".6" transform="rotate(48 50 50)"/><ellipse cx="50" cy="50" rx="47" ry="31" opacity=".5" transform="rotate(103 50 50)"/><ellipse cx="50" cy="50" rx="27" ry="10" opacity=".6" transform="rotate(72 50 50)"/></g><g fill="#1c4f7c"><circle cx="91" cy="35" r="5"/><circle cx="16" cy="64" r="3.1"/><circle cx="69" cy="81" r="4.2"/><circle cx="30" cy="16" r="3.6"/><circle cx="84" cy="72" r="2.9"/><circle cx="11" cy="30" r="4.5"/></g><g transform="rotate(-18 50 50)"><ellipse cx="50" cy="50" rx="20" ry="6.2" fill="none" stroke="#101820" stroke-width="5.2" opacity=".5"/><ellipse cx="50" cy="50" rx="20" ry="6.2" fill="none" stroke="#ffffff" stroke-width="3"/></g><path d="M40.2 42.8 A10.5 13 0 0 1 59.8 42.8" fill="none" stroke="#101820" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M40.2 42.8 A10.5 13 0 0 1 59.8 42.8" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><circle cx="50" cy="50" r="8.6" fill="#05070a"/><g transform="rotate(-18 50 50)"><path d="M30 50 A20 6.2 0 0 0 70 50" fill="none" stroke="#101820" stroke-width="4.8" stroke-linecap="round" opacity=".6"/><path d="M30 50 A20 6.2 0 0 0 70 50" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></g><path d="M41 58.2 A10 11.5 0 0 0 59 58.2" fill="none" stroke="#ffffff" stroke-width="1.1" opacity=".45" stroke-linecap="round"/></svg>
+      <div>
+        <h3>企業連邦のマーク</h3>
+        <p><strong>ブラックホールを中心に、6つの企業を指す円と円軌道を描く。</strong>中心のブラックホールは黒い円で終わらせず、<strong>白色の降着円盤</strong>として描く——白い光の円盤が横に流れ、重力レンズで上下に回り込む弧をまとう姿にする。ラザフォードの原子模型のように、軌道は傾きも大きさもそろえず交差させ、6つの円は大きさも位置もばらつかせて軌道上に配する——均等な環状配置にはしない。</p>
+        <p>このマークは、ファーストコンタクトのホログラフ税収告知——「白い光の長方形に企業連邦のマークをつける」形——に使われる。マークを付けるのはホログラフ等であり、戦艦の船体に文字・ロゴを描く話とは別で、船体は無地が約束事として維持される。</p>
+      </div>
+    </div>
+    <div class="marks-grid">
+      <div class="mark-tile"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#4b3f8a" stroke-width="3"><rect x="16" y="16" width="68" height="68"/><rect x="35" y="35" width="30" height="30"/><path d="M16 16 L35 35 M84 16 L65 35 M16 84 L35 65 M84 84 L65 65"/></g></svg><b>オルド・スパティー</b><span>テッセラクト</span></div>
+      <div class="mark-tile"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#0f6b5c" stroke-width="3"><circle cx="46" cy="44" r="33"/><path d="M22 30 A33 33 0 0 1 70 30" stroke-width="5"/><circle cx="46" cy="44" r="19"/></g><circle cx="39" cy="44" r="6.5" fill="#0f6b5c"/><circle cx="53" cy="44" r="6.5" fill="#0f6b5c"/><path d="M42 51 L86 95 M56 51 L100 95" stroke="#0f6b5c" stroke-width="6"/></svg><b>Qドライバー</b><span>二連装マスドライバー、全体でQ</span></div>
+      <div class="mark-tile"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="#e5b84a" stroke-width="1.5" opacity=".45"/><circle cx="50" cy="50" r="29" fill="#14100a"/><circle cx="50" cy="50" r="29" fill="none" stroke="#e5b84a" stroke-width="6"/></svg><b>ワ</b><span>金環日食</span></div>
+      <div class="mark-tile"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="54" cy="56" r="27" fill="#14100a"/><circle cx="54" cy="56" r="27" fill="none" stroke="#e5b84a" stroke-width="6"/><text x="4" y="30" font-family="'IBM Plex Mono',monospace" font-size="19" font-weight="700" fill="#8a2f4a">A/CF</text></svg><b>ワ空軍</b><span>ワのマーク＋A/CF</span></div>
+      <div class="mark-tile"><svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="72" text-anchor="middle" font-family="'Shippori Mincho B1',serif" font-size="62" fill="#1c4f7c">∰</text></svg><b>インテグラルプローブ</b><span>積分記号 ∰</span></div>
+      <div class="mark-tile"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="14" fill="#0a0a0a"/><circle cx="50" cy="50" r="30" fill="none" stroke="#9aa0a6" stroke-width="3.5" stroke-dasharray="8 6"/></svg><b>ブラックラベル</b><span>黒背景に灰色の破線の円</span></div>
+      <div class="mark-tile"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="32,36 64,36 74,52 24,52" fill="#f0c94a"/><polygon points="24,52 74,52 66,70 32,70" fill="#c99612"/><polygon points="32,36 24,52 32,70 40,52" fill="#a87c0d"/><polygon points="66,16 84,16 34,84 16,84" fill="#ffedb0" opacity=".55"/></svg><b>ルクス・アウレリウス</b><span>金のインゴット＋光の帯</span></div>
+      <div class="mark-tile"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#5b6776" stroke-width="1.1"><ellipse cx="50" cy="50" rx="45" ry="15" opacity=".75" transform="rotate(-24 50 50)"/><ellipse cx="50" cy="50" rx="38" ry="23" opacity=".6" transform="rotate(48 50 50)"/><ellipse cx="50" cy="50" rx="47" ry="31" opacity=".5" transform="rotate(103 50 50)"/><ellipse cx="50" cy="50" rx="27" ry="10" opacity=".6" transform="rotate(72 50 50)"/></g><g fill="#1c4f7c"><circle cx="91" cy="35" r="5"/><circle cx="16" cy="64" r="3.1"/><circle cx="69" cy="81" r="4.2"/><circle cx="30" cy="16" r="3.6"/><circle cx="84" cy="72" r="2.9"/><circle cx="11" cy="30" r="4.5"/></g><g transform="rotate(-18 50 50)"><ellipse cx="50" cy="50" rx="20" ry="6.2" fill="none" stroke="#101820" stroke-width="5.2" opacity=".5"/><ellipse cx="50" cy="50" rx="20" ry="6.2" fill="none" stroke="#ffffff" stroke-width="3"/></g><path d="M40.2 42.8 A10.5 13 0 0 1 59.8 42.8" fill="none" stroke="#101820" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M40.2 42.8 A10.5 13 0 0 1 59.8 42.8" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><circle cx="50" cy="50" r="8.6" fill="#05070a"/><g transform="rotate(-18 50 50)"><path d="M30 50 A20 6.2 0 0 0 70 50" fill="none" stroke="#101820" stroke-width="4.8" stroke-linecap="round" opacity=".6"/><path d="M30 50 A20 6.2 0 0 0 70 50" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></g><path d="M41 58.2 A10 11.5 0 0 0 59 58.2" fill="none" stroke="#ffffff" stroke-width="1.1" opacity=".45" stroke-linecap="round"/></svg><b>企業連邦</b><span>白色の降着円盤のブラックホールと6つの円・軌道</span></div>
+    </div>
+  </section>
+
+  <section id="todo">
+    <div class="sec-head"><span class="num">07 — OPEN QUESTIONS</span><h2>未決定事項</h2><p>埋めずに、未決定のまま残してあるもの。</p></div>
+    <div class="todo"><ul>
+      <li>FBU（連邦放送連合）のマーク——今回の決定（2026-12-10）には含まれず、未決定のまま。</li>
+      <li>FBU（連邦放送連合）の級・正式な位置づけと、創出戦争の配信権限との関係。</li>
+      <li>技術分野リストに現れた「インテグラルプローブメント」表記の、原設定での対応。正式名はインテグラルプローブとして扱う。</li>
+      <li>各企業の本拠星系・内部制度の詳細（原設定にある分を超えて補わない）。</li>
+      <li>企業ごとの収穫／創出戦争での勝敗への望み——企業ごとに異なること自体は確定、個別の内訳は未記載。</li>
+      <li>長距離跳躍艦（戦略跳躍艦）の切り取り範囲の大きさ・到達距離・コスト——仕組みと管制の形は決定済みだが、数値と価格は未決定。</li>
+      <li>随伴権利を戦時に停止できるか——オルドが運ぶ／運ばないを選べるか、その条件は未決定。</li>
+      <li>短距離跳躍艦（別称：戦術跳躍艦）の中身——別称は決定済みだが、仕組み・保有する企業・境界の切断ルールの扱いなどは未決定（今後の作業「短距離跳躍艦をまとめる」）。</li>
+    </ul></div>
+  </section>
+
+  <footer>
+    <p>出典：原設定文書（2026-11-28、最優先）／企業名・命名元・技術分野メモ（2026-12-06）／眼窩星ホットジュピター製造の Qドライバー担当決定（2026-12-10）／企業マークの決定（2026-12-10）／ファーストコンタクト画像メモ（2026-12-10）／長距離跳躍艦の決定（2026-12-11：切り取り転移・オルド管制・随伴権利、境界の切断とオルドによる調整、直前に余裕をもって広げる通常運用、切断リスクの事前説明と軍人のリスクとしての受容）／跳躍艦の別称の決定（2026-12-11：長距離跳躍艦＝戦略跳躍艦、短距離跳躍艦＝戦術跳躍艦）。確定済みの企業名は変更していない。</p>
+    <p>関連する記録は既存スペース「A*企業連邦とB-24恒星系」と重なる部分を含む。本スペースは構成企業そのものに特化した整理。</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
+  var count = document.getElementById('count');
+  function apply(filter){
+    var visible = 0;
+    cards.forEach(function(card){
+      var show = filter === 'all' || card.getAttribute('data-grade') === filter;
+      card.hidden = !show;
+      if(show) visible++;
+    });
+    buttons.forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filter ? 'true' : 'false');
+    });
+    count.textContent = filter === 'all'
+      ? '全 ' + cards.length + ' 件を表示中（統治企業 7社 ＋ 位置づけ未定 1組織）'
+      : visible + ' 件を表示中';
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){ apply(btn.getAttribute('data-filter')); });
+  });
+  apply('all');
+})();
+</script>
+</body>
+</html>
