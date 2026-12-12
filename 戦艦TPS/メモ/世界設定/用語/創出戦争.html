@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>創出戦争</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  button, a { -webkit-tap-highlight-color: transparent; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  :root{
+    --bg:#e9edee; --bg2:#dde4e6; --panel:#f4f6f5; --panel2:#eef2f1;
+    --ink:#14202a; --muted:#54636e; --line:#b9c4c8; --line-strong:#7d8f96;
+    --accent:#b63a28; --accent-soft:#f3ddd7; --brass:#8a6d1f; --teal:#17635f;
+    --teal-soft:#d7e8e4; --amber-soft:#efe3bd; --dark-band:#12202c; --dark-band-ink:#e8eef0;
+    --shadow:0 18px 44px rgba(18,32,44,.13);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1118; --bg2:#0e1822; --panel:#111c27; --panel2:#162330;
+      --ink:#e6edf1; --muted:#9db0bb; --line:#2a3b49; --line-strong:#486173;
+      --accent:#e0684f; --accent-soft:#3a211c; --brass:#d3ac4e; --teal:#5fc0b4;
+      --teal-soft:#17332f; --amber-soft:#38301a; --dark-band:#060b10; --dark-band-ink:#e8eef0;
+      --shadow:0 18px 44px rgba(0,0,0,.38);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:
+      radial-gradient(900px 480px at 88% -120px, color-mix(in srgb, var(--teal) 16%, transparent), transparent 65%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 340px);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+    line-height:1.85; font-size:16px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 84px}
+  h1,h2,h3{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;line-height:1.3;margin:0}
+  p{margin:0}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 8px;display:grid;grid-template-columns:1fr 240px;gap:36px;align-items:center}
+  .hero .kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.22em;color:var(--accent);font-weight:600}
+  .hero h1{font-size:clamp(3rem,9vw,5.4rem);font-weight:800;letter-spacing:.06em;margin:10px 0 14px}
+  .hero .lede{font-size:1.08rem;max-width:38em}
+  .hero .lede strong{color:var(--accent)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{display:inline-flex;align-items:center;min-height:32px;padding:3px 12px;border:1px solid var(--line-strong);border-radius:999px;font-size:.82rem;font-weight:700;background:var(--panel)}
+  .chip.warn{border-color:var(--brass);color:var(--brass)}
+  .mark-box{justify-self:center;text-align:center}
+  .mark-box svg{width:210px;height:210px;display:block}
+  .mark-box figcaption{font-size:.78rem;color:var(--muted);margin-top:8px;letter-spacing:.08em}
+  figure{margin:0}
+
+  /* ---------- nav ---------- */
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:34px 0 6px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav.toc a{display:inline-flex;align-items:center;min-height:36px;padding:4px 13px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+  nav.toc a:hover{background:var(--panel2)}
+  nav.toc a .no{font-family:"IBM Plex Mono",monospace;color:var(--accent);margin-right:7px;font-size:.8rem}
+
+  /* ---------- sections ---------- */
+  section{padding-top:56px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);font-size:1rem}
+  .sec-head h2{font-size:clamp(1.55rem,4.5vw,2.1rem);font-weight:800;letter-spacing:.04em}
+  .sec-head .sub{margin-left:auto;color:var(--muted);font-size:.85rem;text-align:right}
+  .prose{max-width:44em}
+  .prose p+p{margin-top:14px}
+  .note{font-size:.88rem;color:var(--muted)}
+
+  .definition{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}
+  .def-main{background:var(--dark-band);color:var(--dark-band-ink);border-radius:14px;padding:30px 32px;box-shadow:var(--shadow)}
+  .def-main .term{font-family:"Shippori Mincho B1",serif;font-size:1.5rem;font-weight:800;letter-spacing:.1em}
+  .def-main p{margin-top:12px;color:#c4d2da}
+  .def-main strong{color:#fff}
+  .def-side{display:grid;gap:22px}
+  .def-side .cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+  .def-side h3{font-size:1.05rem;margin-bottom:6px}
+  .def-side p{font-size:.94rem;color:var(--muted)}
+  .def-side .cell.accent{border-color:var(--accent);background:var(--accent-soft)}
+  .def-side .cell.accent p{color:var(--ink)}
+
+  /* ---------- identifier ledger ---------- */
+  .ledger{background:var(--panel);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .ledger-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .ledger-head .t{font-weight:900;letter-spacing:.12em;font-size:.9rem}
+  .ledger-head .d{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted)}
+  .id-tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+  .id-tab{appearance:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:20px 10px 16px;min-height:118px;font-family:inherit;transition:background .15s}
+  .id-tab:last-child{border-right:0}
+  .id-tab .letter{font-family:"IBM Plex Mono",monospace;font-size:2.5rem;font-weight:600;line-height:1;display:block}
+  .id-tab .name{display:block;margin-top:8px;font-weight:900;font-size:.92rem}
+  .id-tab .tag{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted)}
+  .id-tab[aria-selected="true"]{background:var(--dark-band);color:var(--dark-band-ink)}
+  .id-tab[aria-selected="true"] .tag{border-color:#5a7182;color:#c4d2da}
+  .id-tab:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  .id-panel{padding:28px 32px 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+  .id-panel h3{font-size:1.45rem;font-weight:800}
+  .id-panel h3 .mono{color:var(--accent);margin-right:10px}
+  .id-panel .body{margin-top:10px;max-width:36em}
+  .id-facts{list-style:none;margin:0;padding:0;display:grid;gap:0;align-content:start}
+  .id-facts li{display:flex;gap:14px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:.93rem}
+  .id-facts li:first-child{padding-top:2px}
+  .id-facts .k{flex:0 0 6.5em;font-weight:900;color:var(--muted);font-size:.82rem;letter-spacing:.06em;padding-top:2px}
+  .stamp{display:inline-block;border:2px solid var(--brass);color:var(--brass);font-weight:900;letter-spacing:.18em;padding:2px 12px 2px 14px;border-radius:4px;transform:rotate(-3deg);font-size:.82rem;margin-top:16px}
+  .stamp.red{border-color:var(--accent);color:var(--accent)}
+
+  .transitions{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+  .transitions h3{font-size:1.05rem;margin-bottom:14px}
+  .trans-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .trans-row:last-of-type{border-bottom:0}
+  .node{font-family:"IBM Plex Mono",monospace;font-weight:600;border:1.5px solid var(--ink);border-radius:8px;padding:2px 12px;min-width:52px;text-align:center;background:var(--panel2)}
+  .node.unknown{border-style:dashed;color:var(--muted)}
+  .arrow{color:var(--accent);font-weight:900}
+  .trans-row .cond{font-weight:700}
+  .trans-row .memo{color:var(--muted);font-size:.88rem}
+
+  /* ---------- flow ---------- */
+  .flow{list-style:none;margin:0;padding:0;position:relative}
+  .flow::before{content:"";position:absolute;left:27px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,var(--teal),var(--accent))}
+  .flow li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:20px;padding:18px 0}
+  .flow .step{width:56px;height:56px;border-radius:50%;background:var(--panel);border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem;z-index:1}
+  .flow li:last-child .step{border-color:var(--accent);color:var(--accent)}
+  .flow h3{font-size:1.2rem;font-weight:800}
+  .flow h3 .en{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;color:var(--muted);margin-left:12px;font-weight:400}
+  .flow p{color:var(--muted);max-width:42em;margin-top:4px}
+  .flow p strong{color:var(--ink)}
+  .flow .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .flow .tags span{font-size:.78rem;font-weight:700;background:var(--teal-soft);color:var(--teal);border-radius:6px;padding:2px 10px}
+  .flow li:last-child .tags span{background:var(--accent-soft);color:var(--accent)}
+
+  /* ---------- roles ---------- */
+  .role-group{margin-bottom:30px}
+  .role-group>h3{font-size:.95rem;font-weight:900;letter-spacing:.16em;color:var(--muted);margin-bottom:6px}
+  .role{display:grid;grid-template-columns:230px 1fr auto;gap:8px 24px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line)}
+  .role .corp{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:1.12rem}
+  .role .corp .kind{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:.76rem;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-top:2px}
+  .role p{color:var(--muted);font-size:.95rem}
+  .role p strong{color:var(--ink)}
+  .stance{font-size:.76rem;font-weight:900;letter-spacing:.1em;padding:3px 11px;border-radius:999px;white-space:nowrap;border:1.5px solid var(--teal);color:var(--teal)}
+  .stance.hot{border-color:var(--accent);color:var(--accent)}
+  .stance.cold{border-color:var(--line-strong);color:var(--muted)}
+  .stance.out{border-style:dashed;border-color:var(--brass);color:var(--brass)}
+
+  /* ---------- rights / purpose ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .duo .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+  .duo .card.dark{background:var(--dark-band);color:var(--dark-band-ink);border-color:var(--dark-band)}
+  .duo h3{font-size:1.25rem;font-weight:800;margin-bottom:12px}
+  .duo ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .duo li{padding-left:22px;position:relative;font-size:.96rem}
+  .duo li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:9px;border:2px solid var(--accent);transform:rotate(45deg)}
+  .duo .card.dark li::before{border-color:var(--brass)}
+  .duo li .memo{display:block;color:var(--muted);font-size:.86rem}
+  .duo .card.dark li .memo{color:#9db0bb}
+  .duo .card.dark p{color:#c4d2da}
+  .duo .card.dark strong{color:#fff}
+
+  /* ---------- examples ---------- */
+  .examples{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;align-items:start}
+  .example{border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;background:var(--panel)}
+  .example .ex-head{display:flex;align-items:center;gap:16px;padding:20px 26px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .example .ex-id{font-family:"IBM Plex Mono",monospace;font-size:1.9rem;font-weight:600;color:var(--accent);line-height:1}
+  .example h3{font-size:1.3rem;font-weight:800}
+  .example .ex-body{padding:20px 26px 24px;display:grid;gap:12px}
+  .example p{font-size:.96rem;color:var(--muted)}
+  .example p strong{color:var(--ink)}
+  .provenance{border:1px dashed var(--brass);background:var(--amber-soft);border-radius:10px;padding:12px 16px;font-size:.87rem}
+  .provenance b{color:var(--brass);letter-spacing:.1em}
+  .example .rights{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .example .rights li{padding-left:22px;position:relative;font-size:.95rem;color:var(--muted)}
+  .example .rights li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:9px;border:2px solid var(--accent);transform:rotate(45deg)}
+  .example .rights li strong{color:var(--ink)}
+  .union-structure{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .union-structure h4{margin:0;padding:11px 16px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:.88rem;font-weight:900;letter-spacing:.12em}
+  .union-structure dl{margin:0}
+  .union-structure .row{display:grid;grid-template-columns:8.5em 1fr;gap:6px 16px;padding:11px 16px;border-bottom:1px dashed var(--line);font-size:.93rem}
+  .union-structure .row:last-child{border-bottom:0}
+  .union-structure dt{font-weight:900;color:var(--muted)}
+  .union-structure dd{margin:0;color:var(--muted)}
+  .union-structure dd strong{color:var(--ink)}
+  @media (max-width:760px){.union-structure .row{grid-template-columns:1fr}}
+
+  /* ---------- undecided ---------- */
+  .open-list{list-style:none;margin:0;padding:0;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--panel)}
+  .open-list li{display:grid;grid-template-columns:110px 1fr;gap:6px 22px;padding:18px 24px;border-bottom:1px dashed var(--line);align-items:baseline}
+  .open-list li:last-child{border-bottom:0}
+  .open-list .status{font-size:.78rem;font-weight:900;letter-spacing:.14em;color:var(--brass);border:1.5px solid var(--brass);border-radius:999px;text-align:center;padding:3px 8px;white-space:nowrap}
+  .open-list .status.red{color:var(--accent);border-color:var(--accent)}
+  .open-list h3{font-size:1.05rem;font-weight:800;font-family:"Zen Kaku Gothic New",sans-serif}
+  .open-list p{color:var(--muted);font-size:.92rem;margin-top:2px}
+
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;gap:8px;padding-top:36px}
+    .mark-box{justify-self:start}
+    .mark-box svg{width:132px;height:132px}
+    .mark-box figcaption{text-align:left}
+    .definition,.duo,.examples,.id-panel{grid-template-columns:1fr}
+    .id-tabs{grid-template-columns:repeat(4,1fr)}
+    .id-tab{min-height:104px;padding:16px 4px 12px}
+    .id-tab .letter{font-size:1.9rem}
+    .id-tab .name{font-size:.8rem}
+    .id-panel{padding:22px 20px 24px;gap:18px}
+    .role{grid-template-columns:1fr auto}
+    .role p{grid-column:1/-1}
+    .open-list li{grid-template-columns:1fr}
+    .open-list .status{justify-self:start}
+    .sec-head .sub{display:none}
+    .flow li{grid-template-columns:46px 1fr;gap:14px}
+    .flow .step{width:46px;height:46px}
+    .flow::before{left:22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="kicker">A* CORPORATE FEDERATION — INSTITUTIONAL RECORD</p>
+      <h1>創出戦争</h1>
+      <p class="lede">恒星系ごと文明を<strong>創出し、育て、反乱させ、その戦争を競技として収穫する</strong>——A*企業連邦の主産業であり、オルド・スパティーを除く企業群の合同事業。ここでは戦役の詳細ではなく、制度そのものの仕組みと、連邦の台帳が文明をどう分類するかを扱う。</p>
+      <div class="hero-meta">
+        <span class="chip">制度資料</span>
+        <span class="chip">識別子分類：2026-12-13 定義・D確定</span>
+        <span class="chip warn">未決定事項は断定しない</span>
+      </div>
+    </div>
+    <figure class="mark-box" aria-label="企業連邦のマーク">
+      <svg viewBox="0 0 200 200" role="img" aria-label="ブラックホールとオクタグラム（八芒星）の連邦マーク">
+        <g fill="none" stroke="var(--brass)" stroke-width="2.4">
+          <path d="M100 8 L118 82 L192 100 L118 118 L100 192 L82 118 L8 100 L82 82 Z"/>
+          <path d="M165 35 L122 78 L165 165 L78 122 L35 165 L78 78 L35 35 L122 122 Z" opacity=".55"/>
+        </g>
+        <circle cx="100" cy="100" r="24" fill="var(--dark-band)"/>
+      </svg>
+      <figcaption>連邦マーク ― ブラックホール＋オクタグラム</figcaption>
+    </figure>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#what"><span class="no">01</span>創出戦争とは</a>
+    <a href="#identifiers"><span class="no">02</span>識別子分類</a>
+    <a href="#flow"><span class="no">03</span>制度の流れ</a>
+    <a href="#roles"><span class="no">04</span>企業の役割分担</a>
+    <a href="#rights"><span class="no">05</span>対価と副次目的</a>
+    <a href="#examples"><span class="no">06</span>実例</a>
+    <a href="#open"><span class="no">07</span>未決定事項</a>
+  </nav>
+
+  <!-- 01 -->
+  <section id="what">
+    <div class="sec-head"><span class="no">01</span><h2>創出戦争とは</h2><span class="sub">主産業としての宇宙戦争</span></div>
+    <div class="definition">
+      <div class="def-main">
+        <p class="term">収穫 ― HARVEST</p>
+        <p>A*企業連邦の主産業は、<strong>宇宙戦争を娯楽・競技とする産業</strong>である。その中核にある「収穫」とは、連邦が自ら育成した文明の反乱を利用した、競技としての宇宙戦争を指す。</p>
+        <p>相手は偶然出会った文明ではない。恒星系の環境から文明の成立までを仕込み、反抗心が育つ条件を整えたうえで、反乱そのものを興行として回収する。戦争は事故ではなく、<strong>最初から収穫物として設計されている</strong>。</p>
+      </div>
+      <div class="def-side">
+        <div class="cell">
+          <h3>合同事業である</h3>
+          <p>創出戦争は単独企業の事業ではない。統治・監視・輸送・配信・生態系供給など、複数の企業が役割を分担して一つの恒星系を回す。</p>
+        </div>
+        <div class="cell accent">
+          <h3>オルド・スパティーは参加しない</h3>
+          <p>恒星間転移と時空間操作を握る最上位の企業は、この合同事業の外にいる。その不在自体が、制度の力関係を決めている。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="identifiers">
+    <div class="sec-head"><span class="no">02</span><h2>識別子分類</h2><span class="sub">連邦の台帳上の分類 ― 2026-12-13 定義</span></div>
+    <div class="prose" style="margin-bottom:22px">
+      <p>識別子は、文明や恒星系が自ら名乗るものではない。<strong>連邦側の台帳上の分類</strong>であり、状態に応じて移り変わる。育てられる側は、自分が台帳のどの欄に置かれているかを知らないまま、欄の移動だけが連邦の帳簿の上で進んでいく。</p>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <span class="t">連邦台帳 ― 識別子欄</span>
+        <span class="d">CLASSIFICATION LEDGER / A–D</span>
+      </div>
+      <div class="id-tabs" role="tablist" aria-label="識別子">
+        <button class="id-tab" role="tab" id="tab-a" aria-selected="false" aria-controls="panel-id" data-id="a">
+          <span class="letter">A</span><span class="name">企業側</span><span class="tag">確定</span>
+        </button>
+        <button class="id-tab" role="tab" id="tab-b" aria-selected="true" aria-controls="panel-id" data-id="b">
+          <span class="letter">B</span><span class="name">創出戦争の対象</span><span class="tag">確定</span>
+        </button>
+        <button class="id-tab" role="tab" id="tab-c" aria-selected="false" aria-controls="panel-id" data-id="c">
+          <span class="letter">C</span><span class="name">敗北・文明の回復待ち</span><span class="tag">確定</span>
+        </button>
+        <button class="id-tab" role="tab" id="tab-d" aria-selected="false" aria-controls="panel-id" data-id="d">
+          <span class="letter">D</span><span class="name">滅亡</span><span class="tag">確定</span>
+        </button>
+      </div>
+      <div class="id-panel" id="panel-id" role="tabpanel" aria-live="polite">
+        <div>
+          <h3><span class="mono" id="id-letter">B</span><span id="id-title">創出戦争の対象</span></h3>
+          <p class="body" id="id-body"></p>
+          <span class="stamp" id="id-stamp" hidden></span>
+        </div>
+        <ul class="id-facts" id="id-facts"></ul>
+      </div>
+    </div>
+
+    <div class="transitions">
+      <h3>欄の移動 ― 状態で移り変わる</h3>
+      <div class="trans-row">
+        <span class="node">B</span><span class="arrow">→</span><span class="node">C</span>
+        <span class="cond">創出戦争に敗北</span>
+        <span class="memo">C識別子＝文明の回復待ち。回復した先で、次の収穫を待つ。</span>
+      </div>
+      <div class="trans-row">
+        <span class="node">B</span><span class="arrow">→</span><span class="node">D</span>
+        <span class="cond">滅亡させてしまった場合</span>
+        <span class="memo">D識別子で管理される（確定）。</span>
+      </div>
+      <div class="trans-row">
+        <span class="node">B</span><span class="arrow">→</span><span class="node">A</span>
+        <span class="cond">創出戦争の末、独立・企業連邦への編入が認められれば</span>
+        <span class="memo">A識別子となる。ただし前例なし。</span>
+      </div>
+      <p class="note" style="margin-top:14px">A識別子は本来企業側の欄である。創出された文明がそこへ移る道は定義されているが、実際に認められた前例はない。</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="flow">
+    <div class="sec-head"><span class="no">03</span><h2>制度の流れ</h2><span class="sub">創出から帰結の分類まで</span></div>
+    <ol class="flow">
+      <li>
+        <span class="step">1</span>
+        <div>
+          <h3>恒星系の創出<span class="en">CREATION</span></h3>
+          <p>舞台そのものを作る段階。重金属核の投入による<strong>ホットジュピターの人工製造</strong>、蒼白道のような環境構築、そしてディバーゲンシアによる生態系の供給によって、文明が成立しうる恒星系が仕立てられる。</p>
+          <div class="tags"><span>重金属核投入</span><span>環境構築</span><span>生態系供給</span></div>
+        </div>
+      </li>
+      <li>
+        <span class="step">2</span>
+        <div>
+          <h3>文明の育成<span class="en">CULTIVATION</span></h3>
+          <p>流刑者が投下され、その知識と伝承が文明の技術を押し上げる。同時に課されるのは、<strong>反抗心を刺激する厳しい税</strong>。育成とは保護ではなく、反乱に足る力と、反乱する理由の両方を育てることである。</p>
+          <div class="tags"><span>流刑者の投下</span><span>厳しい税</span></div>
+        </div>
+      </li>
+      <li>
+        <span class="step">3</span>
+        <div>
+          <h3>ファーストコンタクト<span class="en">FIRST CONTACT</span></h3>
+          <p>連邦の宇宙戦艦が政治中枢の上空に停留し、ホログラフで税収が告知される、様式化された接触。<strong>見せしめ攻撃は行わない</strong>——反抗心を潰すのではなく、維持したまま収穫へ向かわせるためである。</p>
+          <div class="tags"><span>様式化された税収告知</span><span>見せしめ攻撃なし</span></div>
+        </div>
+      </li>
+      <li>
+        <span class="step">4</span>
+        <div>
+          <h3>収穫<span class="en">HARVEST</span></h3>
+          <p>まず<strong>秘密裏に宇宙海賊が派遣され</strong>、レジスタンスの戦力が初期評価される。やがて反乱が発起し、競技としての宇宙戦争が始まる。ここで文明は、育てられた理由を初めて知ることになる。</p>
+          <div class="tags"><span>宇宙海賊による初期評価</span><span>レジスタンスの発起</span></div>
+        </div>
+      </li>
+      <li>
+        <span class="step">5</span>
+        <div>
+          <h3>帰結の分類<span class="en">CLASSIFICATION</span></h3>
+          <p>戦争の帰結は台帳へ記入される。敗北すれば<strong>C識別子</strong>として文明の回復を待ち、次の収穫に備える。滅亡させてしまえば<strong>D識別子</strong>で管理される。創出戦争の末に独立・企業連邦への編入が認められれば<strong>A識別子</strong>となるが、前例はない。</p>
+          <div class="tags"><span>B → C（敗北・回復待ち）</span><span>B → D（滅亡）</span><span>B → A（独立・編入／前例なし）</span></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 04 -->
+  <section id="roles">
+    <div class="sec-head"><span class="no">04</span><h2>企業の役割分担</h2><span class="sub">合同事業の内訳</span></div>
+
+    <div class="role-group">
+      <h3>統治と監視</h3>
+      <div class="role">
+        <div class="corp">インテグラルプローブ<span class="kind">名目上の統治</span></div>
+        <p>対象恒星系の<strong>名目上の統治</strong>を担い、軍事部門の<strong>障害班</strong>が創出戦争の主役となる。狙いは、戦役を通じて<strong>実効統治権</strong>を獲得すること。現時点の統治は名目のみで、実効支配は戦役で得るものとされている。</p>
+        <span class="stance hot">推進派</span>
+      </div>
+      <div class="role">
+        <div class="corp">ワ<span class="kind">監視</span></div>
+        <p>対象恒星系への<strong>高解像度監視システム</strong>を担う。ただし社内は割れており、創出戦争否認派の影響で全体としては<strong>消極寄り</strong>。監視の目は鋭く、足並みは揃っていない。</p>
+        <span class="stance cold">消極寄り</span>
+      </div>
+    </div>
+
+    <div class="role-group">
+      <h3>供給と基盤</h3>
+      <div class="role">
+        <div class="corp">Qドライバー<span class="kind">惑星間輸送</span></div>
+        <p>恒星系の中の<strong>惑星間輸送</strong>を担う。創出戦争では<strong>兵器の供給まで</strong>で、自らは戦闘しない。重金属核の投入と恒星系円盤の資源採掘も、その主産業に含まれる。</p>
+        <span class="stance">供給のみ</span>
+      </div>
+      <div class="role">
+        <div class="corp">ディバーゲンシア<span class="kind">生態系供給</span></div>
+        <p>創出される恒星系へ<strong>生態系を供給する者</strong>であり、同時に<strong>観察者</strong>でもある。軍事力は設けていない。文明が立つ土台そのものを作りながら、戦争には加わらない。</p>
+        <span class="stance">観察者</span>
+      </div>
+      <div class="role">
+        <div class="corp">シンギュラリティ<span class="kind">時空乱流の研究</span></div>
+        <p><strong>時空乱流の研究と予報</strong>を担う。創出戦争の表舞台ではなく、戦争の足場である時空そのものの状態を読む側に立つ。</p>
+        <span class="stance">研究・予報</span>
+      </div>
+    </div>
+
+    <div class="role-group">
+      <h3>配信と興行</h3>
+      <div class="role">
+        <div class="corp">FBU<span class="kind">DAO ― 連邦放送連合</span></div>
+        <p>形態はDAO。各企業に<strong>細胞として浸透</strong>し、娯楽、とくに創出戦争の<strong>配信</strong>を務める。戦争が競技である以上、それを届ける者が制度の要になる。</p>
+        <span class="stance">配信</span>
+      </div>
+      <div class="role">
+        <div class="corp">ブラックラベル／ワ空軍<span class="kind">超惑星級宇宙戦艦</span></div>
+        <p>それぞれ<strong>超惑星級宇宙戦艦</strong>を拠点かつ軍事力とする組織。創出戦争の閑散期には、互いや各企業の軍を相手に、<strong>娯楽としての興行戦争</strong>を行う。戦争が途切れる期間にも、戦争で間を持たせる。</p>
+        <span class="stance hot">興行戦争</span>
+      </div>
+      <div class="role">
+        <div class="corp">ルクス・アウレリウス<span class="kind">光学兵器</span></div>
+        <p>収穫への態度は、<strong>勝敗より良い勝負</strong>。接戦に商品価値を見る。どちらが勝つかではなく、どれだけ見応えのある戦争になるかが関心事である。</p>
+        <span class="stance">良い勝負志向</span>
+      </div>
+    </div>
+
+    <div class="role-group">
+      <h3>合同事業の外</h3>
+      <div class="role">
+        <div class="corp">オルド・スパティー<span class="kind">恒星間転移・時空間操作</span></div>
+        <p>創出戦争の合同事業には<strong>参加しない</strong>。恒星系の間の移動と時空間操作を握りながら、この制度の外に立つ。その静かな不在が、後の副次目的につながっていく。</p>
+        <span class="stance out">不参加</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section id="rights">
+    <div class="sec-head"><span class="no">05</span><h2>対価と副次目的</h2><span class="sub">何が支払われ、何が育てられるか</span></div>
+    <div class="duo">
+      <div class="card">
+        <h3>協力企業への対価と権利</h3>
+        <ul>
+          <li><strong>放送・傍受権</strong><span class="memo">創出戦争の放送および傍受に関する権利。</span></li>
+          <li><strong>商業放送権</strong><span class="memo">競技としての戦争を商業的に扱う権利。</span></li>
+          <li><strong>採掘権</strong><span class="memo">第1・第2惑星からの採掘権。眼窩星は水素の採掘源でもある。</span></li>
+        </ul>
+        <p class="note" style="margin-top:16px">対価は金銭ではなく、戦争そのものへの権利と、恒星系の資源への権利で支払われる。</p>
+      </div>
+      <div class="card dark">
+        <h3>副次目的 ― 断罪者を育てる</h3>
+        <p>企業を裁く者がいない。この問題への答えとして、<strong>「断罪者を育てる」</strong>ことが収穫の副次目的に置かれている。</p>
+        <p style="margin-top:12px">オルド・スパティーに保護された母星住民の勢力などは、B-24レジスタンスに<strong>断罪者としての希望</strong>を見出している。競技として育てられた反乱が、やがて制度の外側から企業を裁く存在へ育つかもしれない——その可能性自体が、この制度の裏側の賭けである。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section id="examples">
+    <div class="sec-head"><span class="no">06</span><h2>実例</h2><span class="sub">台帳に載っている二つの欄</span></div>
+    <div class="examples">
+      <article class="example">
+        <div class="ex-head">
+          <span class="ex-id">B-24</span>
+          <h3>B-24恒星系</h3>
+        </div>
+        <div class="ex-body">
+          <p><strong>B識別子</strong>の実例。「B-24」の <strong>B は識別子の分類</strong>であり、<strong>24 はその中の番号</strong>である。つまりこの恒星系は、台帳の上では「対象の24番目」として管理されている。</p>
+          <p><strong>インテグラルプローブ</strong>が名目上統治し、<strong>ワ</strong>が高解像度で監視する。第4惑星・神基星の文明が捕捉され、厳しい税のもとで反抗心が育てられてきた。</p>
+          <p class="note">B-24戦役そのものの詳細（フェーズ構成やエンディング）は、戦役ストーリーの領分であり、ここでは制度の実例として触れるに留める。</p>
+        </div>
+      </article>
+      <article class="example">
+        <div class="ex-head">
+          <span class="ex-id">C</span>
+          <h3>C識別子独立領群</h3>
+        </div>
+        <div class="ex-body">
+          <p><strong>C識別子</strong>の実例。創出戦争で敗北した創出文明たちの<strong>連合星系（国家）</strong>であり、C識別子とは<strong>文明の回復待ち</strong>を意味する。</p>
+          <p>ただし独立領群は、C識別子文明の<strong>局所的な、地理的に近い文明のネットワーク</strong>にすぎない。C識別子文明全体をあらわしているわけではない。</p>
+          <ul class="rights">
+            <li>企業連邦と<strong>不可侵条約を締結中</strong>である。</li>
+            <li>C識別子文明には<strong>「独立戦争を行う権利」</strong>が与えられている。ただし<strong>保障はない</strong>——あくまで企業連邦側の慈悲であり、感謝しろ、というスタンスである。</li>
+            <li>条約は企業連邦側の攻撃を<strong>抑止してはいない</strong>。それでも、主産業の芽をわざわざ攻撃しに行く企業もいない。</li>
+            <li><strong>独立戦争と同時に、不可侵条約は破棄される。</strong></li>
+          </ul>
+          <div class="union-structure">
+            <h4>連合の構造</h4>
+            <dl>
+              <div class="row"><dt>宣戦権</dt><dd><strong>文明ごと</strong>に行使する。</dd></div>
+              <div class="row"><dt>参戦</dt><dd>各文明の<strong>自由</strong>。参戦義務はない。</dd></div>
+              <div class="row"><dt>不可侵条約の破棄</dt><dd><strong>該当文明のみ</strong>。ただし名目上であり、<strong>通商破壊などは行われうる</strong>。</dd></div>
+              <div class="row"><dt>連合政府</dt><dd><strong>外交の調整のみ</strong>を担う。</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="open">
+    <div class="sec-head"><span class="no">07</span><h2>未決定事項</h2><span class="sub">台帳の空白欄</span></div>
+    <div class="prose" style="margin-bottom:20px">
+      <p>以下は現時点で確定していない。制度の説明として断定せず、空白のまま置く。</p>
+    </div>
+    <ul class="open-list">
+      <li>
+        <span class="status">未決定</span>
+        <div>
+          <h3>FBU配信の受け手と課金</h3>
+          <p>配信を誰が受け取り、どう課金されるのかは未決定。競技としての戦争の「観客」が誰なのかは、制度の根幹に関わる空白である。</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>創出戦争 ― 制度資料</span>
+    <span>識別子分類：2026-12-13 定義 ／ D識別子は確定、独立・編入が認められればA識別子（前例なし）</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var DATA = {
+    a: {
+      letter: "A", title: "企業側",
+      body: "A*企業連邦の企業統治領、もしくは企業自体を指す欄。創出戦争を仕掛ける側、台帳を付ける側の識別子である。創出された文明も、創出戦争の末に独立・企業連邦への編入が認められればA識別子となるが、前例はない。",
+      stamp: "",
+      facts: [
+        ["対象", "企業統治領、または企業自体"],
+        ["立場", "創出戦争の主催・合同事業の担い手"],
+        ["実例", "各企業の統治星系"],
+        ["移行元", "B識別子から独立・編入が認められた場合（前例なし）"],
+        ["状態", "確定"]
+      ]
+    },
+    b: {
+      letter: "B", title: "創出戦争の対象",
+      body: "創出戦争の対象となる恒星系・文明の欄。B-24恒星系の「B」はこの分類であり、「24」はその中の番号である。文明は自分が番号で管理されていることを知らないまま、育成と収穫の過程を進んでいく。",
+      stamp: "",
+      facts: [
+        ["対象", "創出戦争の対象となる恒星系・文明"],
+        ["番号", "分類の中の通し番号（例：B-24 の 24）"],
+        ["実例", "B-24恒星系"],
+        ["移行先", "敗北で C（回復待ち）、滅亡で D、独立・編入が認められれば A（前例なし）"]
+      ]
+    },
+    c: {
+      letter: "C", title: "敗北 ― 文明の回復待ち",
+      body: "創出戦争で敗北し、次の収穫を待つものの欄。C識別子とは文明の回復待ちを意味する。文明は滅びてはいない。回復するまでの間、再び収穫される時を待つ状態として台帳に留め置かれる。敗北は終わりではなく、次回の予約である。",
+      stamp: "",
+      facts: [
+        ["対象", "創出戦争で敗北した文明"],
+        ["状態", "文明の回復待ち。回復の先で次の収穫を待つ"],
+        ["実例", "C識別子独立領群"],
+        ["移行元", "B識別子からの敗北"]
+      ]
+    },
+    d: {
+      letter: "D", title: "滅亡",
+      body: "滅亡させてしまったものが管理される分類（確定）。収穫のつもりが文明を滅ぼしてしまった場合、その帰結はD識別子として台帳に残る。",
+      stamp: "",
+      facts: [
+        ["対象", "滅亡させてしまったもの"],
+        ["状態", "確定"],
+        ["実例", "確定した実例は置かれていない"],
+        ["移行元", "B識別子からの滅亡"]
+      ]
+    }
+  };
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".id-tab"));
+  var letterEl = document.getElementById("id-letter");
+  var titleEl = document.getElementById("id-title");
+  var bodyEl = document.getElementById("id-body");
+  var factsEl = document.getElementById("id-facts");
+  var stampEl = document.getElementById("id-stamp");
+
+  function select(key, focus){
+    var d = DATA[key];
+    if(!d) return;
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-id") === key;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if(on && focus) t.focus();
+    });
+    letterEl.textContent = d.letter;
+    titleEl.textContent = d.title;
+    bodyEl.textContent = d.body;
+    factsEl.innerHTML = "";
+    d.facts.forEach(function(pair){
+      var li = document.createElement("li");
+      var k = document.createElement("span"); k.className = "k"; k.textContent = pair[0];
+      var v = document.createElement("span"); v.textContent = pair[1];
+      li.appendChild(k); li.appendChild(v);
+      factsEl.appendChild(li);
+    });
+    if(d.stamp){
+      stampEl.textContent = d.stamp;
+      stampEl.hidden = false;
+    } else {
+      stampEl.hidden = true;
+    }
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ select(t.getAttribute("data-id"), false); });
+    t.addEventListener("keydown", function(e){
+      var next = null;
+      if(e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      if(e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if(next){ e.preventDefault(); select(next.getAttribute("data-id"), true); }
+    });
+  });
+
+  select("b", false);
+})();
+</script>
+</body>
+</html>
