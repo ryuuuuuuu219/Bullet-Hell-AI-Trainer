@@ -186,6 +186,9 @@
   .union-structure dd{margin:0;color:var(--muted)}
   .union-structure dd strong{color:var(--ink)}
   @media (max-width:760px){.union-structure .row{grid-template-columns:1fr}}
+  .example.wide{grid-column:1/-1}
+  .example.wide .ex-body{grid-template-columns:1fr 1fr;align-items:start}
+  @media (max-width:760px){.example.wide .ex-body{grid-template-columns:1fr}}
 
   /* ---------- undecided ---------- */
   .open-list{list-style:none;margin:0;padding:0;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--panel)}
@@ -230,7 +233,7 @@
       <p class="lede">恒星系ごと文明を<strong>創出し、育て、反乱させ、その戦争を競技として収穫する</strong>——A*企業連邦の主産業であり、オルド・スパティーを除く企業群の合同事業。ここでは戦役の詳細ではなく、制度そのものの仕組みと、連邦の台帳が文明をどう分類するかを扱う。</p>
       <div class="hero-meta">
         <span class="chip">制度資料</span>
-        <span class="chip">識別子分類：2026-12-13 定義・D確定</span>
+        <span class="chip">識別子分類：2026-12-13 定義・D確定／2026-12-15 D管理文明（跡地）追加</span>
         <span class="chip warn">未決定事項は断定しない</span>
       </div>
     </div>
@@ -301,7 +304,7 @@
           <span class="letter">C</span><span class="name">敗北・文明の回復待ち</span><span class="tag">確定</span>
         </button>
         <button class="id-tab" role="tab" id="tab-d" aria-selected="false" aria-controls="panel-id" data-id="d">
-          <span class="letter">D</span><span class="name">滅亡</span><span class="tag">確定</span>
+          <span class="letter">D</span><span class="name">滅亡・跡地</span><span class="tag">確定</span>
         </button>
       </div>
       <div class="id-panel" id="panel-id" role="tabpanel" aria-live="polite">
@@ -324,7 +327,7 @@
       <div class="trans-row">
         <span class="node">B</span><span class="arrow">→</span><span class="node">D</span>
         <span class="cond">滅亡させてしまった場合</span>
-        <span class="memo">D識別子で管理される（確定）。</span>
+        <span class="memo">D識別子で管理される（確定）。その跡地は「D管理文明（跡地）」として台帳に残る（詳細は未決定）。</span>
       </div>
       <div class="trans-row">
         <span class="node">B</span><span class="arrow">→</span><span class="node">A</span>
@@ -343,40 +346,40 @@
         <span class="step">1</span>
         <div>
           <h3>恒星系の創出<span class="en">CREATION</span></h3>
-          <p>舞台そのものを作る段階。重金属核の投入による<strong>ホットジュピターの人工製造</strong>、蒼白道のような環境構築、そしてディバーゲンシアによる生態系の供給によって、文明が成立しうる恒星系が仕立てられる。</p>
-          <div class="tags"><span>重金属核投入</span><span>環境構築</span><span>生態系供給</span></div>
+          <p>舞台そのものを作る段階。文明が成立しうる恒星系が仕立てられる。<strong>B-24では</strong>、重金属核の投入による<strong>ホットジュピターの人工製造</strong>や蒼白道の構築が行われ、ディバーゲンシアによる生態系の供給も組み合わされた。</p>
+          <div class="tags"><span>重金属核投入（B-24）</span><span>蒼白道の構築（B-24）</span><span>生態系供給</span></div>
         </div>
       </li>
       <li>
         <span class="step">2</span>
         <div>
           <h3>文明の育成<span class="en">CULTIVATION</span></h3>
-          <p>流刑者が投下され、その知識と伝承が文明の技術を押し上げる。同時に課されるのは、<strong>反抗心を刺激する厳しい税</strong>。育成とは保護ではなく、反乱に足る力と、反乱する理由の両方を育てることである。</p>
-          <div class="tags"><span>流刑者の投下</span><span>厳しい税</span></div>
+          <p><strong>B-24では</strong>流刑者が神基星に投下され、その知識と伝承が文明の技術を押し上げた。同じくB-24では、<strong>反抗心を刺激する厳しい税</strong>が課された。育成とは保護ではなく、反乱に足る力と、反乱する理由の両方を育てることである。</p>
+          <div class="tags"><span>流刑者の投下（B-24）</span><span>厳しい税（B-24）</span></div>
         </div>
       </li>
       <li>
         <span class="step">3</span>
         <div>
           <h3>ファーストコンタクト<span class="en">FIRST CONTACT</span></h3>
-          <p>連邦の宇宙戦艦が政治中枢の上空に停留し、ホログラフで税収が告知される、様式化された接触。<strong>見せしめ攻撃は行わない</strong>——反抗心を潰すのではなく、維持したまま収穫へ向かわせるためである。</p>
-          <div class="tags"><span>様式化された税収告知</span><span>見せしめ攻撃なし</span></div>
+          <p><strong>B-24では</strong>、連邦の宇宙戦艦が神基星の政治中枢の上空に停留し、ホログラフで税収が告知される、様式化された接触が行われた。B-24では<strong>見せしめ攻撃は行わない</strong>方向になった——反抗心を潰すのではなく、維持したまま収穫へ向かわせるためである。</p>
+          <div class="tags"><span>様式化された税収告知（B-24）</span><span>見せしめ攻撃なし（B-24）</span></div>
         </div>
       </li>
       <li>
         <span class="step">4</span>
         <div>
           <h3>収穫<span class="en">HARVEST</span></h3>
-          <p>まず<strong>秘密裏に宇宙海賊が派遣され</strong>、レジスタンスの戦力が初期評価される。やがて反乱が発起し、競技としての宇宙戦争が始まる。ここで文明は、育てられた理由を初めて知ることになる。</p>
-          <div class="tags"><span>宇宙海賊による初期評価</span><span>レジスタンスの発起</span></div>
+          <p><strong>B-24では</strong>、まず<strong>秘密裏に宇宙海賊が派遣され</strong>、レジスタンスの戦力が初期評価される形が取られた。やがて反乱が発起し、競技としての宇宙戦争が始まる。ここで文明は、育てられた理由を初めて知ることになる。</p>
+          <div class="tags"><span>宇宙海賊による初期評価（B-24）</span><span>レジスタンスの発起</span></div>
         </div>
       </li>
       <li>
         <span class="step">5</span>
         <div>
           <h3>帰結の分類<span class="en">CLASSIFICATION</span></h3>
-          <p>戦争の帰結は台帳へ記入される。敗北すれば<strong>C識別子</strong>として文明の回復を待ち、次の収穫に備える。滅亡させてしまえば<strong>D識別子</strong>で管理される。創出戦争の末に独立・企業連邦への編入が認められれば<strong>A識別子</strong>となるが、前例はない。</p>
-          <div class="tags"><span>B → C（敗北・回復待ち）</span><span>B → D（滅亡）</span><span>B → A（独立・編入／前例なし）</span></div>
+          <p>戦争の帰結は台帳へ記入される。敗北すれば<strong>C識別子</strong>として文明の回復を待ち、次の収穫に備える。滅亡させてしまえば<strong>D識別子</strong>で管理され、その跡地は<strong>D管理文明（跡地）</strong>として残る（詳細は未決定）。創出戦争の末に独立・企業連邦への編入が認められれば<strong>A識別子</strong>となるが、前例はない。</p>
+          <div class="tags"><span>B → C（敗北・回復待ち）</span><span>B → D（滅亡・跡地）</span><span>B → A（独立・編入／前例なし）</span></div>
         </div>
       </li>
     </ol>
@@ -390,12 +393,12 @@
       <h3>統治と監視</h3>
       <div class="role">
         <div class="corp">インテグラルプローブ<span class="kind">名目上の統治</span></div>
-        <p>対象恒星系の<strong>名目上の統治</strong>を担い、軍事部門の<strong>障害班</strong>が創出戦争の主役となる。狙いは、戦役を通じて<strong>実効統治権</strong>を獲得すること。現時点の統治は名目のみで、実効支配は戦役で得るものとされている。</p>
+        <p><strong>B-24では</strong>対象恒星系の<strong>名目上の統治</strong>を担い、軍事部門の<strong>障害班</strong>が創出戦争の主役となる。狙いは、戦役を通じて<strong>実効統治権</strong>を獲得すること。現時点の統治は名目のみで、実効支配は戦役で得るものとされている。</p>
         <span class="stance hot">推進派</span>
       </div>
       <div class="role">
         <div class="corp">ワ<span class="kind">監視</span></div>
-        <p>対象恒星系への<strong>高解像度監視システム</strong>を担う。ただし社内は割れており、創出戦争否認派の影響で全体としては<strong>消極寄り</strong>。監視の目は鋭く、足並みは揃っていない。</p>
+        <p><strong>B-24では</strong>対象恒星系への<strong>高解像度監視システム</strong>を担う。ただし社内は割れており、創出戦争否認派の影響で全体としては<strong>消極寄り</strong>。監視の目は鋭く、足並みは揃っていない。</p>
         <span class="stance cold">消極寄り</span>
       </div>
     </div>
@@ -457,7 +460,7 @@
         <ul>
           <li><strong>放送・傍受権</strong><span class="memo">創出戦争の放送および傍受に関する権利。</span></li>
           <li><strong>商業放送権</strong><span class="memo">競技としての戦争を商業的に扱う権利。</span></li>
-          <li><strong>採掘権</strong><span class="memo">第1・第2惑星からの採掘権。眼窩星は水素の採掘源でもある。</span></li>
+          <li><strong>採掘権</strong><span class="memo">B-24では第1・第2惑星（眼窩星）からの採掘権。眼窩星は水素の採掘源でもある。</span></li>
         </ul>
         <p class="note" style="margin-top:16px">対価は金銭ではなく、戦争そのものへの権利と、恒星系の資源への権利で支払われる。</p>
       </div>
@@ -471,7 +474,7 @@
 
   <!-- 06 -->
   <section id="examples">
-    <div class="sec-head"><span class="no">06</span><h2>実例</h2><span class="sub">台帳に載っている二つの欄</span></div>
+    <div class="sec-head"><span class="no">06</span><h2>実例</h2><span class="sub">台帳に載っている欄</span></div>
     <div class="examples">
       <article class="example">
         <div class="ex-head">
@@ -479,7 +482,7 @@
           <h3>B-24恒星系</h3>
         </div>
         <div class="ex-body">
-          <p><strong>B識別子</strong>の実例。「B-24」の <strong>B は識別子の分類</strong>であり、<strong>24 はその中の番号</strong>である。つまりこの恒星系は、台帳の上では「対象の24番目」として管理されている。</p>
+          <p><strong>B識別子</strong>の実例。「B-24」の <strong>B は識別子の分類</strong>であり、<strong>24 は創出戦争の対象の通し番号</strong>である。つまりこの恒星系は、台帳の上では「対象の24番目」として管理されている。</p>
           <p><strong>インテグラルプローブ</strong>が名目上統治し、<strong>ワ</strong>が高解像度で監視する。第4惑星・神基星の文明が捕捉され、厳しい税のもとで反抗心が育てられてきた。</p>
           <p class="note">B-24戦役そのものの詳細（フェーズ構成やエンディング）は、戦役ストーリーの領分であり、ここでは制度の実例として触れるに留める。</p>
         </div>
@@ -509,6 +512,16 @@
           </div>
         </div>
       </article>
+      <article class="example wide">
+        <div class="ex-head">
+          <span class="ex-id">D</span>
+          <h3>D管理文明（跡地）</h3>
+        </div>
+        <div class="ex-body">
+          <p><strong>D識別子</strong>の関係項目として、2026-12-15に追加された。創出戦争の末に滅亡した<strong>D識別子文明の跡地</strong>を指し、文明が失われた後も、その跡地は台帳から消えず、D識別子のもとで管理されるものとして残る。</p>
+          <div class="provenance"><b>注記 ― 詳細は未決定</b><br>D管理文明（跡地）について、管理の主体や内容、跡地の状態といった詳細は未決定である。ここでは「D識別子文明の跡地」であること以上を断定しない。</div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -522,6 +535,13 @@
       <li>
         <span class="status">未決定</span>
         <div>
+          <h3>D管理文明（跡地）の詳細</h3>
+          <p>D識別子文明の跡地であることは2026-12-15に定まったが、管理の主体や内容、跡地の状態といった詳細は未決定。確定するまで、跡地の具体像は断定しない。</p>
+        </div>
+      </li>
+      <li>
+        <span class="status">未決定</span>
+        <div>
           <h3>FBU配信の受け手と課金</h3>
           <p>配信を誰が受け取り、どう課金されるのかは未決定。競技としての戦争の「観客」が誰なのかは、制度の根幹に関わる空白である。</p>
         </div>
@@ -531,7 +551,7 @@
 
   <footer>
     <span>創出戦争 ― 制度資料</span>
-    <span>識別子分類：2026-12-13 定義 ／ D識別子は確定、独立・編入が認められればA識別子（前例なし）</span>
+    <span>識別子分類：2026-12-13 定義 ／ D識別子は確定、2026-12-15にD管理文明（跡地）を追加（詳細は未決定）／ 独立・編入が認められればA識別子（前例なし）</span>
   </footer>
 </div>
 
@@ -552,13 +572,13 @@
     },
     b: {
       letter: "B", title: "創出戦争の対象",
-      body: "創出戦争の対象となる恒星系・文明の欄。B-24恒星系の「B」はこの分類であり、「24」はその中の番号である。文明は自分が番号で管理されていることを知らないまま、育成と収穫の過程を進んでいく。",
+      body: "創出戦争の対象となる恒星系・文明の欄。B-24恒星系の「B」はこの分類であり、「24」は創出戦争の対象の通し番号である。文明は自分が通し番号で管理されていることを知らないまま、育成と収穫の過程を進んでいく。",
       stamp: "",
       facts: [
         ["対象", "創出戦争の対象となる恒星系・文明"],
-        ["番号", "分類の中の通し番号（例：B-24 の 24）"],
+        ["通し番号", "創出戦争の対象の通し番号（例：B-24 の 24）"],
         ["実例", "B-24恒星系"],
-        ["移行先", "敗北で C（回復待ち）、滅亡で D、独立・編入が認められれば A（前例なし）"]
+        ["移行先", "敗北で C（回復待ち）、滅亡で D（跡地はD管理文明（跡地））、独立・編入が認められれば A（前例なし）"]
       ]
     },
     c: {
@@ -573,13 +593,14 @@
       ]
     },
     d: {
-      letter: "D", title: "滅亡",
-      body: "滅亡させてしまったものが管理される分類（確定）。収穫のつもりが文明を滅ぼしてしまった場合、その帰結はD識別子として台帳に残る。",
+      letter: "D", title: "滅亡 ― D管理文明（跡地）",
+      body: "滅亡させてしまったものが管理される分類（確定）。収穫のつもりが文明を滅ぼしてしまった場合、その帰結はD識別子として台帳に残る。2026-12-15に、その跡地を指す「D管理文明（跡地）」が追加された。D識別子文明の跡地であること以上、管理の主体や内容、跡地の状態といった詳細は未決定である。",
       stamp: "",
       facts: [
         ["対象", "滅亡させてしまったもの"],
-        ["状態", "確定"],
-        ["実例", "確定した実例は置かれていない"],
+        ["跡地", "D管理文明（跡地） ― D識別子文明の跡地（2026-12-15追加、詳細は未決定）"],
+        ["状態", "確定（跡地の詳細は未決定）"],
+        ["実例", "D管理文明（跡地）"],
         ["移行元", "B識別子からの滅亡"]
       ]
     }

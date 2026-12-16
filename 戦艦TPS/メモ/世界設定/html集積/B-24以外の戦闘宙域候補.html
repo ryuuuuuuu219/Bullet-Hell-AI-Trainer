@@ -69,91 +69,13 @@
   .sec-lede{color:var(--ink2);margin:0 0 18px;max-width:52em}
   h3{font-size:1rem;font-weight:900;margin:0}
 
-  /* ---------- physics check ---------- */
-  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-  .check{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
-  .check .no{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--amber);font-size:.8rem}
-  .check h3{margin:2px 0 6px;font-size:.98rem}
-  .check p{margin:0;color:var(--ink2);font-size:.9rem;line-height:1.7}
-  .check p b{color:var(--ink)}
-
-  /* ---------- top picks ---------- */
-  .topgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-  .topcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
-  .topcard .rankline{display:flex;align-items:baseline;gap:10px}
-  .topcard .big{font-family:"Noto Serif JP",serif;font-size:2rem;font-weight:900;color:var(--accent);line-height:1}
-  .topcard h3{font-size:1.05rem;line-height:1.45}
-  .topcard h3 .en{display:block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;color:var(--ink3);letter-spacing:.04em;margin-top:2px}
-  .topcard p{margin:0;color:var(--ink2);font-size:.9rem;flex:1}
-  .topcard a.jump{font-size:.85rem;font-weight:700;text-decoration:none;align-self:flex-start;padding:6px 2px}
-  .topcard a.jump:hover{text-decoration:underline}
-
-  .stars{color:var(--amber);font-size:.85rem;letter-spacing:.12em;white-space:nowrap}
-  .stars .off{color:var(--line2)}
-
-  /* ---------- legend ---------- */
-  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-  .legend div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:.86rem;color:var(--ink2)}
-  .legend b{display:inline-block;min-width:1.5em;font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:.95rem}
-
-  /* ---------- controls ---------- */
-  .controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0}
-  .controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .controls input[type="search"]{flex:1 1 220px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-size:.95rem;min-height:44px}
-  .controls select{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit;font-size:.9rem;min-height:44px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .chip{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;min-height:38px}
-  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .chip:focus-visible,.controls input:focus-visible,.controls select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .countline{font-size:.85rem;color:var(--ink3);margin:12px 0 0}
-
-  /* ---------- candidate cards ---------- */
-  .famhead{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
-  .famhead .fno{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600}
-  .famhead h3{font-family:"Noto Serif JP",serif;font-size:1.2rem;font-weight:900}
-  .famhead span{color:var(--ink3);font-size:.85rem}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
-  .card .head{padding:16px 18px 0}
-  .card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
   .badge{font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 10px;line-height:1.6}
-  .badge.rank{background:var(--ink);color:var(--bg)}
   .badge.est{background:var(--green-soft);color:var(--green)}
   .badge.prop{background:var(--amber-soft);color:var(--amber)}
-  .badge.spec{background:var(--violet-soft);color:var(--violet)}
   .badge.warn{background:var(--red-soft);color:var(--red)}
-  .card h4{font-family:"Noto Serif JP",serif;font-size:1.08rem;font-weight:700;line-height:1.5;margin:0}
-  .card h4 .en{display:block;font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;color:var(--ink3);letter-spacing:.03em;margin-top:3px}
-  .card .scale{font-size:.86rem;color:var(--ink2);background:var(--panel2);border-radius:8px;padding:10px 12px;margin:12px 18px 0;line-height:1.65}
-  .card .scale b{color:var(--ink)}
-  .card .combat{padding:12px 18px 0;font-size:.92rem;color:var(--ink);line-height:1.75;margin:0}
-  .card .obj{padding:10px 18px 0;font-size:.88rem;color:var(--ink2);margin:0}
-  .card .obj b{color:var(--accent)}
-  .card details{margin-top:auto;padding:6px 18px 14px}
-  .card summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--accent);padding:8px 0;list-style:none}
-  .card summary::-webkit-details-marker{display:none}
-  .card summary::after{content:"＋";margin-left:.4em;font-weight:400}
-  .card details[open ] summary::after{content:"－"}
-  .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.85rem;margin:4px 0 10px}
-  .wgrid div{color:var(--ink2);line-height:1.6}
-  .wgrid b{font-family:"IBM Plex Mono",monospace;color:var(--accent);margin-right:.35em}
-  .stayline{font-size:.85rem;color:var(--ink2);border-top:1px dashed var(--line2);padding-top:8px}
-  .stayline b{color:var(--ink)}
-  .srcs{font-size:.8rem;color:var(--ink3);margin-top:8px;line-height:1.7;overflow-wrap:anywhere}
-  .srcs a{color:var(--ink2)}
-  .flag{font-size:.83rem;color:var(--red);margin-top:8px;line-height:1.65}
-  .empty{display:none;background:var(--panel);border:1px dashed var(--line2);border-radius:10px;padding:26px;text-align:center;color:var(--ink2)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-  /* ---------- ranking ---------- */
-  .ranklist{display:flex;flex-direction:column;gap:6px}
-  .rrow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
-  .rrow .no{font-family:"Noto Serif JP",serif;font-weight:900;font-size:1.25rem;color:var(--accent);text-align:center}
-  .rrow .nm{font-weight:700;line-height:1.45}
-  .rrow .nm small{display:block;color:var(--ink2);font-weight:400;font-size:.82rem}
-  .rrow.low{opacity:.62}
-  @media (max-width:560px){ .rrow{grid-template-columns:34px 1fr} .rrow .stars{grid-column:2} }
-
-  /* ---------- campaign ---------- */
+  /* ---------- steps ---------- */
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;counter-reset:step}
   .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
   .step .n{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--accent)}
@@ -185,6 +107,8 @@
   .zone p b{color:var(--ink)}
   .zone .open{border-top:1px dashed var(--line2);padding-top:8px;font-size:.85rem}
   .zone .open b{color:var(--amber)}
+  .zone .hold-origin{background:var(--green-soft);color:var(--green);border-radius:8px;padding:10px 12px;font-size:.95rem}
+  .zone .hold-origin strong{color:var(--green)}
   .types{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
   .type{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
   .type h3{font-size:.95rem;margin:0 0 4px}
@@ -205,57 +129,30 @@
   <div class="inner">
     <div class="wrap">
       <h1>B-24以外の戦闘宙域候補</h1>
-      <p class="lede">戦闘宙域の本編は3グループでまとめる——<strong>本人が挙げた4種の特殊宙域</strong>、<strong>それぞれの星系もしくは艦隊の領域の一部</strong>、そして本編の主戦場である<strong>B-24恒星系</strong>。前提は現在のカルダシェフスケール2.48（ダイソンスウォーム、恒星間航行、人工の小ブラックホール、時空間操作はあるが銀河の改変はない）。4種はいずれも<strong>未決定の候補</strong>で、設定に採用されたものではない。後半の全32候補カタログは、この整理の土台になった調査の背景資料として残してある。</p>
+      <p class="lede">2026-12-15の決定により、<strong>本人が提示したもの以外は一旦削除した</strong>。残したのは、<strong>本人が挙げた4種の特殊宙域</strong>、<strong>各企業星系・艦隊圏の一部</strong>、本編の主戦場である<strong>B-24恒星系</strong>、および付随節（重金属核の投入機序、星系コンプレックス粒子加速器（SSCPA）×恒星風の検討案）である。助手が生成した背景候補カタログと、その再掲である最有力候補・ランキング・推奨キャンペーンの各節は削除した。本人提示との関係が判断しにくい5件だけは、削除せず<strong>保留候補（削除判断待ち）</strong>として末尾に小さくまとめ、格付けは未決定のままにしてある。同日の追加決定で、保留候補のうち<strong>異常重力宙域の起源は自然発生で確定</strong>し（対オルド・スパティー戦役では制御されている可能性を残す）、<strong>D管理文明（跡地）</strong>を戦闘宙域候補としてBグループに追加した（詳細は未決定）。前提は現在のカルダシェフスケール2.46（ダイソンスウォーム、恒星間航行、人工の小ブラックホール、時空間操作はあるが銀河の改変はない）。4種はいずれも<strong>未決定の候補</strong>で、設定に採用されたものではない。</p>
       <div class="tags">
         <span>想定する主兵装：長距離マスドライバー／ミサイル／ステルス魚雷／レーザー／艦載機＋ドローン／重力機動</span>
-        <span>B-24で使用済みのため優先度を下げたもの：ホットジュピター系、帯状ダイソンスウォーム、オールト雲の彗星迎撃域、捕獲された浮遊惑星・褐色矮星</span>
       </div>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="wrap" aria-labelledby="h-check">
-    <h2 id="h-check">まず押さえる物理の物差し<span class="en">SCALE CHECKS</span></h2>
-    <p class="sec-lede">このカタログの半分は「スケール」で決まる。星雲やコンパクト天体の定番描写が崩れるのはここで、逆に直すと戦闘の個性になる。以下はリサーチ資料の著者が、出典のある密度・磁場の値から計算した換算。</p>
-    <div class="checks">
-      <div class="check">
-        <div class="no">CHECK 01</div>
-        <h3>星雲の隠蔽は「パーセク効果」</h3>
-        <p>可視減光はおよそ A<sub>V</sub> ≈ N<sub>H</sub> / 2×10<sup>21</sup> cm<sup>-2</sup>。濃い雲（n〜10<sup>4</sup> cm<sup>-3</sup>）でも1 AUの視線では A<sub>V</sub>〜0.0001で何も隠れないが、1 pcでは A<sub>V</sub>〜15で不透明になる。<b>つまり隠れるのは「雲の外の敵から見た、雲の奥の艦隊」</b>であって、数光分離れた艦同士は普通に見え合う。近接戦闘ではなく、パーセク越しの長距離射撃と相性がいい。</p>
-      </div>
-      <div class="check">
-        <div class="no">CHECK 02</div>
-        <h3>マグネターの磁場は近距離、フレアは光年規模</h3>
-        <p>双極子磁場は r<sup>-3</sup> で減る。表面（10 km）で10<sup>15</sup> Gでも、1,000 kmで〜10<sup>9</sup> G、10,000 kmで〜10<sup>6</sup> G、1 AUでは無視できる。<b>AU距離で電子機器を焼くのは磁場ではなく巨大フレアの放射</b>で、2004年のフレアは約50,000光年先の地球の電離圏を乱した。</p>
-      </div>
-      <div class="check">
-        <div class="no">CHECK 03</div>
-        <h3>星間ガスの抵抗はほぼゼロ</h3>
-        <p>高密度コア未満の密度では、戦艦の時間スケールでガス抵抗は無視できる。ガスと塵が効くのは<b>センサー、光学系の汚れ、長基線でのレーザー散乱、相対論的速度での塵の衝突</b>であって、「濃いガスの中を泳ぐ」ような機動制限にはならない。</p>
-      </div>
-      <div class="check">
-        <div class="no">CHECK 04</div>
-        <h3>全兵装に触れるのは重力だけ</h3>
-        <p>見えない質量は、マスドライバーの射撃解、魚雷の軌道、艦載機のランデブー、スイングバイルートを同時に狂わせる。<b>だからこの設定では「見えない重力」の宙域が最上位に来る</b>——重力地図そのものが武器になる。</p>
-      </div>
-    </div>
-  </section>
 
   <section class="wrap" aria-labelledby="h-scope">
-    <h2 id="h-scope">戦闘宙域のまとめ — 3グループ<span class="en">SCOPE</span></h2>
-    <p class="sec-lede">このページの本編は次の3グループで構成する。Aは本人が挙げた特殊宙域、Bは「星系全体」ではなくその一部が戦場になる局所宙域の型、Cはゲーム本編の主戦場 B-24恒星系の区画。後半の全32候補カタログは調査の背景資料として残し、削除しない。</p>
+    <h2 id="h-scope">戦闘宙域のまとめ — 3グループと保留候補<span class="en">SCOPE</span></h2>
+    <p class="sec-lede">このページの本編は次の3グループで構成する。Aは本人が挙げた特殊宙域、Bは「星系全体」ではなくその一部が戦場になる局所宙域の型、Cはゲーム本編の主戦場 B-24恒星系の区画。本人が提示したもの以外は一旦削除し、本人提示との関係が判断しにくい5件のみ、末尾に保留候補として残した。</p>
     <div class="groups">
       <div class="group">
         <div class="gno">GROUP A</div>
         <h3>本人が挙げた4種（特殊宙域）</h3>
-        <p>高速度星＋星団／試作重金属核廃棄宙域／ミリ秒パルサーマーカー網の一ノード／超大質量ブラックホールのジェット近傍。宙域としては未決定の候補（A2の投入機序そのものは決定済み）。</p>
+        <p>高速度星＋星団／試作重金属核廃棄宙域／FTL航行用マーカー網の一ノード／超大質量ブラックホールのジェット近傍。宙域としては未決定の候補（A2の投入機序と、A3のマーカー製造は決定済み）。</p>
         <a href="#h-group-a">Aの4種へ ↓</a>
       </div>
       <div class="group">
         <div class="gno">GROUP B</div>
         <h3>星系・艦隊の領域の一部（局所宙域の型）</h3>
-        <p>星系全体ではなく一部が戦場になる型の分類。具体の場所ではなく型としてまとめ、確定した産業・領域に結びつく例を添える。</p>
+        <p>星系全体ではなく一部が戦場になる型の分類。具体の場所ではなく型としてまとめ、確定した産業・領域に結びつく例を添える。D管理文明（跡地）もここに候補として置く（詳細は未決定）。</p>
         <a href="#h-group-b">Bの型へ ↓</a>
       </div>
       <div class="group">
@@ -264,12 +161,18 @@
         <p>本編の主戦場。A・Bと並ぶ基準カテゴリとして、ゲーム本編の配置に基づく区画を整理する。詳細はB-24側の資料にあるため、ここでは戦闘宙域としての区画に留める。</p>
         <a href="#h-group-c">Cの区画へ ↓</a>
       </div>
+      <div class="group">
+        <div class="gno">HOLD</div>
+        <h3>保留候補（削除判断待ち）</h3>
+        <p>本人提示との関係が判断しにくい5件。削除も採用もせず、格付けは未決定のまま小さくまとめた。ただし異常重力宙域の起源は自然発生で確定している。</p>
+        <a href="#h-hold">保留候補へ ↓</a>
+      </div>
     </div>
   </section>
 
   <section class="wrap" aria-labelledby="h-group-a">
     <h2 id="h-group-a">A. 本人が挙げた4種<span class="en">FOUR SPECIAL ZONES</span></h2>
-    <p class="sec-lede">先に挙げられた5件から、仕組みとして決定し構成企業スペースへ反映済みの長距離跳躍艦（別称：戦略跳躍艦）を除いた4種。宙域としての採用はいずれも<strong>未決定の候補</strong>であり、決定した設定として書かない。ただしA2については、その出自である<strong>重金属核の投入機序そのものは決定済み</strong>で、候補としての未決定は「この宙域を戦場として採用するか」に限る（詳細はA2と次の節）。長距離跳躍艦（戦略跳躍艦）そのものは戦闘宙域ではなく移動の仕組みだが、候補3（マーカー網）はその航行基準として対になる。なお短距離跳躍艦の別称は戦術跳躍艦とする。</p>
+    <p class="sec-lede">先に挙げられた5件から、仕組みとして決定し構成企業スペースへ反映済みの長距離跳躍艦（別称：戦略跳躍艦）を除いた4種。宙域としての採用はいずれも<strong>未決定の候補</strong>であり、決定した設定として書かない。ただしA2については、その出自である<strong>重金属核の投入機序そのものは決定済み</strong>で、候補としての未決定は「この宙域を戦場として採用するか」に限る（詳細はA2と次の節）。A3についても、<strong>製造は決定済み</strong>（ワが中継ステーションと戦略跳躍艦用マーカーを製造する）で、<strong>管制運用は未決定</strong>である（詳細はA3）。長距離跳躍艦（戦略跳躍艦）そのものは戦闘宙域ではなく移動の仕組みだが、A3（FTL航行用マーカー網）はその航行基準として対になる。なお短距離跳躍艦の別称は戦術跳躍艦とする。</p>
     <div class="zones">
       <article class="zone">
         <div class="zhead"><span class="badge prop">未決定の候補</span><span class="badge est">Hills機構は観測あり</span></div>
@@ -286,20 +189,22 @@
         <p><b>量産との対比：</b>B-24恒星系の眼窩星P1・P2は、成熟した<strong>量産段階</strong>のこの技術で作られた。廃棄宙域に残るのは、その量産に至る前の試作段階で、投入に失敗した核、あるいは不測の事態で投入を続けられなくなった核である。</p>
         <p><b>なぜ廃棄宙域ができるのか（決定済み）：</b>投入作業が失敗した場合、もしくは軌道上での紛争発生など不測の事態が起きた際は、形成途中の核の<strong>軌道を廃棄宙域へ修正して破棄する</strong>。捨て場があらかじめ用意された宙域として残るのは、この非常時の行き先が手順に組み込まれているからである。</p>
         <p><b>戦闘を変える点：</b>惑星質量の金属塊が多数漂うため、(a) 実弾もレーザーも実際に止める<b>遮蔽物が宇宙に存在する稀な宙域</b>になる、(b) 各核が小さい重力井戸と、磁気バリアの「種」の残滓による磁気異常を持つ、(c) 核の組成そのものが企業秘密で、廃棄は秘匿でもある、(d) 回収すれば高密度金属資源と試作データが手に入るサルベージ戦になる。</p>
-        <p class="open"><b>未決定：</b>廃棄宙域の場所と数、試作段階と量産段階の具体的な差分。投入機序の細部では初期焦点の決め方が未決定で、ロッド素材は別の場所で採掘し運搬船で現場へ運ぶと決定済みである（2026-12-12決定。手順そのものは次の節に決定済みとしてまとめた）。なお表記は「原始恒星系円盤」で統一する（決定済み）。</p>
+        <p class="open"><b>未決定：</b>廃棄宙域の場所と数、試作段階と量産段階の具体的な差分。ロッド素材は別の場所で採掘し運搬船で現場へ運ぶと決定済みである（2026-12-12決定。手順そのものは次の節に決定済みとしてまとめた）。なお表記は「原始恒星系円盤」で統一する（決定済み）。</p>
       </article>
       <article class="zone">
-        <div class="zhead"><span class="badge prop">未決定の候補</span><span class="badge est">跳躍艦の仕組みは決定済み</span></div>
-        <h3>A3. FTL航行用マーカー網の一ノード<span class="en">ONE NODE OF THE MILLISECOND-PULSAR MARKER NETWORK</span></h3>
-        <p><b>役割：</b>決定済みの長距離跳躍艦（別称：戦略跳躍艦。空間を切り取って艦隊ごと転移させ、管制はオルド・スパティー、他社は随伴する権利を購入する）の切り取りと着地の座標を決める基準網、その一ノード。マーカーの照合は、境界座標への信頼の核心にもなる。</p>
+        <div class="zhead"><span class="badge prop">未決定の候補</span><span class="badge est">跳躍艦の仕組みは決定済み</span><span class="badge est">ワのマーカー製造は決定済み</span><span class="badge prop">管制運用は未決定</span></div>
+        <h3>A3. FTL航行用マーカー網の一ノード<span class="en">ONE NODE OF THE FTL NAVIGATION MARKER NETWORK</span></h3>
+        <p><b>役割：</b>決定済みの長距離跳躍艦（別称：戦略跳躍艦。空間を切り取って艦隊ごと転移させ、管制はオルド・スパティー、他社は随伴する権利を購入する）の切り取りと着地の座標を決めるFTL航行用マーカー網、その一ノード。マーカーの照合は、境界座標への信頼の核心にもなる。</p>
+        <p><b>製造（決定済み）：</b>ワが中継ステーションと戦略跳躍艦用マーカーを製造する。</p>
+        <p><b>管制運用（未決定）：</b>FTL航行用マーカー網を誰が管制・運用するかは未決定であり、製造がワであることとは分けて扱う。</p>
         <p><b>戦闘を変える点：</b>ビーコンは航法に使えてこそ意味があるので<b>隠せない</b>（ステルスと正反対の資産）。破壊より偽装（スプーフィング）が効き、ノード1基の喪失・改竄で担当宙域全体の跳躍出口がずれ、艦隊がずれた場所に空間ごと出現する事故に直結する。航法インフラ戦の争点。</p>
-        <p class="open"><b>未決定：</b>本物のミリ秒パルサーは中性子星で「小規模」にはできない。実物の中性子星を利用するのか、パルサー型の人工ビーコンを機能名でそう呼ぶのかは未決定。ネットワークの管制者（オルド管制か、通信インフラのワへの運用委託か）も未決定。</p>
+        <p class="open"><b>未決定：</b>本物のミリ秒パルサーは中性子星で「小規模」にはできない。実物の中性子星を利用するのか、パルサー型の人工ビーコンを機能名でそう呼ぶのかは未決定。管制運用も未決定で、FTL航行用マーカー網の管制者がオルド管制か、通信インフラのワへの運用委託かは決まっていない（製造：ワが中継ステーションと戦略跳躍艦用マーカーを製造する、決定済み。管制運用：未決定）。</p>
       </article>
       <article class="zone">
         <div class="zhead"><span class="badge prop">未決定の候補</span><span class="badge warn">遠征宙域・短期滞在向き</span></div>
         <h3>A4. 超大質量ブラックホールのジェット近傍<span class="en">NEAR THE SMBH JET</span></h3>
-        <p><b>地形：</b>相対論的ジェットは<b>横切れないエネルギーの壁</b>。その縁は乱流のシア層で、ジェットの歳差運動によって戦場の地形そのものがゆっくり回転する。ジェット単体は従来の32候補カタログには未収録だった。</p>
-        <p><b>位置づけ：</b>カルダシェフスケール2.48の連邦でも銀河中心はどの企業の領有にもならないはずで、「誰のものでもない場所での戦い」という位置づけ自体が特徴になる。滞在は短期間向きの遠征宙域。</p>
+        <p><b>地形：</b>相対論的ジェットは<b>横切れないエネルギーの壁</b>。その縁は乱流のシア層で、ジェットの歳差運動によって戦場の地形そのものがゆっくり回転する。</p>
+        <p><b>位置づけ：</b>カルダシェフスケール2.46の連邦でも銀河中心はどの企業の領有にもならないはずで、「誰のものでもない場所での戦い」という位置づけ自体が特徴になる。滞在は短期間向きの遠征宙域。</p>
         <p><b>つながり：</b>A1の高速度星はこの超大質量ブラックホールに放出されるもの。A4→A1で「放出源とその産物」のキャンペーンの対にできる。</p>
         <p class="open"><b>未決定：</b>銀河中心をどの勢力がどう使うか（恒常拠点にはしない前提）を含め、採用は未決定。</p>
       </article>
@@ -329,22 +234,22 @@
     </div>
     <div class="steps" style="margin-top:12px">
       <div class="step"><div class="n">STEP 1</div><h3>円盤から離れて陣を組む</h3><p>目標の原始恒星系円盤から十分離れた場所に、マスドライバー搭載砲艦と溶接用荷電粒子砲艦が深縦陣を組む。核の形成は円盤の中ではなく、その外側で始まる。</p></div>
-      <div class="step"><div class="n">STEP 2</div><h3>初期焦点へロッドを射出する</h3><p>核となる構造体を形成するため、特定の「初期焦点」に向かって複数のマスドライバーで金属ロッドを射出する。すべての火力はこの一点に収束する。</p></div>
+      <div class="step"><div class="n">STEP 2</div><h3>焦点へロッドを射出する</h3><p>核となる構造体を形成するため、特定の焦点に向かって複数のマスドライバーで金属ロッドを射出する。すべての火力はこの一点に収束する。</p></div>
       <div class="step"><div class="n">STEP 3</div><h3>継続砲撃と加熱・溶接</h3><p>初期のロッドに継続して砲撃を加え、質量を積み増していく。この間、荷電粒子砲や光子ビームで過熱し、衝突した質量を溶接していく。</p></div>
       <div class="step"><div class="n">STEP 4</div><h3>軌道の逸れを織り込んで撃ち続ける</h3><p>後続の質量との衝突で形成中の核の軌道は逸れる。その逸れを考慮したうえで砲撃を続け、核を所定の投入軌道へ乗せていく。</p></div>
       <div class="step"><div class="n">STEP 5 — 分岐</div><h3>失敗・不測の事態では廃棄宙域へ破棄</h3><p>投入に失敗した場合、もしくは軌道上での紛争発生など不測の事態が起きた際は、核の軌道を廃棄宙域へ修正して破棄する。この分岐の蓄積が、試作段階ではA2の廃棄宙域そのものになった。</p></div>
     </div>
-    <p class="sec-lede" style="margin-top:14px"><b>未決定として残るもの：</b>初期焦点の決め方、廃棄宙域の場所と数、試作段階と量産段階の具体的な差分。<b>決定済み：</b>ロッド素材は別の場所で採掘し、運搬船で現場へ運ぶ（2026-12-12決定）。</p>
+    <p class="sec-lede" style="margin-top:14px"><b>未決定として残るもの：</b>廃棄宙域の場所と数、試作段階と量産段階の具体的な差分。<b>決定済み：</b>ロッド素材は別の場所で採掘し、運搬船で現場へ運ぶ（2026-12-12決定）。</p>
   </section>
 
   <section class="wrap" aria-labelledby="h-ordo-weapon">
-    <h2 id="h-ordo-weapon">オルドの粒子加速器×恒星風 — 宙域全体に圧力をかける戦略兵器<span class="en">ORDO ACCELERATOR × STELLAR WIND</span></h2>
-    <p class="sec-lede">オルド・スパティーが環状に配した複数星系で管理する恒星間粒子加速器と、恒星風を組み合わせると、戦闘宙域全体に圧力を生じさせる戦略兵器が生まれそうだ、という着想。<strong>検討案</strong>であり、決定した設定ではない。オルドのふるまい（作業リスト第2項）に直結する。</p>
+    <h2 id="h-ordo-weapon">オルドの星系コンプレックス粒子加速器×恒星風 — 宙域全体に圧力をかける戦略兵器<span class="en">ORDO ACCELERATOR × STELLAR WIND</span></h2>
+    <p class="sec-lede">オルド・スパティーの星系コンプレックス粒子加速器——半径1光年の円弧に15〜45度間隔で星系ノード8〜24を環状配座し、ノード星はマグネター、ビームはノード間を直進してノードで曲げられ多角形流路を描く（中心ブラックホールはなく、入射は荷電粒子砲、素粒子の生成・直接対生成を行う。タイムスリップ後に建造されたもの）——と恒星風を組み合わせると、戦闘宙域全体に圧力を生じさせる戦略兵器が生まれそうだ、という着想。<strong>検討案</strong>であり、決定した設定ではない。オルドのふるまい（作業リスト第2項）に直結する。</p>
     <div class="twocol">
       <div class="note">
         <h3>モード候補 1 — 持続圧力型</h3>
         <ul>
-          <li>加速器リングから相対論的粒子の流れを宙域全体に注入し、宙域全域の<b>放射圧と粒子フラックスを底上げ</b>する。</li>
+          <li>星系コンプレックス粒子加速器の多角形流路から相対論的粒子の流れを宙域全体に注入し、宙域全域の<b>放射圧と粒子フラックスを底上げ</b>する。</li>
           <li>標的星系のヘリオスフィアを外側から圧縮し、<b>末端衝撃波面を内側へ押し込んで</b>、内惑星圏への宇宙線フラックスを増やせる。</li>
           <li>艦隊を撃つ兵器ではなく、<b>宙域の天候そのものを変える</b>型。</li>
         </ul>
@@ -371,24 +276,25 @@
         <h3>制約（候補）</h3>
         <ul>
           <li>恒星の近くでは恒星風自身が支配的で勝てない。<b>効くのは外側宙域〜惑星間空間が中心</b>。</li>
-          <li>加速器リングを持つ<b>オルドにしか作れない</b>。他社は跳躍の随伴権利を買う顧客でしかないのに、オルドは戦闘すらせずに相手の母星系の天候を握れる——この非対称そのものが抑止力になる。</li>
+          <li>星系コンプレックス粒子加速器を持つ<b>オルドにしか作れない</b>。他社は跳躍の随伴権利を買う顧客でしかないのに、オルドは戦闘すらせずに相手の母星系の天候を握れる——この非対称そのものが抑止力になる。</li>
         </ul>
       </div>
     </div>
-    <p class="sec-lede" style="margin-top:14px"><b>未決定：</b>モードは持続圧力型か、誘発型か、両方か。実戦で使った実績があるのか、それとも一度も使われていない抑止専用なのか（オルドの怖さの質が変わる）。加速器リングの内側がそのまま「圧力をかけられる宙域」になるのか、射程の考え方。</p>
+    <p class="sec-lede" style="margin-top:14px"><b>未決定：</b>モードは持続圧力型か、誘発型か、両方か。実戦で使った実績があるのか、それとも一度も使われていない抑止専用なのか（オルドの怖さの質が変わる）。多角形流路の内側がそのまま「圧力をかけられる宙域」になるのか、射程の考え方。</p>
   </section>
 
   <section class="wrap" aria-labelledby="h-group-b">
     <h2 id="h-group-b">B. 星系・艦隊の領域の一部<span class="en">PARTS OF SYSTEMS &amp; FLEET TERRITORY</span></h2>
-    <p class="sec-lede">星系全体ではなく、その一部が戦場になる型の分類。具体の場所の決定ではなく「型」としてまとめ、各企業の確定した産業・領域に結びつく例を候補として添える。なお、ここに挙げる企業の領域は<strong>例示であり、網羅ではない</strong>。</p>
+    <p class="sec-lede">星系全体ではなく、その一部が戦場になる型の分類。具体の場所の決定ではなく「型」としてまとめ、各企業の確定した産業・領域に結びつく例を候補として添える。なお、ここに挙げる企業の領域は<strong>例示であり、網羅ではない</strong>。D管理文明（跡地）は2026-12-15に追加された候補で、詳細は未決定である。</p>
     <div class="types">
-      <div class="type"><h3>恒星近傍・降着圏</h3><p>恒星や降着天体のすぐ近くの一画。例：<b>オルド・スパティーの人工調整カーブラックホールを主星とする星系</b>の中心圏。</p></div>
+      <div class="type"><h3>恒星近傍・降着圏</h3><p>恒星や降着天体のすぐ近くの一画。例：<b>オルド・スパティーの統治星系</b>の中心圏。</p></div>
       <div class="type"><h3>惑星軌道圏とラグランジュ点の泊地</h3><p>惑星の軌道圏と、その安定点に置かれた泊地・補給点の周辺。艦隊の集結と防衛が起きる最小単位。</p></div>
       <div class="type"><h3>ダイソンスウォーム／セイルベルトの一区画</h3><p>スウォーム全体ではなく一区画。建設・発電インフラそのものが地形と争点になる。例：Qドライバーのスウォーム建設、ルクス・アウレリウスのソーラーセイル生産圏。</p></div>
-      <div class="type"><h3>恒星間粒子加速器の一区間・ノード周辺</h3><p>オルドが環状に配した複数星系とマイクロブラックホールで管理する加速器の、一区間やノードの周辺。整列の維持そのものが防衛対象になる。</p></div>
+      <div class="type"><h3>星系コンプレックス粒子加速器の一区間・ノード周辺</h3><p>オルドの星系コンプレックス粒子加速器（半径1光年の円弧に15〜45度間隔で環状配座した星系ノード8〜24、ノード星はマグネター、ビームは多角形流路、中心ブラックホールなし、入射は荷電粒子砲、直接対生成）の一区間やノードの周辺。ノードの整列と磁場操作の維持そのものが防衛対象になる。</p></div>
       <div class="type"><h3>跳躍艦の集合宙域と出現宙域</h3><p><b>戦略級（長距離跳躍艦／戦略跳躍艦）：</b>広範囲の空間を切り取って転移させるため、その出発点と到着点が集合・出現宙域になる。跳躍中は空間ごと不在になるため、迎撃と待ち伏せはこの2点に寄る。境界をまたいだ物体は切断されるため、転移直前の陣形維持と、境界の内側への完全収容が戦術になる。あわせて、オルドの空間転移では慣性が転移元のままで、転移先の系に置いて行かれるリスクがある。</p><p><b>戦術級（短距離跳躍艦／戦術跳躍艦）：</b>ブラックボックス化した縮退炉と短距離の空間転移機能を持つ輸出戦艦で、惑星間以下の転移を行う。転移は艦体だけが対象で、戦略級のような切り取り・切断は起きない。着地座標は艦自身の観測と演算で決めて単独で跳べるが、大きなチャージが要る一戦に一度級の切り札であり、奇襲増援や撤退輸送に使われる。</p><p>オルドの艦は恒星間転移艦（旧称・恒星間航行艦、改称はオルドの艦だけ）であり、長距離跳躍艦／戦略跳躍艦は機能の名前である。</p></div>
       <div class="type"><h3>艦隊随伴空域（移動する領域）</h3><p>固定座標ではなく艦隊の位置で決まる領域。例：<b>Qドライバーの遊牧船団</b>、<b>ワ空軍の遊牧戦艦級</b>の艦隊随伴空域。領域そのものが移動する。</p></div>
-      <div class="type"><h3>建設・製造現場の一部</h3><p>建造中のインフラの一画。例：スウォーム建設現場、<b>Qドライバーによる重金属核の形成現場</b>（A2の廃棄宙域と対になる生産側）。形成現場ではマスドライバー搭載砲艦と溶接用荷電粒子砲艦が深縦陣を組み、初期焦点へ向けて作業が続く。未完成ゆえの脆さと、資材の集積が争点になるほか、作業の中断そのものが廃棄宙域への破棄に直結する。</p></div>
+      <div class="type"><h3>建設・製造現場の一部</h3><p>建造中のインフラの一画。例：スウォーム建設現場、<b>Qドライバーによる重金属核の形成現場</b>（A2の廃棄宙域と対になる生産側）。形成現場ではマスドライバー搭載砲艦と溶接用荷電粒子砲艦が深縦陣を組み、焦点へ向けて作業が続く。未完成ゆえの脆さと、資材の集積が争点になるほか、作業の中断そのものが廃棄宙域への破棄に直結する。</p></div>
+      <div class="type"><h3>D管理文明（跡地）</h3><p>D識別子に分類された、滅亡した創出文明の跡地。連邦の台帳上で管理対象となる恒星系・惑星・残存構造物・生態系・記録媒体などを含む宙域で、戦闘宙域候補としてここに置く。</p><p><b>未決定：</b>管理主体、立入可否、保全・封鎖・再利用の方針、残存物の扱いなど詳細は未決定（2026-12-15追加）。</p></div>
       <div class="type"><h3>通信中継圏</h3><p>中継インフラの周辺。例：<b>ワの通信インフラ</b>とFBUの放送網の中継点。星系に用があるのではなく、中間点や結節点の位置そのものに価値がある。</p></div>
     </div>
   </section>
@@ -404,529 +310,49 @@
       <div class="type"><h3>蒼白道の区画</h3><p>天眼（恒星）を中心とするソーラーセイルベルト＝ダイソンスウォームの一区画。地表からは天の川のような帯として見える。</p></div>
       <div class="type"><h3>P1・P2の水素運搬船団の航路圏</h3><p>ホットジュピター化された眼窩星P1・P2からの水素採掘と、運搬船団の航路圏。兵站の川が戦場になる型。なおP1・P2自体は、Qドライバーの重金属核投入技術が成熟した<b>量産段階</b>の産物で、A2の試作段階の廃棄宙域とは世代が異なる。</p></div>
       <div class="type"><h3>P5の廃棄戦艦回収宙域</h3><p>廃棄された戦艦の回収が行われる宙域。サルベージと残骸の争奪の場。<b>旧案：</b>現行の戦役ストーリー構成（フェーズ＋8段エンディング）とは対応していない。</p></div>
-      <div class="type"><h3>PX障害宙域（歪星PXの異常区画）</h3><p>PXは未知惑星ではなく、<b>歪星として既知の天体</b>である。長周期彗星で、長半径40 AU・離心率0.95、近日点2 AU・遠日点78 AU。その軌道にまつわる障害宙域であり、本編側で扱われる異常の区画。</p></div>
+      <div class="type"><h3>PX歪星の障害宙域</h3><p>PX歪星は未知惑星ではなく、<b>既知の天体</b>である。長周期彗星で、長半径40 AU・離心率0.95、近日点2 AU・遠日点78 AU。その軌道にまつわる障害宙域であり、本編側で扱われる異常の区画。</p></div>
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="h-top">
-    <h2 id="h-top">背景資料 — 32候補から見た最有力の8候補<span class="en">BACKGROUND: TOP PICKS</span></h2>
-    <p class="sec-lede">「重力地図・隠蔽・長距離の運動エネルギー／レーザー射撃」が要の設定で、戦闘の進み方そのものを変える順。背景を変えるだけの候補は下の全カタログとランキングに回してある。</p>
-    <div class="topgrid" id="topgrid"></div>
-  </section>
-
-  <section class="wrap" aria-labelledby="h-legend">
-    <h2 id="h-legend">読み方<span class="en">HOW TO READ</span></h2>
-    <div class="legend">
-      <div><b>K</b>長距離・高精度の運動エネルギー兵器（マスドライバー）</div>
-      <div><b>M</b>ミサイル</div>
-      <div><b>T</b>ステルス魚雷</div>
-      <div><b>L</b>光学／レーザー兵器、レーザー通信・照準</div>
-      <div><b>F</b>有人艦載機がスレーブドローンを指揮する編隊</div>
-      <div><b>G</b>機動・重力・スイングバイ</div>
-      <div><b>Stay</b>艦隊が現実的に留まって戦える期間</div>
-      <div><b>確度</b>確立＝観測・理論で確立／提案＝存在が予測・候補段階／推測＝フィクションのみ</div>
-    </div>
-  </section>
-
-  <div class="controls" role="region" aria-label="候補の絞り込み">
-    <div class="wrap">
-      <div class="row">
-        <input type="search" id="q" placeholder="候補名・キーワードで検索（例：レンズ、隠蔽、スイングバイ）" aria-label="候補を検索" />
-        <select id="plaus" aria-label="確度で絞り込む">
-          <option value="">確度：すべて</option>
-          <option value="est">確立した天体物理</option>
-          <option value="prop">提案・未確認を含む</option>
-          <option value="spec">推測／フィクションのみ</option>
-        </select>
-        <select id="sort" aria-label="並び替え">
-          <option value="rank">並び：独自性ランキング順</option>
-          <option value="fam">並び：系統順</option>
-        </select>
-      </div>
-      <div class="chips" id="famchips" role="group" aria-label="系統で絞り込む"></div>
-      <p class="countline" id="countline"></p>
-    </div>
-  </div>
-
-  <section class="wrap" aria-labelledby="h-all" style="padding-top:22px">
-    <h2 id="h-all">背景資料 — 全カタログ（32候補）<span class="en">BACKGROUND: ALL CANDIDATES</span></h2>
-    <p class="sec-lede">上の3グループ整理の土台になった調査資料。本編の主軸は3グループに移したが、このカタログは背景資料として削除せず残す。各カードの「兵装への影響」を開くと、K／M／T／L／F／Gへの効き方、滞在可能期間、出典リンクが見られる。数値はすべて出典付きの実測・理論値で、戦闘への帰結はそれらからの推論として書かれている（戦闘効果そのものを定量化した出典は存在しない）。</p>
-    <div id="catalog"></div>
-    <div class="empty" id="empty">条件に合う候補がありません。検索語か絞り込みを変えてみてください。</div>
-  </section>
-
-  <section class="wrap" aria-labelledby="h-rank">
-    <h2 id="h-rank">戦術的独自性ランキング<span class="en">RANKING</span></h2>
-    <p class="sec-lede">基準は「センサー、各兵装、機動、戦う理由のすべてを変えるか、それとも見た目だけか」。星の数はリサーチ資料の評価そのまま。宇宙ひもとワームホールは新規性は高いが使い捨て級のため、資料では別枠（★★☆☆☆*）扱い。</p>
-    <div class="ranklist" id="ranklist"></div>
-  </section>
-
-  <section class="wrap" aria-labelledby="h-camp">
-    <h2 id="h-camp">最初のキャンペーンへの推奨セット<span class="en">RECOMMENDED SLATE</span></h2>
-    <p class="sec-lede"><strong>旧案：</strong>この推奨キャンペーン7stageは、現行の戦役ストーリー構成（フェーズ＋8段エンディング）とは対応していない。多様さと、この設定のドクトリン（重力地図・隠蔽・長距離射撃）への適合で組まれた資料側の提案として残す。マグネターは単発のハザード宙域として、局所バブル内部は「公平な決闘場」の基準として添える。</p>
-    <div class="steps">
-      <div class="step"><div class="n">STAGE 1</div><h3>ボーク・グロビュール</h3><p>隠蔽とパーセク越しの狙撃。カタログの入門編。</p></div>
-      <div class="step"><div class="n">STAGE 2</div><h3>暗黒物質サブハロー</h3><p>重力地図そのものを奪い合う決闘。</p></div>
-      <div class="step"><div class="n">STAGE 3</div><h3>重力レンズ焦点線</h3><p>情報のチョークポイントをめぐる線上の戦い。</p></div>
-      <div class="step"><div class="n">STAGE 4</div><h3>階層三重星系</h3><p>暦（軌道位相）とスイングバイの時刻表の争奪。</p></div>
-      <div class="step"><div class="n">STAGE 5</div><h3>誘発された潮汐破壊</h3><p>期限付きの遠征。戦域そのものが途中で型を変える。</p></div>
-      <div class="step"><div class="n">STAGE 6</div><h3>球状星団コア</h3><p>長距離狙撃ドクトリンが通用しない避難先。</p></div>
-      <div class="step"><div class="n">STAGE 7</div><h3>加速器ノード包囲戦</h3><p>破壊ではなく「ずらし」で勝つ精密作戦。</p></div>
-    </div>
-  </section>
-
-  <section class="wrap" aria-labelledby="h-notes">
-    <h2 id="h-notes">重複・陳腐化の警告と、未解決事項<span class="en">FLAGS &amp; OPEN QUESTIONS</span></h2>
-    <div class="twocol">
-      <div class="note">
-        <h3>似すぎている候補（統合するか、違いを明示する）</h3>
-        <ul>
-          <li><b>スーパーバブルの内部 ≈ 局所バブル内部</b>——「壁」と「内部」の一系統として扱う。</li>
-          <li><b>フェルミ・バブル ≈ 銀河面の上下</b>——どちらも「銀河面の上の空のハロー」。</li>
-          <li><b>降着ブラックホール／暗いブラックホール／IMBH</b>は「同じ天体の3つの摂食状態」。別々の見せ場にするより、暗い穴に質量が落ちて降着型に変わるキャンペーンの弧として使うほうが生きる。</li>
-          <li><b>散開星団 vs 球状星団</b>——疎で明るいか、密で暗いコアか。</li>
-          <li><b>時空の傷</b>は暗黒物質サブハローの劣化複写。避けるか、ホラーとして一度だけ。</li>
-          <li><b>使い古し注意</b>：ワームホール、「星雲に隠れる」（パーセク尺度＋電波の漏れを守らない場合）、密な小惑星フィールド（物理的に誤り）、銀河中心での最終決戦、マグネターがAU距離で艦隊を焼く描写（r<sup>-3</sup> に反する）。</li>
-        </ul>
-      </div>
-      <div class="note">
-        <h3>確認できていないこと</h3>
-        <ul>
-          <li>数値は2026-12-10にウェブ索引で読んだ出典の記載そのままで、原論文を直接開いての再検証はしていない。出典間で食い違う値（局所バブルの密度 0.01 と 0.05 atoms/cm³、Sgr A* の質量 4.0 と 4.6×10<sup>6</sup> M<sub>☉</sub>）は両方を併記した。</li>
-          <li><b>星間天体と浮遊惑星の密度は誤差が非常に大きい</b>（浮遊惑星は恒星1個あたり21個、1σで8〜44個）。各候補は範囲の下限でも成り立つように書かれている。</li>
-          <li><b>IMBHの候補はNASA自身が「決定的でなく、代替理論を排除しない」と明記</b>。星を持たないサブハローも、個別に確認されたものはまだない。どちらも「確立」ではなく「提案・未確認」と表示した。</li>
-          <li>戦闘への影響を直接定量化した出典は探しても見つからなかった。兵装への帰結はすべて、出典のある物理パラメータからの推論（分析）として読むこと。</li>
-        </ul>
-      </div>
+  <section class="wrap" aria-labelledby="h-hold">
+    <h2 id="h-hold">保留候補（削除判断待ち）<span class="en">ON HOLD</span></h2>
+    <p class="sec-lede">以下5件は、本人提示との関係が判断しにくいため削除せず残したもの。いずれも<strong>格付けは未決定</strong>で、採用された設定でも、削除が決まった候補でもない。ただし異常重力宙域については、起源だけは自然発生で確定している（2026-12-15決定）。</p>
+    <div class="zones">
+      <article class="zone">
+        <div class="zhead"><span class="badge warn">保留・格付け未決定</span><span class="badge est">起源は自然発生で確定</span></div>
+        <h3>異常重力宙域（自然発生）</h3>
+        <p class="hold-origin"><strong>起源は自然発生で確定（2026-12-15決定）。オルド・スパティー製ではない。</strong>ただし対オルド・スパティー戦役（エンディング「企業連邦の天敵」）では、オルド・スパティーによって制御されている可能性を残す。</p>
+        <p>重力地図が外からは測量できない形で間違っている宙域として置かれた候補。慣性測定と重力測定が食い違い、マスドライバーの射撃解には経路長とともに育つ系統誤差が入り、レーザー測距は矛盾した距離を返す。両艦隊とも火器管制が劣化した状態で入り、局所センシングによる近距離戦を強いられる。科学的根拠は弱く、作中の誰も理解していないミステリー／ホラーの宙域として一度だけ使う、という評価が付いていた。</p>
+      </article>
+      <article class="zone">
+        <div class="zhead"><span class="badge warn">保留・格付け未決定</span></div>
+        <h3>星系コンプレックス粒子加速器ノード</h3>
+        <p>加速器そのものと、Bの「一区間・ノード周辺」という型、付随節の恒星風との組み合わせは本編側に残してある。ここで保留しているのは、ノード単独を独立した戦闘宙域候補として扱うかどうかである。価値は整列とノード星マグネターの磁場操作の維持にあり、わずかな「ずらし」で多角形流路のビームを散らせるため、破壊ではなく無傷での鹵獲や拒否が勝利条件になる包囲戦の候補。</p>
+      </article>
+      <article class="zone">
+        <div class="zhead"><span class="badge warn">保留・格付け未決定</span></div>
+        <h3>マグネター</h3>
+        <p>加速器ノード星としてのマグネターは設定側にある。ここで保留しているのは、単独の戦闘宙域としての扱いである。磁場は r<sup>-3</sup> で減るため効くのは近距離だけで、AU距離で艦隊を打つのは巨大フレアの放射である（2004年のフレアは約50,000光年先の地球の電離圏を乱した）。フレアの瞬間の姿勢で勝敗が決まる「ロシアンルーレット包囲時計」型の候補で、フレアの誘発は推測。</p>
+      </article>
+      <article class="zone">
+        <div class="zhead"><span class="badge warn">保留・格付け未決定</span></div>
+        <h3>パルサー＋パルサー風星雲</h3>
+        <p>A3のFTL航行用マーカー網とは別に、天然のパルサーを戦域とする候補。予測可能で掃引する広帯域パルスが「メトロノーム・ジャマー」となり、両陣営ともパルス間の静かな時間に通信・射撃を組み、パルス列を共有時計にできる。パルサー風の終端衝撃波（約0.1 pc）は測量可能な「柔らかい壁」になり、航法ビーコンとしての価値も争点になる。</p>
+      </article>
+      <article class="zone">
+        <div class="zhead"><span class="badge warn">保留・格付け未決定</span></div>
+        <h3>降着円盤ブラックホール／マイクロクエーサー</h3>
+        <p>A4の超大質量ブラックホールジェット近傍とは規模の違う、恒星質量級の降着ブラックホールを戦域とする候補。降着円盤はX線・紫外・可視の灯台であると同時に、小さい半径では弾丸を蒸発させる実在の盾にもなり、秒〜日スケールの明滅が内側を交互に晒し影にするストロボになる。ジェットの軸は横切れない相対論的粒子ビームの環境で、深くコンパクトな重力井戸は天然のスイングバイ源にもなる。</p>
+      </article>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>出典：各候補カード末尾のリンク（いずれも2026-12-10にウェブ索引経由で参照）。主要な出典一覧はカード内に分散して掲載した。表紙イラストはこの資料のための生成イラストで、実在の天体写真ではない。</p>
-    <p>位置づけ：本編は「本人が挙げた4種（特殊宙域）／それぞれの星系もしくは艦隊の領域の一部／B-24恒星系」の3グループでまとめた。4種とBグループの型・候補例は、宙域としての採用はいずれも<strong>未決定</strong>で、決定した設定として書いていない。例外は決定済みの仕組みで、長距離跳躍艦（別称：戦略跳躍艦。空間切り取りによる艦隊ごとの転移、オルド管制と随伴権利、境界をまたぐと切断される等）はA3とBの「跳躍艦の集合宙域と出現宙域」の前提として使っている。短距離跳躍艦（別称：戦術跳躍艦）は艦体だけが転移対象で切断は起きず、戦略級とは書き分けている。「オルドの粒子加速器×恒星風」の節は本人の着想に基づく<strong>検討案</strong>で、モード・使用実績・射程はいずれも未決定。もうひとつの例外が重金属核の投入機序（Qドライバーの主産業、深縦陣による初期焦点へのロッド射出と加熱・溶接、失敗・不測の事態では廃棄宙域へ破棄）で、A2と「重金属核の投入機序」の節に決定済みとして書いた。後半の32候補カタログは調査の背景資料であり、その候補もすべて未決定のブレインストーミング。</p>
+    <p>位置づけ：本編は「本人が挙げた4種（特殊宙域）／それぞれの星系もしくは艦隊の領域の一部／B-24恒星系」の3グループでまとめた。2026-12-15の決定により、本人が提示したもの以外は一旦削除し、背景候補カタログとその再掲節（最有力候補・ランキング・推奨キャンペーン）は残していない。本人提示との関係が判断しにくい5件は「保留候補（削除判断待ち）」として残し、格付けは未決定のままである。異常重力宙域については起源は自然発生で確定し、対オルド・スパティー戦役では制御されている可能性を残す。D管理文明（跡地）はBグループに戦闘宙域候補として追加し、管理主体・立入可否・保全・封鎖・再利用の方針・残存物の扱いなど詳細は未決定とした。</p>
+    <p>4種とBグループの型・候補例は、宙域としての採用はいずれも<strong>未決定</strong>で、決定した設定として書いていない。例外は決定済みの仕組みで、長距離跳躍艦（別称：戦略跳躍艦。空間切り取りによる艦隊ごとの転移、オルド管制と随伴権利、境界をまたぐと切断される等）はA3とBの「跳躍艦の集合宙域と出現宙域」の前提として使っている。A3のFTL航行用マーカー網については、製造（ワが中継ステーションと戦略跳躍艦用マーカーを製造する）は決定済み、管制運用は未決定として二段書きで区別した。短距離跳躍艦（別称：戦術跳躍艦）は艦体だけが転移対象で切断は起きず、戦略級とは書き分けている。「オルドの星系コンプレックス粒子加速器×恒星風」の節は本人の着想に基づく<strong>検討案</strong>で、モード・使用実績・射程はいずれも未決定。もうひとつの例外が重金属核の投入機序（Qドライバーの主産業、深縦陣による焦点へのロッド射出と加熱・溶接、失敗・不測の事態では廃棄宙域へ破棄）で、A2と「重金属核の投入機序」の節に決定済みとして書いた。表紙イラストはこの資料のための生成イラストで、実在の天体写真ではない。</p>
   </div>
 </footer>
-<script>
-"use strict";
-var FAMS = [
-  {id:"f1", no:"系統 1", name:"星間物質構造", en:"INTERSTELLAR MEDIUM"},
-  {id:"f2", no:"系統 2", name:"孤立コンパクト天体", en:"ISOLATED COMPACT OBJECTS"},
-  {id:"f3", no:"系統 3", name:"多重星・高密度環境", en:"MULTI-STAR & DENSE"},
-  {id:"f4", no:"系統 4", name:"小天体・自由浮遊天体", en:"SMALL BODIES & FREE-FLOATING"},
-  {id:"f5", no:"系統 5", name:"推測的・人工的環境", en:"SPECULATIVE / ENGINEERED"},
-  {id:"f6", no:"系統 6", name:"銀河地理", en:"GALACTIC GEOGRAPHY"}
-];
-var PLAUS = { est:"確立", prop:"提案・未確認", spec:"推測のみ" };
-var C = [
-/* ---------------- 系統1 ---------------- */
-{id:"bok", fam:"f1", rank:6, stars:4, top:4, name:"ボーク・グロビュール／巨大分子雲コア", en:"BOK GLOBULE / GMC DENSE CORE", plaus:"est",
- scale:"<b>実体：</b>巨大分子雲は直径20〜50 pc、10⁵〜10⁶ M☉、バルク密度 n(H₂)〜100〜300 cm⁻³、コアでは〜10⁷ cm⁻³。ボーク・グロビュールはその小型・孤立版で直径0.1〜1.0 pc、2〜50 M☉、中心密度10⁴〜10⁶ cm⁻³、内部温度8〜15 K、可視減光 A<sub>V</sub>≈10〜&gt;50等級——光学では真っ黒だが電波・遠赤外では透ける。バーナード68は直径約0.5光年、約2 M☉、中心密度〜2.5×10⁵ cm⁻³。",
- combat:"カタログ中で最も物理的に正当な隠蔽。光学・赤外ではグロビュールを横切って何も見えず、冷たい（10 K）背景は停止した冷たい魚雷や弾丸を隠すのに最適。ただし電波・遠赤外・重力センサーは効くので、根気強い電波測量には隠れきれない。0.5 pcを横切る射撃は 0.01c で約50年、0.1c でも約5年かかるため、Kの狙う先は自由機動する艦ではなく軌道と固定点になる。",
- w:{K:"ガスには影響されない。問題は目標位置そのもの", M:"能動シーカーで中に入って局所探索できる、ここでは最良の兵装", T:"最適。内部から冷たいまま発射し、弾道弧で外へ出る。影を出るまで見えない", L:"グロビュール越しは無効、内部の局所距離では優秀。端での高出力射撃は塵の散乱で淡く光って経路が漏れる", F:"戦艦を入れずに中を見る唯一の手段。ドローンリレーで通信の影も解ける", G:"重力は無視できる（数〜50 M☉が1 pcに拡散）。軌道力学に縛られない自由な3次元機動——それ自体が珍しい"},
- stay:"数か月〜数年（物理的危険はほぼなし）",
- obj:"<b>戦う理由：</b>隠蔽そのもの。予備艦隊、魚雷の弾薬庫、見られてはいけない造船所の保管庫。既知の航路で雲のそばを通らざるを得ない艦隊への待ち伏せ。",
- flag:"陳腐化警告：「星雲に隠れる」はSF最大の定番。パーセク尺度と電波の漏れを守って初めて救済される。出口ベクトルは少なく、機雷・監視されうるのが戦略的な弱み。",
- src:[["Bok globule parameters — CRV Science","https://crvscience.com/wiki/bok-globule"],["GMC table (Williams)","http://psychogeeks.com/uploads/2007/04/p-het611-cwilliams.pdf"]]},
-{id:"snr", fam:"f1", rank:21, stars:2, name:"超新星残骸＋パルサー風星雲", en:"SUPERNOVA REMNANT + PWN", plaus:"est",
- scale:"<b>実体：</b>かに星雲は直径11光年（3.4 pc）、約1,500 km/sで膨張中。フィラメントは11,000〜18,000 K、密度約1,300個/cm³、噴出物の質量約1〜5 M☉。中心パルサーは毎秒30.2回転。古い残骸は数十 pcに広がって薄れる。",
- combat:"ボーク・グロビュールの正反対——暗いのではなく「うるさい」。シンクロトロンと輝線で全帯域の背景が上がり、受動探知のコントラストが落ちる。膨張するフィラメント（0.005c）は動く地形で、停泊地自体が流される。熱く明るく動く塊の中ではデコイが無料で手に入る。",
- w:{K:"フィラメント塊の横断は質量としては無視できるが、相対論的弾丸には塵一粒でも衝突の危険になる。防御側は噴出物と区別できない追加デブリを撒ける", M:"シーカーは熱く動くレーダー反射塊から目標を選び分ける必要がある／ Tも同じ", T:"同左——囮が無料", L:"散乱・吸収は控えめ。本当の問題はパルサー方向を見る照準センサーのグレア", F:"中心付近で放射線量を受ける。膨張流は軽い機体を恒常的に外へ押す「風」", G:"中性子星以外、中心重力は無視できる"},
- stay:"外縁で数日〜数週間、深部で数時間〜数日（重遮蔽なしの場合）",
- obj:"<b>戦う理由：</b>回収。爆発したばかりの星が重元素（鉄など）を採取可能なガスとしてばら撒いた直後の現場。ほかの場所での戦闘後に接触を断つ「ノイズの幕」にもなる。",
- flag:"景色としてはやや定番。膨張とグレア／デコイの性質を使って初めて個性になる。",
- src:[["Crab Nebula — Wikipedia（NASA/ESAデータの要約）","https://en.wikipedia.org/wiki/Crab_Nebula"]]},
-{id:"pn", fam:"f1", rank:28, stars:1, name:"惑星状星雲", en:"PLANETARY NEBULA", plaus:"est",
- scale:"<b>実体：</b>死にゆく0.8〜8 M☉の星が放出した電離ガスの殻。膨張20〜30 km/s、局所電子密度10^2.8〜10^4.6 cm⁻³、寿命は数万年程度、中心星は最大約100,000 K（NGC 7009の中心星は約82,000 K）。",
- combat:"正直に言って小さい。殻は薄すぎて戦闘距離では何も隠せず、遅すぎて地形にもならず、中心の白色矮星の強い紫外線はセンサーと材料への「迷惑」（蛍光・帯電・光学劣化）止まり。唯一の戦術的性質は形状——多くが双極／トーラス型で、明るい軸と影になる腰部を持つ非等方な戦域になる。",
- w:{K:"ほぼ通常／ M・T・Fもほぼ通常", M:"ほぼ通常", T:"ほぼ通常", L:"中心星方向への照準が劣化する", F:"ほぼ通常", G:"約1 M☉の点質量で通常"},
- stay:"長期間",
- obj:"<b>戦う理由：</b>弱い。炭素・窒素・s過程元素を含む殻の採掘、中心の白色矮星を航法ビーコンにする程度。",
- flag:"資料の判定は「低ランク：ほぼ装飾」。大きな戦闘の舞台にしないこと。",
- src:[["Planetary nebulae — arXiv:2209.09052","https://arxiv.org/pdf/2209.09052"]]},
-{id:"bubble", fam:"f1", rank:17, stars:2, name:"恒星風バブル／スーパーバブルの殻", en:"STELLAR-WIND BUBBLE / SUPERBUBBLE WALL", plaus:"est",
- scale:"<b>実体：</b>OBアソシエーションの恒星風と相次ぐ超新星が吹き広げた、直径約100 pc級の空洞。オリオン–エリダヌスは直径約300 pc、12 Myrに10〜20回の超新星、放出エネルギー &gt;10⁵² erg、掃き寄せられた殻は約10⁵ M☉、全体の膨張約20 km/s、縁の磁場3〜15 μG。内部は高温（10⁶ K）で極端に薄いX線ガス。",
- combat:"戦域は内部ではなく「壁」。壁のすぐ内側の艦隊は外から光学・赤外で影になるが、壁自体がHα・赤外で光るため内側から見るとシルエットが浮く。壁を抜ける行為そのものがトリップワイヤーになる（密度の高い殻でのバウショック／加熱で検出可能）。",
- w:{K:"壁越しの射撃は数 pcの濃いガスを横切る。弾丸は止まらないが突入閃光が出て、相対論的弾丸の先端は侵食される", M:"壁の横断は検出可能な遷移＝天然の警戒線／ Tも同じ", T:"同左", L:"壁越しは劣化、内部ではクリーン", F:"壁の中の塊や分子雲小塊に潜める", G:"無視できる"},
- stay:"長期間（内部は穏やか。壁の衝撃面とOB星のそばは別）",
- obj:"<b>戦う理由：</b>国境・税関線。バブルが銀河面を突き破る少数の「吹き抜け」だけが、クリーンな内部と濃い円盤星間物質との間の交通路になる。",
- flag:"内部は局所バブル内部（1.5）と同一系統。「壁／内部」の一系統として扱う。",
- src:[["Superbubbles — IAEA INIS record","https://inis.iaea.org/records/dpca0-r7277"],["Orion–Eridanus — arXiv:2401.05623","https://arxiv.org/html/2401.05623v1"]]},
-{id:"localbubble", fam:"f1", rank:27, stars:1, name:"局所バブル内部（「開けた海」の原型）", en:"LOCAL BUBBLE INTERIOR", plaus:"est",
- scale:"<b>実体：</b>私たち自身のバブル。直径少なくとも300光年、中性水素密度約0.05 atoms/cm³（平均的な星間物質の約1/10。別推定では平均0.01 atoms/cm³）、ガス温度約10⁶ Kだが薄すぎて何もしない。過去10〜20 Myrの超新星で吹き広げられた。",
- combat:"「反・星雲」。センサー距離は最大、レーザー通信・照準は完璧、マスドライバーは数 pc散乱補正なしに真っ直ぐ飛ぶ。勝敗を決めるのは重力地図の精度、Δvの予算、火器管制の質だけ——だからこそ「隠蔽頼みの艦隊が戦うのを拒む場所」として、対照の戦域として価値がある。",
- w:{K:"教科書通りの性能／ M・T・L・F・Gすべて同じ", M:"教科書通り", T:"教科書通り", L:"教科書通り", F:"教科書通り", G:"教科書通り"},
- stay:"無制限",
- obj:"<b>戦う理由：</b>決闘場。あるいは両陣営のダイソン・インフラが隠れようのない開けた空間に置かれた首都圏。",
- flag:"独自性が低いのは設計通り。他の戦域との対照（基準）として使う。スーパーバブル内部と同一系統。",
- src:[["Local Bubble — Maricopa Open Astronomy","https://open.maricopa.edu/mccasth5p/?p=522"],["Interstellar matter around the Sun — UCF Astronomy","https://pressbooks.online.ucf.edu/astronomybc/chapter/20-6-interstellar-matter-around-the-sun/"]]},
-{id:"fermi", fam:"f1", rank:25, stars:1, name:"フェルミ・バブル／銀河ハローの噴出", en:"FERMI BUBBLES", plaus:"prop",
- scale:"<b>実体：</b>銀河中心の上下に立つ2つのガンマ線ローブ。各25,000光年の高さ、縁は鋭く、年齢は数 Myr程度。極めて高エネルギーの電子がガンマ線を出す。起源は中心の超大質量ブラックホールの過去の噴出（6〜9 Myr前の水素雲の「食事」）とも星形成バーストとも言われ、未確定。",
- combat:"スケールが問題であり本質——25,000光年のローブは戦場ではなく戦域（シアター）。中ではガンマ線・X線の背景が恒常的にあり、物質も重力の特徴も数千光年にわたって何もない。「銀河の上の砂漠」で殺すのは戦術ではなく兵站。",
- w:{K:"完璧に飛ぶ。隠れるものもスイングバイするものもない／ Lも同じ", M:"—", T:"ステルス自体は効く（冷たい魚雷はガンマ線で明るい背景でも熱・光学では暗い）。失敗するのは「誰かを見つけること」", L:"完璧に飛ぶ", F:"ドローン群は拡散して回収不能になる。現地で拾える資源がない", G:"使える重力源がない"},
- stay:"放射線量と完全な孤立を払えば長期",
- obj:"<b>戦う理由：</b>追放と戦略的深度。円盤を完全に避けて銀河中心を越えるルート。「何もない」から誰も見に来ない場所への艦隊の隠匿——代償は線量と孤立。",
- flag:"構造は確立、起源は提案・未確認。戦術的には弱く戦略的に個性的。銀河面の上下（6.2）と重なるので使用時は統合する。",
- src:[["Blowing bubbles in the gamma-ray sky — NASA Science","https://science.nasa.gov/universe/stories/quick-reads/blowing-bubbles-in-the-gamma-ray-sky"],["Fermi bubbles — NASA SVS","https://svs.gsfc.nasa.gov/10688"]]},
-{id:"magstream", fam:"f1", rank:15, stars:3, name:"マゼラン・ストリーム／ブリッジ", en:"MAGELLANIC STREAM", plaus:"est",
- scale:"<b>実体：</b>マゼラン雲から引き剥がされたガスのフィラメント。空に100°×10°、中性水素約2×10⁸ M☉（電離ガス込みで約10⁹ M☉）、沿った速度勾配700 km/s、二重フィラメント構造。ストリーム＋リーディングアーム全体は約200°、検出可能な長さ約100 kpc。",
- combat:"ハローの中の「川」。長く狭く動くガスの回廊で、速度場が組み込まれている——流れに乗れば Δv が無料で、逆らえば高くつく。流れに沿った射撃は予測可能なシアを射撃解に入れる必要があり、フィラメントを横切る射撃は濃淡の帯を抜けるたびに閃光を出す。21 cmで電波的に明るい背景は、電波で静かな艦を隠し、うるさい艦を晒す。",
- w:{K:"流れ方向はシア込みの解が必要。フィラメント横断は帯ごとの突入閃光", M:"流れに乗れる／ Tも同じ——上流で放てばストリーム自身の速度で届く。安く、遅く、否認可能", T:"同左", L:"ほぼクリーン（ハローの密度は微小）", F:"濃い小雲塊に停泊できる（実在の質量と採取できるガスがある）", G:"ストリーム自身の重力は無視でき、銀河ハローの重力が支配的。軌道周期は10⁸年で、「位置」は選ぶものではなく受け継ぐもの"},
- stay:"長期（銀河軌道上）",
- obj:"<b>戦う理由：</b>補給の大動脈。銀河へ落下中の約10⁹ M☉の水素は、恒星間スケールの核融合燃料／反応質量。親銀河と衛星矮小銀河を結ぶ唯一の「道路」でもある。",
- flag:"彗星迎撃域とは別物——これは局所の小天体フィールドではなく銀河スケールの兵站の川。",
- src:[["Magellanic Stream — arXiv:astro-ph/0209127","https://arxiv.org/pdf/astro-ph/0209127"],["Lockman, Magellanic Stream — NED/IPAC","https://ned.ipac.caltech.edu/level5/March17/Lockman/Lockman4.html"]]},
-/* ---------------- 系統2 ---------------- */
-{id:"acbh", fam:"f2", rank:9, stars:3, name:"降着円盤ブラックホール／マイクロクエーサー", en:"ACCRETING BLACK HOLE + JETS", plaus:"est",
- scale:"<b>実体：</b>降着は重力を光に変え、効率 η≈0.057（非回転、ISCOは 6GM/c²）、回転する穴ではさらに高い。定常出力の上限はエディントン光度 L_Edd≈1.26×10³⁸ (M/M☉) erg/s——10 M☉の穴は数 km〜AUの円盤からX線で10⁵個の太陽を上回りうる。マイクロクエーサー状態では相対論的ジェットを出す。",
- combat:"円盤は灯台——X線・紫外・可視では誰も隠れられず、秒〜日スケールの明滅が内側を交互に晒し影にするストロボになる。そして円盤は実在の盾でもある：小さい半径で円盤面を横切る弾丸は濃い高温プラズマに当たって蒸発する。ジェットの軸はどの艦も自ら横切らない相対論的粒子ビームの環境。",
- w:{K:"円盤が盾になる。数シュバルツシルト半径（1 M☉あたり r_s≈3 km）以内の通過でのみ強い重力場の偏向が要る——AU距離ではニュートン的で控えめ", M:"円盤方向を見るシーカーは眩惑され、近距離ではプラズマ環境が終末誘導を壊す", T:"最適な接近は「円盤面内・穴の背後から」。円盤が反対側から魚雷を隠し、穴がその痕跡をレンズする", L:"円盤／ジェット軸を横切る場合を除き優秀", F:"円盤の放射圏内ではドローンはすぐ死ぬ。「グレア半径」の外で使う", G:"この系統で最良の天然スイングバイ。深くコンパクトな井戸で近点でのオーベルト的加速が効き、円盤の質量は無視できるので井戸はきれいな点質量"},
- stay:"数十 AUでは無期限、円盤すれすれでは数時間（X線フラックスは r⁻² で減る）",
- obj:"<b>戦う理由：</b>動力。降着する穴は出来合いの10³⁸ erg/s級発電所で、ジェットもK2.5文明なら利用しているはず。加速器ノードに「給餌」できる唯一の天然の源でもある（5.5参照）。",
- flag:"「ブラックホールでの戦い」は定番に近いが、円盤＝盾＋明滅ストロボ＋ジェット軸の形状で救済される。",
- src:[["AGN: Eddington / ISCO / efficiency — CoursesHub","https://courseshub.world/astrophysics/part3/active-galactic-nuclei"],["Black hole spectra (UMD slides)","https://pages.astro.umd.edu/~richard/ASTR480/Black_Hole_Spectra.pdf"]]},
-{id:"imbh", fam:"f2", rank:13, stars:3, name:"中間質量ブラックホール（IMBH）", en:"INTERMEDIATE-MASS BLACK HOLE", plaus:"prop",
- scale:"<b>実体：</b>100〜100,000 M☉と定義される。候補はいずれも決定的でない：M4の中心にある可能性のある約800 M☉の天体、異常に速い7つの中心星から推定されたオメガ・ケンタウリの少なくとも8,200 M☉（最大50,000）の候補。NASAはこれらの発見が「いまだ決定的ではなく、代替理論を排除しない」と明記している。",
- combat:"2.1と2.3の間の戦術的なスイートスポット。影響圏は約 pc 規模で戦場全体を編成し、レンズ効果は強く、スイングバイは km/s〜相対論的な Δv を与える——それでいて降着していなければ暗い。「数十 AUにいれば無視できる」相手ではなく、かといって銀河中心ほど固定でもない。動かし、給餌し、包囲できる重さで、K2.5文明なら加速器の部品として所有しうる。",
- w:{K:"井戸を横切る長距離射撃には完全な相対論的補正が要る——重力地図の決闘。井戸をより良く測量した側が当てる", M:"すべてに無料で静かな Δv 源がつき、接近経路が防御側の視線から曲げられる／ T・Fも同じ", T:"同左", L:"井戸の測量精度がそのまま命中精度になる", F:"同左", G:"戦場規模のスイングバイ源"},
- stay:"長期（包囲戦が成立する）",
- obj:"<b>戦う理由：</b>穴そのもの。その宙域で最も重い可動資産であり、交換に数世紀かかる出来合いの加速器／スイングバイ・コア。",
- flag:"確度は「提案・未確認」（このクラスの存在自体は強く予想されるが個別候補は論争中）。両陣営が質量を違って見積もっている天体をめぐる戦い、という筋に最適。",
- src:[["NASA's Hubble hunts for intermediate-sized black hole — NASA","https://science.nasa.gov/missions/hubble/nasas-hubble-hunts-for-intermediate-sized-black-hole-close-to-home/"]]},
-{id:"darkbh", fam:"f2", rank:3, stars:4, top:3, name:"孤立した暗い恒星ブラックホール（降着なし）", en:"ISOLATED DARK STELLAR BLACK HOLE", plaus:"est",
- scale:"<b>実体：</b>恒星ブラックホールの大半は伴星も降着する物もなく、実質何も放射しない。見つける手段は背景星の重力マイクロレンズ／位置天文学的な揺れだけ（集団としての存在は確立、個別には見つけにくい）。",
- combat:"カタログで最も純粋な「重力だけの戦域」。見るものは何もなく、戦域はその効果で発見される——解から外れて届く弾丸、曲がるレーザーリンク、カーブする魚雷。穴を密かに測量した艦隊は、全員の直線に「秘密の曲がり」を所有する。防御側はレンズの影（直線射撃が逸らされる場所）に座り、事前計算した曲線解で撃ち返せる。",
- w:{K:"防御側はレンズ影に座り、曲線解で撃ち返せる。攻撃側の直線解は外れる", M:"—", T:"待ち伏せに理想的。見えない質量のまわりを音もなくスイングバイし、艦のいない方向から届く", L:"レーザー通信・照準の曲がりは近接通過でのみ測れるが、恒星間基線ではマイクロレンズ増光が背後を横切る信号を裏切り／増幅する", F:"ドローン格子こそが戦時の井戸の測量手段", G:"すべてが重力。危険は穴自体への衝突と数 r_s（km級）以内の潮汐域だけ——コンパクト天体で最も安全な戦域"},
- stay:"無制限",
- obj:"<b>戦う理由：</b>秘密。相手の海図に存在しない場所での会合、備蓄、聴取ポスト。",
- flag:"トップ級。2.1と混同しないこと——光も円盤もジェットもない。ここでの「軍事的な測量」がフィクションの層。",
- src:[["検出法は浮遊惑星と共通のマイクロレンズ法 — Space.com, Rogue planets guide","https://www.space.com/rogue-planets-guide"]]},
-{id:"pulsar", fam:"f2", rank:10, stars:3, name:"パルサー＋パルサー風星雲（非マグネター）", en:"PULSAR + PWN", plaus:"est",
- scale:"<b>実体：</b>回転する中性子星（約1.4 M☉、直径約20〜30 km）。スピンダウン出力 Ė は10³⁵〜10³⁹ erg/s（かに星雲は4.6×10³⁸ erg/s）に達し、相対論的な電子・陽電子の風として運ばれ、約0.1 pc先の終端衝撃波で止まってシンクロトロン星雲を膨らませる。ビームは灯台のように掃引する（かに星雲33 ms、遅いものは秒単位）。",
- combat:"パルサーは「メトロノーム・ジャマー」——予測可能で、掃引する広帯域パルス。両陣営とも予定を組める：パルス間の静かな時間にレーザーを撃ち通信し、送信をパルスの中に隠し、パルス列を斉射の共有時計にする。この予測可能性は唯一無二で、他のどの戦域も両艦隊に無料で妨害不可能なナノ秒級の時計を与えない。",
- w:{K:"影響を受けない——電磁が点滅する環境で信頼できる兵装になる", M:"誘導はパルス耐性かパルス中は慣性のみ。魚雷はパルスの前面に合わせて滑空させれば、防御側の能動センサーが空白の間に届く／ Tも同じ", T:"同左", L:"パルスの山では劣化、谷間では完璧——レーザーの決闘が「律動的」になる", F:"ドローンは累積線量を受ける。風の終端衝撃波（約0.1 pc）は実在の測量可能な「柔らかい壁」", G:"中性子星の井戸は深いがコンパクト。スイングバイは速く危険（潮汐・放射線の限界）"},
- stay:"星雲の距離で数日〜数週間、それより内側では短くなる（放射線量が時計）",
- obj:"<b>戦う理由：</b>時計そのもの／銀河級の価値を持つ航法ビーコン。加速器文明にとっては風が無料の相対論的粒子の源でもある。",
- flag:"マグネター（2.5）と区別すること：パルサーは規則的で利用可能、マグネターは不規則で破局的。",
- src:[["Pulsar wind nebulae review — Gaensler, arXiv:astro-ph/0211357","https://arxiv.org/html/astro-ph/0211357"],["Crab Nebula — Wikipedia","https://en.wikipedia.org/wiki/Crab_Nebula"]]},
-{id:"magnetar", fam:"f2", rank:8, stars:4, top:8, name:"マグネター", en:"MAGNETAR", plaus:"est",
- scale:"<b>実体：</b>磁場が最大10¹⁵ガウスの中性子星——地球の10¹⁵倍、通常の中性子星の約100倍。直径約10マイル、原型SGR 1806-20の表面は約1,800万°Fまで熱せられる。巨大フレア：2004年12月27日のフレアは &gt;10⁴⁶ erg（等方換算）、ピーク光度は0.2秒で約4×10⁴⁴ erg/s、衛星の検出器を飽和させ、約50,000光年先の地球の電離圏を乱した。こうしたフレアは1天体あたり約50年に1回程度。",
- combat:"2つの局面を混同するのが定番の誤り。（a）近距離（〜10⁵ km未満）：10⁶〜10⁹ Gの磁場が無遮蔽の電子機器を壊し、電流を誘導し、磁気センサーと磁気閉じ込め系を使えなくする。戦艦が自ら戦う場所ではなく、何かを「背後に隠す」拒否域。（b）フレア局面（AU〜光年）：数か月の前兆の後に0.2秒で来る、予測不能なセンサー／通信の暗転＋放射線パルスが両艦隊を打つ。勝敗は「フレアの瞬間の姿勢」で決まる。",
- w:{K:"すでに飛んでいる弾丸は弾道飛行で妨害不能——フレア後の1時間を制する／フレア中にレーザー決闘やドローン管制の途中だった側はFのスクリーンを即座に失う", M:"フレア中は完全自律でなければならない", T:"慣性誘導のものが有利", L:"最初の犠牲者で、復旧は最後（光学系と検出器の飽和）", F:"管制リンクが切れれば即座に失われる", G:"中性子星と同様"},
- stay:"AU距離ではフレアとフレアの間に無期限に滞在できるが、毎時わずかな確率で任務終了級の事象が来る——天然の「ロシアンルーレット包囲時計」",
- obj:"<b>戦う理由：</b>拒否。近距離の拒否域に重要資産を停める。あるいはフレアを待つ／誘発して（質量投下や地殻への応力——K2.5が起こすのは推測と明記すべき）退却や強襲の掩護にする。",
- flag:"天体とフレアは確立、誘発フレアは推測。r⁻³ の限界を無視した「何でも焼くマグネター」は陳腐化リスクが高い。",
- src:[["Magnetars — NASA Imagine the Universe","https://imagine.gsfc.nasa.gov/news/26oct98.html"],["Magnetar giant flare review — arXiv:astro-ph/0609595","https://arxiv.org/pdf/astro-ph/0609595"],["SGR 1806-20 flare — Nature abstract (PubMed)","https://pubmed.ncbi.nlm.nih.gov/15858567/?dopt=Abstract"]]},
-{id:"wd", fam:"f2", rank:14, stars:3, name:"孤立白色矮星＋破砕円盤", en:"WHITE DWARF + SHREDDER DISK", plaus:"est",
- scale:"<b>実体：</b>地球サイズ、典型的に約0.6 M☉（上限はチャンドラセカール限界1.44 M☉）、密度約10⁹ kg/m³（1 cm³あたり約1トン）、表面重力は地球の約10⁵倍。核融合はなく冷えていくだけ。多くの白色矮星は、潮汐で破砕された小惑星・惑星からなるコンパクトなデブリ円盤に「汚染」されている。",
- combat:"小さく硬く薄暗い戦域。井戸は恒星質量なのに天体は惑星サイズなので、表面から数地球半径の距離を数千 km/sで周回できる——通常の恒星系とは全く違うナイフファイトの回転木馬。破砕された惑星の円盤（約1 R☉以内）は、魚雷を隠し、その場でKの弾薬を採掘できる実在のデブリ帯。老いて冷えた白色矮星はほぼ暗黒だが、浮遊惑星と違って「着陸できる表面」がある。",
- w:{K:"現地のデブリが無料の弾薬になる。飛来するKは円盤に「受け止め」られうる", M:"—", T:"円盤の中に隠せる", L:"若い白色矮星は紫外で明るく、老いたものは暗い", F:"—", G:"縮退した表面すれすれでの極端なオーベルト加速。潮汐は武器になる——ロッシュ限界の内側へ曳航した敵の資産は破砕される"},
- stay:"老いた矮星なら無制限",
- obj:"<b>戦う理由：</b>破砕円盤の精錬済み金属（恒星が惑星系を丸ごと採掘してくれた状態）。静かで暗く重い、備蓄・基地の錨——浮遊惑星ではない錨として。",
- flag:"系統4の「白色矮星デブリ／汚染円盤」（4.4）はこの項目に統合済み：惑星系1個分の質量が、通常の恒星より小さい体積の中で砂利になっている、という規模感が要点。",
- src:[["White dwarf — Swinburne Cosmos","https://astronomy.swinburne.edu.au/cosmos/cosmos/W/white+dwarf"],["Dwarfs — NASA Imagine the Universe","https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html"]]},
-{id:"bd", fam:"f2", rank:31, stars:1, name:"黒色矮星", en:"BLACK DWARF", plaus:"spec",
- scale:"<b>実体：</b>理論上のみ——まだ存在しない。白色矮星が冷えて見えなくなった姿で、5 Kまで冷えるには約10¹⁵年かかり、宇宙年齢13.8 Gyrをはるかに超える。したがって天然の黒色矮星はまだ存在しないはずで、検出手段は重力だけになる。",
- combat:"存在すれば（あるいは作れば——K2.5文明が白色矮星を人工的に冷却／遮蔽する、ないし舞台が遠未来なら）2.6から光と円盤の輝きを引いたもの：太陽質量・地球サイズ・完全な黒。レーザーとレーダーを反射なく吸収する、究極のステルス「地形」。",
- w:{K:"—", M:"—", T:"—", L:"吸収されて反射しない", F:"—", G:"太陽質量の錨として通常"},
- stay:"無制限（存在すれば）",
- obj:"<b>戦う理由：</b>真に見えない基地の錨。",
- flag:"確度は推測／フィクションのみ。現在の宇宙では天然にはありえない——作中でも「人工物か異常」として明示すること。見つけたこと自体が「誰かが作った証拠」になる筋は使える。",
- src:[["Black dwarf — Wikipedia","https://en.wikipedia.org/wiki/Black_dwarf"]]}
-];
-</script>
-<script>
-"use strict";
-C = C.concat([
-/* ---------------- 系統3 ---------------- */
-{id:"triple", fam:"f3", rank:5, stars:4, top:6, name:"連星・階層三重星系", en:"BINARY & HIERARCHICAL TRIPLE", plaus:"est",
- scale:"<b>実体：</b>階層三重星系では内側と外側の軌道が永年時間スケールで角運動量を交換する。偏心コザイ–リドフ機構は離心率と傾斜角の大きな結合振動を駆動し、極端な離心率に達し、順行から逆行への反転（フリップ）を起こし、連星を合体にまで追い込める。三重星系はありふれていて、恒星系の約10%を占める。",
- combat:"軌道そのものが遅い武器になる唯一の戦域。艦隊の停泊軌道、魚雷の長い滞留軌道、加速器ノードの整列はすべて計算可能な周期で「呼吸」する——今の十年安全な位置は次の十年には衝突／露出の位置になり、両陣営とも予定表を知って「位相」を奪い合う。2つ（3つ）の動く井戸が連鎖スイングバイを与え、その窓は恒星の位相で開閉する。",
- w:{K:"連星を横切る長距離射撃は真に非ケプラー的な時間変動ポテンシャルで解く必要がある——暦（重力地図）の良い側が勝つ", M:"局所的にはほぼ通常だが、ランデブーと空母の回収は位相に固定される／ T・Fも同じ", T:"同左", L:"同左", F:"同左", G:"「潮汐の時刻表」——窓を逃した艦隊は数年待つ。偏心位相では恒星間距離が縮み、同じ軌道でも放射線・恒星風の環境が桁で変わる"},
- stay:"長期間。ただし「予定あり」",
- obj:"<b>戦う理由：</b>位相の支配。ラグランジュ的な窓／遷移の窓を握ること、敵に脱出を可能にする唯一のスイングバイ形状を拒むこと。",
- flag:"単独ブラックホールに比べてフィクションでの使用が少なく、重力地図設定への適合は非常に高い。",
- src:[["Kozai–Lidov review — Naoz, arXiv:1601.07175","https://ia601008.us.archive.org/4/items/arxiv-1601.07175/1601.07175.pdf"]]},
-{id:"opencl", fam:"f3", rank:18, stars:2, name:"散開星団／OBアソシエーション", en:"OPEN CLUSTER / OB ASSOCIATION", plaus:"est",
- scale:"<b>実体：</b>緩く若い集団。プレアデスは約1,000〜1,400個の星、総質量約800 M☉、コア半径約2 pc、潮汐半径約11.6 pc、年齢約125 Myrで、約250 Myrで溶ける。OBアソシエーションは激しい恒星風・紫外線と差し迫った超新星を持つ大質量星を加える。",
- combat:"「多太陽の群島」。数 pc以内に使える井戸と光源が数十個あるため、作戦は短い恒星間ホップ（数年ではなく数日〜数か月）で結ばれた小さな星系戦の連続になる。明るい星が複数あるので影の円錐とグレアの方向も複数あり、ほぼ常時、誰かのために自分を照らす星が背後にある。",
- w:{K:"射程は星団内スケールに圧縮され、光遅延は数分〜数時間——戦艦の火器管制が再び「海軍的」な感覚になる／ Lも同じ", M:"—", T:"—", L:"同左", F:"ついに艦載機／ドローンの短い脚で錨地間が届く戦域", G:"多数の井戸、短いホップ"},
- stay:"プレアデス型では長期。OB星の近くでは制限あり（メンバーの星はいずれ必ず超新星になる——戦略的な期限）",
- obj:"<b>戦う理由：</b>錨地・燃料・修理拠点の群島。天然の「島伝い」作戦地図。",
- flag:"球状星団（3.3）と感触は似るが、より若く疎で、暗い密なコアではなく明るい星が多い。",
- src:[["Pleiades (M45) — Cosmoscope","https://www.cosmoscope.space/m45"]]},
-{id:"glob", fam:"f3", rank:11, stars:3, name:"球状星団コア", en:"GLOBULAR CLUSTER CORE", plaus:"est",
- scale:"<b>実体：</b>数十 pcに10⁵〜10⁶個の古い星。平均約0.4個/pc³から、コアでは100〜1,000個/pc³へ（太陽近傍は0.14個/pc³）。典型的な星間距離は約1光年、コアでははるかに小さい。多くは中心にIMBHを持つ可能性がある（2.2参照）。",
- combat:"航行可能な中で最も密な戦域。星同士が1光年の一部しか離れていないため、すべての軌道が多体問題になり、恒星との遭遇が戦闘に関わる時間スケールで軌道を乱す——射撃解も隠れ場所も有効であり続けない、重力でできた恒常的な「戦争の霧」。空は全方向に明るく受動光学ステルスは効かないが、識別は難しい（推進プルームを隠す背景星が数千個）。",
- w:{K:"劣化する（解が失効する）——この設定の看板兵装を罰する唯一の戦域。弱い艦隊の避難先として価値がある", M:"栄える——短射程、局所誘導、錨地が多数／ Fも同じ", T:"星の影から星の影へ跳べる", L:"短くクリーンな線。ただし星が漂って線を横切る遮蔽が頻繁", F:"同左", G:"スイングバイは至る所にあるが混沌的——優れた操艦者／航法士の戦域"},
- stay:"長期間（艦隊の問題は衝突ではなく摂動。放射線は控えめ）",
- obj:"<b>戦う理由：</b>避難所／要塞。金属に乏しい古代の自足した政体の本拠。そして中心のIMBH（あれば）。",
- flag:"「対狙撃」の戦域として独自性は高い。IMBHの部分のみ「提案・未確認」。",
- src:[["What is a globular cluster — EarthSky","https://earthsky.org/astronomy-essentials/definition-what-is-a-globular-cluster/"]]},
-{id:"stellarstream", fam:"f3", rank:16, stars:3, name:"恒星ストリーム（破壊された矮小銀河の潮汐流）", en:"STELLAR STREAM", plaus:"est",
- scale:"<b>実体：</b>矮小銀河や星団から引き剥がされた星が、その軌道に沿って細く運動学的に冷たいリボン状に伸びたもの。いて座ストリームは天の川を巻き、遠点は後続側47.8 kpc・先行側102.5 kpc。モデルでは長さ約100万光年、約10⁸ M☉に達するストリームもある。",
- combat:"一次元の戦場。幅数百 pc・長さ数十 kpcのリボンの中で、すべてがほぼ同じ軌道と速度を共有する。流れ方向の相対速度は微小（km/s）なので遭遇は遅く長く不可避——共有軌道から這い出る（全 Δv を払う）以外に側面のない、単一路上の船団戦。流れに沿って見れば標的は濃い星列にシルエットになり、横切って見れば空のハローが背景になる。",
- w:{K:"流れ方向に優秀（共有運動が予測可能＝解が容易で、有効射程が巨大）", M:"交戦にはストリームの速度に合わせる必要があり、それが存在を告知する／ Fも同じ", T:"ストリームの中に播いて何年も一緒に漂わせられる——銀河軌道速度で動く機雷", L:"—", F:"同左", G:"ストリーム自身の重力は無視でき、銀河ハローポテンシャルでの歳差がゆっくりと道路をねじる。その歳差の測定は天文学者が暗黒ハローを「秤量」する実際の方法——ここでの戦闘はそのまま重力測量の決闘になる"},
- stay:"長期（銀河軌道上）",
- obj:"<b>戦う理由：</b>道路そのもの。ハローと衛星矮小銀河を結ぶ唯一の低 Δv ルート。そして道路上の要塞としての、生き残った矮小銀河の核（前駆天体のコア）。",
- flag:"マゼラン・ストリーム（1.7）とは別物：こちらは星＋暗黒物質で冷たく衝突がなく、貨物は燃料ではなく錨地。",
- src:[["Sagittarius stream — EurekAlert","https://www.eurekalert.org/news-releases/818867"],["Stream precession — MNRAS via CDS/SIMBAD","http://simbad.cds.unistra.fr/simbad/sim-ref?bibcode=2014MNRAS.437..116B&simbo=on"]]},
-{id:"galcentre", fam:"f3", rank:12, stars:3, name:"銀河中心＆中心分子雲帯（CMZ）", en:"GALACTIC CENTRE & CMZ", plaus:"est",
- scale:"<b>実体：</b>いて座A* は4〜4.6×10⁶ M☉。星同士は0.04〜0.4光年しか離れておらず（太陽近傍の最大10⁶倍の密度）、塵が可視光を10¹²倍に減光し、星は数千 km/sで穴のまわりを回り（追跡された星の近点は124 AU）、内側約200 pcに銀河の濃い分子ガスの約80%が、極端で乱流的で強く磁化した媒質の中にある。",
- combat:"系統2〜3の全部を最大にしたもの。超大質量スイングバイ（ヒルズ機構——連星が穴に壊され、一方が約1,000 km/sで放出される。観測された超高速星は ≥709 km/s）、塵による完全な光学盲目（赤外・電波のみ）、穴の近くでは「射程」が意味を失う相対論的軌道速度（124 AUでは10⁴ km/sで数年の周期）、燃料備蓄としての濃い分子雲リング。",
- w:{K:"解には完全な一般相対論と中心パーセクの完璧な質量モデルが要る", M:"究極のクラッター／ Tも同じ", T:"同左", L:"銀河中心方向の視線では可視レーザーは「死ぬ」——塵のせい。ここで戦う文明は赤外・電波照準に切り替える。レーザー中心の艦隊にとって真のドクトリン・ショック", F:"ドローンは、海図の生き残らない場所での使い捨て偵察", G:"銀河最大のスイングバイ（ヒルズ機構）"},
- stay:"放射線・潮汐・摂動で長期滞在は高くつく。襲撃／決戦の戦域であって本拠ではない",
- obj:"<b>戦う理由：</b>中心そのもの。銀河の重力・天文位置の原点、最良のスイングバイ、そしてK2.5勢力にとって最大級のレンズ／加速器設備の用地。",
- flag:"陳腐化リスク高（「銀河コアでの最終決戦」）。Sgr A* の華やかさではなく、塵による盲目＋赤外ドクトリン・ショックとCMZの物質で使うこと。K2.48では遠く高くつく戦域であり、本拠にはしない。",
- src:[["What is the center of our galaxy like — NASA Webb","https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-the-center-of-our-galaxy-like/"],["Hypervelocity stars review — Brown (CfA)","https://lweb.cfa.harvard.edu/~wbrown/Files/hvs_review.pdf"]]},
-{id:"dwarf", fam:"f3", rank:19, stars:2, name:"衛星矮小銀河（超微光・暗黒物質優位のものを含む）", en:"SATELLITE DWARF GALAXY", plaus:"est",
- scale:"<b>実体：</b>矮小楕円体銀河は知られている中で最も暗黒物質優位の銀河で、力学的質量光度比は最大約10³、暗黒物質対バリオン比は100を超える。マゼラン雲は大きくガス豊富な側の端。",
- combat:"重力の大半に光が付いていない戦場。見える恒星体は、はるかに大きな見えないハローの中のトレーサーにすぎず、重力地図は写真ではなく恒星の運動学から作るしかない。矮小銀河全体で100 pc〜10 kpcあるため、ここでの「戦闘」は光遅延が数週間の、多数の小競り合いからなる作戦になる——戦艦が中心になるのは数少ない錨地（中心星団／IMBH候補／最も濃いガス）だけ。",
- w:{K:"疎な恒星場では優秀。ただし射撃解には「暗い」質量モデルが要る／ Lも同じ", M:"—", T:"銀河軌道上でハローの中に何年も隠れられる", L:"同左", F:"脚が短すぎる（局所を除く）", G:"ハロー全体が重力資産"},
- stay:"長期（カタログで最も穏やかな戦域——それが要点。劣勢な艦隊が分散して生き残れる裏庭）",
- obj:"<b>戦う理由：</b>小さな銀河1個分の主権。その暗黒ハローを重力資産として、金属に乏しいガス、踏み石としての位置（1.7・3.4と接続）。",
- flag:"「見えない重力」の主題はサブハロー（5.1）と重なる。違いは、矮小銀河には星と政体があり、サブハローには何もないこと。",
- src:[["Dwarf spheroidals — MNRAS (Oxford Academic)","https://academic.oup.com/mnras/article/442/3/2419/1046986"],["Dwarf galaxies — ApJ (IOP)","https://iopscience.iop.org/article/10.3847/1538-4357/ace33e"]]},
-/* ---------------- 系統4 ---------------- */
-{id:"iso", fam:"f4", rank:22, stars:2, name:"星間天体（ISO）ストリーム／フィールド", en:"INTERSTELLAR OBJECT STREAM", plaus:"prop",
- scale:"<b>実体：</b>オウムアムア級（約100 m）の天体は局所数密度約10¹⁵個/pc³（約0.2個/AU³）、質量密度は約4地球質量/pc³と推定される——どの星も放出物を出している計算。ただし密度の推定は不確かさが大きい。",
- combat:"正直な版：その密度では艦が衝突することは実質なく、「隠れる小惑星フィールド」は存在しない（100 m級の天体の平均間隔はAU規模）。実在するのは2つ。（a）統計的な塵・砂利の背景——0.1c以上では100 mのISOは戦略級の衝突物で、若い同系統の放出流（密度が場の平均よりはるかに高い）は本物の航行危険回廊。（b）「同一性によるカモフラージュ」——ISOに正確に見え、動き、（出さないものは）ガスを出さない魚雷は、10¹⁵個の天然のものと区別がつかず、防御側はすべてのISOを迎撃する余裕がない。",
- w:{K:"天然の双曲線軌道に乗せたISO偽装の弾丸は、完璧な長距離・否認可能な先制攻撃になる", M:"—", T:"ISOそのものに偽装するのが本命（上記）", L:"—", F:"ドローンはISOに「乗って」無料の事前発射プラットフォームにできる", G:"—"},
- stay:"無制限（危険は航行上のものだけ）",
- obj:"<b>戦う理由：</b>若いISOストリームの源の星系（新鮮な放出物＝風化していない物質＋その星系の組成情報）。危険回廊の測量済み安全レーンの支配。",
- flag:"「密な小惑星フィールド」版は定番であり物理的に誤り。匿名性／危険回廊の版を使うこと。本拠設定のオールト域とも別物——こちらは束縛されず恒星間にあり、どの星のものでもない。密度はモデル依存のため確度は「提案・未確認寄り」。",
- src:[["ISO density — ApJ (IOP)","https://iopscience.iop.org/article/10.3847/1538-4357/abb9ae"],["ISO density — arXiv:1801.02821","https://arxiv.science/abs/1801.02821"]]},
-{id:"roguefield", fam:"f4", rank:24, stars:1, name:"浮遊惑星／褐色矮星フィールド（未捕獲・深部）", en:"ROGUE PLANET FIELD", plaus:"prop",
- scale:"<b>実体：</b>マイクロレンズ観測（9年間のMOAサーベイ）は、恒星1個あたり約20個の自由浮遊／非常に広い軌道の惑星を示唆する（最良適合21、1σ範囲8〜44）。大半は地球質量以下で、銀河全体では数兆個。検出はほぼマイクロレンズのみ。",
- combat:"本拠設定との重複あり（捕獲された浮遊惑星・褐色矮星は使用済み）。本当に違う使い方でなければ採らない：惑星「で」戦うのではなく、惑星の「フィールドの中で」戦う——マイクロレンズの機雷原／測量決闘として。未測量の惑星質量の井戸が数千個ある体積では、あらゆる長距離射撃解とレーザーリンクが、ランダムでモデル化できない曲がりと、送信者を裏切る時折の増光フレアを受ける。数十年かけてフィールドをマイクロレンズ測量した側は私的な重力地図を持ち、侵入者の火器管制は微妙に、否認可能な形で間違っている。",
- w:{K:"未モデル化の曲がりを受ける（上記）／ Lのリンクも同じ", M:"—", T:"—", L:"同左", F:"—", G:"惑星質量の井戸が至る所に（測量済みなら）"},
- stay:"無制限。危険は航行上のものだけ",
- obj:"<b>戦う理由：</b>惑星ではなく、地図。",
- flag:"集団は確立。ただし戦術的に密なフィールドに必要な密度は推測的——現実には浮遊惑星同士は光年単位で離れているため、これは局所地形ではなく恒星間基線での測量／情報戦の主題としてのみ成立する。本拠設定との重複もあり低〜中ランク。",
- src:[["Rogue planets guide — Space.com","https://www.space.com/rogue-planets-guide"],["Rogue planet caveats — SpaceDaily","https://spacedaily.com/t-milky-way-20-times-more-rogue-planets-than-stars/"]]},
-{id:"tde", fam:"f4", rank:4, stars:4, top:5, name:"潮汐破壊デブリ流", en:"TIDAL-DISRUPTION DEBRIS STREAM", plaus:"est",
- scale:"<b>実体：</b>星が大質量ブラックホールの潮汐半径の内側を通ると破砕される。デブリのおよそ半分は双曲線軌道で脱出し、半分は束縛されて t⁻⁵⸍³ で減衰する率で落下し続け、数か月〜数年のフレアを駆動する。発生率は銀河あたり年間約10⁻⁴〜10⁻⁵。太陽型星が10⁶ M☉の穴に壊される場合、最初のデブリは約40日で戻る。",
- combat:"カタログ最良の「時限式戦域」。（a）時計：落下率、フレアの明るさ、デブリ密度はすべて既知の冪乗則で減衰し、両陣営とも戦域が「熱い」週数、流を横切れるようになる時期、資源が尽きる時期を正確に計算できる。（b）コンベヤー：束縛デブリは既知の楕円軌道で近点に戻る——無料で予測可能な輸送であり、採掘も「乗る」こともできる（戻る流れに差し込んだ魚雷は、誰も疑わない軌道で穴の玄関に届く）。（c）兵器化できる事象：K2.5の艦隊なら「起こせる」——星や惑星を少しずつ押して（ナッジして）破壊軌道に乗せ、選んだ場所と日程でフレア＋デブリ幕を発生させる。",
- w:{K:"流れに沿った射撃は、流れ自身の力学で事前に解かれている", M:"流れは近点ではデブリの危険域、それ以外では無料の乗り物／ Fも同じ", T:"戻る流れに差し込めば穴の玄関まで運ばれる", L:"フレアのピークでは眩惑され、尾ではクリーン", F:"同左", G:"穴＋流れは二体＋コンベヤーの問題で、遷移の窓が豊富"},
- stay:"有用な戦域として数週間〜数か月、その後は減衰する——期限付きの遠征",
- obj:"<b>戦う理由：</b>デブリそのもの（星1個分の、プラズマ状態で精錬済みの物質。核の金属を含む）、掩護としてのフレア、あるいは穴の摂食状態（給餌された穴は2.1になり、作戦の途中で戦域の型が変わる）。",
- flag:"事象は確立。人為的に誘発する潮汐破壊はK2.5にとって妥当な外挿。独自性はトップ級。",
- src:[["Tidal disruption events — ApJ (IOP)","https://iopscience.iop.org/article/10.3847/1538-4357/ac85b3"],["What is a tidal disruption event — FactNeros (NASA summary)","https://factneros.space/articles/what-is-a-tidal-disruption-event/"]]},
-/* ---------------- 系統5 ---------------- */
-{id:"subhalo", fam:"f5", rank:1, stars:5, top:1, name:"暗黒物質サブハロー（星のない重力井戸）", en:"DARK-MATTER SUBHALO", plaus:"prop",
- scale:"<b>実体：</b>冷たい暗黒物質のシミュレーションは、天の川のハローに10⁶ M☉を超える束縛サブハローが何千個もあり、ハローのビリアル質量の約10%がサブ構造にあると予測する。大半は完全に暗いか非常に淡いはずで（「ミッシング・サテライト問題」）、検出法として提案されているのは重力レンズ。星を持たないサブハローで個別に決定的に確認されたものは、まだない。",
- combat:"質量だけがあり、他に何もない唯一の戦域。光もガスも塵も表面も放射もなく、10⁶〜10⁹ M☉のポテンシャル井戸（広がりは pc〜kpc）が純粋な「曲率」として存在する。検出・測量の手段は物が動くのを見ることだけ——背景星の位置天文学、レンズ歪み、自軍のドローンや弾丸の軌道。測量すること自体が数か月かかる作戦であり、存在を明かす（送り込む探査体すべてが自分の存在を告知する）。",
- w:{K:"このカタログの看板ペアリング。サブハローを横切る弾丸は、その内部密度プロファイル（カスプかコアか）に依存する量だけずれて届く——長距離射撃は測定の競争になり、斉射そのものが測量になる。防御側は意図的に偽の解を食わせられる", M:"シーカーが環境側でロックオンするものは何もない。終末誘導は純粋に慣性／重力測定", T:"完璧。見えない井戸を音もなく落ち、無料の Δv を得て、「空の」空間から曲がった軌道で現れる", L:"リンクは曲がり、コースティクス付近では分裂／増幅する。送信者の知らないコースティクス焦点で、サブハロー越しの通信が傍受されうる", F:"ドローン格子が測量機器であり警戒線そのもの", G:"無料で静かで検出不能なスイングバイ。艦隊はサブハローで恒星間軌道を変えられる——推進の痕跡も、変化を説明する可視天体も残らない"},
- stay:"無制限——銀河で最良の隠れ場所。すべての帯域で見えず、見つける手段は背後の物への重力の影だけ",
- obj:"<b>戦う理由：</b>井戸そのもの。見つけられない基地の用地、恒星間航路上の静かな進路変更ノード、敵星系を観測するレンズ。そして科学的価値——密度プロファイルは暗黒物質が「何か」の直接の検証であり、K2.5文明にとって唯一無二の実験室をめぐる争いに相当する。",
- flag:"確度は「提案・未確認」（集団はΛCDMの堅牢な予測だが、星のない単独サブハローは未確認で、暗黒物質が冷たく衝突なしでなければ存在しないかもしれない）。作中ではこの不確かさ自体が資産になる：先に証明し測量した側は、相手が存在を信じていないかもしれない資産を持つ。",
- src:[["Subhalos — arXiv:0905.4075","https://arxiv.org/pdf/0905.4075"],["Subhalo lensing — arXiv:1710.11148","https://arxiv.org/pdf/1710.11148"]]},
-{id:"string", fam:"f5", rank:29, stars:2, name:"宇宙ひも／位相的欠陥", en:"COSMIC STRING", plaus:"spec", note:"新規性は高いが一度きり",
- scale:"<b>実体：</b>初期宇宙の相転移による一次元の欠陥。無次元の張力 Gμ/c² で特徴づけられる。探索では証拠は見つかっていない：HSTのレンズ探索で Gμ/c² &lt; 2.3×10⁻⁶（95%信頼）、Planck型の解析で ≤7.36×10⁻⁷。決定的な形状は「円錐型」時空——局所重力はない（ひもへの引力はない）が、欠陥角があり、まわりは円錐のようで、両側を通る光と軌道は距離によらず一定の角度だけ偏向し、動くひもは後方にウェイクを残す。",
- combat:"質量とは全く違う奇妙さ。「スイングバイも軌道も井戸もない」——宇宙ひもの周回はできず、何も落ちていかない。代わりに：（a）二重像／分裂した射撃。ひもの背後の標的は2つに見え、一方の像に狙った斉射は実体を外し、防御側は光学的に複製される。（b）固定の偏向。射撃とレーザーリンクは欠陥角だけ曲がる（許される張力では秒角級だが、恒星間基線では秒角は数千 AUの外し距離）。（c）相対論的なひものウェイクは、空の空間に平面の「地形の壁」を作る。（d）ループは振動し重力波を放射し、多くのモデルでは放射をビームするカスプを持つ——周期的な危険の線。",
- w:{K:"二重像で外れる（上記）", M:"平坦な空間を仮定した誘導は静かに失敗する／ Tも同じ", T:"同左", L:"リンクが欠陥角だけ曲がる", F:"ドローンは欠陥角を安く測量できる——だから、見つかればすぐ海図化され、価値は崩れる。「一戦限りの驚き」であって要塞ではない", G:"なし（井戸がない）"},
- stay:"—",
- obj:"<b>戦う理由：</b>資源としてのひも（その張力は文明が製造できないエネルギー密度で、作中では曳航／収穫可能な欠陥）。ルートを背後に隠すレンズ／ウェイク。",
- flag:"確度は推測／フィクションのみ（理論上許されるが未観測で、稀で弱いものに制限されている）。驚異として一度だけ使う。再登場する戦域にはしない。",
- src:[["Cosmic string lensing search — arXiv:0908.0602","https://arXiv.org/abs/0908.0602"],["Cosmic strings, Planck limits — arXiv:1312.6106","https://arxiv.org/abs/1312.6106"]]},
-{id:"lens", fam:"f5", rank:2, stars:5, top:2, name:"恒星／ブラックホールの重力レンズ焦点線", en:"GRAVITATIONAL-LENS FOCAL LINE", plaus:"prop",
- scale:"<b>実体：</b>恒星の重力は、真後ろにある光源の光を半無限の焦点「線」へ集める。太陽では約547〜550 AUから始まる（太陽重力レンズ、SGL）。増倍率は約10¹¹（1,000億倍）で、系外惑星の像は焦点線上の約 km規模の領域に圧縮される。レンズは実質的に指向できない——1°横を見るには約10 AU動く必要があり、太陽コロナの影響で実用は2,000 AU以遠になる可能性もある。どの星（やブラックホール）にも、あらゆる方向への焦点線がある。",
- combat:"戦域は「場所」ではなく、どの天体からも数百 AU離れた空の恒星間空間にある線分で、その価値は1つの目標方向に対してのみ存在する。（a）情報の極端な非対称：敵の恒星の焦点線上にいて、その星越しに振り返るプラットフォームは敵星系を10¹¹倍で見る——表面の特徴、艦の動き、推進の閃光まで。敵からは550 AU以遠の目立たない点にしか見えない。（b）同じ形状は通信にも効く：焦点線上の送信機は同じ利得を得て、検出不能なほど淡いレーザーが受信側では洪水になる。逆も同じで、自軍の線を敵に占拠されれば究極の傍受リスク。（c）位置の脆さ：像は km規模で、線は sub-km 精度で保持し続けなければならず、しかも線は動く（レンズ星の固有運動と惑星の揺れ）。ステーションキーピングは燃料を食い続け痕跡を出す活動——強力だが晒されてもいる。",
- w:{K:"天然の兵装。防御側の問題は、攻撃者が目標星系から正確に反太陽方向・550 AU以遠の「既知の方向」にいるが、無限に伸びる線上の「未知の距離」にいること。線に沿ったK射撃は照準の問題ではなく捜索の問題", M:"1次元の線に沿った捜索・掃討作戦——本当に線形な戦場形状／ Fも同じ", T:"焦点線を滑空する魚雷は、目標から見てレンズ星のグレアに隠れ、非常に遅くまで見えない", L:"兵装そのものであり、奪い合う対象そのもの", F:"同左", G:"局所重力は皆無（550 AUでは星の引力は微弱）。すべては Δv と忍耐"},
- stay:"ステーションキーピングを続ける限り",
- obj:"<b>戦う理由：</b>カタログで最も純粋なチョークポイント——「1つの特定の敵星系に対する、1本の特定の線」。中継ノードでもある：レンズ線の連鎖はK2.5の恒星間通信バックボーンとして妥当で、焦点線ステーションは艦隊行動に値するインフラになる。",
- flag:"物理は確立、工学は提案・未建造。K2.48文明にとって最も信頼できる「推測的」戦域——必要なのは距離と精度だけで、異端な物理は要らない。一般化もできる：中性子星とブラックホールのレンズは焦点がずっと近く（コンパクトさが焦点を寄せる）、利得もはるかに強い。ブラックホールの焦点線は艦隊が本気で奪い合う超望遠鏡になる。",
- src:[["Solar gravitational lens — Caltech/KISS (CityTech2017)","https://www.kiss.caltech.edu/papers/solar/papers/CityTech2017_sglf_paper.pdf"],["Solar gravity lens — Landis, AIAA 2017 (KISS)","https://www.kiss.caltech.edu/papers/solar/papers/solar gravity lens-Landis-AIAA-2017.pdf"]]},
-{id:"wormhole", fam:"f5", rank:30, stars:2, name:"ワームホールの口の周辺", en:"WORMHOLE MOUTH SURROUNDINGS", plaus:"spec", note:"機械的には豊かだが最も定番の装置",
- scale:"<b>実体：</b>観測証拠なし。ワームホールは一般相対論の正当な解（アインシュタイン–ローゼン橋、1935、通過不能）だが、通過可能なモリス–ソーン型（1988）の喉には、ヌルエネルギー条件を破るエキゾチック物質が、既知のどの過程でも供給できない量だけ必要で、ワームホールは一度も観測されたことがない。",
- combat:"設定が認めるなら、口は「独特な弾道を持つ完璧なチョークポイント」になる：（a）喉越しの射撃——Kの弾丸もレーザーも通過するので、何光年も離れた2宙域を光分単位の実効射程で戦え、防御側は数 km〜AUの球を、その内側から届く射撃に対して守る。（b）喉のレンズ効果は極端で不安定——近く（通過ではなく）を狙うのは絶望的。（c）喉の潮汐限界が艦のサイズ／弾丸速度に上限を課す。（d）時間ずれリスク——相対運動する口は一般相対論では潜在的なタイムマシンで、その使い方を禁じる文明でも、誰かが試すのに備えて守備が要る。（e）崩壊リスク——エキゾチック物質の支持を傷つければ喉が閉じ、艦隊が取り残され、激しい事象が起きるかもしれない。",
- w:{K:"喉越しに使える。ただしすべての射撃が喉そのものへの脅威でもある——資産の近くでは撃てない「禁射バブル」が自然に生まれ、口のまわりに近接戦域ができる／ M・T・L・Fすべて同じ制約", M:"同左", T:"同左", L:"同左", F:"同左", G:"—"},
- stay:"喉が維持される限り",
- obj:"<b>戦う理由：</b>明白なもの——通過、交易、戦略的奇襲。実際の戦場は「周辺」（エキゾチック物質プラント、ステーションキーピングのタグ、接近レーン）。",
- flag:"確度は推測／フィクションのみ。カタログ最高の陳腐化リスク。使うなら1つだけ、建造物ではなく「古代の発見物」にし、戦いは抽象的な「ポータルの守備」ではなく、そのインフラと不安定さをめぐるものにすること。",
- src:[["Wormholes (Morris–Thorne) — SciQuest","https://sciquest.org/how-to-create-wormholes/"]]},
-{id:"accel", fam:"f5", rank:7, stars:4, top:7, name:"人工ブラックホール加速器／スイングバイ・ノード", en:"ENGINEERED BH ACCELERATOR NODE", plaus:"prop",
- scale:"<b>実体：</b>基礎の力学は実在し自然界で観測されている：大質量ブラックホールが連星を壊すと一方は約1,000 km/sで放出され（ヒルズ機構、観測された超高速星は ≥709 km/s）、重力スイングバイ／オーベルト機動は標準的な軌道力学。複数の小ブラックホールを繰り返し使える加速器／ビームラインに配置するのは、この設定自身の外挿。",
- combat:"天然の戦域と違い、これは「維持すべき形状を持つインフラ」。（a）価値は整列にある——1つの穴をわずかにずらせば（ステーションキーピングのタグへのKの一撃、捕えた小惑星のひと押し）ビームラインの出力は散らばる。決定的な兵装は艦隊の斉射ではなく、小さく精密な運動エネルギーの「ひとつまみ」かもしれない。（b）加速器自体が兵装——そのビーム（弾丸でも艦でも粒子でも）には固定の出力ベクトル集合があり、戦いは「誰がノードの狙いを握るか」と、それが恒星間空間に作る予測可能な「射撃レーン」をめぐるものになる。（c）複数の動く穴の近傍の射撃解はカタログで最も難しい重力地図問題で、運営者は外部から複製できない私的で更新され続ける暦を持つ。（d）妨害の連鎖：近交差軌道上の穴は、蓄えられたエネルギーそのものが危険源になる。",
- w:{K:"ノード自身の製品", M:"—", T:"「整列へのひとつまみ」任務に理想的", L:"計測用——ノードのレーザー測距格子はその神経系であり弱点（計測を盲目にすれば、ノードは停止するかビームを散らすしかない）", F:"ドローン群が計測／タグの代替と検査役", G:"複数の動く井戸そのもの"},
- stay:"防御側は固定され、攻撃側が時期を選ぶ——会戦ではなく包囲戦",
- obj:"<b>戦う理由：</b>無傷での鹵獲（壊れたノードは無価値）、あるいは破壊ではなく「ずらし」による拒否。精密作戦を強制する珍しい勝利条件。",
- flag:"力学は確立、人工の配列は推測だが設定（K2.48）と整合。本拠設定にはすでにこの加速器があるため、推奨はノード単独を背景にするのではなく、他の戦域に置かれた「賞品」として使うこと（サブハローに置かれたノード、レンズ線上のノード、三重星系のノード）。",
- src:[["Hills mechanism / hypervelocity stars — Brown (CfA)","https://lweb.cfa.harvard.edu/~wbrown/Files/hvs_review.pdf"]]},
-{id:"scar", fam:"f5", rank:32, stars:0, name:"時空の傷／人工の異常重力域", en:"SPACETIME SCAR", plaus:"spec",
- scale:"<b>実体：</b>フィクションのみ。過去の出来事（ワームホールの崩壊、欠陥同士の衝突、失敗した工学プロジェクト）の後に残った持続的な異常重力域に相当する、確立した／真剣に提案された天体は存在しない。最も近い実在の概念は重力波の「メモリ」（波が通過した後に残る永続的だが極めて小さい時空のオフセット）と、5.2の円錐形状。",
- combat:"フィクションの装置として使うなら：重力地図が「外からは測量できない形で」間違っている宙域。慣性測定と重力測定が食い違い、Kの解には傷を抜ける経路長とともに育つ系統誤差があり、レーザー測距は矛盾した距離を返す。誠実な使い道は1つだけ——ミステリー／ホラーの戦域。両艦隊とも火器管制が劣化した状態で入り、局所センシングの近距離戦を強いられる場所。",
- w:{K:"系統誤差が経路長とともに育つ", M:"局所センシング頼み／ T・Fも同じ", T:"同左", L:"測距が矛盾した距離を返す", F:"同左", G:"慣性と重力の測定が食い違う"},
- stay:"—",
- obj:"<b>戦う理由：</b>調査／封じ込め。そして、それを作った何か。",
- flag:"カタログで最も弱い科学的根拠。避けるか、作中の誰も理解していないと認めたうえで一度だけ使うこと。5.1の「見えない重力」の主題を、より悪い形で複写している。なお本設定の異常重力宙域については、自然発生かオルド・スパティー製かは未決定である。",
- src:[]},
-/* ---------------- 系統6 ---------------- */
-{id:"spiral", fam:"f6", rank:20, stars:2, name:"渦状腕の衝撃波／ダストレーン vs 腕間空間", en:"SPIRAL ARM vs INTER-ARM VOID", plaus:"est",
- scale:"<b>実体：</b>渦状腕は密度波による圧縮——ガスが腕の中で衝撃を受け濃縮される（軌道の混雑、雲同士の衝突、10⁷ M☉の塊を作る重力不安定）ため、星形成と巨大分子雲の密度は腕に集中する。ただし単位ガスあたりの星形成「効率」は腕でもほとんど上がらない（一部の grand-design 渦巻では &lt;10%）。腕は物質を変えるというより、組織する。",
- combat:"2つの媒質の間の辺境。幅数百 pc、長さ kpc。腕の中：濃い巨大分子雲、ダストレーン（1.1と同じ pc基線での実在の光学不透明）、若い大質量星、頻繁な超新星——隠蔽も危険も資源も豊富。腕の間：疎でクリーンで古い星——1.5の「開けた海」がさらに空になったもの。戦術の中身は「横断」：円盤の内側と外側を行き来するにはダストレーンを抜けなければならず、その通過は既知の「浅瀬」（巨大分子雲複合体の間の隙間）に限られた検出可能なものになる。しかも腕自体が動く（パターン速度 ≠ 物質速度）——地理は10⁷年かけて錨地を前線越しに運ぶ遅いコンベヤー。",
- w:{K:"腕間では優秀、腕内では劣化／ Lも同じ", M:"—", T:"腕内が本領", L:"同左", F:"腕内で巨大分子雲の間を島伝いに", G:"—"},
- stay:"長期（作戦地図の特徴であって戦闘の舞台ではない）",
- obj:"<b>戦う理由：</b>横断地点。腕内の巨大分子雲の資源。哨戒ではなく「物理的媒質」である封鎖線。",
- flag:"1.1と部分的に重なる（巨大分子雲は銀河スケールで見た同じ天体）。",
- src:[["Star formation in disks — Cambridge (spiral arms)","https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/44D7A1F8542DFB55078C67934FD87E33/S1743921308027713a.pdf/star_formation_in_disks_spiral_arms_turbulence_and_triggering_mechanisms.pdf"],["Spiral arms — arXiv:1010.0678","https://arxiv.org/pdf/1010.0678"]]},
-{id:"halo", fam:"f6", rank:23, stars:1, name:"銀河面の上下——ハロー、銀河ファウンテン、厚い円盤", en:"ABOVE / BELOW THE GALACTIC PLANE", plaus:"est",
- scale:"<b>実体：</b>円盤の上には高温で極端に薄いコロナがある。密度は50〜80 kpcで約10⁻⁴ cm⁻³、温度約10⁶ K、高温ハローは約140 kpcまで、温かい高温ガスはビリアル半径まで。このコロナは矮小衛星銀河のガスをラム圧で剥ぐのに十分な濃さで、そのことから密度が測られている。",
- combat:"地形のない高地。塵がない（kpcにわたって完璧な L/K の線）、錨地なし、資源なし。そして高温ガスの恒常的でごくわずかな向かい風——効くのは相対論的／超長期の飛行だけ（何年も編隊でいる艦隊へのラム圧、晒されたガス／揮発物の備蓄の剥離。ハローの流れの中に無遮蔽の彗星やガスキャッシュは停められない）。銀河面の上の艦は円盤全体を見渡し、円盤からも見られる——相互の露出で、勝敗は光学の優劣。",
- w:{K:"完璧な線が kpc にわたって／ Lも同じ", M:"—", T:"—", L:"同左", F:"—", G:"地形がない"},
- stay:"無制限だが、兵站的には裸",
- obj:"<b>戦う理由：</b>領土ではなく接近ベクトルと監視。面の上からは渦状構造を「見下ろ」せ、ダストレーンに遮られず、円盤の防御（面内に構築されている）が最も薄い方向から星系に接近できる。1.6／3.4／3.6の戦域へのルートでもある。",
- flag:"単独では低〜中程度の独自性。他の戦域への「接近」として強い。フェルミ・バブル（1.6）と重なる。",
- src:[["Galactic corona — arXiv:1504.04620","https://arxiv.org/pdf/1504.04620"],["Hot halo — MNRAS (Oxford Academic)","https://academic.oup.com/mnras/article/433/4/2749/1747457"]]},
-{id:"rim", fam:"f6", rank:26, stars:1, name:"銀河潮汐／外縁とワープ——銀河の重力が消える場所", en:"GALACTIC TIDE / OUTER RIM", plaus:"est",
- scale:"<b>実体：</b>大まかな輪郭は確立。大きな銀河中心距離では円盤はフレアし反り（ワープ）、回転曲線は暗黒ハローが支配的になり、恒星密度は崩壊し、銀河潮汐（＋通過するサブハローや矮小銀河）が広い軌道の主な摂動者になる。惑星系でオールト雲を形作るのと同じ潮汐が、ここでは恒星間の錨地と最外縁のダイソン／加速器インフラに働く。",
- combat:"弱重力の戦争。脱出速度は低く軌道は遅く乱されやすいため、小さな Δv（あるいは通過するサブハローの小さなひと押し、5.1参照）が軌道を書き換える。ここで撃った弾丸は、それを片付けるものが何もないため地質学的な時間にわたって危険なまま。落ちる「下」がないので、航行不能になった艦は永遠に漂い回収可能な資産であり続ける——戦闘は数世紀かけて地形になる恒常的な残骸フィールドを蓄積する。センサーは優秀（遮るものがない）が、距離が大きすぎて光遅延がすべての指揮判断を支配する——有人艦載機の指揮官（この設定の看板）は、ドローンの自律を委任しない限り不利になる、という本物のドクトリン上の緊張が使える。",
- w:{K:"撃った弾丸は地質学的時間、危険なまま残る", M:"—", T:"—", L:"光遅延が支配的（上記）", F:"有人指揮が不利になりうる（光遅延）——ドローン自律の委任が論点", G:"弱重力。小さな Δv で軌道が書き換わる"},
- stay:"無制限（残骸は永続する）",
- obj:"<b>戦う理由：</b>辺境としての外縁、残骸回収のフロンティア、銀河間（矮小銀河）遠征の出発／到着域。",
- flag:"具体的な数値はモデル依存。注意：本拠設定のオールト雲域に崩壊させないこと——違いは銀河スケールであること、ホスト星がないこと、残骸が恒常的であること。",
- src:[]}
-]);
-</script>
-<script>
-"use strict";
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
-/* scale/combat fields intentionally contain a small set of formatting tags
-   (<b>, <sub>, <sup>) authored in the data above; text fields are escaped. */
-function starsHTML(n, note){
-  var s = '<span class="stars" aria-label="独自性 ' + n + ' / 5">';
-  for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= n ? "" : "off") + '">★</span>';
-  s += '</span>';
-  if (note) s += ' <span style="font-size:.78rem;color:var(--ink3)">' + esc(note) + '</span>';
-  return s;
-}
-var TOPWHY = {
-  subhalo:"地図そのものが争う武器になる唯一の戦域。見えない10⁶〜10⁹ M☉の井戸がKの射撃とレーザーの線を曲げ、魚雷をコースティクスの背後に隠す。測れるのは「物が落ちるのを見る」ことだけ。",
-  lens:"点ではなく「線」。敵の恒星から550 AU以遠の線分を握る者は、その星系だけを約10¹¹倍で見聞きできる——そして他のすべてには盲目。レーザー通信・照準の究極のチョークポイント。",
-  darkbh:"光が一切ない太陽〜約100 M☉の井戸。待ち伏せ、スイングバイ、レンズが一体で、検出はマイクロレンズか犠牲者の軌道変化だけ。",
-  bok:"実在の光学不透明度（A_V 10〜&gt;50）を持つ、最も物理的に正当な隠蔽。パーセク基線で、冷たく暗い星形成前の金庫の中へ／外へのK・L狙撃に。",
-  tde:"時限式の戦域。星の半分は逃げ、半分は t⁻⁵⸍³ で落下して戻る。時計と、一方通行のデブリ・コンベヤーと、予定通りに減衰する資源（新鮮なプラズマ／金属）をめぐる戦い。",
-  triple:"コザイ–リドフ周期で軌道が「呼吸」する——離心率と傾斜角が振動し反転しうる。事前計算した射撃解は失効し、スイングバイの窓は永年スケールで開閉する。",
-  accel:"すでにある設定内の装置を「背景」ではなく「賞品」に。形状を保ち、較正し、守らなければならないノード。1つの穴のステーションキーピングを壊せばビームライン全体が台無しになる。",
-  magnetar:"磁場（近距離のみ）ではなくフレアの時刻表のために。両陣営とも、センサーを盲目にし通信を殺す10⁴⁶ erg級の事象が「来るかもしれない」ことを知り、警告なしにL・Tの誘導をすべて失う前提で火器管制を組まなければならない。"
-};
-var topEl = document.getElementById("topgrid");
-C.filter(function(c){ return c.top; }).sort(function(a,b){ return a.top - b.top; }).forEach(function(c){
-  var d = document.createElement("article");
-  d.className = "topcard";
-  d.innerHTML = '<div class="rankline"><span class="big">' + c.top + '</span>' + starsHTML(c.stars) + '</div>' +
-    '<h3>' + esc(c.name) + '<span class="en">' + esc(c.en) + '</span></h3>' +
-    '<p>' + esc(TOPWHY[c.id] || "") + '</p>' +
-    '<a class="jump" href="#card-' + c.id + '">カタログの詳細へ ↓</a>';
-  topEl.appendChild(d);
-});
-
-var state = { fam:"", plaus:"", q:"", sort:"rank" };
-var chipsEl = document.getElementById("famchips");
-function chip(label, val){
-  var b = document.createElement("button");
-  b.type = "button"; b.className = "chip"; b.textContent = label;
-  b.setAttribute("aria-pressed", state.fam === val ? "true" : "false");
-  b.addEventListener("click", function(){ state.fam = (state.fam === val) ? "" : val; syncChips(); render(); });
-  b.dataset.val = val;
-  chipsEl.appendChild(b);
-}
-chip("すべての系統", "");
-FAMS.forEach(function(f){ chip(f.no + "：" + f.name, f.id); });
-function syncChips(){
-  Array.prototype.forEach.call(chipsEl.children, function(b){
-    b.setAttribute("aria-pressed", state.fam === b.dataset.val ? "true" : "false");
-  });
-}
-syncChips();
-
-function cardHTML(c){
-  var w = "";
-  ["K","M","T","L","F","G"].forEach(function(k){ if (c.w && c.w[k]) w += "<div><b>" + k + "</b>" + esc(c.w[k]) + "</div>"; });
-  var src = "";
-  if (c.src && c.src.length){
-    src = '<div class="srcs">出典（2026-12-10参照）：' + c.src.map(function(s){
-      return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>';
-    }).join(" ／ ") + '</div>';
-  }
-  return '<div class="head"><div class="meta">' +
-    '<span class="badge rank">独自性 ' + c.rank + '位</span>' + starsHTML(c.stars, c.note) +
-    '<span class="badge ' + c.plaus + '">' + PLAUS[c.plaus] + '</span>' +
-    (c.top ? '<span class="badge warn">最有力 ' + c.top + '</span>' : '') +
-    '</div>' +
-    '<h4>' + esc(c.name) + '<span class="en">' + esc(c.en) + '</span></h4></div>' +
-    '<p class="scale">' + c.scale + '</p>' +
-    '<p class="combat">' + c.combat + '</p>' +
-    '<p class="obj">' + c.obj + '</p>' +
-    '<details><summary>兵装への影響・滞在・出典</summary>' +
-    '<div class="wgrid">' + w + '</div>' +
-    '<div class="stayline"><b>Stay（滞在可能期間）：</b>' + esc(c.stay) + '</div>' +
-    (c.flag ? '<div class="flag">⚠ ' + esc(c.flag) + '</div>' : '') + src +
-    '</details>';
-}
-
-var catalogEl = document.getElementById("catalog");
-var countEl = document.getElementById("countline");
-var emptyEl = document.getElementById("empty");
-function matches(c){
-  if (state.fam && c.fam !== state.fam) return false;
-  if (state.plaus && c.plaus !== state.plaus) return false;
-  if (state.q){
-    var hay = (c.name + " " + c.en + " " + c.scale + " " + c.combat + " " + c.obj + " " + (c.flag || "")).toLowerCase();
-    if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
-  }
-  return true;
-}
-function render(){
-  catalogEl.innerHTML = "";
-  var list = C.filter(matches);
-  var shown = 0;
-  if (state.sort === "rank" && !state.fam){
-    var wrap = document.createElement("div"); wrap.className = "cards";
-    list.slice().sort(function(a,b){ return a.rank - b.rank; }).forEach(function(c){
-      var a = document.createElement("article"); a.className = "card"; a.id = "card-" + c.id; a.innerHTML = cardHTML(c); wrap.appendChild(a); shown++;
-    });
-    if (shown) catalogEl.appendChild(wrap);
-  } else {
-    FAMS.forEach(function(f){
-      var items = list.filter(function(c){ return c.fam === f.id; });
-      if (!items.length) return;
-      items.sort(function(a,b){ return a.rank - b.rank; });
-      var h = document.createElement("div"); h.className = "famhead";
-      h.innerHTML = '<span class="fno">' + esc(f.no) + '</span><h3>' + esc(f.name) + '</h3><span>' + esc(f.en) + ' ・ ' + items.length + '候補</span>';
-      catalogEl.appendChild(h);
-      var wrap = document.createElement("div"); wrap.className = "cards";
-      items.forEach(function(c){
-        var a = document.createElement("article"); a.className = "card"; a.id = "card-" + c.id; a.innerHTML = cardHTML(c); wrap.appendChild(a); shown++;
-      });
-      catalogEl.appendChild(wrap);
-    });
-  }
-  emptyEl.style.display = shown ? "none" : "block";
-  countEl.textContent = "全" + C.length + "候補中 " + shown + " 件を表示中" + (state.fam || state.plaus || state.q ? "（絞り込み中）" : "");
-  /* deep-link: if the URL hash points at a card, make sure it is visible */
-  if (location.hash && location.hash.indexOf("#card-") === 0){
-    var t = document.querySelector(location.hash);
-    if (t){ var det = t.querySelector("details"); if (det) det.open = true; }
-  }
-}
-document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.trim(); render(); });
-document.getElementById("plaus").addEventListener("change", function(e){ state.plaus = e.target.value; render(); });
-document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
-window.addEventListener("hashchange", render);
-render();
-
-var rankEl = document.getElementById("ranklist");
-C.slice().sort(function(a,b){ return a.rank - b.rank; }).forEach(function(c){
-  var fam = FAMS.filter(function(f){ return f.id === c.fam; })[0];
-  var r = document.createElement("div");
-  r.className = "rrow" + (c.stars <= 1 ? " low" : "");
-  r.innerHTML = '<div class="no">' + c.rank + '</div>' +
-    '<div class="nm">' + esc(c.name) + '<small>' + esc(fam ? fam.name : "") + ' ・ ' + PLAUS[c.plaus] + (c.note ? ' ・ ' + esc(c.note) : '') + '</small></div>' +
-    starsHTML(c.stars);
-  rankEl.appendChild(r);
-});
-</script>
 </body>
 </html>
